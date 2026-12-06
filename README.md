@@ -320,6 +320,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Pull requests welcome for fixture addi
 
 MIT. See [`LICENSE`](LICENSE).
 
+This project is an independent, open implementation of the U.S. Department of Education Direct Loan Schedule of Reductions (SOR) calculation. It is not affiliated with, endorsed by, or approved by the U.S. Department of Education or Federal Student Aid. Regulatory citations are provided for reference only; consult 34 CFR and current Federal Student Aid guidance for authoritative rules. See [`NOTICE`](NOTICE).
+
 ---
 
 ## Author
