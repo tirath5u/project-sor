@@ -448,7 +448,7 @@ function historicalCredits(term: TermInput) {
   return hasHistoricalActivity(term) ? (term.actualCredits ?? term.enrolledCredits) : term.enrolledCredits;
 }
 
-function activeKeys(inp: SORInputs): TermKey[] {
+export function activeKeys(inp: SORInputs): TermKey[] {
   // Standard terms = first N of [term1..term4] in standard order, but we
   // interleave winter terms in TERM_ORDER for display. activeKeys returns
   // them in display order so the matrix matches v18's column layout.

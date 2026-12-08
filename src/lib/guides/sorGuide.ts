@@ -1,6 +1,25 @@
 /** Data for the Schedule of Reductions guide. Examples are computed by the engine at render time. */
-import { calculateSOR } from "@/lib/sor";
+import { activeKeys, calculateSOR } from "@/lib/sor";
 import { PARITY_FIXTURES } from "@/lib/sor.fixtures";
+import { GRADE_LABELS, type GradeLevel } from "@/lib/loanLimits";
+
+const SHORT_GRADE: Partial<Record<GradeLevel, string>> = {
+  g0: "first-year undergraduate",
+  g1: "first-year undergraduate",
+  g2: "second-year undergraduate",
+  g3: "third-year undergraduate",
+  g4: "fourth-year undergraduate",
+  g5: "fifth-year undergraduate",
+};
+const COUNT_WORD = ["no", "one", "two", "three", "four", "five", "six"];
+
+/** Neutral label built only from inputs, e.g. "Dependent first-year undergraduate, two terms". */
+export function exampleLabel(dependency: string, grade: GradeLevel, termCount: number): string {
+  const g = SHORT_GRADE[grade] ?? GRADE_LABELS[grade];
+  const d = dependency.charAt(0).toUpperCase() + dependency.slice(1);
+  const n = COUNT_WORD[termCount] ?? String(termCount);
+  return `${d} ${g}, ${n} term${termCount === 1 ? "" : "s"}`;
+}
 
 export const GUIDE_PATH = "/guides/schedule-of-reductions-calculator-2026-27";
 export const GUIDE_URL = `https://sor.myproduct.life${GUIDE_PATH}`;
@@ -13,18 +32,18 @@ export function guideExamples() {
     if (!fixture) throw new Error(`Missing fixture ${id}`);
     const input = fixture.input;
     const r = calculateSOR(input);
-    const terms = Object.values(input.terms)
-      .filter((t) => t.enabled)
+    // Same term set the engine counts (standard terms up to numStandardTerms plus included modules).
+    const terms = activeKeys(input)
+      .map((k) => input.terms[k])
       .map((t) => ({ label: t.label, ftCredits: t.ftCredits, enrolledCredits: t.enrolledCredits }));
     return {
       id,
-      description: fixture.description,
+      label: exampleLabel(input.dependency, input.gradeLevel, terms.length),
       input: {
         awardYear: input.awardYear,
         gradeLevel: input.gradeLevel,
+        gradeLabel: GRADE_LABELS[input.gradeLevel],
         dependency: input.dependency,
-        annualNeed: input.annualNeed,
-        ayFtCredits: input.ayFtCredits,
         terms,
       },
       result: {
@@ -46,19 +65,7 @@ export function guideExamples() {
 export const GUIDE_FAQ: { q: string; a: string }[] = [
   {
     q: "Can a light fall be balanced by taking more credits in spring?",
-    a: "Yes, in most standard academic years. The percentage is based on credits for the whole year, so a heavier spring can pull the percentage back up. The school still has to recalculate and may only be able to adjust the loan that has not been paid out yet.",
-  },
-  {
-    q: "What happens if a student drops a class after the loan is paid?",
-    a: "If credits drop, the school recalculates the reduced limit and may have to return money that was already paid out. That is a school-side recalculation, not something this estimator can tell you. Contact the aid office before dropping.",
-  },
-  {
-    q: "Is there a minimum enrollment?",
-    a: "Yes. A student must be enrolled at least half time in a term for any Direct Loan to be paid for that term. If half time at the school is 6 credits, a single 3-credit class is not enough, regardless of what percentage the calculator shows.",
-  },
-  {
-    q: "Does this reduce a Parent PLUS loan?",
-    a: "No. The Schedule of Reductions applies to Subsidized, Unsubsidized, and Grad PLUS. Parent PLUS is not reduced by this rule.",
+    a: "Often yes, because the percentage is based on credits for the whole year. A heavier spring can pull the percentage back up. The school still has to recalculate and may only be able to adjust the loan that has not been paid out yet.",
   },
   {
     q: "Does the percentage get rounded?",

@@ -119,19 +119,16 @@ function GuidePage() {
             time this page loads.
           </p>
           <div className="mt-4 space-y-5">
-            {examples.map((ex) => (
+            {examples.map((ex, i) => (
               <article key={ex.id} className="min-w-0 rounded-2xl border border-border bg-card p-5">
-                <h3 className="font-display text-base font-semibold break-words">
-                  Scenario <span className="num">{ex.id}</span>
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground break-words">{ex.description}</p>
+                <h3 className="font-display text-base font-semibold">Example {i + 1}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{ex.label}</p>
                 <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                   <div><dt className="text-muted-foreground">Award year</dt><dd className="num">{ex.input.awardYear}</dd></div>
-                  <div><dt className="text-muted-foreground">Grade level and dependency</dt><dd>{ex.input.gradeLevel.toUpperCase()}, {ex.input.dependency}</dd></div>
-                  <div><dt className="text-muted-foreground">Annual financial need</dt><dd className="num">{usd(ex.input.annualNeed)}</dd></div>
-                  <div><dt className="text-muted-foreground">Full-time credits for the year</dt><dd className="num">{ex.input.ayFtCredits}</dd></div>
+                  <div><dt className="text-muted-foreground">Grade level</dt><dd>{ex.input.gradeLabel}</dd></div>
+                  <div><dt className="text-muted-foreground">Dependency</dt><dd className="capitalize">{ex.input.dependency}</dd></div>
                   <div className="sm:col-span-2">
-                    <dt className="text-muted-foreground">Terms</dt>
+                    <dt className="text-muted-foreground">Enrolled and full-time credits per term</dt>
                     <dd className="num">
                       {ex.input.terms.map((t) => `${t.label}: ${t.enrolledCredits} of ${t.ftCredits}`).join(", ")}
                     </dd>
