@@ -23,6 +23,7 @@ The SOR Calculator is an open, source-labeled implementation of 34 CFR 685.203 r
 - [Work](/work): Product case studies: problem, constraints, what shipped, evidence, next steps.
 - [Methodology and sources](/methodology): Inputs, SOR percentage, rounding policy, distribution, and documented caveats.
 - [Releases](/releases): Version history and changelog.
+- [What changed](/changes): Federal rule and guidance changes that touch the Schedule of Reductions and what the calculator does about them. RSS at /changes.xml.
 - [About](/about): Who builds these tools and how.
 
 ## API Endpoints

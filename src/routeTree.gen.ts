@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
+import { Route as ChangesRouteImport } from './routes/changes'
+import { Route as ChangesDotxmlRouteImport } from './routes/changes[.]xml'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as LifecycleRouteImport } from './routes/lifecycle'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -62,6 +64,16 @@ const AboutRoute = AboutRouteImport.update({
 const ApiDocsRoute = ApiDocsRouteImport.update({
   id: '/api-docs',
   path: '/api-docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangesRoute = ChangesRouteImport.update({
+  id: '/changes',
+  path: '/changes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangesDotxmlRoute = ChangesDotxmlRouteImport.update({
+  id: '/changes.xml',
+  path: '/changes.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareRoute = CompareRouteImport.update({
@@ -260,6 +272,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/changes': typeof ChangesRoute
+  '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
   '/lifecycle': typeof LifecycleRoute
   '/mcp': typeof McpRoute
@@ -301,6 +315,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/changes': typeof ChangesRoute
+  '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
   '/lifecycle': typeof LifecycleRoute
   '/mcp': typeof McpRoute
@@ -342,6 +358,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/changes': typeof ChangesRoute
+  '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
   '/lifecycle': typeof LifecycleRoute
   '/mcp': typeof McpRoute
@@ -385,6 +403,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/api-docs'
+    | '/changes'
+    | '/changes.xml'
     | '/compare'
     | '/lifecycle'
     | '/mcp'
@@ -426,6 +446,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/api-docs'
+    | '/changes'
+    | '/changes.xml'
     | '/compare'
     | '/lifecycle'
     | '/mcp'
@@ -466,6 +488,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/api-docs'
+    | '/changes'
+    | '/changes.xml'
     | '/compare'
     | '/lifecycle'
     | '/mcp'
@@ -508,6 +532,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
+  ChangesRoute: typeof ChangesRoute
+  ChangesDotxmlRoute: typeof ChangesDotxmlRoute
   CompareRoute: typeof CompareRoute
   LifecycleRoute: typeof LifecycleRoute
   McpRoute: typeof McpRoute
@@ -564,6 +590,20 @@ declare module '@tanstack/react-router' {
       path: '/api-docs'
       fullPath: '/api-docs'
       preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changes': {
+      id: '/changes'
+      path: '/changes'
+      fullPath: '/changes'
+      preLoaderRoute: typeof ChangesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changes.xml': {
+      id: '/changes.xml'
+      path: '/changes.xml'
+      fullPath: '/changes.xml'
+      preLoaderRoute: typeof ChangesDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare': {
@@ -840,6 +880,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
+  ChangesRoute: ChangesRoute,
+  ChangesDotxmlRoute: ChangesDotxmlRoute,
   CompareRoute: CompareRoute,
   LifecycleRoute: LifecycleRoute,
   McpRoute: McpRoute,

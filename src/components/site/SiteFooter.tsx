@@ -54,6 +54,7 @@ export function SiteFooter() {
             <Link to="/support" className="text-primary underline-offset-2 hover:underline">Support</Link>
             <Link to="/privacy" className="text-primary underline-offset-2 hover:underline">Privacy</Link>
             <Link to="/terms" className="text-primary underline-offset-2 hover:underline">Terms</Link>
+            <Link to="/changes" className="text-primary underline-offset-2 hover:underline">What changed</Link>
           </div>
           <ShareWithOffice />
           <p>

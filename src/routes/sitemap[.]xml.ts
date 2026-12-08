@@ -38,6 +38,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/compare", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
           { path: "/migration", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
           { path: "/releases", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
+          { path: "/changes", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.7" },
         ];
 
         const urls = entries.map((e) =>
