@@ -1,0 +1,123 @@
+{
+  "$schemaNote": "See docs/UPDATES-DATA.md. Add a new entry at the top of entries[] and update lastChecked. Nothing else needs editing.",
+  "lastChecked": "2026-12-09",
+  "entries": [
+    {
+      "id": "cod-schema-5-0e",
+      "date": "2026-12-02",
+      "sourceType": "COD technical update",
+      "title": "COD Common Record XML Schema Version 5.0e",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/technical-specifications-schemas/2026-12-02/cod-common-record-xml-schema-version-50e",
+      "sourceLabel": "FSA Partner Connect: COD Common Record XML Schema Version 5.0e (posted December 2, 2026)",
+      "whatChanged": "FSA posted COD Common Record XML Schema 5.0e. It adds eight new tags for Direct Loans: ReducedAnnualLimit, PreviouslyClassifiedCIP, CreditHours, FullTimeCreditHours, ArticulationAgreement, TimeToCredentialMet, DualDegreeProgram and DualEnrollmentCIP. FSA says the schema supports changes tied to the One Big Beautiful Bill Act and a COD System release planned for spring 2027 (2027-28 award year).",
+      "whatItMeans": "After the spring 2027 COD release, schools must send all 2027-28 Common Record documents in 5.0e. Schools can keep sending 2026-27 and earlier documents in 5.0e or an older version, and COD answers in the version the incoming document used. Unsolicited system responses and COD Web Activity responses use 5.0e for all award years. FSA also plans an EDExpress for Windows 2027-28 release with 5.0e in spring 2027.",
+      "whoItAffects": ["COD processors", "Aid office"],
+      "affectsCalculator": "no",
+      "calculatorNote": "The SOR calculator does not produce COD files, so its math is unchanged.",
+      "tags": ["COD", "Loans"],
+      "unclear": [
+        "Valid values and business rules for the new tags: not yet stated by ED. FSA says more detail is planned for early 2027.",
+        "We have not reviewed the Common Record Change Log attachment on the posting."
+      ],
+      "relatedLinks": [
+        { "label": "CommonRecord5.0e.xsd (FSA)", "url": "https://fsapartners.ed.gov/sites/default/files/attachments/2026-12/CommonRecord5.0e.xsd" }
+      ]
+    },
+    {
+      "id": "fr-direct-assessment-reporting-ic",
+      "date": "2026-12-03",
+      "sourceType": "Federal Register / eCFR",
+      "title": "Federal Register: comment request on reporting additional direct assessment programs",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24492/agency-information-collection-activities-comment-request-reporting-additional-direct-assessment-programs",
+      "sourceLabel": "Federal Register notice 2026-24492 (December 3, 2026)",
+      "whatChanged": "ED proposes to extend, without change, an approved information collection on reporting additional direct assessment programs (OMB 1845-0162). The notice says 34 CFR 600.21 requires an institution to report a second or later direct assessment program that needs no further ED approval, and to report a written arrangement where an ineligible institution or organization would provide more than 25 percent of a program. Comments are due February 1, 2027 under docket ED-2026-SCC-3433.",
+      "whatItMeans": "ED proposes no new reporting step and no changes to the collection. Offices that make these reports can comment through regulations.gov by the deadline.",
+      "whoItAffects": ["Aid office"],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is a reporting notice. It does not change loan limits or the calculator.",
+      "tags": ["Eligibility"],
+      "unclear": [
+        "Whether ED will change the collection after public comment: not yet stated by ED."
+      ],
+      "relatedLinks": []
+    },
+    {
+      "id": "irs-fire-retirement-iris",
+      "date": "2026-11-20",
+      "dateNote": "Date the IRS page was last reviewed or updated. The IRS page does not say when the FIRE change was first announced.",
+      "sourceType": "IRS 1098-T / IRIS",
+      "title": "IRS: FIRE no longer accepts information returns; IRIS is required from January 1, 2027",
+      "url": "https://www.irs.gov/e-file-providers/filing-information-returns-electronically-fire",
+      "sourceLabel": "IRS: Filing Information Returns Electronically (FIRE), page updated November 20, 2026",
+      "whatChanged": "The IRS page says it no longer accepts information returns through the FIRE system. Beginning January 1, 2027, filers must use IRIS to e-file information returns, including current-year returns, prior-year returns and corrections. The page also says a Transmitter Control Code (TCC) issued for FIRE cannot be used for IRIS, so filers must apply for an IRIS TCC.",
+      "whatItMeans": "A school or vendor that e-files Form 1098-T needs an IRIS TCC and an IRIS filing route (Taxpayer Portal, Pub 5717, or A2A, Pub 5718). Form 1098-T is one of the forms Pub 5718 lists for IRIS A2A for tax year 2026. Corrections to returns first filed through FIRE also go through IRIS.",
+      "whoItAffects": ["Bursar"],
+      "affectsCalculator": "no",
+      "calculatorNote": "Tax reporting only. No effect on the calculator.",
+      "tags": ["1098-T"],
+      "unclear": [
+        "Whether your own vendor's software already supports IRIS: not stated by the IRS. Ask your vendor."
+      ],
+      "relatedLinks": [
+        { "label": "IRS Publication 5717, IRIS Taxpayer Portal User Guide", "url": "https://www.irs.gov/pub/irs-pdf/p5717.pdf" }
+      ]
+    },
+    {
+      "id": "irs-pub-5718-rev-11-2026",
+      "date": "2026-11-01",
+      "dateNote": "The publication is marked Rev. 11-2026. The document does not state a day, so the first of the month is used for sorting.",
+      "sourceType": "IRS 1098-T / IRIS",
+      "title": "IRS Publication 5718 (Rev. 11-2026): IRIS A2A specifications for Processing Year 2027",
+      "url": "https://www.irs.gov/pub/irs-pdf/p5718.pdf",
+      "sourceLabel": "IRS Publication 5718, IRIS A2A Specifications (Rev. 11-2026)",
+      "whatChanged": "Pub 5718 Rev. 11-2026 covers IRIS A2A for tax year 2026 and processing year 2027. Its What's New section says IRIS is the only system for e-filing information returns beginning with tax year 2026, and it lists Form 1098-T among the returns IRIS A2A accepts. It also sets limits of 30,000 records per submission and 100 MB per transmission.",
+      "whatItMeans": "Teams that build or support A2A XML files for 1098-T should use the tax year 2026 IRIS schemas and business rules. For a correction to a return that FIRE originally accepted, section 6.5 says to set OtherIntakeSystemInd to true and OtherIntakeSystemNm to FIRE.",
+      "whoItAffects": ["Bursar"],
+      "affectsCalculator": "no",
+      "calculatorNote": "Tax reporting only. No effect on the calculator.",
+      "tags": ["1098-T"],
+      "unclear": [
+        "This entry covers IRIS A2A (XML) only. It does not cover the IRIS Taxpayer Portal or vendor products.",
+        "The yearly schemas and business rules are not in the publication, and we have not reviewed them."
+      ],
+      "relatedLinks": []
+    },
+    {
+      "id": "dcl-gen-26-06-verification-2027-28",
+      "date": "2026-10-26",
+      "sourceType": "Dear Colleague Letter",
+      "title": "GEN-26-06: 2027-28 FAFSA information to be verified and acceptable documentation",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-10-26/2027-28-award-year-fafsar-information-be-verified-and-acceptable-documentation",
+      "sourceLabel": "FSA Partner Connect: GEN-26-06 (October 26, 2026)",
+      "whatChanged": "FSA's letter summarizes 2027-28 verification and supplements the Federal Register notice of October 23, 2026 (91 FR 66836). It says federal tax information transferred directly from the IRS and used for Pell Grant eligibility or the Student Aid Index continues to count as verified. It also provides suggested verification text in Appendix A.",
+      "whatItMeans": "Aid offices can use ED's suggested text or write their own verification documents. The letter lists four ways to verify identity, and says a notary statement or video call may be used only when the student cannot appear in person. Schools must keep verification documents for at least the Title IV record retention period in Volume 2 of the FSA Handbook. FSA says its real-time fraud detection tool runs separately and adds no verification documentation.",
+      "whoItAffects": ["Aid office"],
+      "affectsCalculator": "no",
+      "calculatorNote": "Verification procedures. No effect on loan limit math.",
+      "tags": ["FAFSA/ISIR", "Pell"],
+      "unclear": [],
+      "relatedLinks": [
+        { "label": "Federal Register notice 2026-21678 (October 23, 2026)", "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21678/free-application-for-federal-student-aid-fafsa-information-to-be-verified-for-the-2027-2028-award" }
+      ]
+    },
+    {
+      "id": "ea-general-26-64-workforce-pell-faqs",
+      "date": "2026-10-15",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-64: Availability of Workforce Pell regulations frequently asked questions",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-10-15/availability-workforce-pell-regulations-frequently-asked-questions",
+      "sourceLabel": "FSA Partner Connect: GENERAL-26-64 (October 15, 2026)",
+      "whatChanged": "ED published frequently asked questions on its Workforce Pell final regulations (91 FR 29254, published May 19, 2026). The announcement says the FAQs cover how students and institutions establish and maintain eligibility for new eligible workforce programs. ED says it will update the FAQs periodically.",
+      "whatItMeans": "Offices working on Workforce Pell program eligibility should read the FAQs on ED's One Big Beautiful Bill Act Information Topics page. The announcement does not list individual answers, and we have not summarized them here.",
+      "whoItAffects": ["Aid office"],
+      "affectsCalculator": "no",
+      "calculatorNote": "The calculator models Direct Loan limits. This announcement is about Pell Grant program eligibility.",
+      "tags": ["Pell", "Eligibility"],
+      "unclear": [
+        "Individual FAQ answers: not summarized here. Read them on ED's page."
+      ],
+      "relatedLinks": []
+    }
+  ]
+}
+
