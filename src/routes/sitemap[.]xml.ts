@@ -3,6 +3,10 @@ import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://sor.myproduct.life";
 
+// Single place to update the sitemap's <lastmod> values.
+// Use the date the public pages last changed meaningfully.
+const SITE_LAST_UPDATED = "2026-12-08";
+
 interface SitemapEntry {
   path: string;
   lastmod?: string;
@@ -15,25 +19,25 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/student", changefreq: "weekly", priority: "0.9" },
-          { path: "/student/advanced", changefreq: "weekly", priority: "0.8" },
-          { path: "/work", changefreq: "monthly", priority: "0.8" },
-          { path: "/reconciliation", changefreq: "monthly", priority: "0.7" },
-          { path: "/work/project-sor", changefreq: "monthly", priority: "0.7" },
-          { path: "/work/cod-annual-update", changefreq: "monthly", priority: "0.7" },
-          { path: "/work/sor-agent-contract", changefreq: "monthly", priority: "0.7" },
-          { path: "/about", changefreq: "monthly", priority: "0.7" },
-          { path: "/support", changefreq: "monthly", priority: "0.5" },
-          { path: "/privacy", changefreq: "monthly", priority: "0.5" },
-          { path: "/terms", changefreq: "monthly", priority: "0.5" },
-          { path: "/methodology", changefreq: "monthly", priority: "0.8" },
-          { path: "/lifecycle", changefreq: "weekly", priority: "0.8" },
-          { path: "/api-docs", changefreq: "weekly", priority: "0.8" },
-          { path: "/mcp-guide", changefreq: "weekly", priority: "0.8" },
-          { path: "/compare", changefreq: "monthly", priority: "0.6" },
-          { path: "/migration", changefreq: "monthly", priority: "0.6" },
-          { path: "/releases", changefreq: "monthly", priority: "0.6" },
+          { path: "/", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "1.0" },
+          { path: "/student", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.9" },
+          { path: "/student/advanced", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
+          { path: "/work", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
+          { path: "/reconciliation", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
+          { path: "/work/project-sor", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
+          { path: "/work/cod-annual-update", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
+          { path: "/work/sor-agent-contract", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
+          { path: "/about", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
+          { path: "/support", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.5" },
+          { path: "/privacy", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.5" },
+          { path: "/terms", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.5" },
+          { path: "/methodology", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
+          { path: "/lifecycle", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
+          { path: "/api-docs", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
+          { path: "/mcp-guide", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
+          { path: "/compare", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
+          { path: "/migration", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
+          { path: "/releases", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
         ];
 
         const urls = entries.map((e) =>
