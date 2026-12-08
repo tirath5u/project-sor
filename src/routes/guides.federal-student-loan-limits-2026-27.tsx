@@ -103,6 +103,10 @@ function LoanLimitsGuide() {
             For the schedule of reductions for students enrolled less than full time, use the{" "}
             <Link to="/guides/schedule-of-reductions-calculator-2026-27" className={linkClass}>
               calculator guide
+            </Link>{" "}
+            or the{" "}
+            <Link to="/guides/less-than-full-time-student-loan-reduction" className={linkClass}>
+              less than full-time reduction guide
             </Link>
             .
           </p>

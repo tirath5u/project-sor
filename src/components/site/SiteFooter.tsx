@@ -57,6 +57,7 @@ export function SiteFooter() {
             <Link to="/changes" className="text-primary underline-offset-2 hover:underline">What changed</Link>
             <Link to="/guides/schedule-of-reductions-calculator-2026-27" className="text-primary underline-offset-2 hover:underline">SOR guide</Link>
             <Link to="/guides/federal-student-loan-limits-2026-27" className="text-primary underline-offset-2 hover:underline">Loan limits guide</Link>
+            <Link to="/guides/less-than-full-time-student-loan-reduction" className="text-primary underline-offset-2 hover:underline">Less than full-time guide</Link>
           </div>
           <ShareWithOffice />
           <p>

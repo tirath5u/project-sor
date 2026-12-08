@@ -193,6 +193,8 @@ function GuidePage() {
             Rule and calculator updates are tracked on <Link to="/changes" className={linkClass}>What changed</Link>.
             For the wider 2026-27 Direct Loan changes, see the{" "}
             <Link to="/guides/federal-student-loan-limits-2026-27" className={linkClass}>federal student loan limits guide</Link>.
+            For the rule text on its own, see the{" "}
+            <Link to="/guides/less-than-full-time-student-loan-reduction" className={linkClass}>less than full-time reduction guide</Link>.
           </p>
         </section>
 

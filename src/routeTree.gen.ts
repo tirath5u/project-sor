@@ -31,6 +31,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport } from './routes/[.well-known]/openai-apps-challenge'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
+import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
 import { Route as GuidesScheduleOfReductionsCalculator202627RouteImport } from './routes/guides.schedule-of-reductions-calculator-2026-27'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
 import { Route as StudentAdvancedRouteImport } from './routes/student/advanced'
@@ -165,6 +166,12 @@ const GuidesFederalStudentLoanLimits202627Route =
   GuidesFederalStudentLoanLimits202627RouteImport.update({
     id: '/guides/federal-student-loan-limits-2026-27',
     path: '/guides/federal-student-loan-limits-2026-27',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesLessThanFullTimeStudentLoanReductionRoute =
+  GuidesLessThanFullTimeStudentLoanReductionRouteImport.update({
+    id: '/guides/less-than-full-time-student-loan-reduction',
+    path: '/guides/less-than-full-time-student-loan-reduction',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesScheduleOfReductionsCalculator202627Route =
@@ -305,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
@@ -349,6 +357,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
@@ -395,6 +404,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
@@ -442,6 +452,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
     | '/student/loan-limit-exception'
@@ -486,6 +497,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
     | '/student/loan-limit-exception'
@@ -531,6 +543,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
     | '/student/loan-limit-exception'
@@ -577,6 +590,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
+  GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
@@ -751,6 +765,13 @@ declare module '@tanstack/react-router' {
       path: '/guides/federal-student-loan-limits-2026-27'
       fullPath: '/guides/federal-student-loan-limits-2026-27'
       preLoaderRoute: typeof GuidesFederalStudentLoanLimits202627RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/less-than-full-time-student-loan-reduction': {
+      id: '/guides/less-than-full-time-student-loan-reduction'
+      path: '/guides/less-than-full-time-student-loan-reduction'
+      fullPath: '/guides/less-than-full-time-student-loan-reduction'
+      preLoaderRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/schedule-of-reductions-calculator-2026-27': {
@@ -944,6 +965,8 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OpenaiAppsChallengeRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
+  GuidesLessThanFullTimeStudentLoanReductionRoute:
+    GuidesLessThanFullTimeStudentLoanReductionRoute,
   GuidesScheduleOfReductionsCalculator202627Route:
     GuidesScheduleOfReductionsCalculator202627Route,
   WorkSlugRoute: WorkSlugRoute,
