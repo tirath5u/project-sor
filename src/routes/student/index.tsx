@@ -25,16 +25,18 @@ export const Route = createFileRoute("/student/")({
       { property: "og:title", content: STUDENT_TITLE },
       { property: "og:description", content: STUDENT_DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: STUDENT_URL },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: STUDENT_TITLE },
       { name: "twitter:description", content: STUDENT_DESC },
     ],
+    links: [{ rel: "canonical", href: STUDENT_URL }],
     scripts: [
       ldScript(
         webApplicationLd(STUDENT_URL, STUDENT_DESC, [
-          "Starts 2026-27",
-          "Covers Sub, Unsub, and Grad PLUS",
-          "Counts your whole year",
+          "Estimate a reduced federal Direct Loan limit for less than full-time enrollment",
+          "Fall and spring credit inputs",
+          "Step-by-step breakdown of how the estimate is worked out",
         ]),
         {
           "@context": "https://schema.org",
