@@ -52,7 +52,7 @@ export const Route = createRootRoute({
           name: "description",
           content: isNotFound
             ? "The requested page could not be found."
-            : "Free calculator for OBBBA Schedule of Reductions. Compute reduced Sub/Unsub loan limits for less-than-full-time students, 2026–27 award year.",
+            : "Free calculator for OBBBA Schedule of Reductions. Compute reduced Sub/Unsub loan limits for less-than-full-time students, 2026-27 award year.",
         },
         { name: "author", content: "Tirath Chhatriwala" },
         {
@@ -67,7 +67,7 @@ export const Route = createRootRoute({
         {
           property: "og:description",
           content:
-            "Free calculator for OBBBA Schedule of Reductions. Compute reduced Sub/Unsub loan limits for less-than-full-time students, 2026–27 award year.",
+            "Free calculator for OBBBA Schedule of Reductions. Compute reduced Sub/Unsub loan limits for less-than-full-time students, 2026-27 award year.",
         },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "/" },
@@ -77,14 +77,14 @@ export const Route = createRootRoute({
         { property: "og:image:height", content: "630" },
         {
           property: "og:image:alt",
-          content: "SOR Calculator - Schedule of Reductions for OBBBA 2026–27",
+          content: "SOR Calculator - Schedule of Reductions for OBBBA 2026-27",
         },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: "SOR Calculator - Schedule of Reductions" },
         {
           name: "twitter:description",
           content:
-            "Free calculator for OBBBA Schedule of Reductions. Compute reduced Sub/Unsub loan limits for less-than-full-time students, 2026–27 award year.",
+            "Free calculator for OBBBA Schedule of Reductions. Compute reduced Sub/Unsub loan limits for less-than-full-time students, 2026-27 award year.",
         },
         { name: "twitter:image", content: "https://sor.myproduct.life/og-image.png" },
       ],

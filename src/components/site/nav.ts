@@ -74,6 +74,8 @@ export const NAV_GROUPS: NavGroup[] = [
       },
       { to: "/methodology", label: "Methodology", blurb: "Sources, rounding, and caveats" },
       { to: "/releases", label: "Releases", blurb: "Version history and changelog" },
+      { to: "/changes", label: "What changed", blurb: "Rule changes and what the calculator does" },
+      { to: "/updates", label: "Aid Rule Watch", blurb: "New federal aid items, in plain English" },
       { to: "/about", label: "About Tirath", blurb: "Who built this and how I work" },
     ],
   },

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getGateStatus, unlockSite } from "@/lib/gate.functions";
+import { isPublicPath } from "@/lib/site/publicPaths";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/tirath-c-7228b814/";
 
@@ -18,23 +19,7 @@ export function AccessGate({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return;
     // Public, ungated surfaces: the student experience plus the brand /
     // documentation pages that recruiters and search engines need to reach.
-    const path = window.location.pathname.replace(/\/+$/, "") || "/";
-    setPublicRoute(
-      path === "/student" ||
-        path === "/student/advanced" ||
-        path === "/about" ||
-        path === "/methodology" ||
-        path === "/support" ||
-        path === "/privacy" ||
-        path === "/terms" ||
-        path === "/changes" ||
-        path.startsWith("/guides/") ||
-        // The synthetic reconciliation lab is public on its own. It shares no
-        // engine, data or unlock state with the gated calculator routes.
-        path === "/reconciliation" ||
-        path === "/work" ||
-        path.startsWith("/work/"),
-    );
+    setPublicRoute(isPublicPath(window.location.pathname));
     let cancelled = false;
     // The unlocked flag lives in an encrypted httpOnly cookie; only the server
     // can tell us whether this visitor is unlocked.

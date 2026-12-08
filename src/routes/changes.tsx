@@ -57,6 +57,12 @@ function ChangesPage() {
             RSS feed
           </a>
         </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          New federal aid items, in plain English:{" "}
+          <Link to="/updates" className="text-primary underline-offset-2 hover:underline">
+            Aid Rule Watch
+          </Link>
+        </p>
       </PageHeader>
 
       <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">

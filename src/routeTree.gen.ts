@@ -27,6 +27,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StudentRouteImport } from './routes/student'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as UpdatesDotxmlRouteImport } from './routes/updates[.]xml'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -143,6 +144,11 @@ const SupportRoute = SupportRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpdatesRoute = UpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UpdatesDotxmlRoute = UpdatesDotxmlRouteImport.update({
@@ -314,6 +320,7 @@ export interface FileRoutesByFullPath {
   '/student': typeof StudentRouteWithChildren
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/updates': typeof UpdatesRoute
   '/updates.xml': typeof UpdatesDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -360,6 +367,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/updates': typeof UpdatesRoute
   '/updates.xml': typeof UpdatesDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -408,6 +416,7 @@ export interface FileRoutesById {
   '/student': typeof StudentRouteWithChildren
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/updates': typeof UpdatesRoute
   '/updates.xml': typeof UpdatesDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -457,6 +466,7 @@ export interface FileRouteTypes {
     | '/student'
     | '/support'
     | '/terms'
+    | '/updates'
     | '/updates.xml'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -503,6 +513,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/support'
     | '/terms'
+    | '/updates'
     | '/updates.xml'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -550,6 +561,7 @@ export interface FileRouteTypes {
     | '/student'
     | '/support'
     | '/terms'
+    | '/updates'
     | '/updates.xml'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -598,6 +610,7 @@ export interface RootRouteChildren {
   StudentRoute: typeof StudentRouteWithChildren
   SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
+  UpdatesRoute: typeof UpdatesRoute
   UpdatesDotxmlRoute: typeof UpdatesDotxmlRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -750,6 +763,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/updates': {
+      id: '/updates'
+      path: '/updates'
+      fullPath: '/updates'
+      preLoaderRoute: typeof UpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/updates.xml': {
@@ -978,6 +998,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudentRoute: StudentRouteWithChildren,
   SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
+  UpdatesRoute: UpdatesRoute,
   UpdatesDotxmlRoute: UpdatesDotxmlRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:

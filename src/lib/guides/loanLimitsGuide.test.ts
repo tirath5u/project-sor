@@ -27,7 +27,7 @@ describe("federal loan limits guide", () => {
   });
 
   it("is listed in the sitemap", () => {
-    const sitemap = readFileSync(path.join(SRC, "routes/sitemap[.]xml.ts"), "utf8");
+    const sitemap = readFileSync(path.join(SRC, "lib/seo/sitemap.ts"), "utf8");
     expect(sitemap).toContain(`path: "${copy.LL_GUIDE_PATH}"`);
   });
 });
