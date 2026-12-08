@@ -28,6 +28,7 @@ export function AccessGate({ children }: { children: React.ReactNode }) {
         path === "/privacy" ||
         path === "/terms" ||
         path === "/changes" ||
+        path.startsWith("/guides/") ||
         // The synthetic reconciliation lab is public on its own. It shares no
         // engine, data or unlock state with the gated calculator routes.
         path === "/reconciliation" ||

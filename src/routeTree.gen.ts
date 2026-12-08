@@ -30,6 +30,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport } from './routes/[.well-known]/openai-apps-challenge'
+import { Route as GuidesScheduleOfReductionsCalculator202627RouteImport } from './routes/guides.schedule-of-reductions-calculator-2026-27'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
 import { Route as StudentAdvancedRouteImport } from './routes/student/advanced'
 import { Route as StudentLoanLimitExceptionRouteImport } from './routes/student/loan-limit-exception'
@@ -157,6 +158,12 @@ const Char91DotwellKnownChar93OpenaiAppsChallengeRoute =
   Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport.update({
     id: '/.well-known/openai-apps-challenge',
     path: '/.well-known/openai-apps-challenge',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesScheduleOfReductionsCalculator202627Route =
+  GuidesScheduleOfReductionsCalculator202627RouteImport.update({
+    id: '/guides/schedule-of-reductions-calculator-2026-27',
+    path: '/guides/schedule-of-reductions-calculator-2026-27',
     getParentRoute: () => rootRouteImport,
   } as any)
 const StudentIndexRoute = StudentIndexRouteImport.update({
@@ -290,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
+  '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -332,6 +340,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
+  '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -376,6 +385,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
+  '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -421,6 +431,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
+    | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
@@ -463,6 +474,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
+    | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
@@ -506,6 +518,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
+    | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
@@ -550,6 +563,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
+  GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -716,6 +730,13 @@ declare module '@tanstack/react-router' {
       path: '/.well-known/openai-apps-challenge'
       fullPath: '/.well-known/openai-apps-challenge'
       preLoaderRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/schedule-of-reductions-calculator-2026-27': {
+      id: '/guides/schedule-of-reductions-calculator-2026-27'
+      path: '/guides/schedule-of-reductions-calculator-2026-27'
+      fullPath: '/guides/schedule-of-reductions-calculator-2026-27'
+      preLoaderRoute: typeof GuidesScheduleOfReductionsCalculator202627RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/student/': {
@@ -900,6 +921,8 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute:
     Char91DotwellKnownChar93OpenaiAppsChallengeRoute,
+  GuidesScheduleOfReductionsCalculator202627Route:
+    GuidesScheduleOfReductionsCalculator202627Route,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
