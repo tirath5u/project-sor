@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessGate } from "@/components/sor/AccessGate";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -122,6 +123,7 @@ function RootComponent() {
             <Outlet />
           </div>
           <SiteFooter />
+          <Toaster />
         </div>
       </AccessGate>
     </TooltipProvider>

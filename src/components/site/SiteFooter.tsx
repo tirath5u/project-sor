@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ShareWithOffice } from "@/components/site/ShareWithOffice";
 import { NAV_GROUPS } from "./nav";
 import { DEPLOYMENT_MARKER, POLICY_SNAPSHOT_DATE } from "@/lib/sor.version";
 
@@ -54,6 +55,7 @@ export function SiteFooter() {
             <Link to="/privacy" className="text-primary underline-offset-2 hover:underline">Privacy</Link>
             <Link to="/terms" className="text-primary underline-offset-2 hover:underline">Terms</Link>
           </div>
+          <ShareWithOffice />
           <p>
             Estimates only. Not an award, approval, or guarantee. Authority is 34 CFR 685.203 and
             current Federal Student Aid guidance; a school must verify every figure.

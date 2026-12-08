@@ -38,6 +38,7 @@ import { ENGINE_VERSION, POLICY_YEAR, POLICY_SNAPSHOT_DATE } from "@/lib/sor.ver
 import { Section } from "@/components/sor/Section";
 import { NumberField } from "@/components/sor/NumberField";
 import { ResultsPanel } from "@/components/sor/ResultsPanel";
+import { ShareWithOffice } from "@/components/site/ShareWithOffice";
 import { StepWalkthrough } from "@/components/sor/StepWalkthrough";
 import { TermsMatrix } from "@/components/sor/TermsMatrix";
 import { TermsCards } from "@/components/sor/TermsCards";
@@ -1243,6 +1244,9 @@ function SORCalculatorPage() {
         {/* Results layout - Matrix or Cards + sticky summary */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_360px]">
           <div className="space-y-5">
+            <div className="flex justify-end">
+              <ShareWithOffice />
+            </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <h2 className="text-sm font-semibold text-foreground">Results</h2>

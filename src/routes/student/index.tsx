@@ -5,6 +5,7 @@ import { StudentHero } from "@/components/student/StudentHero";
 import { EstimateForm } from "@/components/student/EstimateForm";
 import { EstimateResult } from "@/components/student/EstimateResult";
 import { HowItWorks } from "@/components/student/HowItWorks";
+import { ShareWithOffice } from "@/components/site/ShareWithOffice";
 import { StudentFaq } from "@/components/student/StudentFaq";
 import { ScopeNotes } from "@/components/student/ScopeNotes";
 import { num, type StudentForm, type StudentResult } from "@/components/student/shared";
@@ -149,6 +150,9 @@ function StudentEstimatePage() {
                   Your estimate will appear here as soon as you fill in your credits.
                 </div>
               )}
+              <div className="mt-3">
+                <ShareWithOffice />
+              </div>
             </div>
           </div>
 
