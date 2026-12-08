@@ -191,6 +191,8 @@ function GuidePage() {
           <p className="mt-4 text-sm text-muted-foreground">
             Developers can run the same engine through the <Link to="/api-docs" className={linkClass}>public API</Link>.
             Rule and calculator updates are tracked on <Link to="/changes" className={linkClass}>What changed</Link>.
+            For the wider 2026-27 Direct Loan changes, see the{" "}
+            <Link to="/guides/federal-student-loan-limits-2026-27" className={linkClass}>federal student loan limits guide</Link>.
           </p>
         </section>
 

@@ -40,6 +40,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/releases", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
           { path: "/changes", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.7" },
           { path: "/guides/schedule-of-reductions-calculator-2026-27", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
+          { path: "/guides/federal-student-loan-limits-2026-27", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
         ];
 
         const urls = entries.map((e) =>

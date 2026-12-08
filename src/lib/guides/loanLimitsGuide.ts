@@ -1,0 +1,105 @@
+/**
+ * Copy for /guides/federal-student-loan-limits-2026-27.
+ * HARD RULE: only text supplied by the owner. No numbers, limits, dates or rules from memory.
+ */
+export const LL_GUIDE_PATH = "/guides/federal-student-loan-limits-2026-27";
+export const LL_GUIDE_URL = `https://sor.myproduct.life${LL_GUIDE_PATH}`;
+export const LL_LAST_REVIEWED = "December 8, 2026";
+
+export const LL_TITLE = "Federal Student Loan Limits for 2026-27: What Changed on July 1, 2026";
+export const LL_DESCRIPTION =
+  "A plain-language summary of the 2026-27 Direct Loan changes, quoted from 34 CFR 685.200 and 685.203 and the Department's GEN-26-02 letter.";
+
+export const ECFR_685_200 =
+  "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.200";
+export const ECFR_685_203 =
+  "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.203";
+/** GEN-26-02 URL already used on /changes and the first guide. */
+export const GEN_26_02_URL =
+  "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits";
+
+export type Quote = { cite: string; text: string };
+export type Section = {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  quotes: Quote[];
+  source?: { label: string; url?: string };
+};
+
+export const LL_INTRO = [
+  "Federal student loan rules changed for periods starting on or after July 1, 2026. This page quotes the regulation text and links to the official sources.",
+  "It is general information, not advice, and the school's financial aid office makes the final determination.",
+];
+
+export const LL_SECTIONS: Section[] = [
+  {
+    id: "grad-plus",
+    heading: "Graduate and professional students and Direct PLUS Loans",
+    paragraphs: [],
+    quotes: [
+      {
+        cite: "34 CFR 685.200(b)(2)(i)",
+        text: "Beginning on July 1, 2026, a graduate student or professional student may not borrow a Direct PLUS Loan.",
+      },
+      {
+        cite: "34 CFR 685.200(b)(2)(ii)",
+        text: "The limitation for making new Federal Direct PLUS Loan awards described in paragraph (b)(2)(i) of this section shall not be applicable to student borrowers during the period of the student's expected time to credential, if- (A) the student is enrolled in a program of study at an institution as of June 30, 2026; and (B) a Direct Loan was made for such program of study prior to July 1, 2026.",
+      },
+    ],
+    source: { label: "34 CFR 685.200(b)(2), eCFR, point-in-time 2026-11-16", url: ECFR_685_200 },
+  },
+  {
+    id: "parent-plus",
+    heading: "Parent PLUS Loans for dependent undergraduates",
+    paragraphs: [
+      "Under 34 CFR 685.203(f)(1), for periods of enrollment beginning before July 1, 2026, the PLUS annual limit was the cost of attendance minus other financial assistance.",
+    ],
+    quotes: [
+      {
+        cite: "34 CFR 685.203(f)(2)(i)",
+        text: "... the total amount of all Direct PLUS Loans that all parents may borrow on behalf of each dependent student for any academic year of study may not exceed $20,000.",
+      },
+      {
+        cite: "34 CFR 685.203(f)(2)(ii)",
+        text: "The limitation for annual loan limits described in paragraph (f)(2)(i) of this section shall not be applicable to parent borrowers, who borrow a loan on behalf of a dependent student, during the period of the student's expected time to credential, if- (A) the student is enrolled in a program of study at an institution as of June 30, 2026; and (B) a Direct Loan was made to the parent borrower for such program of study on behalf of the dependent student, or a Direct Loan was made to the dependent student for such pr...",
+      },
+    ],
+    source: { label: "34 CFR 685.203(f), eCFR, point-in-time 2026-11-16", url: ECFR_685_203 },
+  },
+  {
+    id: "cod",
+    heading: "How the COD system applies the new limits",
+    paragraphs: [
+      "According to the 2026-27 COD Technical Reference, the COD System implements new loan limits for Direct PLUS Loans for parent borrowers and Direct Unsubsidized Loans for graduate or professional students with an earliest disbursement date on or after July 1, 2026, unless the student is eligible for the loan limit exception (grandfathering).",
+    ],
+    quotes: [],
+    source: { label: "2026-27 COD Technical Reference, Volume 1, Direct Loan and TEACH changes" },
+  },
+  {
+    id: "school-limits",
+    heading: "School-set lower limits",
+    paragraphs: [
+      "Dear Colleague Letter GEN-26-02, dated June 26, 2026, says that effective July 1, 2026, under 34 CFR 685.203(m)(2), schools may set lower, program-specific annual loan limits that apply consistently to all students in the program.",
+    ],
+    quotes: [],
+    source: { label: "GEN-26-02" },
+  },
+];
+
+export const LL_NOT_COVERED = [
+  "The other Direct Loan annual and aggregate limits and the graduate unsubsidized limits. They are not listed here because they are not quoted above; check eCFR section 685.203 and your school.",
+  "Loan fees.",
+  "Interest rates.",
+  "Repayment plans.",
+];
+
+export const LL_SOURCES: { label: string; url?: string; asOf: string }[] = [
+  { label: "34 CFR 685.200 (eCFR)", url: ECFR_685_200, asOf: "2026-11-16" },
+  { label: "34 CFR 685.203 (eCFR)", url: ECFR_685_203, asOf: "2026-11-16" },
+  { label: "Dear Colleague Letter GEN-26-02 (FSA Partner Connect)", url: GEN_26_02_URL, asOf: "2026-06-26" },
+  { label: "2026-27 COD Technical Reference, Volume 1, Direct Loan and TEACH changes", asOf: "2026-27 edition" },
+];
+
+export const LL_DISCLAIMER =
+  "Not affiliated with or endorsed by the U.S. Department of Education. This is general information, not advice.";

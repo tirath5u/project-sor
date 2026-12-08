@@ -21,6 +21,7 @@ The SOR Calculator is an open, source-labeled implementation of 34 CFR 685.203 r
 ## About and evidence
 
 - [Work](/work): Product case studies: problem, constraints, what shipped, evidence, next steps.
+- [Federal student loan limits 2026-27](/guides/federal-student-loan-limits-2026-27): Quoted regulation text from 34 CFR 685.200 and 685.203 on the Direct Loan changes for periods starting on or after July 1, 2026, with official sources.
 - [Schedule of Reductions guide](/guides/schedule-of-reductions-calculator-2026-27): Plain-language explanation of the 2026-27 Direct Loan Schedule of Reductions with the regulation text, engine-computed examples and sources.
 - [Methodology and sources](/methodology): Inputs, SOR percentage, rounding policy, distribution, and documented caveats.
 - [Releases](/releases): Version history and changelog.
