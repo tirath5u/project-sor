@@ -13,7 +13,26 @@ import {
 } from "@/components/ui/select";
 import { defaultInputs, type SORInputs } from "@/lib/sor";
 
-export const Route = createFileRoute("/compare")({ component: ComparePage });
+const COMPARE_TITLE = "Compare Two SOR Scenarios | SOR Calculator";
+const COMPARE_DESCRIPTION =
+  "Enter two Schedule of Reductions scenarios and compare the results side by side, output by output, using the shared SOR engine.";
+const COMPARE_URL = "https://sor.myproduct.life/compare";
+
+export const Route = createFileRoute("/compare")({
+  head: () => ({
+    meta: [
+      { title: COMPARE_TITLE },
+      { name: "description", content: COMPARE_DESCRIPTION },
+      { property: "og:title", content: COMPARE_TITLE },
+      { property: "og:description", content: COMPARE_DESCRIPTION },
+      { property: "og:url", content: COMPARE_URL },
+      { name: "twitter:title", content: COMPARE_TITLE },
+      { name: "twitter:description", content: COMPARE_DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: COMPARE_URL }],
+  }),
+  component: ComparePage,
+});
 
 type ComparisonResponse = {
   comparison?: {

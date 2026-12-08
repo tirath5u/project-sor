@@ -14,7 +14,26 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { defaultInputs, type SORInputs } from "@/lib/sor";
 
-export const Route = createFileRoute("/student/advanced")({ component: AdvancedStudentPage });
+const ADVANCED_TITLE = "Advanced Student Estimate: Use Your School's Numbers | SOR Calculator";
+const ADVANCED_DESCRIPTION =
+  "If your school gave you a cost of attendance and an aid offer, enter them for a closer estimate of your reduced Direct Loan limit. An estimate, not an award.";
+const ADVANCED_URL = "https://sor.myproduct.life/student/advanced";
+
+export const Route = createFileRoute("/student/advanced")({
+  head: () => ({
+    meta: [
+      { title: ADVANCED_TITLE },
+      { name: "description", content: ADVANCED_DESCRIPTION },
+      { property: "og:title", content: ADVANCED_TITLE },
+      { property: "og:description", content: ADVANCED_DESCRIPTION },
+      { property: "og:url", content: ADVANCED_URL },
+      { name: "twitter:title", content: ADVANCED_TITLE },
+      { name: "twitter:description", content: ADVANCED_DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: ADVANCED_URL }],
+  }),
+  component: AdvancedStudentPage,
+});
 
 const UNKNOWN = "unknown";
 

@@ -10,7 +10,26 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export const Route = createFileRoute("/migration")({ component: MigrationPage });
+const MIGRATION_TITLE = "Migration Review: Compare V55 and V56 Results | SOR Calculator";
+const MIGRATION_DESCRIPTION =
+  "Compare a stored, approved V55 baseline with the current V56 engine for a known fixture. A migration aid, not a general historical calculator.";
+const MIGRATION_URL = "https://sor.myproduct.life/migration";
+
+export const Route = createFileRoute("/migration")({
+  head: () => ({
+    meta: [
+      { title: MIGRATION_TITLE },
+      { name: "description", content: MIGRATION_DESCRIPTION },
+      { property: "og:title", content: MIGRATION_TITLE },
+      { property: "og:description", content: MIGRATION_DESCRIPTION },
+      { property: "og:url", content: MIGRATION_URL },
+      { name: "twitter:title", content: MIGRATION_TITLE },
+      { name: "twitter:description", content: MIGRATION_DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: MIGRATION_URL }],
+  }),
+  component: MigrationPage,
+});
 
 type MigrationResponse = {
   comparison?: {
