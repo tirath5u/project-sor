@@ -15,13 +15,19 @@ export const Route = createFileRoute("/methodology")({
       {
         name: "description",
         content:
-          "How the Schedule of Reductions engine works: inputs, the SOR percentage, rounding policy, distribution of disbursements, cited sources, and documented caveats.",
+          "How the Schedule of Reductions engine applies 34 CFR 685.203: inputs, the SOR percentage, rounding, disbursement distribution, caveats, and cited sources.",
       },
       { property: "og:title", content: "Methodology and sources - SOR engine" },
       {
         property: "og:description",
         content:
-          "Inputs, SOR percentage, rounding policy, disbursement distribution, cited sources, and caveats for the Schedule of Reductions engine.",
+          "How the Schedule of Reductions engine applies 34 CFR 685.203: inputs, the SOR percentage, rounding, disbursement distribution, caveats, and cited sources.",
+      },
+      { name: "twitter:title", content: "Methodology and sources - SOR engine" },
+      {
+        name: "twitter:description",
+        content:
+          "How the Schedule of Reductions engine applies 34 CFR 685.203: inputs, the SOR percentage, rounding, disbursement distribution, caveats, and cited sources.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://sor.myproduct.life/methodology" },

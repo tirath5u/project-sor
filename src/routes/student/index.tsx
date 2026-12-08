@@ -8,29 +8,43 @@ import { HowItWorks } from "@/components/student/HowItWorks";
 import { StudentFaq } from "@/components/student/StudentFaq";
 import { ScopeNotes } from "@/components/student/ScopeNotes";
 import { num, type StudentForm, type StudentResult } from "@/components/student/shared";
+import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
 import { lookupLimits, type Dependency, type GradeLevel } from "@/lib/loanLimits";
+
+const STUDENT_URL = "https://sor.myproduct.life/student";
+const STUDENT_TITLE = "Less Than Full-Time Direct Loan Limit Estimate 2026-27";
+const STUDENT_DESC =
+  "Taking fewer than full-time credits? Estimate your reduced federal Direct Loan limit for 2026-27 and see the steps. An estimate, not an award.";
 
 export const Route = createFileRoute("/student/")({
   component: StudentEstimatePage,
   head: () => ({
     meta: [
-      { title: "Student SOR Estimate - Federal Loan Limit Calculator 2026-27" },
-      {
-        name: "description",
-        content:
-          "Taking fewer than full-time credits in 2026-27? Estimate your reduced federal Direct Loan limit in seconds and see exactly how the number was worked out.",
-      },
-      {
-        property: "og:title",
-        content: "Student SOR Estimate - Federal Loan Limit Calculator 2026-27",
-      },
-      {
-        property: "og:description",
-        content:
-          "Estimate your reduced federal Direct Loan limit for 2026-27 when you enroll less than full time, with a step-by-step breakdown.",
-      },
+      { title: STUDENT_TITLE },
+      { name: "description", content: STUDENT_DESC },
+      { property: "og:title", content: STUDENT_TITLE },
+      { property: "og:description", content: STUDENT_DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: STUDENT_TITLE },
+      { name: "twitter:description", content: STUDENT_DESC },
+    ],
+    scripts: [
+      ldScript(
+        webApplicationLd(STUDENT_URL, STUDENT_DESC, [
+          "Starts 2026-27",
+          "Covers Sub, Unsub, and Grad PLUS",
+          "Counts your whole year",
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "SOR Calculator", item: "https://sor.myproduct.life/" },
+            { "@type": "ListItem", position: 2, name: "Student SOR estimate", item: STUDENT_URL },
+          ],
+        },
+      ),
     ],
   }),
 });

@@ -57,13 +57,37 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+const HOME_TITLE = "Schedule of Reductions Calculator 2026-27 | SOR Calculator";
+const HOME_DESC =
+  "Free calculator for the 2026-27 Direct Loan Schedule of Reductions. Enter enrollment and grade level to see reduced annual limits, with sources and steps.";
 
 export const Route = createFileRoute("/")({
   component: SORCalculatorPage,
   head: () => ({
-    meta: [{ property: "og:url", content: "https://sor.myproduct.life/" }],
+    meta: [
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESC },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://sor.myproduct.life/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: HOME_TITLE },
+      { name: "twitter:description", content: HOME_DESC },
+    ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/" }],
+    scripts: [
+      ldScript(
+        webApplicationLd("https://sor.myproduct.life/", HOME_DESC, [
+          "Student and loan period inputs",
+          "Per-term enrollment",
+          "Sources and methods",
+        ]),
+      ),
+    ],
   }),
 });
 
