@@ -3,9 +3,9 @@ import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://sor.myproduct.life";
 
-// Single place to update the sitemap's <lastmod> values.
-// Use the date the public pages last changed meaningfully.
-const SITE_LAST_UPDATED = "2026-12-08";
+// Derived from `git log -1 --format=%cs -- <route file> [content/data file]`.
+// Hardcoded because deployed builds do not have git history. Content sources are
+// included for work, about, reconciliation, changes, and guide pages.
 
 interface SitemapEntry {
   path: string;
@@ -19,29 +19,29 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const entries: SitemapEntry[] = [
-          { path: "/", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "1.0" },
-          { path: "/student", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.9" },
-          { path: "/student/advanced", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
-          { path: "/work", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
-          { path: "/reconciliation", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
-          { path: "/work/project-sor", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
-          { path: "/work/cod-annual-update", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
-          { path: "/work/sor-agent-contract", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
-          { path: "/about", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.7" },
-          { path: "/support", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.5" },
-          { path: "/privacy", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.5" },
-          { path: "/terms", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.5" },
-          { path: "/methodology", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
-          { path: "/lifecycle", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
-          { path: "/api-docs", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
-          { path: "/mcp-guide", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.8" },
-          { path: "/compare", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
-          { path: "/migration", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
-          { path: "/releases", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.6" },
-          { path: "/changes", lastmod: SITE_LAST_UPDATED, changefreq: "weekly", priority: "0.7" },
-          { path: "/guides/schedule-of-reductions-calculator-2026-27", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
-          { path: "/guides/federal-student-loan-limits-2026-27", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
-          { path: "/guides/less-than-full-time-student-loan-reduction", lastmod: SITE_LAST_UPDATED, changefreq: "monthly", priority: "0.8" },
+          { path: "/", lastmod: "2026-12-08", changefreq: "weekly", priority: "1.0" },
+          { path: "/student", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.9" },
+          { path: "/student/advanced", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.8" },
+          { path: "/work", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.8" },
+          { path: "/reconciliation", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
+          { path: "/work/project-sor", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
+          { path: "/work/cod-annual-update", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
+          { path: "/work/sor-agent-contract", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
+          { path: "/about", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
+          { path: "/support", lastmod: "2026-10-06", changefreq: "monthly", priority: "0.5" },
+          { path: "/privacy", lastmod: "2026-10-21", changefreq: "monthly", priority: "0.5" },
+          { path: "/terms", lastmod: "2026-10-06", changefreq: "monthly", priority: "0.5" },
+          { path: "/methodology", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
+          { path: "/lifecycle", lastmod: "2026-08-04", changefreq: "weekly", priority: "0.8" },
+          { path: "/api-docs", lastmod: "2026-10-03", changefreq: "weekly", priority: "0.8" },
+          { path: "/mcp-guide", lastmod: "2026-10-27", changefreq: "weekly", priority: "0.8" },
+          { path: "/compare", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.6" },
+          { path: "/migration", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.6" },
+          { path: "/releases", lastmod: "2026-10-26", changefreq: "monthly", priority: "0.6" },
+          { path: "/changes", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.7" },
+          { path: "/guides/schedule-of-reductions-calculator-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
+          { path: "/guides/federal-student-loan-limits-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
+          { path: "/guides/less-than-full-time-student-loan-reduction", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
         ];
 
         const urls = entries.map((e) =>
