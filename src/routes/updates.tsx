@@ -3,7 +3,13 @@ import { ExternalLink, Link2 } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 import { UPDATE_TAGS, type UpdateEntry, type UpdateTag } from "@/lib/updates/types";
-import { UPDATES, UPDATES_LAST_CHECKED, filterUpdatesByTag, parseTagParam } from "@/lib/updates/updates";
+import {
+  UPDATES,
+  UPDATES_LAST_CHECKED,
+  filterUpdatesByTag,
+  parseTagParam,
+  splitWhatsNew,
+} from "@/lib/updates/updates";
 
 const URL = "https://sor.myproduct.life/updates";
 const TITLE = "Aid Rule Watch: federal student aid updates in plain English";
@@ -127,6 +133,11 @@ function UpdatesPage() {
   // Re-parse: the router can keep raw unknown values alongside validated ones.
   const active = parseTagParam(tag);
   const shown = filterUpdatesByTag(UPDATES, active);
+  // "What's new" is measured from the last-checked date, so new items in updates.json land there automatically.
+  const { whatsNew: newItems } = splitWhatsNew(UPDATES, UPDATES_LAST_CHECKED);
+  const newSet = new Set(newItems.map((e) => e.id));
+  const whatsNew = shown.filter((e) => newSet.has(e.id));
+  const earlier = shown.filter((e) => !newSet.has(e.id));
 
   return (
     <main id="main">
@@ -183,10 +194,34 @@ function UpdatesPage() {
             </Link>
           </div>
         ) : (
-          <div className="mt-6 space-y-5">
-            {shown.map((e) => (
-              <UpdateCard key={e.id} entry={e} />
-            ))}
+          <div className="mt-6 space-y-10">
+            {whatsNew.length > 0 ? (
+              <section id="whats-new" aria-labelledby="whats-new-title" className="scroll-mt-24">
+                <h2 id="whats-new-title" className="font-display text-2xl font-semibold">
+                  {"What's new"}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  The latest items, newest first. Items move to Earlier updates as newer ones arrive.
+                </p>
+                <div className="mt-4 space-y-5">
+                  {whatsNew.map((e) => (
+                    <UpdateCard key={e.id} entry={e} />
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            {earlier.length > 0 ? (
+              <section id="earlier-updates" aria-labelledby="earlier-updates-title" className="scroll-mt-24">
+                <h2 id="earlier-updates-title" className="font-display text-2xl font-semibold">
+                  Earlier updates
+                </h2>
+                <div className="mt-4 space-y-5">
+                  {earlier.map((e) => (
+                    <UpdateCard key={e.id} entry={e} />
+                  ))}
+                </div>
+              </section>
+            ) : null}
           </div>
         )}
 
@@ -229,7 +264,7 @@ function UpdateCard({ entry: e }: { entry: UpdateEntry }) {
       </div>
       {e.dateNote ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{e.dateNote}</p> : null}
 
-      <h2 id={`${e.id}-title`} className="mt-3 font-display text-lg font-semibold break-words">
+      <h3 id={`${e.id}-title`} className="mt-3 font-display text-lg font-semibold break-words">
         <Ext href={e.url} label="opens official document">
           {e.title}
         </Ext>{" "}
@@ -240,7 +275,7 @@ function UpdateCard({ entry: e }: { entry: UpdateEntry }) {
           <Link2 className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">Permalink to this item</span>
         </a>
-      </h2>
+      </h3>
 
       <dl className="mt-4 space-y-4 text-sm leading-6">
         <div>
@@ -292,9 +327,9 @@ function UpdateCard({ entry: e }: { entry: UpdateEntry }) {
           aria-label="Unclear or not yet stated"
           className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-6"
         >
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
             Unclear or not yet stated
-          </h3>
+          </h4>
           <ul className="mt-1.5 list-disc space-y-1 pl-5">
             {e.unclear.map((u) => (
               <li key={u}>{u}</li>

@@ -137,6 +137,13 @@ function LtftGuide() {
             </Link>
             .
           </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Rule and calculator updates are tracked on{" "}
+            <Link to="/changes" className={linkClass}>
+              What changed
+            </Link>
+            .
+          </p>
         </section>
 
         <section className="min-w-0">

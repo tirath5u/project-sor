@@ -64,13 +64,15 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 const HOME_TITLE = "Schedule of Reductions Calculator 2026-27 | SOR Calculator";
 const HOME_DESC =
   "Free calculator for the 2026-27 Direct Loan Schedule of Reductions. Enter enrollment and grade level to see reduced annual limits, with sources and steps.";
+const HOME_META_DESC =
+  "Free 2026-27 Schedule of Reductions (SOR) calculator for financial aid offices. Enter enrollment and grade level to get reduced Direct Loan annual limits, with the 34 CFR 685.203 source and steps.";
 
 export const Route = createFileRoute("/")({
   component: SORCalculatorPage,
   head: () => ({
     meta: [
       { title: HOME_TITLE },
-      { name: "description", content: HOME_DESC },
+      { name: "description", content: HOME_META_DESC },
       { property: "og:title", content: HOME_TITLE },
       { property: "og:description", content: HOME_DESC },
       { property: "og:type", content: "website" },

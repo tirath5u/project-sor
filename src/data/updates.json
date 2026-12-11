@@ -1,7 +1,169 @@
 {
   "$schemaNote": "See docs/UPDATES-DATA.md. Add a new entry at the top of entries[] and update lastChecked. Nothing else needs editing.",
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2026-12-11",
   "entries": [
+    {
+      "id": "fsa-handbook-2026-27-vol8-ann-26-27",
+      "date": "2026-12-10",
+      "sourceType": "Dear Colleague Letter",
+      "title": "ANN-26-27: 2026-27 FSA Handbook Volume 8 (Direct Loans) is out, with the new less than full-time loan reduction rules",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-12-09/2026-27-federal-student-aid-handbook-volume-8-now-available",
+      "sourceLabel": "FSA Partner Connect: Dear Colleague Letter ANN-26-27 (publication date December 10, 2026)",
+      "whatChanged": "FSA published Volume 8 of the 2026-27 Federal Student Aid Handbook, which covers Direct Loans. FSA says the volume now explains the new annual, aggregate and lifetime loan limits under the One Big Beautiful Bill Act, the interim exception and expected time to credential, the new definition of a professional student, and more detail and examples on reducing annual loan limits for students enrolled less than full-time.",
+      "whatItMeans": "Schools now have ED's handbook guidance on how to calculate the reduced annual loan limit for less than full-time enrollment, including Grad PLUS for interim exception borrowers. FSA also says the reduction should not be applied when an undergraduate's loans are already prorated under standard proration rules, and that the substantially equal disbursements rule is waived when the reduction applies. Aid offices should compare their packaging rules and software setup against Chapters 1, 3, 4 and 5.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "under review",
+      "calculatorNote": "Chapter 4 is ED's official guidance on the schedule of reductions for less than full-time enrollment, and Chapter 5 says not to apply it on top of standard undergraduate proration, so the calculator's reduction logic and examples need to be checked against it.",
+      "tags": [
+        "Loans"
+      ],
+      "unclear": [
+        "Whether the worked examples in Chapter 4 match every case the calculator handles: we have read the summary of changes, not every example yet."
+      ],
+      "relatedLinks": [
+        {
+          "label": "2026-27 FSA Handbook Volume 8",
+          "url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8"
+        },
+        {
+          "label": "Volume 8 Chapter 4: Annual, Aggregate, and Lifetime Loan Limits",
+          "url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+        },
+        {
+          "label": "Volume 8 Chapter 5: Standard Loan Proration",
+          "url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch5-standard-loan-proration"
+        }
+      ]
+    },
+    {
+      "id": "workforce-pell-cod-qrg-general-26-79",
+      "date": "2026-12-09",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-79: Quick reference guide for reporting Workforce Pell in COD",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-09/quick-reference-guide-available-workforce-pell-reporting-cod-system",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-79 (posted December 9, 2026)",
+      "whatChanged": "FSA released a quick reference guide, Workforce Pell Reporting in the COD System: Quick Reference for Schools, 2026-27 Award Year and Forward. FSA says it gives instructions for reporting Pell Grants for eligible workforce programs in COD and for managing Warning Edit 230.",
+      "whatItMeans": "Schools with eligible workforce programs that award Workforce Pell starting in 2026-27 have step by step COD reporting instructions, including how to handle Warning Edit 230. Questions go to the FSA Partner and School Relations Center at 1-800-848-0978 or CODSupport@ed.gov.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The SOR calculator models Direct Loan limits and reductions, not Pell reporting in COD, so its math is unchanged.",
+      "tags": [
+        "Pell",
+        "COD"
+      ],
+      "unclear": [
+        "What Warning Edit 230 checks and the exact reporting fields: covered in the guide PDF, which we have not reviewed."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Workforce Pell Reporting in the COD System: Quick Reference for Schools (PDF)",
+          "url": "https://fsapartners.ed.gov/sites/default/files/2026-12/WFPellQuickReferenceforSchoolsGrantsFinal12082026.pdf"
+        },
+        {
+          "label": "GENERAL-26-64: Workforce Pell regulations FAQs",
+          "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-10-15/availability-workforce-pell-regulations-frequently-asked-questions"
+        }
+      ]
+    },
+    {
+      "id": "auditor-improper-payment-general-26-76",
+      "date": "2026-12-08",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-76: New auditor reporting for FSA improper payment estimation",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-08/auditor-submission-requirements-omb-information-collection-improper-payment-estimation",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-76 (posted December 8, 2026)",
+      "whatChanged": "OMB approved a new information collection, OMB Control Number 1845-0192, on August 6, 2026 for FSA improper payment estimation. It applies to independent auditors doing single audits under 2 CFR 200 and replaces the related reporting in the 2020 to 2024 editions of the OMB Compliance Supplement. It applies to audits of fiscal years beginning after June 30, 2024.",
+      "whatItMeans": "After the annual audit, the auditor must email the completed Excel workbook, the only format allowed, to FSAPellandDLReporting@ed.gov. The subject line must contain only the full name of the compliance audit followed by the fiscal year end. Schools must still submit their complete single audit through eZ-Audit by the usual due date.",
+      "whoItAffects": [
+        "Aid office",
+        "Bursar"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is an audit reporting step and does not change loan limits or reductions.",
+      "tags": [
+        "Pell",
+        "Loans"
+      ],
+      "unclear": [
+        "The workbook's fields: we have not reviewed the Excel template.",
+        "How schools should handle audits already finished for fiscal years beginning after June 30, 2024: not stated in the announcement."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Pell and DL reporting template (ED)",
+          "url": "https://www.ed.gov/sites/ed/files/about/offices/list/ocfo/fipao/pellanddlreportingtemplate.xlsx"
+        },
+        {
+          "label": "OMB 1845-0192 history (reginfo.gov)",
+          "url": "https://www.reginfo.gov/public/do/PRAOMBHistory?ombControlNumber=1845-0192"
+        }
+      ]
+    },
+    {
+      "id": "fr-2026-24677-guidance-rescission",
+      "date": "2026-12-04",
+      "sourceType": "Federal Register / eCFR",
+      "title": "Federal Register: ED lists 118 rescinded guidance documents, including several aid letters",
+      "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24677/notice-of-the-rescission-of-guidance-documents",
+      "sourceLabel": "Federal Register, 91 FR 79690 (December 4, 2026), FR Doc. 2026-24677",
+      "whatChanged": "ED published a notice listing 118 guidance documents it has rescinded since January 20, 2025 or is rescinding in this notice. Aid related items include GEN-22-05 and GEN-24-03 on voter registration and Federal Work-Study (already rescinded by GEN-25-05), GEN-22-10 and GEN-22-11 on changing accrediting agencies (superseded by GEN-25-03), and GEN-21-03 on the COVID collections pause for defaulted FFEL loans held by guaranty agencies, which this notice newly rescinds.",
+      "whatItMeans": "ED says it will no longer rely on these documents as statements of its current interpretation, policy or enforcement position. Schools that still cite the older letters in policies or training should point to GEN-25-05 and GEN-25-03 instead. The notice rescinds guidance only and does not change regulations.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "None of the listed letters cover loan limits or reductions, so the calculator's math is unchanged.",
+      "tags": [
+        "Eligibility"
+      ],
+      "unclear": [
+        "Whether FSA will remove or mark the rescinded letters in the Knowledge Center: not stated.",
+        "We reviewed only the aid related entries in the 118 item list."
+      ],
+      "relatedLinks": [
+        {
+          "label": "FSA Knowledge Center posting",
+          "url": "https://fsapartners.ed.gov/knowledge-center/library/federal-registers/2026-12-04/notice-recission-guidance-documents"
+        },
+        {
+          "label": "GEN-25-05 (FSA)",
+          "url": "https://fsapartners.ed.gov/sites/default/files/2025-08/DearColleagueLtrGEN2505.pdf"
+        }
+      ]
+    },
+    {
+      "id": "perkins-servicer-gcr-cb-26-17",
+      "date": "2026-12-02",
+      "sourceType": "Electronic Announcement",
+      "title": "CB-26-17: Federal Perkins Loan servicing moves from ECSI to GCR Servicing",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-02/federal-perkins-loan-servicer-change-school-transition-information",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement CB-26-17 (posted December 2, 2026)",
+      "whatChanged": "On December 1, 2026, FSA moved servicing of federally held Perkins Loans from ECSI Federal Perkins Loan Servicer to GCR Servicing. The 60 day pause on new Perkins assignment submissions has ended, and FSA updated the Perkins Assignment and Liquidation Guide with GCR's address, contact details and its new electronic assignment system.",
+      "whatItMeans": "Schools assigning Perkins Loans to ED now send assignment requests to GCR, following the updated guide. Schools can reach GCR at 1-866-898-6191 (option 3 is for schools). FSA says GCR will send borrowers a welcome letter by mid-December 2026 and tell them they must set up auto drafts again, so schools may get borrower questions.",
+      "whoItAffects": [
+        "Aid office",
+        "Bursar"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The SOR calculator models Direct Loan limits and reductions, not Perkins servicing, so its math is unchanged.",
+      "tags": [
+        "Loans"
+      ],
+      "unclear": [
+        "How the new GCR electronic assignment system works: covered in the updated guide, which we have not reviewed."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Perkins Assignment and Liquidation Guide (FSA)",
+          "url": "https://fsapartners.ed.gov/sites/default/files/attachments/2019-07/PerkinsAssignmentandLiquidationGuide.pdf"
+        }
+      ]
+    },
     {
       "id": "cod-schema-5-0e",
       "date": "2026-12-02",

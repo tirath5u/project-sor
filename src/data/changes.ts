@@ -1,5 +1,5 @@
 /** Rule and calculator change log for /changes and /changes.xml. Newest first. */
-export const LAST_CHECKED = "2026-12-08";
+export const LAST_CHECKED = "2026-12-11";
 
 export type ChangeEntry = {
   id: string;
@@ -13,6 +13,27 @@ export type ChangeEntry = {
 };
 
 export const CHANGES: ChangeEntry[] = [
+  {
+    id: "site-2026-12-08-search",
+    date: "2026-12-08",
+    title: "Search and sharing metadata updated across the site",
+    summary:
+      "Updated page titles and descriptions, added structured data, set page-specific sitemap dates, resized the social share image, and marked 404 pages as noindex. These changes affect how pages appear in search and when shared. They do not touch the calculation engine.",
+    affectsCalculator: "no",
+    status: "live",
+    sources: [{ label: "Project commit history (GitHub)", url: "https://github.com/tirath5u/project-sor/commits/main", asOf: "2026-12-08" }],
+  },
+  {
+    id: "site-2026-12-08-guides",
+    date: "2026-12-08",
+    title: "Added three public guides, this change log, Aid Rule Watch, and a share-with-your-office control",
+    summary:
+      "Published guides on the Schedule of Reductions calculator, 2026-27 federal student loan limits, and the less than full-time reduction. Added this change log with its RSS feed, the Aid Rule Watch page with its own feed, and a control to share the calculator with an office. No math change: the calculator results are the same as before.",
+    affectsCalculator: "no",
+    status: "live",
+    sources: [{ label: "Project commit history (GitHub)", url: "https://github.com/tirath5u/project-sor/commits/main", asOf: "2026-12-08" }],
+    guidePath: "/guides/schedule-of-reductions-calculator-2026-27",
+  },
   {
     id: "v57-online-update",
     date: "2026-10-26",
@@ -44,6 +65,36 @@ export const CHANGES: ChangeEntry[] = [
     sources: [{ label: "Release history: V56.2", url: "/releases", asOf: "2026-08-03" }],
   },
   {
+    id: "v56-1",
+    date: "2026-08-03",
+    title: "V56.1: Structured V2 contract hardening",
+    summary:
+      "Added explicit V2 fields for Parent PLUS context, proration status, AY denominator review, requests, caps, remaining limits, and COA scope, plus structured policy decisions, warnings, and explicit external checks. Aligned REST V2 and MCP normalization while preserving V1 compatibility and the existing V56 numeric engine behavior. No math change.",
+    affectsCalculator: "no",
+    status: "live",
+    sources: [{ label: "Release history: V56.1", url: "/releases", asOf: "2026-08-03" }],
+  },
+  {
+    id: "v56",
+    date: "2026-08-02",
+    title: "V56: Online parity, applicability guard, and student estimate",
+    summary:
+      "Aligned the web, REST API, and MCP metadata with the V56 engine release and added a traditional proration guard so a valid traditional undergraduate proration path does not receive a second SOR reduction. Corrected single-term Grad PLUS sizing to use the scoped COA gap without halving it twice. Added structured stages, warnings, exact MCP follow-up questions, and the standard Fall and Spring student estimate.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [{ label: "Release history: V56", url: "/releases", asOf: "2026-08-02" }],
+  },
+  {
+    id: "v55",
+    date: "2026-07-23",
+    title: "V55: Child and module allocation",
+    summary:
+      "Added optional child-term allocation by child credits or equal across active credited children. Parent SOR stays the authority and paid child amounts stay locked.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [{ label: "Release history: V55", url: "/releases", asOf: "2026-07-23" }],
+  },
+  {
     id: "gen-26-02",
     date: "2026-06-26",
     title:
@@ -64,5 +115,52 @@ export const CHANGES: ChangeEntry[] = [
         asOf: "2026-11-16",
       },
     ],
+  },
+  {
+    id: "final-rule-91-fr-23768",
+    date: "2026-05-01",
+    title: "Final rule (91 FR 23768): less than full-time reduction of annual Direct Loan limits, effective July 1, 2026",
+    summary:
+      "The Department published its final student loan regulations on May 1, 2026, effective July 1, 2026. They add the less than full-time reduction of annual Direct Loan limits at 34 CFR 685.203(m)(1), which is the reduction this calculator computes. The same text bars new Direct PLUS Loans for graduate and professional students from July 1, 2026 (34 CFR 685.200(b)(2)) and sets a $20,000 annual Parent PLUS limit per dependent student (34 CFR 685.203(f)(2)), each with an exception for students enrolled as of June 30, 2026.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [
+      {
+        label: "Federal Register: Reimagining and Improving Student Education final regulations (91 FR 23768)",
+        url: "https://www.federalregister.gov/documents/2026/05/01/2026-08556/reimagining-and-improving-student-education-federal-student-loan-program-final-regulations",
+        asOf: "2026-05-01",
+      },
+      {
+        label: "34 CFR 685.203 (eCFR)",
+        url: "https://www.ecfr.gov/current/title-34/part-685/section-685.203",
+        asOf: "2026-12-09",
+      },
+      {
+        label: "34 CFR 685.200 (eCFR)",
+        url: "https://www.ecfr.gov/current/title-34/part-685/section-685.200",
+        asOf: "2026-12-09",
+      },
+    ],
+    guidePath: "/guides/less-than-full-time-student-loan-reduction",
+  },
+  {
+    id: "v42",
+    date: "2026-05-01",
+    title: "V42: Net display and child-term foundation",
+    summary:
+      "Added gross-to-net display using configurable Direct Loan fee percentages. Added the first child-term ledger foundation and clearer paid-history handling.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [{ label: "Release history: V42", url: "/releases", asOf: "2026-05-01" }],
+  },
+  {
+    id: "v41",
+    date: "2026-04-01",
+    title: "V41: Loan-period scope and balance-forward engine",
+    summary:
+      "Added annual and single-term scope, COA and OFA controls, a Grad PLUS preview, and balance-forward disbursement history.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [{ label: "Release history: V41", url: "/releases", asOf: "2026-04-01" }],
   },
 ];

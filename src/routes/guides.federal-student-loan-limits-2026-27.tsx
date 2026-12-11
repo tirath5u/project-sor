@@ -110,6 +110,13 @@ function LoanLimitsGuide() {
             </Link>
             .
           </p>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            Rule and calculator updates are tracked on{" "}
+            <Link to="/changes" className={linkClass}>
+              What changed
+            </Link>
+            .
+          </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/">

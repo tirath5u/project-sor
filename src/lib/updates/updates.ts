@@ -127,3 +127,29 @@ export function parseTagParam(value: unknown): UpdateTag | null {
   const v = value.trim().toLowerCase();
   return UPDATE_TAGS.find((t) => t.toLowerCase() === v) ?? null;
 }
+
+/** How many days before `lastChecked` still count as "What's new". */
+export const WHATS_NEW_DAYS = 14;
+/** If fewer entries than this fall in the window, the newest ones are shown anyway. */
+export const WHATS_NEW_MIN = 3;
+
+function shiftDate(iso: string, days: number): string {
+  const dt = new Date(`${iso}T12:00:00Z`);
+  dt.setUTCDate(dt.getUTCDate() + days);
+  return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Splits newest-first entries into "What's new" and "Earlier updates".
+ * The window is measured from `lastChecked` (not the clock), so server and client agree.
+ * Entries dated within the last WHATS_NEW_DAYS days are new; at least WHATS_NEW_MIN are shown.
+ */
+export function splitWhatsNew(
+  entries: UpdateEntry[],
+  lastChecked: string,
+): { whatsNew: UpdateEntry[]; earlier: UpdateEntry[] } {
+  const cutoff = isRealDate(lastChecked) ? shiftDate(lastChecked, -WHATS_NEW_DAYS) : "";
+  let n = entries.filter((e) => e.date >= cutoff).length;
+  n = Math.min(entries.length, Math.max(n, WHATS_NEW_MIN));
+  return { whatsNew: entries.slice(0, n), earlier: entries.slice(n) };
+}

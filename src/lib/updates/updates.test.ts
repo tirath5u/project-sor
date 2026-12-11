@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import raw from "@/data/updates.json";
-import { UPDATES, filterUpdatesByTag, parseTagParam, validateUpdates } from "./updates";
+import { UPDATES, filterUpdatesByTag, parseTagParam, splitWhatsNew, validateUpdates } from "./updates";
 
 const base = {
   id: "a",
@@ -29,7 +29,7 @@ describe("updates data", () => {
     for (let i = 1; i < UPDATES.length; i++) {
       expect(UPDATES[i - 1].date >= UPDATES[i].date).toBe(true);
     }
-    expect(UPDATES[0].id).toBe("fr-direct-assessment-reporting-ic");
+    expect(UPDATES[0].date).toBe(raw.entries.map((e) => e.date).sort().reverse()[0]);
   });
 
   it("filters by tag", () => {
@@ -77,5 +77,19 @@ describe("updates data", () => {
 
   it("rejects a too-long whatChanged", () => {
     expect(validateUpdates(file([{ ...base, whatChanged: "A. B. C. D. E." }])).length).toBeGreaterThan(0);
+  });
+
+  it("splits What's new from earlier updates", () => {
+    const mk = (id: string, date: string) => ({ ...base, id, date }) as never;
+    const list = [mk("a", "2026-12-10"), mk("b", "2026-12-02"), mk("c", "2026-11-20"), mk("d", "2026-10-01")];
+    const r = splitWhatsNew(list, "2026-12-11");
+    expect(r.whatsNew.map((e) => e.id)).toEqual(["a", "b", "c"]);
+    expect(r.earlier.map((e) => e.id)).toEqual(["d"]);
+    // A quiet stretch still shows the newest three.
+    const quiet = splitWhatsNew(list, "2027-03-01");
+    expect(quiet.whatsNew.length).toBe(3);
+    expect(splitWhatsNew([], "2026-12-11")).toEqual({ whatsNew: [], earlier: [] });
+    const all = splitWhatsNew(UPDATES, "2026-12-11");
+    expect([...all.whatsNew, ...all.earlier]).toEqual(UPDATES);
   });
 });
