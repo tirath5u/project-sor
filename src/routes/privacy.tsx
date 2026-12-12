@@ -7,6 +7,11 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { title: "Privacy | Project SOR" },
       { name: "description", content: "How Project SOR processes calculator, API, and MCP requests." },
+      { property: "og:title", content: "Privacy | Project SOR" },
+      { property: "og:description", content: "How Project SOR processes calculator, API, and MCP requests." },
+      { property: "og:url", content: "https://sor.myproduct.life/privacy" },
+      { name: "twitter:title", content: "Privacy | Project SOR" },
+      { name: "twitter:description", content: "How Project SOR processes calculator, API, and MCP requests." },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/privacy" }],
   }),

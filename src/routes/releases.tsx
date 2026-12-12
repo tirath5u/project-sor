@@ -9,7 +9,13 @@ export const Route = createFileRoute("/releases")({
         name: "description",
         content: "Version history for the Project SOR engine, web calculator, API, and MCP.",
       },
+      { property: "og:title", content: "Project SOR Release History" },
+      { property: "og:description", content: "Version history for the Project SOR engine, web calculator, API, and MCP." },
+      { property: "og:url", content: "https://sor.myproduct.life/releases" },
+      { name: "twitter:title", content: "Project SOR Release History" },
+      { name: "twitter:description", content: "Version history for the Project SOR engine, web calculator, API, and MCP." },
     ],
+    links: [{ rel: "canonical", href: "https://sor.myproduct.life/releases" }],
   }),
   component: ReleasesPage,
 });

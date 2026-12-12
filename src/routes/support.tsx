@@ -8,6 +8,11 @@ export const Route = createFileRoute("/support")({
     meta: [
       { title: "Support | Project SOR" },
       { name: "description", content: "Contact Project SOR about calculations, sources, access, or privacy." },
+      { property: "og:title", content: "Support | Project SOR" },
+      { property: "og:description", content: "Contact Project SOR about calculations, sources, access, or privacy." },
+      { property: "og:url", content: "https://sor.myproduct.life/support" },
+      { name: "twitter:title", content: "Support | Project SOR" },
+      { name: "twitter:description", content: "Contact Project SOR about calculations, sources, access, or privacy." },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/support" }],
   }),

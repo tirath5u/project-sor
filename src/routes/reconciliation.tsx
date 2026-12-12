@@ -30,8 +30,10 @@ export const Route = createFileRoute("/reconciliation")({
           "Six fictional scenarios showing what code should decide, what retrieval should supply, and what a language model should only ever explain.",
       },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: "https://sor.myproduct.life/reconciliation" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://sor.myproduct.life/reconciliation" }],
   }),
   component: ReconciliationLab,
 });

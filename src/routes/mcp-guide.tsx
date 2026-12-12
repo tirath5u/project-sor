@@ -14,7 +14,13 @@ export const Route = createFileRoute("/mcp-guide")({
         content:
           "Use the Schedule of Reductions calculator in ChatGPT, or connect another MCP client to the public calculation engine.",
       },
+      { property: "og:title", content: "Use SOR in ChatGPT or an MCP client - Project SOR" },
+      { property: "og:description", content: "Use the Schedule of Reductions calculator in ChatGPT, or connect another MCP client to the public calculation engine." },
+      { property: "og:url", content: "https://sor.myproduct.life/mcp-guide" },
+      { name: "twitter:title", content: "Use SOR in ChatGPT or an MCP client - Project SOR" },
+      { name: "twitter:description", content: "Use the Schedule of Reductions calculator in ChatGPT, or connect another MCP client to the public calculation engine." },
     ],
+    links: [{ rel: "canonical", href: "https://sor.myproduct.life/mcp-guide" }],
   }),
   component: McpGuidePage,
 });

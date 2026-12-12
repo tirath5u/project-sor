@@ -13,6 +13,18 @@ import {
 } from "@/components/ui/select";
 
 export const Route = createFileRoute("/student/loan-limit-exception")({
+  head: () => ({
+    meta: [
+      { title: "Loan Limit Exception Check 2026-27 | SOR Calculator" },
+      { name: "description", content: "Some enrolled students keep the older loan limits for a while. This check explains what your school and the COD System still need to confirm." },
+      { property: "og:title", content: "Loan Limit Exception Check 2026-27 | SOR Calculator" },
+      { property: "og:description", content: "Some enrolled students keep the older loan limits for a while. This check explains what your school and the COD System still need to confirm." },
+      { property: "og:url", content: "https://sor.myproduct.life/student/loan-limit-exception" },
+      { name: "twitter:title", content: "Loan Limit Exception Check 2026-27 | SOR Calculator" },
+      { name: "twitter:description", content: "Some enrolled students keep the older loan limits for a while. This check explains what your school and the COD System still need to confirm." },
+    ],
+    links: [{ rel: "canonical", href: "https://sor.myproduct.life/student/loan-limit-exception" }],
+  }),
   component: LoanLimitExceptionPage,
 });
 

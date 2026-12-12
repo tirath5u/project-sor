@@ -7,6 +7,11 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { title: "Terms | Project SOR" },
       { name: "description", content: "Terms for using the Project SOR website, API, and MCP server." },
+      { property: "og:title", content: "Terms | Project SOR" },
+      { property: "og:description", content: "Terms for using the Project SOR website, API, and MCP server." },
+      { property: "og:url", content: "https://sor.myproduct.life/terms" },
+      { name: "twitter:title", content: "Terms | Project SOR" },
+      { name: "twitter:description", content: "Terms for using the Project SOR website, API, and MCP server." },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/terms" }],
   }),
