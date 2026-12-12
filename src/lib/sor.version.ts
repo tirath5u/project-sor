@@ -23,11 +23,27 @@ export const DEPLOYMENT_MARKER: string = RELEASE_ID;
 
 declare const __SOR_SOURCE_COMMIT__: string | null;
 declare const __SOR_SOURCE_COMMIT_STATUS__: string;
-export const SOURCE_COMMIT: string | null = __SOR_SOURCE_COMMIT__;
-export const SOURCE_COMMIT_STATUS: string = __SOR_SOURCE_COMMIT_STATUS__;
+const provenanceGlobals = globalThis as Record<string, unknown>;
+export const SOURCE_COMMIT: string | null =
+  typeof __SOR_SOURCE_COMMIT__ !== "undefined"
+    ? __SOR_SOURCE_COMMIT__
+    : typeof provenanceGlobals["__SOR_SOURCE_COMMIT__"] === "string"
+      ? (provenanceGlobals["__SOR_SOURCE_COMMIT__"] as string)
+      : null;
+export const SOURCE_COMMIT_STATUS: string =
+  typeof __SOR_SOURCE_COMMIT_STATUS__ !== "undefined"
+    ? __SOR_SOURCE_COMMIT_STATUS__
+    : typeof provenanceGlobals["__SOR_SOURCE_COMMIT_STATUS__"] === "string"
+      ? (provenanceGlobals["__SOR_SOURCE_COMMIT_STATUS__"] as string)
+      : "not_available_in_lovable_build";
 
 declare const __SOR_SOURCE_FINGERPRINT__: string;
-export const SOURCE_FINGERPRINT: string = __SOR_SOURCE_FINGERPRINT__;
+export const SOURCE_FINGERPRINT: string =
+  typeof __SOR_SOURCE_FINGERPRINT__ !== "undefined"
+    ? __SOR_SOURCE_FINGERPRINT__
+    : typeof provenanceGlobals["__SOR_SOURCE_FINGERPRINT__"] === "string"
+      ? (provenanceGlobals["__SOR_SOURCE_FINGERPRINT__"] as string)
+      : "";
 
 /**
  * Award-year support matrix. Surfaced in /health and /openapi so consumers

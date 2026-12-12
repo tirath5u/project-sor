@@ -212,7 +212,7 @@ function AdvancedStudentPage() {
             Advanced estimate for students
           </p>
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
-            Add your school's own numbers
+            Advanced student estimate: use your school's own numbers
           </h1>
           <p className="text-base leading-7 text-muted-foreground">
             If your school has given you a cost of attendance and an aid offer, you can use those

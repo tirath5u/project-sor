@@ -170,7 +170,7 @@ function LoanLimitExceptionPage() {
             Loan limit exception check
           </p>
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
-            Find out what your school needs to confirm
+            Loan limit exception check: find out what your school needs to confirm
           </h1>
           <p className="text-base leading-7 text-muted-foreground">
             The 2026-27 loan limits changed. Some students who were already enrolled keep the older

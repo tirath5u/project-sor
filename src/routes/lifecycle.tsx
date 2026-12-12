@@ -33,6 +33,12 @@ export const Route = createFileRoute("/lifecycle")({
         content: "Undergraduate cumulative aid tracker with aggregate cap monitoring.",
       },
       { property: "og:url", content: "https://sor.myproduct.life/lifecycle" },
+      { name: "twitter:title", content: "Aid Lifecycle Tracker - SOR" },
+      {
+        name: "twitter:description",
+        content:
+          "Undergraduate cumulative aid tracker with aggregate cap monitoring.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/lifecycle" }],
   }),

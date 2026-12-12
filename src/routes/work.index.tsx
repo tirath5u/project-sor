@@ -21,6 +21,12 @@ export const Route = createFileRoute("/work/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://sor.myproduct.life/work" },
+      { name: "twitter:title", content: "Work - Product case studies in federal student aid" },
+      {
+        name: "twitter:description",
+        content:
+          "Shipped student-aid product work with the problem, constraints, evidence, and what I would do next.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/work" }],
   }),
@@ -31,7 +37,7 @@ function WorkIndexPage() {
     <main id="main">
       <PageHeader
         eyebrow="Proof of work"
-        title="Things I have shipped, and what they cost to get right"
+        title="Product work: case studies in federal student aid"
         summary={POSITIONING}
         crumbs={[{ label: "Home", to: "/" }, { label: "Work" }]}
       />

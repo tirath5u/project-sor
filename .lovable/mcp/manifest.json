@@ -8,16 +8,17 @@
   "mcp": {
     "server": {
       "name": "project-sor-mcp",
-      "version": "0.7.0",
+      "version": "0.8.5",
       "title": "Project SOR: Schedule of Reductions"
     },
     "tools": [
       {
         "name": "calculate_sor",
         "title": "Calculate Schedule of Reductions",
-        "description": "Run the source-backed V56 Schedule of Reductions engine. The tool does not use demo defaults for required borrower, enrollment, loan-period, financial, or paid-history facts. If the request is incomplete, it returns exact follow-up questions. When complete, it returns gross and net results, calculation stages, warnings, modeled checks, and public citations. Parent PLUS aggregate usage and remaining eligibility are not modeled, so the tool will identify that external check rather than inventing an answer.",
+        "description": "Calculate Direct Loan Schedule of Reductions using source-backed rules. Missing facts produce specific follow-up questions, not demo defaults. Returns gross eligibility, term payouts, warnings, and public source links. Use detailLevel=detailed for full calculation stages.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -42,7 +43,23 @@
               ]
             },
             "gradeLevel": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "g0",
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "g6",
+                "g7",
+                "g8",
+                "g9",
+                "g10",
+                "g11",
+                "g12",
+                "g13"
+              ]
             },
             "dependency": {
               "type": "string",
@@ -53,6 +70,19 @@
             },
             "parentPlusDenied": {
               "type": "boolean"
+            },
+            "singleTermPaymentPeriod": {
+              "type": "string",
+              "enum": [
+                "term1",
+                "term2",
+                "term3",
+                "term4",
+                "summer1",
+                "summer2",
+                "winter1",
+                "winter2"
+              ]
             },
             "ayType": {
               "type": "string",
@@ -69,6 +99,17 @@
                 2,
                 3,
                 4
+              ]
+            },
+            "calendarCategory": {
+              "type": "string",
+              "enum": [
+                "standardTerm",
+                "nonstandardEqualNineWeeks",
+                "nonstandardNeedsReview",
+                "nontermCreditHour",
+                "clockHour",
+                "subscription"
               ]
             },
             "summerPosition": {
@@ -109,7 +150,7 @@
             },
             "ayFtCredits": {
               "type": "number",
-              "minimum": 0,
+              "exclusiveMinimum": 0,
               "maximum": 200
             },
             "annualNeed": {
@@ -150,10 +191,12 @@
               "type": "boolean"
             },
             "applyDoubleReduction": {
-              "type": "boolean"
+              "type": "boolean",
+              "const": false
             },
             "countLthtInAyPct": {
-              "type": "boolean"
+              "type": "boolean",
+              "const": true
             },
             "viewMode": {
               "type": "string",
@@ -200,9 +243,16 @@
                     "type": "boolean"
                   },
                   "actualCredits": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": 60
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 60
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "paidSub": {
                     "type": [
@@ -558,6 +608,13 @@
                 "academicYear",
                 "singleTerm"
               ]
+            },
+            "detailLevel": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "detailed"
+              ]
             }
           },
           "additionalProperties": false,
@@ -567,10 +624,11 @@
       },
       {
         "name": "list_scenarios",
-        "title": "List canonical SOR scenarios",
-        "description": "Return the full public parity-fixture set: canonical borrower scenarios, proportional-distribution edge cases, and the V56 child/module allocation fixture, with inputs, expected outputs, and public-source-register citations. Use this to discover valid input shapes for `calculate_sor` or to verify engine parity.",
+        "title": "List published SOR scenarios",
+        "description": "Return public SOR fixtures with inputs, expected outputs, source references, sourceStatus, and assertionLevel. Directional or preliminary fixtures are regression examples, not Department-certified dollar oracles. Use them to discover input shapes and compare supported behavior.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -590,9 +648,10 @@
       {
         "name": "compare_sor",
         "title": "Compare two SOR scenarios",
-        "description": "Run two complete scenarios independently through the shared V56 engine and return numeric deltas, warning changes, authoritative status, and calculation results. This tool is stateless and does not save student or scenario payloads.",
+        "description": "Run two complete scenarios independently through the shared SOR engine and compare numeric results, term payouts, warnings, and authority status. Do not include student identifiers.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -616,6 +675,17 @@
                     2,
                     3,
                     4
+                  ]
+                },
+                "calendarCategory": {
+                  "type": "string",
+                  "enum": [
+                    "standardTerm",
+                    "nonstandardEqualNineWeeks",
+                    "nonstandardNeedsReview",
+                    "nontermCreditHour",
+                    "clockHour",
+                    "subscription"
                   ]
                 },
                 "programLevel": {
@@ -648,6 +718,19 @@
                     "singleTerm"
                   ],
                   "default": "annualMultiTerm"
+                },
+                "singleTermPaymentPeriod": {
+                  "type": "string",
+                  "enum": [
+                    "term1",
+                    "term2",
+                    "term3",
+                    "term4",
+                    "summer1",
+                    "summer2",
+                    "winter1",
+                    "winter2"
+                  ]
                 },
                 "numStandardTerms": {
                   "type": "number",
@@ -700,6 +783,17 @@
                 "parentPlusDenied": {
                   "type": "boolean"
                 },
+                "parentPlusAggregateUsed": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "overrideLimits": {
                   "type": "boolean"
                 },
@@ -717,10 +811,12 @@
                   "type": "boolean"
                 },
                 "applyDoubleReduction": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "const": false
                 },
                 "countLthtInAyPct": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "const": true
                 },
                 "terms": {
                   "type": "object",
@@ -728,17 +824,7 @@
                     "type": "object",
                     "properties": {
                       "key": {
-                        "type": "string",
-                        "enum": [
-                          "term1",
-                          "term2",
-                          "term3",
-                          "term4",
-                          "summer1",
-                          "summer2",
-                          "winter1",
-                          "winter2"
-                        ]
+                        "$ref": "#/properties/left/properties/singleTermPaymentPeriod"
                       },
                       "label": {
                         "type": "string",
@@ -753,7 +839,18 @@
                       "disbursed": {
                         "type": "boolean"
                       },
-                      "actualCredits": {},
+                      "actualCredits": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 60
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "paidSub": {
                         "anyOf": [
                           {
@@ -966,17 +1063,6 @@
                     "adverseCreditDenied",
                     "documentedExceptionalCircumstances",
                     "otherOrUnverified"
-                  ]
-                },
-                "parentPlusAggregateUsed": {
-                  "anyOf": [
-                    {
-                      "type": "number",
-                      "minimum": 0
-                    },
-                    {
-                      "type": "null"
-                    }
                   ]
                 },
                 "traditionalProrationStatus": {
@@ -1163,6 +1249,7 @@
         "description": "Run a complete institution-specific V2 scenario through the shared engine and return a student-readable gross estimate with stages, warnings, and external checks. This is decision support, not an award, and it is stateless.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -1186,6 +1273,17 @@
                     2,
                     3,
                     4
+                  ]
+                },
+                "calendarCategory": {
+                  "type": "string",
+                  "enum": [
+                    "standardTerm",
+                    "nonstandardEqualNineWeeks",
+                    "nonstandardNeedsReview",
+                    "nontermCreditHour",
+                    "clockHour",
+                    "subscription"
                   ]
                 },
                 "programLevel": {
@@ -1218,6 +1316,19 @@
                     "singleTerm"
                   ],
                   "default": "annualMultiTerm"
+                },
+                "singleTermPaymentPeriod": {
+                  "type": "string",
+                  "enum": [
+                    "term1",
+                    "term2",
+                    "term3",
+                    "term4",
+                    "summer1",
+                    "summer2",
+                    "winter1",
+                    "winter2"
+                  ]
                 },
                 "numStandardTerms": {
                   "type": "number",
@@ -1270,6 +1381,17 @@
                 "parentPlusDenied": {
                   "type": "boolean"
                 },
+                "parentPlusAggregateUsed": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "overrideLimits": {
                   "type": "boolean"
                 },
@@ -1287,10 +1409,12 @@
                   "type": "boolean"
                 },
                 "applyDoubleReduction": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "const": false
                 },
                 "countLthtInAyPct": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "const": true
                 },
                 "terms": {
                   "type": "object",
@@ -1298,17 +1422,7 @@
                     "type": "object",
                     "properties": {
                       "key": {
-                        "type": "string",
-                        "enum": [
-                          "term1",
-                          "term2",
-                          "term3",
-                          "term4",
-                          "summer1",
-                          "summer2",
-                          "winter1",
-                          "winter2"
-                        ]
+                        "$ref": "#/properties/input/properties/singleTermPaymentPeriod"
                       },
                       "label": {
                         "type": "string",
@@ -1323,7 +1437,18 @@
                       "disbursed": {
                         "type": "boolean"
                       },
-                      "actualCredits": {},
+                      "actualCredits": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 60
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "paidSub": {
                         "anyOf": [
                           {
@@ -1536,17 +1661,6 @@
                     "adverseCreditDenied",
                     "documentedExceptionalCircumstances",
                     "otherOrUnverified"
-                  ]
-                },
-                "parentPlusAggregateUsed": {
-                  "anyOf": [
-                    {
-                      "type": "number",
-                      "minimum": 0
-                    },
-                    {
-                      "type": "null"
-                    }
                   ]
                 },
                 "traditionalProrationStatus": {
@@ -1736,6 +1850,7 @@
         "description": "Triage a student's self-reported program-continuity facts against the 2026-27 interim exception conditions. Returns one of school_confirmation_needed, likely_not_available_from_answers, insufficient_information, or school_record_conflict, with the external checks and a copyable aid-office question. This never returns eligible, grandfathered, or approved, never determines eligibility, and never promises a disbursement. Ask any missing question one at a time using the returned nextQuestion. Stateless and public.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -1810,33 +1925,6 @@
               "type": "boolean"
             }
           },
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "compare_sor_versions",
-        "title": "Compare approved V55 and V56 results",
-        "description": "Compare an approved V55 baseline fixture with the current V56 engine. This is a read-only migration aid for approved fixtures only, not a general historical calculator.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "fixtureId": {
-              "type": "string",
-              "enum": [
-                "fixture-v19-007"
-              ]
-            }
-          },
-          "required": [
-            "fixtureId"
-          ],
           "additionalProperties": false,
           "$schema": "http://json-schema.org/draft-07/schema#"
         },

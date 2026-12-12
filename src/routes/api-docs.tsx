@@ -32,6 +32,12 @@ export const Route = createFileRoute("/api-docs")({
           "REST API reference for the SOR calculator: health, scenarios, calculate, and OpenAPI spec for integrating SOR into your systems.",
       },
       { property: "og:url", content: "https://sor.myproduct.life/api-docs" },
+      { name: "twitter:title", content: "SOR Public API Docs - Endpoints & OpenAPI" },
+      {
+        name: "twitter:description",
+        content:
+          "REST API reference for the SOR calculator: health, scenarios, calculate, and OpenAPI spec for integrating SOR into your systems.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/api-docs" }],
   }),

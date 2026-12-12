@@ -24,6 +24,12 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "https://sor.myproduct.life/about" },
+      { name: "twitter:title", content: "About - Tirath Chhatriwala, product in federal student aid" },
+      {
+        name: "twitter:description",
+        content:
+          "Product management at the seam of federal student aid regulation and software: interpretation, contracts, evidence, shipping.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/about" }],
     scripts: [
@@ -72,7 +78,7 @@ function AboutPage() {
     <main id="main">
       <PageHeader
         eyebrow="About"
-        title="Tirath Chhatriwala"
+        title="About the product manager behind these federal student aid tools"
         summary={POSITIONING}
         crumbs={[{ label: "Home", to: "/" }, { label: "About" }]}
       />

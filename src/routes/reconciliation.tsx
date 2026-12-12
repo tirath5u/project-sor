@@ -31,6 +31,12 @@ export const Route = createFileRoute("/reconciliation")({
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://sor.myproduct.life/reconciliation" },
+      { name: "twitter:title", content: "From mismatch to next step | Reconciliation learning lab" },
+      {
+        name: "twitter:description",
+        content:
+          "Six fictional scenarios showing what code should decide, what retrieval should supply, and what a language model should only ever explain.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/reconciliation" }],
@@ -214,7 +220,7 @@ function ReconciliationLab() {
     <main className="mx-auto w-full min-w-0 max-w-[1100px] [overflow-wrap:anywhere] px-4 pb-16 sm:px-6">
       <PageHeader
         eyebrow="Learning lab"
-        title="From mismatch to next step"
+        title="Reconciliation learning lab: from mismatch to next step"
         summary="A working demonstration of how a reviewer moves from a discrepancy between two systems to a defensible next step. All records and all procedures here are fictional and built in. Nothing on this page is a federal rule, and nothing can be uploaded."
         crumbs={[{ label: "Product work", to: "/work" }, { label: "Reconciliation lab" }]}
       />

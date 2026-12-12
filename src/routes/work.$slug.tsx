@@ -23,6 +23,8 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:description", content: study.tagline },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: `${study.title} - Case study` },
+        { name: "twitter:description", content: study.tagline },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
