@@ -63,6 +63,10 @@ export const Route = createRootRoute({
           name: "google-site-verification",
           content: "oviwtu7Z9B8da0VF04ENUjzz6_rh6Gf49FJm3WO86h8",
         },
+        {
+          name: "google-site-verification",
+          content: "opTE2zSCnofPyLCtrf6d5-wJMAZvJsWJLJw59hDizfM",
+        },
         { property: "og:title", content: "SOR Calculator - Schedule of Reductions" },
         {
           property: "og:description",
