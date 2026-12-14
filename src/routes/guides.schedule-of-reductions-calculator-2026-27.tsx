@@ -191,6 +191,7 @@ function GuidePage() {
           <p className="mt-4 text-sm text-muted-foreground">
             Developers can run the same engine through the <Link to="/api-docs" className={linkClass}>public API</Link>.
             Rule and calculator updates are tracked on <Link to="/changes" className={linkClass}>What changed</Link>.
+            FSA's 2026-27 Handbook Volume 8, Chapter 4 covers the less than full-time reduction. See our <Link to="/updates" className={linkClass}>Aid Rule Watch summary</Link>.
             For the wider 2026-27 Direct Loan changes, see the{" "}
             <Link to="/guides/federal-student-loan-limits-2026-27" className={linkClass}>federal student loan limits guide</Link>.
             For the rule text on its own, see the{" "}

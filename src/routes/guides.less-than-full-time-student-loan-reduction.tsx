@@ -144,6 +144,13 @@ function LtftGuide() {
             </Link>
             .
           </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            FSA's 2026-27 Handbook Volume 8, Chapter 4 covers the less than full-time reduction. See our{" "}
+            <Link to="/updates" className={linkClass}>
+              Aid Rule Watch summary
+            </Link>
+            .
+          </p>
         </section>
 
         <section className="min-w-0">
