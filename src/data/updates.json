@@ -1,7 +1,67 @@
 {
   "$schemaNote": "See docs/UPDATES-DATA.md. Add a new entry at the top of entries[] and update lastChecked. Nothing else needs editing.",
-  "lastChecked": "2026-12-11",
+  "lastChecked": "2026-12-14",
   "entries": [
+    {
+      "id": "fr-2026-25504-reform-negotiated-rulemaking",
+      "date": "2026-12-14",
+      "dateNote": "Filed for public inspection on December 14, 2026, and scheduled to publish in the Federal Register on December 15, 2026.",
+      "sourceType": "Federal Register / eCFR",
+      "title": "Federal Register: ED plans a negotiated rulemaking committee on Title IV rules and asks for negotiator nominations",
+      "url": "https://www.federalregister.gov/public-inspection/2026-25504/intent-to-establish-a-negotiated-rulemaking-committee",
+      "sourceLabel": "Federal Register public inspection, FR Doc. 2026-25504, Intent To Establish a Negotiated Rulemaking Committee (filed December 14, 2026; scheduled publication December 15, 2026)",
+      "whatChanged": "ED announced its intent to establish the Regulatory Effectiveness, Financial Oversight, and Repayment Modernization (REFORM) Committee to develop proposed regulations for Title IV programs, and invited nominations for negotiators and advisors. The topics are changes of ownership, mergers, acquisitions and institutional eligibility; streamlining Title IV requirements that increase institutional costs; program integrity, disclosures and loan discharge regulations; and technical edits and clarifications to final Title IV rules published in 2026 to implement the Working Families Tax Cuts Act. The committee sessions are set for February 22-26, 2027 and March 22-25, 2027.",
+      "whatItMeans": "This notice does not change any current Title IV rule. Schools and other groups that want a seat can nominate negotiators by email to NegRegNominations@ed.gov. Nominations are due 20 days after the notice is published in the Federal Register.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The notice announces a future committee and topics only, with no proposed regulatory text, so current loan limits and reduction rules are unchanged.",
+      "tags": [
+        "Loans",
+        "Eligibility"
+      ],
+      "unclear": [
+        "The calendar date of the nomination deadline: the public inspection copy says 20 days after publication and leaves the date blank.",
+        "What regulatory text the committee will consider: the notice lists topics only.",
+        "Whether the technical edits to the 2026 Title IV rules will touch loan limits or the less than full-time reduction: not stated."
+      ],
+      "relatedLinks": [
+        {
+          "label": "ED negotiated rulemaking for higher education",
+          "url": "https://www.ed.gov/laws-and-policy/higher-education-laws-and-policy/higher-education-policy/negotiated-rulemaking-higher-education-2027"
+        }
+      ]
+    },
+    {
+      "id": "distance-education-nslds-gen-26-07",
+      "date": "2026-12-11",
+      "sourceType": "Dear Colleague Letter",
+      "title": "GEN-26-07: Schools must report distance education and correspondence enrollment in NSLDS starting July 1, 2027",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-12-11/implementation-distance-education-reporting-national-student-loan-data-system-nslds",
+      "sourceLabel": "FSA Partner Connect: Dear Colleague Letter GEN-26-07 (publication date December 11, 2026)",
+      "whatChanged": "ED issued guidance on a new requirement, from the January 3, 2025 final rule (90 FR 470), that institutions report each Title IV recipient's enrollment in distance education or correspondence courses. The requirement is effective July 1, 2027, and applies to all enrollment reporting performed on or after that date. ED plans to add an \"Instructional Type\" field to the campus-level enrollment record in NSLDS, where schools will indicate fully in-person, fully through distance education, fully through correspondence courses, or hybrid.",
+      "whatItMeans": "Schools should start checking now whether their systems need changes to capture and report instructional modality. ED says that after the effective date, institutions will not be able to submit enrollment reporting unless this information is included. ED says it will publish more Electronic Announcements and update the FSA Handbook and the NSLDS Enrollment Reporting Guide.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is an NSLDS enrollment reporting change and does not change loan limits or the less than full-time loan reduction.",
+      "tags": [
+        "Loans",
+        "Eligibility"
+      ],
+      "unclear": [
+        "The field codes and record layout for the new Instructional Type field: ED says more announcements and guide updates are coming.",
+        "How to classify a student as hybrid when courses use different modalities: the letter says hybrid is a combination of the three types and does not give counting rules."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Final rule, Program Integrity and Institutional Quality: Distance Education and Return of Title IV, HEA Funds, 90 FR 470 (January 3, 2025)",
+          "url": "https://www.federalregister.gov/documents/2025/01/03/2024-31031/program-integrity-and-institutional-quality-distance-education-and-return-of-title-iv-hea-funds"
+        }
+      ]
+    },
     {
       "id": "fsa-handbook-2026-27-vol8-ann-26-27",
       "date": "2026-12-10",
