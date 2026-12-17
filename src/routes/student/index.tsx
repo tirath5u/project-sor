@@ -13,7 +13,7 @@ import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
 import { lookupLimits, type Dependency, type GradeLevel } from "@/lib/loanLimits";
 
 const STUDENT_URL = "https://sor.myproduct.life/student";
-const STUDENT_TITLE = "Less Than Full-Time Direct Loan Limit Estimate 2026-27";
+const STUDENT_TITLE = "Schedule of Reductions: Less Than Full-Time Loan Estimate 2026-27";
 const STUDENT_DESC =
   "Taking fewer than full-time credits? Estimate your reduced federal Direct Loan limit for 2026-27 and see the steps. An estimate, not an award.";
 

@@ -8,7 +8,7 @@ export const LL_LAST_REVIEWED = "December 8, 2026";
 
 export const LL_TITLE = "Federal Student Loan Limits for 2026-27: What Changed on July 1, 2026";
 export const LL_DESCRIPTION =
-  "A plain-language summary of the 2026-27 Direct Loan changes, quoted from 34 CFR 685.200 and 685.203 and the Department's GEN-26-02 letter.";
+  "2026-27 federal Direct Loan limits for undergraduate, graduate and parent borrowers, what changed on July 1, 2026, and how less than full-time enrollment reduces them, quoted from 34 CFR 685.200 and 685.203.";
 
 export const ECFR_685_200 =
   "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.200";

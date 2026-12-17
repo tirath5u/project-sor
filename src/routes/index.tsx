@@ -1346,6 +1346,32 @@ function SORCalculatorPage() {
           </div>
         </section>
 
+        <section
+          aria-labelledby="guides-and-updates-heading"
+          className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+        >
+          <h2 id="guides-and-updates-heading" className="text-sm font-semibold text-foreground">
+            Guides and updates
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <li>
+              <Link to="/changes" className="text-primary underline-offset-2 hover:underline">
+                What changed: rules and calculator updates
+              </Link>
+            </li>
+            <li>
+              <Link to="/updates" className="text-primary underline-offset-2 hover:underline">
+                Aid Rule Watch: federal student aid updates
+              </Link>
+            </li>
+            <li>
+              <Link to="/methodology" className="text-primary underline-offset-2 hover:underline">
+                Methodology and sources for the SOR engine
+              </Link>
+            </li>
+          </ul>
+        </section>
+
         <footer className="border-t border-border/60 pt-5 text-center text-[11px] text-muted-foreground">
           Modeling tool only · Verify against the FSA Handbook & 34 CFR 685.203 before disbursement.
           R2T4 (Scenarios 6 & 7) are out of scope.

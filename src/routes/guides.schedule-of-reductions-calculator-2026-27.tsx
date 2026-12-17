@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { ldScript } from "@/lib/seo/jsonLd";
 import { GUIDE_FAQ, GUIDE_LAST_REVIEWED, GUIDE_URL, guideExamples } from "@/lib/guides/sorGuide";
 
-const TITLE = "Schedule of Reductions Explained: 2026-27 Direct Loans";
+const TITLE = "Schedule of Reductions Calculator 2026-27: How the Reduction Works";
 const DESC =
-  "How the 2026-27 Direct Loan Schedule of Reductions works for less than full-time enrollment, with the regulation text, engine-computed examples and sources.";
+  "Free Schedule of Reductions calculator for 2026-27 Direct Loans, with how the less than full-time reduction works, the regulation text, worked examples and sources.";
 const ECFR = "https://www.ecfr.gov/current/title-34/part-685/section-685.203";
 const GEN_26_02 =
   "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits";
