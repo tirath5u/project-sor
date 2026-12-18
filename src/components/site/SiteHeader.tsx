@@ -55,6 +55,7 @@ export function SiteHeader() {
                       <li key={item.label}>
                         <Link
                           to={item.to}
+                          reloadDocument={item.to==="/bulk"}
                           onClick={() => setOpen(null)}
                           className="block rounded-lg px-3 py-2 transition-colors hover:bg-muted"
                           activeProps={{ className: "bg-muted" }}
@@ -115,6 +116,7 @@ export function SiteHeader() {
                     <li key={item.label}>
                       <Link
                         to={item.to}
+                        reloadDocument={item.to==="/bulk"}
                         onClick={() => setMobile(false)}
                         className="block rounded-lg px-2 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
                         activeProps={{ className: "bg-muted" }}

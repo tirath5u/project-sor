@@ -27,6 +27,11 @@ export const NAV_GROUPS: NavGroup[] = [
         blurb: "Full Schedule of Reductions engine for financial aid offices",
       },
       {
+        to: "/bulk",
+        label: "Bulk SOR calculator",
+        blurb: "Calculate a CSV or Excel file in your browser",
+      },
+      {
         to: "/student",
         label: "Student SOR estimate",
         blurb: "Fast Fall and Spring loan limit estimate for students",
