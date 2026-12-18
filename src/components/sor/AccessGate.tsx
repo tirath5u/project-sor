@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useLocation } from "@tanstack/react-router";
 import { Calculator, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,17 +10,20 @@ import { isPublicPath } from "@/lib/site/publicPaths";
 const LINKEDIN_URL = "https://www.linkedin.com/in/tirath-c-7228b814/";
 
 export function AccessGate({ children }: { children: React.ReactNode }) {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  if (isPublicPath(pathname)) return <>{children}</>;
+
+  // Never carry an earlier route's session decision into a new staff page.
+  return <StaffGate key={pathname}>{children}</StaffGate>;
+}
+
+function StaffGate({ children }: { children: React.ReactNode }) {
   const [unlocked, setUnlocked] = React.useState<boolean | null>(null);
-  const [publicRoute, setPublicRoute] = React.useState(false);
   const [pw, setPw] = React.useState("");
   const [error, setError] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
 
   React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    // Public, ungated surfaces: the student experience plus the brand /
-    // documentation pages that recruiters and search engines need to reach.
-    setPublicRoute(isPublicPath(window.location.pathname));
     let cancelled = false;
     // The unlocked flag lives in an encrypted httpOnly cookie; only the server
     // can tell us whether this visitor is unlocked.
@@ -35,8 +39,10 @@ export function AccessGate({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // SSR / pre-hydration: render children so SEO and first paint aren't blocked
-  if (publicRoute || unlocked === null || unlocked === true) {
+  if (unlocked === null) {
+    return <main role="status" className="p-6 text-center">Checking access...</main>;
+  }
+  if (unlocked) {
     return <>{children}</>;
   }
 

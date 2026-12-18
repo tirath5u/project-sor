@@ -1,5 +1,6 @@
 {
-  "reviewedSourceFingerprint": "3fad9652bd7fd19e5bd64cf5723f507af7fac827be40aebcbbf9251746ee9b6f",
+  "reviewedSourceFingerprint": "d25ba21844e3885761d8e414a3bf1bf1d8f607b15699f724dbb6001c6853dede",
+  "followUp": "Staff access check only. No changes to calculation logic, public tools, API contracts or the plugin package.",
   "releaseId": "sor-v57-1.5.0-rc.1-mcp-0.8.6-wave-1-1",
   "engineVersion": "1.5.0-rc.1",
   "mcpVersion": "0.8.6",
