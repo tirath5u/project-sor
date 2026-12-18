@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import {
   calculateSORWithChildTerms,
+  calendarGate,
   defaultInputs,
   TERM_ORDER,
   type SORInputs,
@@ -24,7 +25,7 @@ import {
   SOURCE_FINGERPRINT,
   DEPLOYMENT_MARKER,
 } from "@/lib/sor.version";
-import { publicReviewReasons } from "@/lib/mcp/public-review";
+import { gradReviewAmounts, publicReviewReasons } from "@/lib/mcp/public-review";
 
 const TermPatchSchema = z
   .object({
@@ -87,9 +88,9 @@ const InputSchema = {
   dependency: z.enum(["dependent", "independent"]).optional(),
   parentPlusDenied: z.boolean().optional(),
   singleTermPaymentPeriod: TermKeyEnum.optional(),
-  ayType: z.enum(["SAY", "BBAY1", "BBAY2"]).optional(),
+  ayType: z.enum(["SAY", "BBAY1", "BBAY2", "BBAY3"]).optional(),
   calType: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
-  calendarCategory: z.enum(["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"]).optional(),
+  calendarCategory: z.enum(["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"]).optional(),
   summerPosition: z.enum(["none", "trailer", "header"]).optional(),
   loanPeriodScope: z.enum(["annualMultiTerm", "singleTerm"]).optional(),
   numStandardTerms: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
@@ -193,7 +194,7 @@ const requiredFields: Array<{ field: string; label: string; reason: string; ques
     field: "ayType",
     label: "Academic-year type",
     reason: "The academic-year structure controls term scope.",
-    question: "What academic-year type applies: SAY, BBAY1, or BBAY2?",
+    question: "What academic-year type applies: SAY, BBAY1, BBAY2, or BBAY3?",
   },
   {
     field: "numStandardTerms",
@@ -325,7 +326,7 @@ export default defineTool({
   name: "calculate_sor",
   title: "Calculate Schedule of Reductions",
   description:
-    "Calculate Direct Loan Schedule of Reductions using source-backed rules. Missing facts produce specific follow-up questions, not demo defaults. Returns gross eligibility, term payouts, warnings, and public source links. Use detailLevel=detailed for full calculation stages.",
+    "Calculate Direct Loan Schedule of Reductions using source-backed rules. Missing facts produce specific follow-up questions, not demo defaults. Returns gross eligibility and grossTermPayouts; paidSub and paidUnsub in termResults are prior paid history, not the calculated payout. Use detailLevel=detailed for full calculation stages.",
   inputSchema: InputSchema,
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: async (rawInput) => {
@@ -377,7 +378,7 @@ export default defineTool({
     };
     if (input.calendarCategory && input.calType === undefined) {
       merged.calType = input.calendarCategory === "standardTerm" ? 1
-        : input.calendarCategory === "nonstandardEqualNineWeeks" || input.calendarCategory === "nonstandardNeedsReview" ? 3
+        : input.calendarCategory === "nonstandardEqualNineWeeks" || input.calendarCategory === "nonstandardNonSE9W" || input.calendarCategory === "nonstandardNeedsReview" ? 3
         : 4;
     }
     if (input.terms) {
@@ -413,17 +414,21 @@ export default defineTool({
     }
 
     try {
+      const calendar = calendarGate(parsed.data);
+      if (calendar && parsed.data.calendarCategory && parsed.data.calendarCategory !== "standardTerm") {
+        return { content: [{type:"text",text:JSON.stringify(calendar)}], structuredContent:calendar };
+      }
       const normalized = normalizeV2Input(parsed.data);
       if (normalized.missingRequiredInputs.length > 0) {
         const result = { status: "needs_input", canCalculate: false, missingInputs: normalized.missingRequiredInputs, nextQuestions: normalized.missingRequiredInputs.map((item) => item.question), meta: { engineVersion: ENGINE_VERSION, mcpVersion: MCP_VERSION, releaseId: RELEASE_ID } };
         return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result as Record<string, unknown> };
       }
-      const data = calculateSORWithChildTerms(
-        normalized.engineInput as unknown as SORInputs,
-      ) as unknown as Record<string, unknown>;
+      if (calendar) return { content: [{type:"text",text:JSON.stringify(calendar)}], structuredContent:calendar };
+      const calculated = calculateSORWithChildTerms(normalized.engineInput as SORInputs);
+      const data = calculated as unknown as Record<string, unknown>;
       const reviewReasons = publicReviewReasons(
         normalized.engineInput as SORInputs,
-        data as unknown as import("@/lib/sor").SORResults,
+        calculated,
         normalized,
       );
       const meta = {
@@ -440,6 +445,7 @@ export default defineTool({
           "psr-001",
           "psr-009",
           "psr-011",
+          "psr-012",
         ],
       };
       if (normalized.blocked || reviewReasons.length > 0) {
@@ -447,6 +453,8 @@ export default defineTool({
           status: normalized.blocked ? "blocked" : "review_required",
           canCalculate: false,
           reviewReasons: [...new Set([...normalized.warnings, ...reviewReasons])],
+          data: gradReviewAmounts(normalized.engineInput as SORInputs, calculated, normalized),
+          gradPlusBasisConflict: calculated.gradPlusBasisConflict,
           nextQuestions: ["Please have the financial aid office review the listed facts before using a dollar amount."],
           meta,
           contract: { calculationStatus: normalized.blocked ? "blocked" : "review_required", authoritative: false },
@@ -457,6 +465,11 @@ export default defineTool({
         };
       }
       const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked;
+      const grossTermPayouts = (data.termResults as Array<{
+        key: string; label: string; finalSub: number; finalUnsub: number; finalGradPlus: number;
+      }>).map(({ key, label, finalSub, finalUnsub, finalGradPlus }) => ({
+        key, label, subsidized: finalSub, unsubsidized: finalUnsub, gradPlus: finalGradPlus,
+      }));
       const result = {
         status: normalized.blocked
           ? "blocked"
@@ -464,11 +477,15 @@ export default defineTool({
             ? "calculated_with_external_checks"
             : "calculated",
         canCalculate: true,
-        data: detailLevel === "detailed" ? data : {
+        data: detailLevel === "detailed" ? { ...data, grossTermPayouts } : {
           sorPctRounded: data.sorPctRounded,
           reducedSub: data.reducedSub,
           reducedUnsub: data.reducedUnsub,
           reducedGradPlus: data.reducedGradPlus,
+          grossTermPayouts,
+          unavailableSub: data.unavailableSub,
+          unavailableUnsub: data.unavailableUnsub,
+          unavailableGradPlus: data.unavailableGradPlus,
           termResults: data.termResults,
         },
         meta,

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
+import { calendarDecisionSchema, distributionFields, unavailableFields } from "@/lib/sor.schema";
 import {
   ENGINE_VERSION,
   MCP_VERSION,
@@ -20,6 +21,9 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
         const exampleScenario = PARITY_FIXTURES[0];
         const exampleResult = calculateSORWithChildTerms(exampleScenario.input);
         const exampleStableData = {
+          unavailableSub: exampleResult.unavailableSub,
+          unavailableUnsub: exampleResult.unavailableUnsub,
+          unavailableGradPlus: exampleResult.unavailableGradPlus,
           totalFinalSub: exampleScenario.expected.totalFinalSub ?? exampleResult.totalFinalSub,
           totalFinalUnsub:
             exampleScenario.expected.totalFinalUnsub ?? exampleResult.totalFinalUnsub,
@@ -152,7 +156,7 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                     description: "Calculation results",
                     content: {
                       "application/json": {
-                        schema: { $ref: "#/components/schemas/CalculateResponse" },
+                        schema: { anyOf: [{ $ref: "#/components/schemas/CalculateResponse" }, { $ref: "#/components/schemas/CalendarDecision" }] },
                         example: {
                           data: exampleStableData,
                           meta: {
@@ -328,6 +332,7 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
           },
           components: {
             schemas: {
+              CalendarDecision: calendarDecisionSchema,
               HealthResponse: {
                 type: "object",
                 required: [
@@ -426,6 +431,9 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                   "The example below is the first published scenario from /api/public/v1/scenarios.",
                 properties: {
                   childTerms: { $ref: "#/components/schemas/ChildTermsInput" },
+                  calType: { type: "integer", enum: [1, 2, 3, 4] },
+                  calendarCategory: { type: "string", enum: ["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"] },
+                  ayType: { type: "string", enum: ["SAY", "BBAY1", "BBAY2", "BBAY3"] },
                   feeSubUnsubPercent: {
                     type: "number",
                     minimum: 0,
@@ -514,6 +522,7 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
               SORResultsStable: {
                 type: "object",
                 required: [
+                  ...unavailableFields,
                   "totalFinalSub",
                   "totalFinalUnsub",
                   "reducedSub",
@@ -526,6 +535,7 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                 description:
                   "Stable public calculation fields. The API may return additional engine diagnostics.",
                 properties: {
+                  ...distributionFields,
                   totalFinalSub: { type: "number", example: exampleStableData.totalFinalSub },
                   totalFinalUnsub: { type: "number", example: exampleStableData.totalFinalUnsub },
                   reducedSub: { type: "number", example: exampleStableData.reducedSub },
@@ -592,6 +602,10 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                 additionalProperties: false,
                 properties: {
                   data: { $ref: "#/components/schemas/SORResultsStable" },
+                  contract: { type: "object", properties: {
+                    calculationStatus: { type: "string", enum: ["review_required"] },
+                    authoritative: { type: "boolean", enum: [false] },
+                  } },
                   meta: { $ref: "#/components/schemas/CalculateMeta" },
                 },
               },

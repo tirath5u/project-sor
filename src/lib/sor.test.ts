@@ -504,10 +504,9 @@ describe("SOR engine - v19 Grad PLUS bucket", () => {
     const r = calculateSOR(inp);
     expect(Math.round(r.sorPctRounded * 100)).toBe(78);
     // The Grad PLUS gap is sized after the SOR-reduced Unsub amount:
-    // 40,000 - 5,000 - 0 - 15,990 = 19,010, capped by the $15,000 request.
-    // The 78% SOR factor is then applied once: 15,000 × 78% = 11,700.
-    expect(r.initialGradPlus).toBe(15000);
-    expect(r.reducedGradPlus).toBe(11700);
+    // R-032: 19,010 x 78% rounds to 14,828, below the 15,000 request.
+    expect(r.initialGradPlus).toBe(19010);
+    expect(r.reducedGradPlus).toBe(14828);
   });
 
   it("sizes single-term Grad PLUS from the single-term COA gap without a second half-year reduction", () => {
@@ -772,15 +771,15 @@ describe("SOR engine - Department proportional distribution regressions", () => 
     // Fall is below half-time → ineligible
     expect(t1.eligible).toBe(false);
     expect(t1.finalSub).toBe(0);
-    // Spring takes the full annual
-    expect(t2.finalSub).toBe(r.reducedSub);
+    // R-035: the fall share is unavailable, including on an overloaded spring.
+    expect(t2.finalSub).toBe(2188);
     // LTHT warning should be emitted
     expect(r.warnings.some((w) => w.includes("Less-than-half-time") && w.includes("Fall"))).toBe(
       true,
     );
   });
 
-  it("12/3/3 annual one-eligible-term pays the full reduced annual amount", () => {
+  it("12/3/3 reserves the two unavailable shares only for proportional payouts", () => {
     for (const distributionModel of ["equal", "proportional"] as const) {
       const inp = defaultInputs();
       inp.distributionModel = distributionModel;
@@ -799,8 +798,8 @@ describe("SOR engine - Department proportional distribution regressions", () => 
       const t3 = r.termResults.find((t) => t.key === "term3")!;
 
       expect(r.sorPctRounded).toBe(0.5);
-      expect(t1.finalSub).toBe(2750);
-      expect(t1.finalUnsub).toBe(1000);
+      expect(t1.finalSub).toBe(distributionModel === "equal" ? 2750 : 1833);
+      expect(t1.finalUnsub).toBe(distributionModel === "equal" ? 1000 : 667);
       expect(t2.finalSub + t3.finalSub).toBe(0);
       expect(t2.finalUnsub + t3.finalUnsub).toBe(0);
     }
@@ -916,7 +915,7 @@ describe("SOR engine - LTHT warnings", () => {
 describe("deployment markers", () => {
   it("uses releaseId as the authoritative deployment marker", () => {
     expect(DEPLOYMENT_MARKER).toBe(RELEASE_ID);
-    expect(RELEASE_ID).toBe("sor-v57-1.4.2-mcp-0.8.5-2026-10-26");
+    expect(RELEASE_ID).toBe("sor-v57-1.5.0-rc.1-mcp-0.8.6-wave-1-1");
   });
 
   it("reports a build SHA or an honest unavailable status", () => {

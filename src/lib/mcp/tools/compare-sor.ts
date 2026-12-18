@@ -3,8 +3,8 @@ import { z } from "zod";
 import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { compareCanonicalRuns, runCanonicalV2 } from "@/lib/phase-b";
 import { ENGINE_VERSION, MCP_VERSION, POLICY_SNAPSHOT_DATE, RELEASE_ID } from "@/lib/sor.version";
-import { publicReviewReasons } from "@/lib/mcp/public-review";
-import type { SORInputs } from "@/lib/sor";
+import { gradReviewAmounts, publicReviewReasons } from "@/lib/mcp/public-review";
+import { calendarGate, type SORInputs } from "@/lib/sor";
 
 const InputSchema = z
   .object({
@@ -42,6 +42,8 @@ export default defineTool({
       };
     }
 
+    const gate = calendarGate(parsed.data.left) ?? calendarGate(parsed.data.right);
+    if (gate) return { content:[{type:"text",text:JSON.stringify(gate)}], structuredContent:gate };
     const left = runCanonicalV2(parsed.data.left);
     const right = runCanonicalV2(parsed.data.right);
     const missingInputs = [
@@ -62,6 +64,8 @@ export default defineTool({
       const result = {
         status: left.normalized.blocked || right.normalized.blocked ? "blocked" : "review_required",
         canCalculate: false,
+        left: {data: gradReviewAmounts(left.normalized.engineInput as SORInputs, left.data, left.normalized)},
+        right: {data: gradReviewAmounts(right.normalized.engineInput as SORInputs, right.data, right.normalized)},
         reviewReasons: [...new Set(reviewReasons)],
         meta: { engineVersion: ENGINE_VERSION, mcpVersion: MCP_VERSION, releaseId: RELEASE_ID },
       };

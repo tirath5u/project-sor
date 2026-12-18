@@ -47,7 +47,7 @@ import {
 export type CalType = 1 | 2 | 3 | 4;
 export type ProgramLevel = "undergraduate" | "graduate";
 export type SummerPosition = "none" | "trailer" | "header";
-export type AYType = "SAY" | "BBAY1" | "BBAY2";
+export type AYType = "SAY" | "BBAY1" | "BBAY2" | "BBAY3";
 export type ViewMode = "plan" | "disbursement";
 export type DistributionModel = "equal" | "proportional";
 export type LoanPeriodScope = "annualMultiTerm" | "singleTerm";
@@ -104,10 +104,20 @@ export interface TermInput {
   coaCapGradPlus?: number;
 }
 
+export interface LoanConstraints {
+  sub?: number;
+  unsub?: number;
+  gradPlus?: number;
+  combined?: number;
+  requestedSub?: number;
+  requestedUnsub?: number;
+}
+
 export interface SORInputs {
+  constraints?: LoanConstraints;
   viewMode: ViewMode;
   calType: CalType;
-  calendarCategory?: "standardTerm" | "nonstandardEqualNineWeeks" | "nonstandardNeedsReview" | "nontermCreditHour" | "clockHour" | "subscription";
+  calendarCategory?: "standardTerm" | "nonstandardEqualNineWeeks" | "nonstandardNonSE9W" | "nonstandardNeedsReview" | "nontermCreditHour" | "clockHour" | "subscription";
   programLevel: ProgramLevel;
   summerPosition: SummerPosition;
   ayType: AYType;
@@ -267,6 +277,9 @@ export interface SORResults {
   netPaidSubTotal: number;
   netPaidUnsubTotal: number;
   remainingSub: number;
+  unavailableSub: number;
+  unavailableUnsub: number;
+  unavailableGradPlus: number;
   remainingUnsub: number;
   eligibleTermsCount: number;
   remainingTermsCount: number;
@@ -293,6 +306,11 @@ export interface SORResults {
   requestedGradPlus: number;
   initialGradPlus: number;
   reducedGradPlus: number;
+  gradPlusBasisConflict?: {
+    primary: { basis: "FAQ 19-20"; amount: number };
+    alternate: { basis: "Handbook Vol. 8 Ch. 4"; amount: number };
+    status: "Conflict";
+  };
   paidGradPlusTotal: number;
   refundGradPlusTotal: number;
   netPaidGradPlusTotal: number;
@@ -438,10 +456,10 @@ function hasUnsubHistory(term: TermInput) {
   return term.paidUnsub !== null || term.refundUnsub !== null;
 }
 
-/** Term has any historical activity at all (either bucket entered or marked disbursed).
- *  Used for credit-history (actualCredits vs. enrolledCredits) only. */
-function hasHistoricalActivity(term: TermInput) {
-  return term.disbursed || hasSubHistory(term) || hasUnsubHistory(term);
+/** TC-002: explicit zero is history, a blank is not. Locks remain per loan. */
+export function hasHistoricalActivity(term: TermInput) {
+  return term.disbursed || hasSubHistory(term) || hasUnsubHistory(term) ||
+    term.paidGradPlus != null || term.refundGradPlus != null;
 }
 
 function historicalCredits(term: TermInput) {
@@ -499,10 +517,30 @@ function distributeRunningPoolDetailed(
   distributionModel: DistributionModel,
   weights: number[],
   residualToFirst = false,
-): { share: number[]; calc: number[] } {
+): { share: number[]; calc: number[]; unavailable: number } {
   const share = new Array(termsInOrder.length).fill(0);
   const calc = new Array(termsInOrder.length).fill(0);
   let remainingPool = Math.max(0, annual);
+  // R-035: reserve the unavailable portion before any balance-forward rounding.
+  // Already paid periods are anchored, not newly denied payments.
+  let unavailable = 0;
+  if (distributionModel === "proportional") {
+    let total = 0;
+    let held = 0;
+    let anchored = 0;
+    termsInOrder.forEach((term, i) => {
+      if (!term.enabled) return;
+      const weight = Math.max(0, weights[i] || 0);
+      total += weight;
+      if (locked[i] != null) anchored += Math.max(0, locked[i] ?? 0);
+      else if (!eligible[i]) held += weight;
+    });
+    if (held > 0) {
+      unavailable = Math.min(Math.max(0, annual - anchored),
+        annual - round(annual * (total - held) / total));
+      remainingPool -= unavailable;
+    }
+  }
 
   for (let i = 0; i < termsInOrder.length; i++) {
     if (!termsInOrder[i]?.enabled) continue;
@@ -554,7 +592,7 @@ function distributeRunningPoolDetailed(
     remainingPool -= payout;
   }
 
-  return { share, calc };
+  return { share, calc, unavailable };
 }
 
 function distributeRemainingPool(
@@ -600,7 +638,7 @@ function computeDisplayRows(args: {
   distributionModel: DistributionModel;
   weights: number[];
   residualToFirst?: boolean;
-}): { share: number[]; calc: number[] } {
+}) {
   const { annual, termsInOrder, eligible, locked, distributionModel, weights, residualToFirst } =
     args;
   return distributeRunningPoolDetailed(
@@ -618,6 +656,10 @@ function computeDisplayRows(args: {
  *  When `countLthtInAyPct` is true, below-half-time terms still contribute their
  *  credits to the AY% numerator (per 4/15 VFG) but remain ineligible for any
  *  disbursement. */
+function limitedAmount(value: number, ceiling?: number, request?: number) {
+  return Math.min(value, Math.floor(ceiling ?? Infinity), Math.floor(request ?? Infinity));
+}
+
 function computeSnapshot(
   termsInOrder: TermInput[],
   effectiveCreditsBy: (t: TermInput) => number,
@@ -628,6 +670,7 @@ function computeSnapshot(
   distributionModel: DistributionModel,
   sorApplies: boolean,
   residualToFirst = false,
+  limits?: LoanConstraints,
 ): {
   ayPctRaw: number;
   ayPctRounded: number;
@@ -652,8 +695,8 @@ function computeSnapshot(
   }, 0);
   const ayPctRaw = ayFtUsed > 0 ? enrolledSum / ayFtUsed : 0;
   const ayPctRounded = sorApplies ? Math.min(1, round(ayPctRaw * 100) / 100) : 1;
-  const annualSub = round(initialSub * ayPctRounded);
-  const annualUnsub = round(initialUnsub * ayPctRounded);
+  const annualSub = limitedAmount(round(initialSub * ayPctRounded), limits?.sub, limits?.requestedSub);
+  const annualUnsub = limitedAmount(round(initialUnsub * ayPctRounded), limits?.unsub, limits?.requestedUnsub);
 
   // Step 3 - per-term SHARE across all enabled terms. Historical anchoring
   // and balance-forward catch-up are reconciled later in distributeRemainingPool.
@@ -758,6 +801,51 @@ export function resolveCaps(inp: SORInputs): {
   return { sub: lim.sub, unsub: lim.unsub, combined: lim.sub + lim.unsub };
 }
 
+// R-015/046: apply validated loan-specific ceilings to the ordinary split.
+// A shared ceiling that cannot be allocated uniquely requires school input.
+export function constrainedBases(inp: SORInputs, single: boolean) {
+  const caps = resolveCaps(inp);
+  const room = Math.max(0, (inp.coa ?? 0) - (inp.otherAid ?? 0));
+  const need = Math.max(0, Math.min(caps.sub, inp.annualNeed));
+  const ordinarySub = Math.min(single ? need / 2 : need, room);
+  const ordinaryUnsub = single
+    ? Math.min(Math.max(0, Math.min(caps.combined - need, caps.unsub)) / 2, room - ordinarySub)
+    : Math.min(caps.combined - ordinarySub, room - ordinarySub);
+  const limits = inp.constraints;
+  const shared = limits?.combined ?? Infinity;
+  const sub = Math.min(ordinarySub, limits?.sub ?? Infinity, shared);
+  const unsub = Math.min(ordinaryUnsub, limits?.unsub ?? Infinity, shared);
+  const unresolved = sub + unsub > shared + 1e-8;
+  return unresolved ? { sub: 0, unsub: 0, unresolved } : { sub, unsub, unresolved };
+}
+
+// R-012: unknown facts are not evidence of a BBAY 3 exclusion.
+export function calendarGate({calendarCategory: category, ayType, calType}:
+  Pick<SORInputs, "calendarCategory" | "ayType" | "calType">) {
+  const nonSE9W = category === "nonstandardNonSE9W";
+  const excluded = category === "nontermCreditHour" || category === "clockHour";
+  const inconsistent = (nonSE9W && (ayType !== "BBAY3" || calType !== 3))
+    || (ayType === "BBAY3" && !nonSE9W && !excluded && category !== "subscription")
+    || (calType <= 2 && category && category !== "standardTerm")
+    || (calType === 3 && category !== "nonstandardEqualNineWeeks" && !nonSE9W)
+    || (calType === 4 && !excluded && category !== "subscription");
+  const status = inconsistent ? "review_required" : nonSE9W || excluded ? "not_required"
+    : category === "subscription" ? "blocked" : null;
+  if (!status) return null;
+  const message = status === "not_required"
+    ? "SOR is not required for this confirmed calendar (FSA Handbook, Vol. 8 Ch. 4)."
+    : "Confirm the program calendar, term length and academic year type with the school.";
+  return {
+    status, canCalculate: false,
+    ...(status === "not_required" ? {sorApplicable:false} : {}),
+    reviewReasons:[message],
+    ...(status !== "not_required" ? { nextQuestions: [category === "subscription"
+      ? "Can your school confirm the subscription calendar type, payment period number and completion requirements?"
+      : "Which calendar type applies: standard terms, substantially equal terms of at least nine weeks, other nonstandard terms, nonterm credit hours, clock hours or subscription?"] } : {}),
+    contract: { authoritative:false, calculationStatus:status },
+  };
+}
+
 export function calculateSOR(inp: SORInputs): SORResults {
   if (!inp.countLthtInAyPct || inp.applyDoubleReduction) {
     throw new Error("Unsupported SOR policy toggle; count LTHT credits and apply one SOR reduction.");
@@ -765,7 +853,7 @@ export function calculateSOR(inp: SORInputs): SORResults {
   const warnings: string[] = [];
   const awardYear: "2025-26" | "2026-27" = inp.awardYear ?? "2026-27";
   const traditionalProrationApplies = inp.traditionalProrationApplies === true;
-  const excludedCalendar = inp.calendarCategory === "nontermCreditHour" || inp.calendarCategory === "clockHour";
+  const excludedCalendar = calendarGate(inp) !== null;
   const sorApplicable = awardYear === "2026-27" && !traditionalProrationApplies && !excludedCalendar;
   if ((inp.calType === 3 || inp.calType === 4) && !inp.calendarCategory) {
     warnings.push(
@@ -821,17 +909,7 @@ export function calculateSOR(inp: SORInputs): SORResults {
   const caps = resolveCaps(inp);
   const { subNeed, unsubNeed } = splitNeed(inp.annualNeed, caps.sub, caps.unsub);
   const combinedLimit = caps.combined;
-  const coa = Math.max(0, inp.coa ?? 0);
-  const otherAid = Math.max(0, inp.otherAid ?? 0);
-  const availableCoa = Math.max(0, coa - otherAid);
-  const subBaseline = Math.min(caps.sub, subNeed, availableCoa);
-  // Unsub baseline = the remainder of the combined cap after Subsidized consumes
-  // its need-based share. `caps.unsub` already includes any PLUS-denial
-  // uplift coming from the lookup, so do not add it a second time downstream.
-  const unsubBaseline = Math.max(
-    0,
-    Math.min(combinedLimit - subBaseline, availableCoa - subBaseline),
-  );
+  const {sub: subBaseline, unsub: unsubBaseline} = constrainedBases(inp, false);
   const useLegacy = inp.loanLimitException !== false;
   const lookup = lookupLimits(inp.gradeLevel, inp.dependency, qualifyingParentPlusDenial(inp), useLegacy);
   const additionalUnsubBase =
@@ -845,16 +923,7 @@ export function calculateSOR(inp: SORInputs): SORResults {
   // because that would cap annual eligibility to the term COA and then halve
   // it again. Apply the single-term COA once after the annual half-cap is
   // established.
-  const singleTermAnnualSubBase = Math.min(caps.sub, subNeed);
-  const singleTermAnnualUnsubBase = Math.max(
-    0,
-    Math.min(combinedLimit - singleTermAnnualSubBase, Math.max(caps.unsub, unsubNeed)),
-  );
-  const singleTermSubPreSORBase = Math.min(singleTermAnnualSubBase / 2, availableCoa);
-  const singleTermUnsubPreSORBase = Math.min(
-    singleTermAnnualUnsubBase / 2,
-    Math.max(0, availableCoa - singleTermSubPreSORBase),
-  );
+  const {sub: singleTermSubPreSORBase, unsub: singleTermUnsubPreSORBase} = constrainedBases(inp, true);
 
   const sumOfTermFT = ordered.reduce((s, t) => s + t.ftCredits, 0);
   const ayFtUsed = loanPeriodScope === "singleTerm"
@@ -936,6 +1005,7 @@ export function calculateSOR(inp: SORInputs): SORResults {
       effectiveDistributionModel,
       sorApplicable,
       residualToFirst,
+      inp.constraints,
     );
     if (!inp.applyDoubleReduction || loanPeriodScope === "singleTerm")
       return { snap: first, reduced: false };
@@ -1198,7 +1268,7 @@ function assemble(args: {
   const awardYear: "2025-26" | "2026-27" = inp.awardYear ?? "2026-27";
   const traditionalProrationApplies = inp.traditionalProrationApplies === true;
   const sorApplicable = awardYear === "2026-27" && !traditionalProrationApplies
-    && inp.calendarCategory !== "nontermCreditHour" && inp.calendarCategory !== "clockHour";
+    && !calendarGate(inp);
   if (traditionalProrationApplies) {
     if (inp.programLevel === "undergraduate") {
       warnings.push(
@@ -1255,10 +1325,14 @@ function assemble(args: {
   const reducedSubRaw = round(reductionSubBase * pct);
   const reducedUnsubRaw = round(reductionUnsubBase * pct);
   const additionalUnsubReduced = round(additionalUnsubBase * pct);
-  const reducedSub = reducedSubRaw;
+  const limits = inp.constraints;
+  const reducedSub = limitedAmount(reducedSubRaw, limits?.sub, limits?.requestedSub);
   let reducedUnsub = reducedUnsubRaw;
   let shiftedToUnsub = 0;
-  if (inp.applySubUnsubShift && loanPeriodScope !== "singleTerm") {
+  // The ordinary split already shifted unused need before constraints. Do
+  // not refill the capped bucket from unused statutory room afterward.
+  if (inp.applySubUnsubShift && loanPeriodScope !== "singleTerm" &&
+      limits?.combined == null && limits?.sub == null && limits?.unsub == null) {
     const subStatCeiling = round(caps.sub * pct);
     const unsubStatCeiling = round(caps.unsub * pct);
     const subUnused = Math.max(0, subStatCeiling - reducedSubRaw);
@@ -1266,9 +1340,10 @@ function assemble(args: {
     shiftedToUnsub = round(Math.min(subUnused, unsubHeadroom));
     reducedUnsub = reducedUnsubRaw + shiftedToUnsub;
   }
+  reducedUnsub = limitedAmount(reducedUnsub, limits?.unsub, limits?.requestedUnsub);
 
   // v19 - Grad PLUS bucket (DLGP). Third parallel track alongside Sub/Unsub.
-  // Initial Max DLGP = MAX(0, MIN(requested, COA - otherAid - subBaseline - unsubBaseline)).
+  // R-032: the request limits the reduced result, not the underlying COA gap.
   // Current public scope: 2026-27 Grad PLUS remains only in the legacy or
   // interim-exception lane. This engine does not model NSLDS aggregate or
   // lifetime remaining eligibility.
@@ -1287,14 +1362,32 @@ function assemble(args: {
       "Grad PLUS output does not model OBBBA aggregate or lifetime remaining eligibility. Apply NSLDS limits before relying on the result.",
     );
   }
-  const initialGradPlus = gradPlusAllowed
-    ? Math.max(0, Math.min(requestedGradPlus, coa - otherAid - reducedSub - reducedUnsub))
+  const initialGradPlus = gradPlusAllowed && requestedGradPlus > 0
+    ? Math.min(limits?.gradPlus ?? Infinity, Math.max(0, coa - otherAid - reducedSub - reducedUnsub))
     : 0;
   // A single-term COA gap is already scoped to the loan period. Do not halve
   // it again. The SOR percentage is applied once after the gap is established.
   const gradPlusReductionBase =
     loanPeriodScope === "singleTerm" ? (singleTermEligible ? initialGradPlus : 0) : initialGradPlus;
-  const reducedGradPlus = round(gradPlusReductionBase * pct);
+  const capRequest = (gap: number) => limitedAmount(
+    round(Math.min(gap, limits?.gradPlus ?? Infinity) * pct), limits?.gradPlus, requestedGradPlus,
+  );
+  const reducedGradPlus = capRequest(gradPlusReductionBase);
+  const handbookAmount = capRequest(Math.max(0, coa - otherAid - reducedSub - reductionUnsubBase));
+  const gradPlusBasisConflict = gradPlusAllowed && awardYear === "2026-27" &&
+    pct < 1 && gradPlusReductionBase > 0 && reducedGradPlus !== handbookAmount
+    ? {
+        primary: { basis: "FAQ 19-20", amount: reducedGradPlus },
+        alternate: {
+          basis: "Handbook Vol. 8 Ch. 4",
+          amount: handbookAmount,
+        },
+        status: "Conflict",
+      } as const
+    : undefined;
+  if (gradPlusBasisConflict) {
+    warnings.push("Grad PLUS basis conflict: FAQ 19-20 is shown first. Review the Handbook alternative before awarding.");
+  }
 
   const enrolledSum = ordered.reduce((s, t, i) => {
     const credits = effectiveCreditsBy(t);
@@ -1334,7 +1427,7 @@ function assemble(args: {
 
   // Grad PLUS distribution - same balance-forward distributor as Sub/Unsub.
   const lockedGradPlusDisplay = ordered.map((t) =>
-    t.paidGradPlus !== null && t.paidGradPlus !== undefined
+    t.paidGradPlus != null || t.refundGradPlus != null
       ? netAmount(t.paidGradPlus ?? null, t.refundGradPlus ?? null)
       : null,
   );
@@ -1438,9 +1531,9 @@ function assemble(args: {
   const totalFinalSub = termResults.reduce((s, t) => s + t.finalSub, 0);
   const totalFinalUnsub = termResults.reduce((s, t) => s + t.finalUnsub, 0);
   const totalFinalGradPlus = termResults.reduce((s, t) => s + t.finalGradPlus, 0);
-  const remainingSub = Math.max(0, reducedSub - totalFinalSub);
-  const remainingUnsub = Math.max(0, reducedUnsub - totalFinalUnsub);
-  const remainingGradPlus = Math.max(0, reducedGradPlus - totalFinalGradPlus);
+  const remainingSub = Math.max(0, reducedSub - totalFinalSub - displaySub.unavailable);
+  const remainingUnsub = Math.max(0, reducedUnsub - totalFinalUnsub - displayUnsub.unavailable);
+  const remainingGradPlus = Math.max(0, reducedGradPlus - totalFinalGradPlus - displayGradPlus.unavailable);
 
   const eligibleTermsCount = finalSnap.eligible.filter(Boolean).length;
   const remainingTermsCount = ordered.filter(
@@ -1507,6 +1600,9 @@ function assemble(args: {
     netPaidSubTotal,
     netPaidUnsubTotal,
     remainingSub,
+    unavailableSub: displaySub.unavailable,
+    unavailableUnsub: displayUnsub.unavailable,
+    unavailableGradPlus: displayGradPlus.unavailable,
     remainingUnsub,
     eligibleTermsCount,
     remainingTermsCount,
@@ -1531,6 +1627,7 @@ function assemble(args: {
     requestedGradPlus,
     initialGradPlus,
     reducedGradPlus,
+    gradPlusBasisConflict,
     paidGradPlusTotal,
     refundGradPlusTotal,
     netPaidGradPlusTotal,
@@ -1552,6 +1649,7 @@ function assemble(args: {
       {
         id: "ordinary-pre-sor-maximum",
         label: "Ordinary pre-SOR maximum",
+        input: { constraints: inp.constraints },
         output: { annualSubBaseline: subBaseline, annualUnsubBaseline: unsubBaseline,
           appliedSubBaseline: reductionSubBase, appliedUnsubBaseline: reductionUnsubBase,
           coa, otherAid },
@@ -1559,7 +1657,7 @@ function assemble(args: {
       {
         id: "sor-adjusted-maximum",
         label: "SOR-adjusted maximum",
-        output: { sorPctRounded: pct, reducedSub, reducedUnsub },
+        output: { sorPctRounded: pct, reducedSubRaw, reducedUnsubRaw, reducedSub, reducedUnsub },
       },
       {
         id: "grad-plus-gap",
@@ -1597,10 +1695,11 @@ function assemble(args: {
       "paidHistory",
       "childTerms",
       "loanFees",
+      ...(inp.constraints ? ["schoolValidatedCapsAndRequests"] : []),
     ],
     notModeledChecks: [
       "COD transaction validation",
-      "NSLDS aggregate and lifetime limits",
+      "Independent verification of NSLDS aggregate and lifetime limits",
       "R2T4 transaction processing",
       "Parent PLUS remaining eligibility and aggregate usage",
       "institutional SAP and final award approval",

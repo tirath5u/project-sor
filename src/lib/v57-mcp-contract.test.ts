@@ -13,6 +13,30 @@ async function call(input: unknown, tool: unknown = calculateSorTool): Promise<R
 }
 
 describe("V57 MCP calculation contract", () => {
+  it("labels calculated gross term payouts separately from zero paid history", async () => {
+    const input = defaultInputs();
+    input.numStandardTerms = 2;
+    input.ayFtCredits = 24;
+    input.terms.term3.enabled = false;
+    input.terms.term1.enrolledCredits = 6;
+    input.terms.term2.enrolledCredits = 6;
+    input.annualNeed = 5500;
+    input.coa = 10000;
+    input.otherAid = 0;
+    const result = await call(input);
+    const data = result.data as Record<string, unknown>;
+    expect(result.status).toBe("calculated");
+    expect(data.grossTermPayouts).toEqual([
+      { key: "term1", label: "Fall", subsidized: 875, unsubsidized: 500, gradPlus: 0 },
+      { key: "term2", label: "Spring", subsidized: 875, unsubsidized: 500, gradPlus: 0 },
+    ]);
+    expect((data.termResults as Array<{ paidSub: number; paidUnsub: number }>)[0]).toMatchObject({
+      paidSub: 0, paidUnsub: 0,
+    });
+    const detailed = await call({ ...input, detailLevel: "detailed" });
+    expect((detailed.data as Record<string, unknown>).grossTermPayouts).toEqual(data.grossTermPayouts);
+  });
+
   it("asks which term a one-term loan covers without redefining the academic year", async () => {
     const input = defaultInputs();
     input.numStandardTerms = 2;

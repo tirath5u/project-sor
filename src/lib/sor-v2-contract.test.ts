@@ -20,11 +20,9 @@ describe("V2 contract normalization", () => {
     expect(normalized.structured.parentPlusAggregateUsed).toBe(12000);
     expect(normalized.engineInput.parentPlusDenied).toBe(true);
     expect(normalized.engineInput.parentPlusAggregateUsed).toBe(12000);
-    expect(normalized.externalChecks).toEqual([
-      "Optional pre-SOR Sub, Unsubsidized, and Grad PLUS caps are reported but are not applied by this shared engine version.",
-      "Borrower-requested Sub and Unsubsidized amounts are reported but are not applied by this shared engine version.",
-      "Remaining annual and aggregate limits are caller-supplied review inputs and are not derived by this SOR engine.",
-    ]);
+    // R-015, R-046 and R-032 are modeled, not external-only review inputs.
+    expect(normalized.externalChecks).toEqual([]);
+    expect(normalized.engineInput.constraints).toMatchObject({sub:2500,requestedSub:2000,combined:50000});
   });
 
   it("maps a positive verified AY override and preserves zero as the derived path", () => {

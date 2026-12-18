@@ -11,7 +11,7 @@ export interface CanonicalV2Run {
   data: SORResults;
   normalized: V2Normalization;
   authoritative: boolean;
-  status: "calculated" | "calculated_with_external_checks" | "blocked";
+  status: "calculated" | "calculated_with_external_checks" | "review_required" | "blocked";
   warnings: ReturnType<typeof toV2Warnings>;
   policyDecision: ReturnType<typeof v2PolicyDecision>;
 }
@@ -19,10 +19,11 @@ export interface CanonicalV2Run {
 export function runCanonicalV2(input: CalculateV2Input): CanonicalV2Run {
   const normalized = normalizeV2Input(input);
   const data = calculateSORWithChildTerms(normalized.engineInput as unknown as SORInputs);
-  const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked
+  const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked && !data.gradPlusBasisConflict
     && normalized.missingRequiredInputs.length === 0;
   const status = normalized.blocked || normalized.missingRequiredInputs.length > 0
     ? "blocked"
+    : data.gradPlusBasisConflict ? "review_required"
     : normalized.externalChecks.length > 0
       ? "calculated_with_external_checks"
       : "calculated";
