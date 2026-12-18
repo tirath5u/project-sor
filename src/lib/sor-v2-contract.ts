@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { constrainedBases, hasHistoricalActivity, type SORInputs, type LoanConstraints } from "./sor";
 import { CalculateInputSchema, type CalculateInput } from "./sor.schema";
 import {
   LoanLimitExceptionEvidenceSchema,
@@ -70,7 +71,7 @@ export type CalculateV2Input = z.infer<typeof CalculateV2InputSchema>;
 export type V2StructuredFields = z.infer<typeof V2StructuredFieldsSchema>;
 
 export interface V2Normalization {
-  engineInput: CalculateInput;
+  engineInput: CalculateInput & { constraints?: LoanConstraints };
   structured: V2StructuredFields;
   externalChecks: string[];
   warnings: string[];
@@ -115,7 +116,7 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     ...legacyFields
   } = input;
 
-  const engineInput: CalculateInput = { ...legacyFields } as CalculateInput;
+  const engineInput: V2Normalization["engineInput"] = { ...legacyFields } as CalculateInput;
   const structured: V2StructuredFields = {
     parentPlusEligibilityBasis,
     parentPlusAggregateUsed,
@@ -156,7 +157,7 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     });
   }
   if (input.calType === 3 && input.calendarCategory
-    && !["nonstandardEqualNineWeeks", "nonstandardNeedsReview"].includes(input.calendarCategory)) {
+    && !["nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview"].includes(input.calendarCategory)) {
     missingRequiredInputs.push({
       field: "calendarCategory",
       question: "The calendar code is nonstandard term, but the selected category differs. Which program calendar is correct?",
@@ -168,6 +169,12 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
       field: "calendarCategory",
       question: "The calendar code is nonterm or subscription, but the selected category differs. Which program calendar is correct?",
     });
+  }
+  if (input.calendarCategory === "nonstandardNonSE9W" || input.ayType === "BBAY3") {
+    blocked = true;
+    warnings.push(input.calendarCategory === "nonstandardNonSE9W" && input.ayType === "BBAY3"
+      ? "SOR is not required for non-SE9W terms on BBAY 3."
+      : "Review the calendar and academic year type.");
   }
   if (input.calendarCategory === "nonstandardNeedsReview" || input.calendarCategory === "subscription") {
     blocked = true;
@@ -201,7 +208,7 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
   }
   if (input.viewMode === "disbursement") {
     for (const [key, term] of Object.entries(input.terms)) {
-      if ((term.disbursed || (term.paidSub ?? 0) > 0 || (term.paidUnsub ?? 0) > 0 || (term.paidGradPlus ?? 0) > 0)
+      if (hasHistoricalActivity(term)
         && term.actualCredits === null) {
         missingRequiredInputs.push({
           field: `terms.${key}.actualCredits`,
@@ -264,32 +271,21 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     }
   }
 
-  if (preSorCaps !== undefined) {
-    addExternal(
-      externalChecks,
-      "Optional pre-SOR Sub, Unsubsidized, and Grad PLUS caps are reported but are not applied by this shared engine version.",
-    );
+  const active = preSorCaps?.enabled ? preSorCaps : undefined;
+  function minimum(...amounts: Array<number | null | undefined>) {
+    const values = amounts.filter((value): value is number => value != null);
+    return values.length ? Math.min(...values) : undefined;
   }
-
-  if (requestedSub !== undefined || requestedUnsub !== undefined) {
-    addExternal(
-      externalChecks,
-      "Borrower-requested Sub and Unsubsidized amounts are reported but are not applied by this shared engine version.",
-    );
-  }
-
-  if (
-    remainingAnnualSub !== undefined ||
-    remainingAnnualUnsub !== undefined ||
-    remainingAnnualCombined !== undefined ||
-    remainingAggregateSub !== undefined ||
-    remainingAggregateUnsub !== undefined ||
-    remainingAggregateCombined !== undefined
-  ) {
-    addExternal(
-      externalChecks,
-      "Remaining annual and aggregate limits are caller-supplied review inputs and are not derived by this SOR engine.",
-    );
+  const limits = {
+    sub: minimum(active?.sub, remainingAnnualSub, remainingAggregateSub),
+    unsub: minimum(active?.unsub, remainingAnnualUnsub, remainingAggregateUnsub),
+    combined: minimum(remainingAnnualCombined, remainingAggregateCombined),
+    gradPlus: active?.gradPlus ?? undefined,
+    requestedSub: requestedSub ?? undefined,
+    requestedUnsub: requestedUnsub ?? undefined,
+  };
+  if (Object.values(limits).some(value => value !== undefined)) {
+    engineInput.constraints = limits;
   }
 
   if (coaScope === "singleTerm" && input.loanPeriodScope !== "singleTerm") {
@@ -349,6 +345,13 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     }
   }
 
+  if (limits.combined !== undefined &&
+      constrainedBases(engineInput as SORInputs, input.loanPeriodScope === "singleTerm").unresolved) {
+    missingRequiredInputs.push({
+      field: "preSorCaps",
+      question: "How much of the combined remaining limit is available for each loan? Enter school-verified Subsidized and Unsubsidized caps before reduction.",
+    });
+  }
   return {
     engineInput,
     structured,

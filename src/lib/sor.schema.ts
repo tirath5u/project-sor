@@ -122,14 +122,55 @@ const TermsRecordSchema = z.record(TermKeySchema, TermInputSchema).superRefine((
   }
 });
 
+export const unavailableFields = ["unavailableSub", "unavailableUnsub", "unavailableGradPlus"];
+const unavailable = {
+  type: "number", minimum: 0,
+  description: "Gross dollars unavailable under proportional distribution for below-half-time periods. Not available for redistribution.",
+};
+function basisAmount(basis: string) {
+  return {
+    type: "object", required: ["basis", "amount"],
+    properties: { basis: {type: "string", enum: [basis]}, amount: {type: "number", minimum: 0} },
+  };
+}
+export const distributionFields = {
+  unavailableSub: unavailable,
+  unavailableUnsub: unavailable,
+  unavailableGradPlus: unavailable,
+  gradPlusBasisConflict: {
+    type: "object", required: ["primary", "alternate", "status"],
+    description: "Only present when the final Grad PLUS amounts differ. Review the FAQ estimate and Handbook alternative before awarding.",
+    properties: {
+      primary: basisAmount("FAQ 19-20"),
+      alternate: basisAmount("Handbook Vol. 8 Ch. 4"),
+      status: {type:"string",enum:["Conflict"]},
+    },
+  },
+};
+
+export const calendarDecisionSchema = {
+  type: "object",
+  required: ["status", "canCalculate", "reviewReasons", "contract"],
+  additionalProperties: false,
+  properties: {
+    status: { type: "string", enum: ["review_required", "not_required", "blocked"] },
+    canCalculate: { type: "boolean", enum: [false] },
+    sorApplicable: { type: "boolean", enum: [false] },
+    reviewReasons: { type: "array", items: { type: "string" } },
+    nextQuestions: { type: "array", items: { type: "string" } },
+    contract: { type: "object", required: ["authoritative", "calculationStatus"],
+      properties: { authoritative: { type: "boolean", enum: [false] }, calculationStatus: { type: "string" } } },
+  },
+};
+
 export const CalculateInputSchema = z
   .object({
     viewMode: z.enum(["plan", "disbursement"]),
     calType: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
-    calendarCategory: z.enum(["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"]).optional(),
+    calendarCategory: z.enum(["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"]).optional(),
     programLevel: z.enum(["undergraduate", "graduate"]),
     summerPosition: z.enum(["none", "trailer", "header"]),
-    ayType: z.enum(["SAY", "BBAY1", "BBAY2"]),
+    ayType: z.enum(["SAY", "BBAY1", "BBAY2", "BBAY3"]),
     loanPeriodScope: z
       .enum(["annualMultiTerm", "singleTerm"])
       .optional()

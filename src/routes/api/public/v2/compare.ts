@@ -3,6 +3,7 @@ import "@tanstack/react-start";
 import { z } from "zod";
 import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { compareCanonicalRuns, runCanonicalV2 } from "@/lib/phase-b";
+import { calendarGate } from "@/lib/sor";
 import {
   corsPreflightResponse,
   errorResponse,
@@ -68,6 +69,8 @@ export const Route = createFileRoute("/api/public/v2/compare")({
         }
 
         try {
+          const gate = calendarGate(parsed.data.left) ?? calendarGate(parsed.data.right);
+          if (gate) return jsonResponse(gate, {headers: {"X-Request-Id":requestId}});
           const left = runCanonicalV2(parsed.data.left);
           const right = runCanonicalV2(parsed.data.right);
           const missingInputs = [

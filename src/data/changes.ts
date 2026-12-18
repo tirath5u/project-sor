@@ -1,5 +1,5 @@
 /** Rule and calculator change log for /changes and /changes.xml. Newest first. */
-export const LAST_CHECKED = "2026-12-11";
+export const LAST_CHECKED = "2026-12-18";
 
 export type ChangeEntry = {
   id: string;
@@ -13,6 +13,16 @@ export type ChangeEntry = {
 };
 
 export const CHANGES: ChangeEntry[] = [
+  {
+    id: "wave-1-1-calendar",
+    date: "2026-12-18",
+    title: "API and plugin change: some calendars now return a decision instead of dollars",
+    summary:
+      "Unclassified nonstandard terms need clarification, and confirmed nonstandard terms outside SE9W on BBAY 3, nonterm credit-hour and clock-hour programs return not_required. Subscription programs require school review. Check the response status before reading amounts: missing dollars do not mean zero eligibility.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [{label:"FSA Handbook, Vol. 8 Ch. 4",url:"https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits",asOf:"2026-12-10"}],
+  },
   {
     id: "site-2026-12-08-search",
     date: "2026-12-08",

@@ -274,15 +274,25 @@ export function ResultsPanel({
         <h3 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-foreground">
           Verification
           <InfoTip label="About verification">
-            Sanity check: sums all per-term Final Sub/Unsub and compares against the reduced annual
-            limits. "Balanced" (ideal) means the engine fully distributed the pool with no rounding
-            loss. "Under by" indicates leftover headroom (e.g. COA caps or ineligible terms
-            truncated the pool); "Over by" would signal a calculation bug.
+            Balanced means payments and unavailable shares account for the reduced limit.
+            Any other unused amount, such as a cost of attendance cap, is shown separately.
           </InfoTip>
         </h3>
+        {(results.unavailableSub > 0 || results.unavailableUnsub > 0 || results.unavailableGradPlus > 0) && (
+          <div className="mb-3 space-y-1 text-sm">
+            <p className="font-semibold">Unavailable (less than half time, cannot shift)</p>
+            <p>Unavailable Sub: {fmtCurrency(results.unavailableSub)}</p>
+            <p>Unavailable Unsub: {fmtCurrency(results.unavailableUnsub)}</p>
+            {results.initialGradPlus > 0 && <p>Unavailable Grad PLUS: {fmtCurrency(results.unavailableGradPlus)}</p>}
+            <p className="text-xs text-muted-foreground">
+              These credits count toward the annual percentage. Proportional distribution cannot
+              move their share to another payment period. FSA Handbook, Vol. 8 Ch. 4.
+            </p>
+          </div>
+        )}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <VerifyBadge label="Sub" diff={results.verifySub} />
-          <VerifyBadge label="Unsub" diff={results.verifyUnsub} />
+          <VerifyBadge label="Sub" diff={results.verifySub - results.unavailableSub} />
+          <VerifyBadge label="Unsub" diff={results.verifyUnsub - results.unavailableUnsub} />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Stat
@@ -316,6 +326,18 @@ export function ResultsPanel({
               lifetime remaining eligibility.
             </InfoTip>
           </h3>
+          {results.gradPlusBasisConflict && (
+            <div className="mb-3 space-y-2 text-sm">
+              <p>Grad PLUS estimates differ. Confirm the basis before awarding.
+                Term amounts below use the FAQ estimate.</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Stat label={results.gradPlusBasisConflict.primary.basis}
+                  value={fmtCurrency(results.gradPlusBasisConflict.primary.amount)} />
+                <Stat label={results.gradPlusBasisConflict.alternate.basis}
+                  value={fmtCurrency(results.gradPlusBasisConflict.alternate.amount)} />
+              </div>
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <Stat
               label="Initial Max DLGP"
@@ -357,7 +379,7 @@ export function ResultsPanel({
             </table>
           </div>
           <div className="mt-2">
-            <VerifyBadge label="Grad PLUS" diff={results.verifyGradPlus} />
+            <VerifyBadge label="Grad PLUS" diff={results.verifyGradPlus - results.unavailableGradPlus} />
           </div>
         </div>
       ) : null}

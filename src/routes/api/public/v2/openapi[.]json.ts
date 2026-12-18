@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
+import { calendarDecisionSchema, distributionFields, unavailableFields } from "@/lib/sor.schema";
 import { corsPreflightResponse, jsonResponse } from "@/lib/api-errors";
 import {
   ENGINE_VERSION,
@@ -120,7 +121,7 @@ export const spec = {
           "200": {
             description: "Calculation result",
             content: {
-              "application/json": { schema: { $ref: "#/components/schemas/CalculateResponse" } },
+              "application/json": { schema: { anyOf: [{ $ref: "#/components/schemas/CalculateResponse" }, { $ref: "#/components/schemas/CalendarDecision" }] } },
             },
           },
           "400": { description: "Malformed request" },
@@ -173,7 +174,7 @@ export const spec = {
           "200": {
             description: "Scenario comparison",
             content: {
-              "application/json": { schema: { $ref: "#/components/schemas/CompareResponse" } },
+              "application/json": { schema: { anyOf: [{ $ref: "#/components/schemas/CompareResponse" }, { $ref: "#/components/schemas/CalendarDecision" }] } },
             },
           },
           "422": { description: "Invalid comparison inputs" },
@@ -198,7 +199,7 @@ export const spec = {
             description: "Advanced estimate",
             content: {
               "application/json": {
-                schema: { $ref: "#/components/schemas/AdvancedStudentEstimateResponse" },
+                schema: { anyOf: [{ $ref: "#/components/schemas/AdvancedStudentEstimateResponse" }, { $ref: "#/components/schemas/CalendarDecision" }] },
               },
             },
           },
@@ -261,6 +262,7 @@ export const spec = {
   },
   components: {
     schemas: {
+      CalendarDecision: calendarDecisionSchema,
       HealthResponse: {
         type: "object",
         required: [
@@ -358,9 +360,9 @@ export const spec = {
           loanPeriodScope: { type: "string", enum: ["annualMultiTerm", "singleTerm"] },
           singleTermPaymentPeriod: { type: "string", enum: ["term1", "term2", "term3", "term4", "summer1", "summer2", "winter1", "winter2"], description: "Required for a single-term loan; the academic-year term count remains unchanged." },
           calType: { type: "integer", enum: [1, 2, 3, 4] },
-          calendarCategory: { type: "string", enum: ["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"], description: "Required to disambiguate legacy calendar codes 3 and 4. Review categories are not authoritative for awarding." },
+          calendarCategory: { type: "string", enum: ["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"], description: "For confirmed non-SE9W terms use calType 3 with BBAY3. Unclassified programs require review." },
           coaScope: { type: "string", enum: ["academicYear", "singleTerm"] },
-          ayType: { type: "string", enum: ["SAY", "BBAY1", "BBAY2"] },
+          ayType: { type: "string", enum: ["SAY", "BBAY1", "BBAY2", "BBAY3"] },
           numStandardTerms: { type: "integer", minimum: 1, maximum: 4 },
           includeSummer1: { type: "boolean" },
           includeSummer2: { type: "boolean" },
@@ -392,6 +394,7 @@ export const spec = {
           requestedSub: { type: ["number", "null"], minimum: 0 },
           requestedUnsub: { type: ["number", "null"], minimum: 0 },
           preSorCaps: {
+            description: "Set enabled to true for school-validated limits before reduction. Zero binds; null is absent. Requests cap the reduced amounts. Provide loan-specific caps if a combined ceiling requires allocation.",
             type: "object",
             additionalProperties: false,
             properties: {
@@ -446,7 +449,7 @@ export const spec = {
         type: "object",
         required: ["data", "meta", "contract"],
         properties: {
-          data: { type: "object", additionalProperties: true },
+          data: { type: "object", required: unavailableFields, properties: distributionFields, additionalProperties: true },
           meta: { type: "object", additionalProperties: true },
           contract: {
             type: "object",
@@ -463,7 +466,7 @@ export const spec = {
             properties: {
               calculationStatus: {
                 type: "string",
-                enum: ["calculated", "calculated_with_external_checks", "blocked"],
+                enum: ["calculated", "calculated_with_external_checks", "review_required", "blocked"],
               },
               authoritative: { type: "boolean" },
               policyDecision: { type: "object", additionalProperties: true },
@@ -546,7 +549,7 @@ export const spec = {
         properties: {
           status: {
             type: "string",
-            enum: ["calculated", "calculated_with_external_checks", "blocked"],
+            enum: ["calculated", "calculated_with_external_checks", "review_required", "blocked"],
           },
           audience: { type: "string", enum: ["student-advanced"] },
           estimate: { type: "object", additionalProperties: true },

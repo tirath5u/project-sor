@@ -24,11 +24,13 @@ describe("SOR parity fixtures", () => {
       const e = fx.expected;
 
       if (e.totalFinalSub !== undefined) expect(r.totalFinalSub).toBe(e.totalFinalSub);
+      if (e.unavailableSub !== undefined) expect(r.unavailableSub).toBe(e.unavailableSub);
       if (e.totalFinalUnsub !== undefined) expect(r.totalFinalUnsub).toBe(e.totalFinalUnsub);
       if (e.reducedSub !== undefined) expect(r.reducedSub).toBe(e.reducedSub);
       if (e.reducedUnsub !== undefined) expect(r.reducedUnsub).toBe(e.reducedUnsub);
       if (e.sorPctRounded !== undefined) expect(r.sorPctRounded).toBe(e.sorPctRounded);
       if (e.sorApplicable !== undefined) expect(r.sorApplicable).toBe(e.sorApplicable);
+      // R-032: fixture-v19-007 checks the uncapped gap and the final request ceiling.
       if (e.initialGradPlus !== undefined) expect(r.initialGradPlus).toBe(e.initialGradPlus);
       if (e.reducedGradPlus !== undefined) expect(r.reducedGradPlus).toBe(e.reducedGradPlus);
       if (e.effectiveCombinedLimit !== undefined)

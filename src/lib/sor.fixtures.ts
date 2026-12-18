@@ -44,6 +44,7 @@ export interface ParityFixture {
   /** Field-level assertions keyed by SORResults field. Subset is fine. */
   expected: {
     totalFinalSub?: number;
+    unavailableSub?: number;
     totalFinalUnsub?: number;
     reducedSub?: number;
     reducedUnsub?: number;
@@ -271,8 +272,9 @@ export const PARITY_FIXTURES: ParityFixture[] = [
       },
     ),
     expected: {
-      initialGradPlus: 15000,
-      reducedGradPlus: 11700,
+      // R-032: reduce the gap before limiting by the request.
+      initialGradPlus: 19010,
+      reducedGradPlus: 14828,
     },
   },
 ];
@@ -340,11 +342,11 @@ PARITY_FIXTURES.push(
   {
     id: "fixture-dept-3-15-full-year",
     description:
-      "Dept 3/15 full-year - proportional, Fall 3 (below half-time) + Spring 15 (overload), 24 AY FT. Tests LTHT + balloon in proportional model.",
-    sourceRefs: ["psr-008"],
-    sourceStatus: "preliminary",
-    assertionLevel: "directional",
-    asOfDate: "2026-05-04",
+      "Dept 3/15 full-year - proportional. The December 2026 Handbook supersedes the May payout example. Fall's share cannot shift to spring.",
+    sourceRefs: ["psr-008", "psr-012"],
+    sourceStatus: "confirmed",
+    assertionLevel: "strict",
+    asOfDate: "2026-12-10",
     input: build(
       {
         numStandardTerms: 2,
@@ -361,6 +363,11 @@ PARITY_FIXTURES.push(
     ),
     expected: {
       sorApplicable: true,
+      // R-035: 15/18 of $2,625 rounds to $2,188. The balance is unavailable.
+      reducedSub: 2625,
+      totalFinalSub: 2188,
+      unavailableSub: 437,
+      terms: { term1: { finalSub: 0 }, term2: { finalSub: 2188 } },
     },
   },
   {

@@ -6,7 +6,7 @@ import {
   toV2Warnings,
   v2PolicyDecision,
 } from "@/lib/sor-v2-contract";
-import { calculateSORWithChildTerms, type SORInputs } from "@/lib/sor";
+import { calendarGate, calculateSORWithChildTerms, type SORInputs } from "@/lib/sor";
 import {
   corsPreflightResponse,
   errorResponse,
@@ -127,6 +127,10 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
     );
   }
 
+  const calendar = calendarGate(parsed.data);
+  if (calendar && parsed.data.calendarCategory && parsed.data.calendarCategory !== "standardTerm") {
+    return jsonResponse(calendar, {headers: {"X-Request-Id":requestId}});
+  }
   const v1RequiredInputReview = contractVersion === "v1"
     ? normalizeV2Input(parsed.data as unknown as z.infer<typeof CalculateV2InputSchema>)
     : null;
@@ -151,6 +155,7 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
     }, { status: 422, headers: { "X-Request-Id": requestId } });
   }
 
+  if (calendar) return jsonResponse(calendar, {headers: {"X-Request-Id":requestId}});
   let data;
   try {
     data = calculateSORWithChildTerms(normalized.engineInput as unknown as SORInputs);
@@ -167,6 +172,9 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
   const awardYear = parsed.data.awardYear ?? POLICY_YEAR;
   const response: Record<string, unknown> = {
     data,
+    ...(data.gradPlusBasisConflict ? {
+      contract: { calculationStatus: "review_required", authoritative: false },
+    } : {}),
     meta: {
       contractVersion,
       engineVersion: ENGINE_VERSION,
@@ -183,8 +191,10 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
         "psr-001",
         "psr-009",
         "psr-011",
+        "psr-012",
       ],
       citations: [
+        "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits",
         "https://fsapartners.ed.gov/more-info/important-dates/2026/06/10/live-webinar-schedule-reductions/loan-limits",
         "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf",
       ],
@@ -202,10 +212,11 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
       ],
       normalized.externalChecks,
     );
-    const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked;
+    const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked && !data.gradPlusBasisConflict;
     response.contract = {
       calculationStatus: normalized.blocked
         ? "blocked"
+        : data.gradPlusBasisConflict ? "review_required"
         : normalized.externalChecks.length > 0
           ? "calculated_with_external_checks"
           : "calculated",

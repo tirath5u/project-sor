@@ -209,6 +209,43 @@ validateRequiredFields("response.data", body.data, schemas.SORResultsStable, sch
 validateRequiredFields("response.meta", body.meta, schemas.CalculateMeta, schemas);
 validateExpectedSubset("response.data", body.data, responseExample.data);
 
+// Exercise both live schemas, including a conditional result absent from the default example.
+for (const version of ["v1", "v2"]) {
+  const prefix = "/api/public/" + version;
+  const definitions = version === "v1" ? schemas :
+    (await fetchJson(prefix + "/openapi.json")).body.components.schemas;
+  const resultSchema = resolveRef(definitions, definitions.CalculateResponse.properties.data);
+  for (const field of ["unavailableSub", "unavailableUnsub", "unavailableGradPlus"]) {
+    if (!resultSchema.required?.includes(field) || resultSchema.properties[field]?.type !== "number")
+      fail(version + " missing required distribution field " + field);
+  }
+  const conflict = resultSchema.properties.gradPlusBasisConflict;
+  if (!conflict) fail(version + " missing Grad PLUS conflict schema");
+  const input = structuredClone(requestExample);
+  Object.assign(input, {
+    awardYear: "2026-27", gradeLevel: "g6", dependency: "independent", programLevel: "graduate",
+    loanLimitException: true, coa: 40000, otherAid: 0, requestedGradPlus: 40000,
+    numStandardTerms: 2, ayFtCredits: 18, overrideLimits: false, loanPeriodScope: "annualMultiTerm",
+  });
+  for (const [key, term] of Object.entries(input.terms)) {
+    term.enabled = key === "term1" || key === "term2";
+    if (term.enabled) Object.assign(term, {ftCredits: 9, enrolledCredits: 6});
+  }
+  const run = await fetchJson(prefix + "/calculate", {
+    method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(input),
+  });
+  if (run.response.status !== 200) fail(version + " conflict check failed", run.body);
+  validateRequiredFields(version + ".data", run.body.data, resultSchema, definitions);
+  assertType(version + ".gradPlusBasisConflict", run.body.data.gradPlusBasisConflict, conflict, definitions);
+  validateExpectedSubset(version, run.body, {
+    contract: {authoritative:false, calculationStatus:"review_required"},
+    data: { reducedSub: 0, reducedUnsub: 13735, gradPlusBasisConflict: {
+      primary: {basis:"FAQ 19-20", amount:17598},
+      alternate: {basis:"Handbook Vol. 8 Ch. 4", amount:13065}, status:"Conflict",
+    }},
+  });
+}
+
 if (body.meta.requestId !== requestId) {
   fail("Response did not echo X-Request-Id", body.meta);
 }

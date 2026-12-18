@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import {
   calculateSORWithChildTerms,
+  calendarGate,
+  hasHistoricalActivity,
   defaultInputs,
   fmtCurrency,
   splitNeed,
@@ -208,6 +210,7 @@ function SORCalculatorPage() {
   const [inputs, setInputs] = React.useState<SORInputs>(() => defaultInputs());
   const [activeScenario, setActiveScenario] = React.useState<string>("");
   const [resultView, setResultView] = React.useState<"table" | "cards">("table");
+  const calendar = calendarGate(inputs);
   const results = React.useMemo(() => calculateSORWithChildTerms(inputs), [inputs]);
 
   const update = (patch: Partial<SORInputs>) => {
@@ -332,30 +335,14 @@ function SORCalculatorPage() {
     for (const key of activeTermKeys) {
       const term = inputs.terms[key];
       if (
-        (term.disbursed ||
-          (term.paidSub ?? 0) > 0 ||
-          (term.paidUnsub ?? 0) > 0 ||
-          (term.paidGradPlus ?? 0) > 0) &&
+        hasHistoricalActivity(term) &&
         term.actualCredits == null
       ) {
         reviewMessages.push(`Enter actual credits for paid ${TERM_LABELS[key]}.`);
       }
     }
   }
-  if (
-    inputs.calType > 2 &&
-    (!inputs.calendarCategory ||
-      inputs.calendarCategory === "standardTerm" ||
-      inputs.calendarCategory === "nonstandardNeedsReview" ||
-      inputs.calendarCategory === "subscription")
-  ) {
-    reviewMessages.push("Confirm the program calendar category before using this result.");
-  }
-  if (inputs.calendarCategory === "nontermCreditHour" || inputs.calendarCategory === "clockHour") {
-    reviewMessages.push(
-      "SOR does not apply to this nonterm or clock-hour calendar. Do not use this result as an award amount.",
-    );
-  }
+  if (calendar) reviewMessages.push(...calendar.reviewReasons);
 
   const scenarioGroups = Array.from(new Set(SCENARIOS.map((s) => s.group)));
   const currentScenario = SCENARIOS.find((s) => s.id === activeScenario);
@@ -702,7 +689,7 @@ function SORCalculatorPage() {
               prefix="$"
               value={inputs.annualNeed}
               onChange={(v) => update({ annualNeed: v })}
-              hint={`Sub baseline ${fmtCurrency(results.subBaseline)} · Unsub baseline ${fmtCurrency(results.unsubBaseline)}`}
+              hint={calendar ? undefined : `Sub baseline ${fmtCurrency(results.subBaseline)} · Unsub baseline ${fmtCurrency(results.unsubBaseline)}`}
               tooltip="Cost of Attendance minus EFC/SAI minus other aid. Drives the Sub baseline. Unsub is NOT need-based - it is calculated from the Combined Limit Shifting Rule."
             />
 
@@ -726,7 +713,7 @@ function SORCalculatorPage() {
               value={inputs.requestedGradPlus ?? 0}
               onChange={(v) => update({ requestedGradPlus: v })}
               hint={
-                gradLocked
+                calendar ? undefined : gradLocked
                   ? `Initial Max DLGP: ${fmtCurrency(results.initialGradPlus)}`
                   : "Grad/Professional only"
               }
@@ -734,7 +721,7 @@ function SORCalculatorPage() {
             />
           </div>
 
-          {!results.sorApplicable ? (
+          {!calendar && !results.sorApplicable ? (
             <div className="mt-2 rounded-lg border border-muted bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground">
               <span className="font-semibold text-foreground">SOR not applicable</span> for award
               year {results.awardYear} - pre-OBBB rules in effect, no enrollment-based reduction
@@ -791,6 +778,7 @@ function SORCalculatorPage() {
                 }
                 onValueChange={(v) =>
                   update({
+                    ayType: v === "nonstandardNonSE9W" ? "BBAY3" : inputs.ayType === "BBAY3" ? "SAY" : inputs.ayType,
                     calendarCategory: (v.startsWith("standardTerm")
                       ? "standardTerm"
                       : v) as SORInputs["calendarCategory"],
@@ -813,6 +801,7 @@ function SORCalculatorPage() {
                   <SelectItem value="nonstandardEqualNineWeeks">
                     Nonstandard term, equal and at least nine weeks
                   </SelectItem>
+                  <SelectItem value="nonstandardNonSE9W">Nonstandard, not substantially equal or under nine weeks (BBAY 3)</SelectItem>
                   <SelectItem value="nonstandardNeedsReview">
                     Other nonstandard term, review required
                   </SelectItem>
@@ -861,6 +850,7 @@ function SORCalculatorPage() {
                   <SelectItem value="SAY">SAY</SelectItem>
                   <SelectItem value="BBAY1">BBAY1</SelectItem>
                   <SelectItem value="BBAY2">BBAY2</SelectItem>
+                  <SelectItem value="BBAY3">BBAY3</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -940,7 +930,7 @@ function SORCalculatorPage() {
 
           {inputs.overrideLimits ? (
             <OverrideCapsBlock inputs={inputs} update={update} />
-          ) : (
+          ) : calendar ? null : (
             <div className="mt-3 border-t border-border/60 pt-3">
               <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-relaxed text-foreground">
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
@@ -1236,6 +1226,7 @@ function SORCalculatorPage() {
           </div>
         </Section>
 
+        {calendar ? <section id="results-region" role="status">{calendar.reviewReasons[0]}</section> : <>
         <ChildTermsPanel
           inputs={inputs}
           results={results}
@@ -1300,6 +1291,7 @@ function SORCalculatorPage() {
             />
           </aside>
         </div>
+        </> }
 
         <section
           aria-labelledby="version-history-heading"
