@@ -12,6 +12,19 @@ const provenance = buildSourceCommit();
 
 export default defineConfig({
   vite: {
+    plugins: [
+      {
+        name: "bulk-worker-development-policy",
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url?.startsWith("/src/lib/bulk.worker.ts")) {
+              res.setHeader("Content-Security-Policy", "connect-src 'self'; script-src 'self'");
+            }
+            next();
+          });
+        },
+      },
+    ],
     define: {
       __SOR_SOURCE_FINGERPRINT__: JSON.stringify(sourceFingerprint()),
       __SOR_SOURCE_COMMIT__: JSON.stringify(provenance.commit),

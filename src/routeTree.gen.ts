@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
+import { Route as BulkRouteImport } from './routes/bulk'
 import { Route as ChangesRouteImport } from './routes/changes'
 import { Route as ChangesDotxmlRouteImport } from './routes/changes[.]xml'
 import { Route as CompareRouteImport } from './routes/compare'
@@ -69,6 +70,11 @@ const AboutRoute = AboutRouteImport.update({
 const ApiDocsRoute = ApiDocsRouteImport.update({
   id: '/api-docs',
   path: '/api-docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkRoute = BulkRouteImport.update({
+  id: '/bulk',
+  path: '/bulk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangesRoute = ChangesRouteImport.update({
@@ -305,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/bulk': typeof BulkRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -353,6 +360,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/bulk': typeof BulkRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -401,6 +409,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/bulk': typeof BulkRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -451,6 +460,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/api-docs'
+    | '/bulk'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -499,6 +509,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/api-docs'
+    | '/bulk'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -546,6 +557,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/api-docs'
+    | '/bulk'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -595,6 +607,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
+  BulkRoute: typeof BulkRoute
   ChangesRoute: typeof ChangesRoute
   ChangesDotxmlRoute: typeof ChangesDotxmlRoute
   CompareRoute: typeof CompareRoute
@@ -658,6 +671,13 @@ declare module '@tanstack/react-router' {
       path: '/api-docs'
       fullPath: '/api-docs'
       preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk': {
+      id: '/bulk'
+      path: '/bulk'
+      fullPath: '/bulk'
+      preLoaderRoute: typeof BulkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changes': {
@@ -983,6 +1003,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
+  BulkRoute: BulkRoute,
   ChangesRoute: ChangesRoute,
   ChangesDotxmlRoute: ChangesDotxmlRoute,
   CompareRoute: CompareRoute,

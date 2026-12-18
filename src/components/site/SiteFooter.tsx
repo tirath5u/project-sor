@@ -38,6 +38,7 @@ export function SiteFooter() {
                   <li key={item.label}>
                     <Link
                       to={item.to}
+                      reloadDocument={item.to==="/bulk"}
                       className="text-sm text-foreground/80 transition-colors hover:text-primary"
                     >
                       {item.label}
