@@ -25,7 +25,11 @@ import {
   SOURCE_FINGERPRINT,
   DEPLOYMENT_MARKER,
 } from "@/lib/sor.version";
-import { gradReviewAmounts, publicReviewReasons } from "@/lib/mcp/public-review";
+import {
+  heldLoanPeriodEstimate,
+  publicCalculationReview,
+  publicReviewReasons,
+} from "@/lib/mcp/public-review";
 
 const TermPatchSchema = z
   .object({
@@ -84,13 +88,25 @@ const InputSchema = {
   awardYear: z.enum(["2025-26", "2026-27"]).optional(),
   loanLimitException: z.boolean().optional(),
   programLevel: z.enum(["undergraduate", "graduate"]).optional(),
-  gradeLevel: z.enum(["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12", "g13"]).optional(),
+  gradeLevel: z
+    .enum(["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12", "g13"])
+    .optional(),
   dependency: z.enum(["dependent", "independent"]).optional(),
   parentPlusDenied: z.boolean().optional(),
   singleTermPaymentPeriod: TermKeyEnum.optional(),
   ayType: z.enum(["SAY", "BBAY1", "BBAY2", "BBAY3"]).optional(),
   calType: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
-  calendarCategory: z.enum(["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"]).optional(),
+  calendarCategory: z
+    .enum([
+      "standardTerm",
+      "nonstandardEqualNineWeeks",
+      "nonstandardNonSE9W",
+      "nonstandardNeedsReview",
+      "nontermCreditHour",
+      "clockHour",
+      "subscription",
+    ])
+    .optional(),
   summerPosition: z.enum(["none", "trailer", "header"]).optional(),
   loanPeriodScope: z.enum(["annualMultiTerm", "singleTerm"]).optional(),
   numStandardTerms: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
@@ -157,8 +173,10 @@ const requiredFields: Array<{ field: string; label: string; reason: string; ques
   {
     field: "calendarCategory",
     label: "Program calendar",
-    reason: "Standard term, nonstandard term, nonterm, clock hour, and subscription programs have different SOR applicability.",
-    question: "Is the program standard term, substantially equal nonstandard terms of at least nine weeks, another nonstandard calendar, nonterm credit hour, clock hour, or subscription based?",
+    reason:
+      "Standard term, nonstandard term, nonterm, clock hour, and subscription programs have different SOR applicability.",
+    question:
+      "Is the program standard term, substantially equal nonstandard terms of at least nine weeks, another nonstandard calendar, nonterm credit hour, clock hour, or subscription based?",
   },
   {
     field: "awardYear",
@@ -243,22 +261,56 @@ function isPresent(input: Record<string, unknown>, field: string) {
 function getMissingInputs(input: Record<string, unknown>) {
   const missing = requiredFields.filter((item) => !isPresent(input, item.field));
   if (input.loanPeriodScope === "singleTerm" && !isPresent(input, "singleTermPaymentPeriod")) {
-    missing.push({ field: "singleTermPaymentPeriod", label: "Single-term payment period", reason: "A true one-term loan needs its payment period identified separately from the academic-year structure.", question: "Which term is covered by this single-term loan?" });
+    missing.push({
+      field: "singleTermPaymentPeriod",
+      label: "Single-term payment period",
+      reason:
+        "A true one-term loan needs its payment period identified separately from the academic-year structure.",
+      question: "Which term is covered by this single-term loan?",
+    });
   }
   if (input.loanPeriodScope === "singleTerm" && typeof input.singleTermPaymentPeriod === "string") {
     const terms = input.terms as Record<string, Record<string, unknown>> | undefined;
     const selectedTerm = terms?.[input.singleTermPaymentPeriod];
     if (!selectedTerm) {
-      missing.push({ field: `terms.${input.singleTermPaymentPeriod}`, label: "Selected payment-period enrollment", reason: "The selected period needs its own full-time and enrolled credits.", question: `What are the full-time and enrolled credits for ${input.singleTermPaymentPeriod}?` });
+      missing.push({
+        field: `terms.${input.singleTermPaymentPeriod}`,
+        label: "Selected payment-period enrollment",
+        reason: "The selected period needs its own full-time and enrolled credits.",
+        question: `What are the full-time and enrolled credits for ${input.singleTermPaymentPeriod}?`,
+      });
     } else {
       if (!isPresent(selectedTerm, "ftCredits"))
-        missing.push({ field: `terms.${input.singleTermPaymentPeriod}.ftCredits`, label: "Selected full-time credits", reason: "The selected period needs its full-time threshold.", question: `What is the full-time credit value for ${input.singleTermPaymentPeriod}?` });
+        missing.push({
+          field: `terms.${input.singleTermPaymentPeriod}.ftCredits`,
+          label: "Selected full-time credits",
+          reason: "The selected period needs its full-time threshold.",
+          question: `What is the full-time credit value for ${input.singleTermPaymentPeriod}?`,
+        });
       if (!isPresent(selectedTerm, "enrolledCredits"))
-        missing.push({ field: `terms.${input.singleTermPaymentPeriod}.enrolledCredits`, label: "Selected enrolled credits", reason: "The selected period needs its enrolled credits.", question: `How many credits is the borrower enrolled in for ${input.singleTermPaymentPeriod}?` });
+        missing.push({
+          field: `terms.${input.singleTermPaymentPeriod}.enrolledCredits`,
+          label: "Selected enrolled credits",
+          reason: "The selected period needs its enrolled credits.",
+          question: `How many credits is the borrower enrolled in for ${input.singleTermPaymentPeriod}?`,
+        });
     }
   }
-  if (input.parentPlusEligibilityBasis === "adverseCreditDenied" && input.dependency === "dependent" && input.awardYear === "2026-27" && input.loanLimitException !== true && !isPresent(input, "parentPlusAggregateUsed")) {
-    missing.push({ field: "parentPlusAggregateUsed", label: "Parent PLUS aggregate used", reason: "Additional dependent Unsub eligibility ends when the Parent PLUS aggregate is exhausted.", question: "How much has the parent already borrowed against the $65,000 Parent PLUS aggregate?" });
+  if (
+    input.parentPlusEligibilityBasis === "adverseCreditDenied" &&
+    input.dependency === "dependent" &&
+    input.awardYear === "2026-27" &&
+    input.loanLimitException !== true &&
+    !isPresent(input, "parentPlusAggregateUsed")
+  ) {
+    missing.push({
+      field: "parentPlusAggregateUsed",
+      label: "Parent PLUS aggregate used",
+      reason:
+        "Additional dependent Unsub eligibility ends when the Parent PLUS aggregate is exhausted.",
+      question:
+        "How much has the parent already borrowed against the $65,000 Parent PLUS aggregate?",
+    });
   }
   const terms = input.terms as Record<string, Record<string, unknown>> | undefined;
   const count = typeof input.numStandardTerms === "number" ? input.numStandardTerms : 0;
@@ -287,8 +339,18 @@ function getMissingInputs(input: Record<string, unknown>) {
             reason: "The SOR numerator and term eligibility need enrolled credits.",
             question: `How many credits is the borrower enrolled in for ${key}?`,
           });
-        if (input.viewMode === "disbursement" && term.disbursed === true && !isPresent(term, "actualCredits"))
-          missing.push({ field: `terms.${key}.actualCredits`, label: `${key} actual credits`, reason: "The already-paid term still contributes its actual credits to the annual SOR percentage.", question: `How many Title IV-countable credits did the student actually attend in ${key}?` });
+        if (
+          input.viewMode === "disbursement" &&
+          term.disbursed === true &&
+          !isPresent(term, "actualCredits")
+        )
+          missing.push({
+            field: `terms.${key}.actualCredits`,
+            label: `${key} actual credits`,
+            reason:
+              "The already-paid term still contributes its actual credits to the annual SOR percentage.",
+            question: `How many Title IV-countable credits did the student actually attend in ${key}?`,
+          });
       }
     }
   }
@@ -326,9 +388,14 @@ export default defineTool({
   name: "calculate_sor",
   title: "Calculate Schedule of Reductions",
   description:
-    "Calculate the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions) with source-backed rules. Returns a status first: calculated, needs_input, not_required, review_required, or blocked. When calculated, returns the rounded percentage, reduced Sub, Unsub, and Grad PLUS, gross term payouts, and unavailable amounts for terms below half time. When the Grad PLUS methods in ED's FAQ and Handbook differ, returns both (FAQ first, Handbook alternate) with status review_required. Missing facts produce one specific follow-up question, never a default. paidSub and paidUnsub are prior paid history, not the calculated payout. Use detailLevel=detailed for each calculation stage with its rule.",
+    "Calculate the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions) with source-backed rules. Returns a status first: calculated, needs_input, not_required, review_required, or blocked. When calculated, returns the rounded percentage, reduced Sub, Unsub, and Grad PLUS, gross term payouts, and unavailable amounts for terms below half time. When termSplitOptions is present, show the two one-dollar placements and ask the school which to use. When the Grad PLUS methods differ, show both annual estimates (FAQ first, Handbook alternate); the modeled Grad PLUS payouts use the FAQ estimate. A review-required single-term estimate is not a payout. Missing facts produce follow-up questions, never a default. paidSub and paidUnsub are prior paid history, not the calculated payout. Use detailLevel=detailed for each calculation stage with its rule.",
   inputSchema: InputSchema,
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   handler: async (rawInput) => {
     const input = rawInput as Record<string, unknown>;
     const parse = RequiredField.safeParse(input);
@@ -341,7 +408,8 @@ export default defineTool({
             field: "request",
             label: "Calculation request",
             reason: "The request contains invalid or unsupported fields.",
-            question: "Remove identifying or unsupported fields and correct the highlighted values before trying again.",
+            question:
+              "Remove identifying or unsupported fields and correct the highlighted values before trying again.",
           },
         ],
         validationIssues: parse.error.issues,
@@ -377,9 +445,14 @@ export default defineTool({
       terms: { ...base.terms },
     };
     if (input.calendarCategory && input.calType === undefined) {
-      merged.calType = input.calendarCategory === "standardTerm" ? 1
-        : input.calendarCategory === "nonstandardEqualNineWeeks" || input.calendarCategory === "nonstandardNonSE9W" || input.calendarCategory === "nonstandardNeedsReview" ? 3
-        : 4;
+      merged.calType =
+        input.calendarCategory === "standardTerm"
+          ? 1
+          : input.calendarCategory === "nonstandardEqualNineWeeks" ||
+              input.calendarCategory === "nonstandardNonSE9W" ||
+              input.calendarCategory === "nonstandardNeedsReview"
+            ? 3
+            : 4;
     }
     if (input.terms) {
       for (const [key, termPatch] of Object.entries(input.terms as Record<string, unknown>)) {
@@ -415,22 +488,38 @@ export default defineTool({
 
     try {
       const calendar = calendarGate(parsed.data);
-      if (calendar && parsed.data.calendarCategory && parsed.data.calendarCategory !== "standardTerm") {
-        return { content: [{type:"text",text:JSON.stringify(calendar)}], structuredContent:calendar };
+      if (
+        calendar &&
+        parsed.data.calendarCategory &&
+        parsed.data.calendarCategory !== "standardTerm"
+      ) {
+        return {
+          content: [{ type: "text", text: JSON.stringify(calendar) }],
+          structuredContent: calendar,
+        };
       }
       const normalized = normalizeV2Input(parsed.data);
       if (normalized.missingRequiredInputs.length > 0) {
-        const result = { status: "needs_input", canCalculate: false, missingInputs: normalized.missingRequiredInputs, nextQuestions: normalized.missingRequiredInputs.map((item) => item.question), meta: { engineVersion: ENGINE_VERSION, mcpVersion: MCP_VERSION, releaseId: RELEASE_ID } };
-        return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result as Record<string, unknown> };
+        const result = {
+          status: "needs_input",
+          canCalculate: false,
+          missingInputs: normalized.missingRequiredInputs,
+          nextQuestions: normalized.missingRequiredInputs.map((item) => item.question),
+          meta: { engineVersion: ENGINE_VERSION, mcpVersion: MCP_VERSION, releaseId: RELEASE_ID },
+        };
+        return {
+          content: [{ type: "text", text: JSON.stringify(result) }],
+          structuredContent: result as Record<string, unknown>,
+        };
       }
-      if (calendar) return { content: [{type:"text",text:JSON.stringify(calendar)}], structuredContent:calendar };
+      if (calendar)
+        return {
+          content: [{ type: "text", text: JSON.stringify(calendar) }],
+          structuredContent: calendar,
+        };
       const calculated = calculateSORWithChildTerms(normalized.engineInput as SORInputs);
       const data = calculated as unknown as Record<string, unknown>;
-      const reviewReasons = publicReviewReasons(
-        normalized.engineInput as SORInputs,
-        calculated,
-        normalized,
-      );
+      const reviewReasons = publicReviewReasons(normalized.engineInput as SORInputs, normalized);
       const meta = {
         engineVersion: ENGINE_VERSION,
         mcpVersion: MCP_VERSION,
@@ -441,76 +530,96 @@ export default defineTool({
         sourceFingerprint: SOURCE_FINGERPRINT,
         deploymentMarker: DEPLOYMENT_MARKER,
         releaseId: RELEASE_ID,
-        sourceSet: [
-          "psr-001",
-          "psr-009",
-          "psr-011",
-          "psr-012",
-        ],
+        sourceSet: ["psr-001", "psr-009", "psr-011", "psr-012"],
       };
       if (normalized.blocked || reviewReasons.length > 0) {
         const result = {
           status: normalized.blocked ? "blocked" : "review_required",
           canCalculate: false,
           reviewReasons: [...new Set([...normalized.warnings, ...reviewReasons])],
-          data: gradReviewAmounts(normalized.engineInput as SORInputs, calculated, normalized),
-          gradPlusBasisConflict: calculated.gradPlusBasisConflict,
-          nextQuestions: ["Please have the financial aid office review the listed facts before using a dollar amount."],
+          data: heldLoanPeriodEstimate(normalized.engineInput as SORInputs, calculated, normalized),
+          nextQuestions: [
+            "Please have the financial aid office review the listed facts before using a dollar amount.",
+          ],
           meta,
-          contract: { calculationStatus: normalized.blocked ? "blocked" : "review_required", authoritative: false },
+          contract: {
+            calculationStatus: normalized.blocked ? "blocked" : "review_required",
+            authoritative: false,
+          },
         };
         return {
           content: [{ type: "text", text: JSON.stringify(result) }],
           structuredContent: result as Record<string, unknown>,
         };
       }
-      const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked;
-      const grossTermPayouts = (data.termResults as Array<{
-        key: string; label: string; finalSub: number; finalUnsub: number; finalGradPlus: number;
-      }>).map(({ key, label, finalSub, finalUnsub, finalGradPlus }) => ({
-        key, label, subsidized: finalSub, unsubsidized: finalUnsub, gradPlus: finalGradPlus,
+      const review = publicCalculationReview(normalized.engineInput as SORInputs, calculated);
+      const { authoritative } = review;
+      const grossTermPayouts = (
+        data.termResults as Array<{
+          key: string;
+          label: string;
+          finalSub: number;
+          finalUnsub: number;
+          finalGradPlus: number;
+        }>
+      ).map(({ key, label, finalSub, finalUnsub, finalGradPlus }) => ({
+        key,
+        label,
+        subsidized: finalSub,
+        unsubsidized: finalUnsub,
+        gradPlus: finalGradPlus,
       }));
       const result = {
-        status: normalized.blocked
-          ? "blocked"
-          : normalized.externalChecks.length > 0
-            ? "calculated_with_external_checks"
-            : "calculated",
+        status: "calculated",
         canCalculate: true,
-        data: detailLevel === "detailed" ? { ...data, grossTermPayouts } : {
-          sorPctRounded: data.sorPctRounded,
-          reducedSub: data.reducedSub,
-          reducedUnsub: data.reducedUnsub,
-          reducedGradPlus: data.reducedGradPlus,
-          grossTermPayouts,
-          unavailableSub: data.unavailableSub,
-          unavailableUnsub: data.unavailableUnsub,
-          unavailableGradPlus: data.unavailableGradPlus,
-          termResults: data.termResults,
-        },
+        termSplitOptions: review.termSplitOptions,
+        gradPlusBasisConflict: review.gradPlusBasisConflict,
+        data:
+          detailLevel === "detailed"
+            ? { ...data, grossTermPayouts }
+            : {
+                sorPctRounded: data.sorPctRounded,
+                reducedSub: data.reducedSub,
+                reducedUnsub: data.reducedUnsub,
+                reducedGradPlus: data.reducedGradPlus,
+                gradPlusBasisConflict: review.gradPlusBasisConflict,
+                grossTermPayouts,
+                unavailableSub: data.unavailableSub,
+                unavailableUnsub: data.unavailableUnsub,
+                unavailableGradPlus: data.unavailableGradPlus,
+                termResults: data.termResults,
+              },
         meta,
         contract: {
-          calculationStatus: normalized.blocked
-            ? "blocked"
-            : normalized.externalChecks.length > 0
-              ? "calculated_with_external_checks"
-              : "calculated",
+          calculationStatus: "calculated",
           authoritative,
+          termAllocationRequiresSchoolReview: review.termAllocationRequiresSchoolReview,
           policyDecision: v2PolicyDecision(data, authoritative),
-          ...(detailLevel === "detailed" ? { eligibilityStages: data.calculationStages ?? [], modeledInputs: data.modeledInputs ?? [] } : {}),
+          ...(detailLevel === "detailed"
+            ? {
+                eligibilityStages: data.calculationStages ?? [],
+                modeledInputs: data.modeledInputs ?? [],
+              }
+            : {}),
           externalChecks: normalized.externalChecks,
-          warnings: toV2Warnings(
-            [
-              ...(Array.isArray(data.warnings) ? (data.warnings as string[]) : []),
-              ...normalized.warnings,
-            ],
-            normalized.externalChecks,
-          ),
+          warnings: [
+            ...toV2Warnings(
+              [
+                ...(Array.isArray(data.warnings) ? (data.warnings as string[]) : []),
+                ...normalized.warnings,
+              ],
+              normalized.externalChecks,
+            ),
+            ...review.warnings,
+          ],
         },
-        explanation: detailLevel === "detailed" ? explanation(data) : {
-          summary: explanation(data).summary,
-          citations: explanation(data).citations,
-        },
+        explanation:
+          detailLevel === "detailed"
+            ? explanation(data)
+            : {
+                summary: explanation(data).summary,
+                citations: explanation(data).citations,
+              },
       };
       return {
         content: [{ type: "text", text: JSON.stringify(result) }],

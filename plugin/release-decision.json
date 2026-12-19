@@ -1,11 +1,11 @@
 {
-  "reviewedSourceFingerprint": "e8069ed75baf8b6130cbec8756dfc27458464b5a53438fe0c54bdacfd7b8783c",
-  "releaseId": "sor-v57-1.5.0-mcp-0.8.6-wave-1-1",
+  "reviewedSourceFingerprint": "569a393eecc6f50c5f35564e85e06669cff905b3df21f92e71ec166585c62451",
+  "releaseId": "sor-v57-1.5.0-mcp-0.8.7-wave-1-1",
   "engineVersion": "1.5.0",
-  "mcpVersion": "0.8.6",
+  "mcpVersion": "0.8.7",
   "pluginPackageVersion": "0.1.4",
   "publishedPluginPackageVersion": "0.1.3",
   "outcome": "compatible_backend_pending_plugin_review",
   "reviewedAt": "2026-12-19",
-  "reason": "The hosted MCP keeps the same endpoint, tool names and input schemas. It updates descriptions and adds six public scenario examples. Package 0.1.4 changes listing text and prompts and requires separate Store review; the site deployment does not replace 0.1.3."
+  "reason": "The hosted MCP keeps the same endpoint, tool names and input schemas. Calculable cases previously held for a residual split or Grad PLUS conflict now include results and explicit review warnings. Engine arithmetic and REST decision behavior are unchanged. Package 0.1.4 still requires separate Store review; the site deployment does not replace 0.1.3."
 }
