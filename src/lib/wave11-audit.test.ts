@@ -83,9 +83,11 @@ it.each(["plan", "disbursement"] as const)(
     const x = { ...graduate(), viewMode };
     for (const detailLevel of ["compact", "detailed"]) {
       expect(await call({ ...x, detailLevel })).toMatchObject({
-        status: "review_required",
+        status: "calculated",
+        canCalculate: true,
         data: estimates,
-        contract: { authoritative: false },
+        contract: { authoritative: false, termAllocationRequiresSchoolReview:true,
+          warnings: expect.arrayContaining([expect.objectContaining({id:"GRAD_PLUS_BASIS_CONFLICT"})]) },
       });
     }
   },
@@ -101,15 +103,19 @@ it("2. single-term, student and comparison MCP preserve review estimates", async
   expect(
     await call({ ...x, loanPeriodScope: "singleTerm", singleTermPaymentPeriod: "term1" }),
   ).toMatchObject({
-    status: "review_required",
+    status: "calculated",
     data: { reducedUnsub: 6868, gradPlusBasisConflict: { status: "Conflict" } },
   });
   expect(await call({ input: x, resultDetail: "summary" }, advanced)).toMatchObject({
-    status: "review_required",
+    status: "calculated",
+    canCalculate: true,
     data: estimates,
+    contract: {authoritative:false, termAllocationRequiresSchoolReview:true},
   });
   expect(await call({ left: x, right: graduate(10000) }, compare)).toMatchObject({
-    left: { data: estimates },
+    status: "compared",
+    left: { status:"calculated",data: estimates,authoritative:false },
+    right: { status:"calculated",authoritative:true },
   });
 });
 it("2. staff shows FAQ first, then Handbook", () => {

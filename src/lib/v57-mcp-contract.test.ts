@@ -3,11 +3,27 @@ import calculateSorTool from "./mcp/tools/calculate-sor";
 import advancedStudentTool from "./mcp/tools/advanced-student-estimate";
 import compareSorTool from "./mcp/tools/compare-sor";
 import { defaultInputs } from "./sor";
+import { conferenceScenarios } from "./sor-conference-scenarios";
 
-async function call(input: unknown, tool: unknown = calculateSorTool): Promise<Record<string, unknown>> {
-  const handler = (tool as unknown as {
-    handler: (value: unknown) => Promise<{ structuredContent: Record<string, unknown> }>;
-  }).handler;
+function graduate(fall: number, spring: number) {
+  const example = conferenceScenarios.find(({ id }) => id === "conf-2026-gradplus-request")!;
+  const input = structuredClone(example.input);
+  input.requestedGradPlus = 0;
+  input.distributionModel = "proportional";
+  input.terms.term1.enrolledCredits = fall;
+  input.terms.term2.enrolledCredits = spring;
+  return input;
+}
+
+async function call(
+  input: unknown,
+  tool: unknown = calculateSorTool,
+): Promise<Record<string, unknown>> {
+  const handler = (
+    tool as unknown as {
+      handler: (value: unknown) => Promise<{ structuredContent: Record<string, unknown> }>;
+    }
+  ).handler;
   const result = await handler(input);
   return result.structuredContent;
 }
@@ -31,10 +47,13 @@ describe("V57 MCP calculation contract", () => {
       { key: "term2", label: "Spring", subsidized: 875, unsubsidized: 500, gradPlus: 0 },
     ]);
     expect((data.termResults as Array<{ paidSub: number; paidUnsub: number }>)[0]).toMatchObject({
-      paidSub: 0, paidUnsub: 0,
+      paidSub: 0,
+      paidUnsub: 0,
     });
     const detailed = await call({ ...input, detailLevel: "detailed" });
-    expect((detailed.data as Record<string, unknown>).grossTermPayouts).toEqual(data.grossTermPayouts);
+    expect((detailed.data as Record<string, unknown>).grossTermPayouts).toEqual(
+      data.grossTermPayouts,
+    );
   });
 
   it("asks which term a one-term loan covers without redefining the academic year", async () => {
@@ -45,8 +64,9 @@ describe("V57 MCP calculation contract", () => {
     const result = await call(input);
     expect(result.status).toBe("needs_input");
     expect(result.canCalculate).toBe(false);
-    expect((result.missingInputs as Array<{ field: string }>).map((item) => item.field))
-      .toContain("singleTermPaymentPeriod");
+    expect((result.missingInputs as Array<{ field: string }>).map((item) => item.field)).toContain(
+      "singleTermPaymentPeriod",
+    );
   });
 
   it("matches the selected spring-only half-annual result", async () => {
@@ -69,8 +89,9 @@ describe("V57 MCP calculation contract", () => {
     input.parentPlusDenied = true;
     const result = await call(input);
     expect(result.status).toBe("needs_input");
-    expect((result.missingInputs as Array<{ field: string }>).map((item) => item.field))
-      .toContain("parentPlusAggregateUsed");
+    expect((result.missingInputs as Array<{ field: string }>).map((item) => item.field)).toContain(
+      "parentPlusAggregateUsed",
+    );
   });
 
   it("blocks an unresolved subscription calendar from an authoritative result", async () => {
@@ -83,19 +104,85 @@ describe("V57 MCP calculation contract", () => {
     expect(result.data).toBeUndefined();
   });
 
-  it("asks for review instead of returning an unresolved two-term residual split", async () => {
+  it("returns the annual result and both residual placements for two payable terms", async () => {
     const input = defaultInputs();
     input.numStandardTerms = 2;
     input.ayFtCredits = 24;
     input.terms.term3.enabled = false;
     input.terms.term1.enrolledCredits = 8;
     const result = await call(input);
-    expect(result.status).toBe("review_required");
-    expect(result.canCalculate).toBe(false);
-    expect(result.data).toBeUndefined();
-    expect(result.reviewReasons).toEqual(expect.arrayContaining([
-      expect.stringContaining("residual dollar"),
-    ]));
+    expect(result).toMatchObject({
+      status: "calculated",
+      canCalculate: true,
+      data: { reducedSub: 2905 },
+      contract: { authoritative: true, termAllocationRequiresSchoolReview: true },
+    });
+    expect(result.termSplitOptions).toMatchObject([{ loanType: "subsidized", annualAmount: 2905 }]);
+  });
+
+  it("T-13 returns 67%, $13,735 Unsub, and both one-dollar placements", async () => {
+    const result = await call(graduate(6, 6));
+    expect(result).toMatchObject({
+      status: "calculated",
+      canCalculate: true,
+      data: {
+        sorPctRounded: 0.67,
+        reducedUnsub: 13735,
+        unavailableUnsub: 0,
+        grossTermPayouts: [
+          { key: "term1", unsubsidized: 6868 },
+          { key: "term2", unsubsidized: 6867 },
+        ],
+      },
+      contract: {
+        authoritative: true,
+        termAllocationRequiresSchoolReview: true,
+        warnings: expect.arrayContaining([
+          expect.objectContaining({ id: "TERM_SPLIT_RESIDUAL_DOLLAR" }),
+        ]),
+      },
+      termSplitOptions: [
+        {
+          loanType: "unsubsidized",
+          annualAmount: 13735,
+          placements: [
+            { term1: 6868, term2: 6867 },
+            { term1: 6867, term2: 6868 },
+          ],
+        },
+      ],
+    });
+  });
+
+  it("T-14 preserves the half-time exclusion and unavailable amount", async () => {
+    const result = await call(graduate(9, 4));
+    expect(result).toMatchObject({
+      status: "calculated",
+      canCalculate: true,
+      data: {
+        sorPctRounded: 0.72,
+        reducedUnsub: 14760,
+        unavailableUnsub: 4542,
+        grossTermPayouts: [
+          { key: "term1", unsubsidized: 10218 },
+          { key: "term2", unsubsidized: 0 },
+        ],
+      },
+      contract: { termAllocationRequiresSchoolReview: false },
+    });
+    expect(result.termSplitOptions).toBeUndefined();
+  });
+
+  it("does not offer a move that exceeds the smaller term's cap", async () => {
+    const input = graduate(6, 6);
+    input.terms.term2.coaCapUnsub = 6867;
+    const result = await call(input);
+    expect(result.status).toBe("calculated");
+    expect(result.data).toMatchObject({
+      reducedUnsub: 13735,
+      grossTermPayouts: [{ unsubsidized: 6868 }, { unsubsidized: 6867 }],
+    });
+    expect(result.termSplitOptions).toBeUndefined();
   });
 
   it("asks for review when single-term history is supplied", async () => {
@@ -105,7 +192,12 @@ describe("V57 MCP calculation contract", () => {
     input.terms.term1.paidSub = 100;
     const result = await call(input);
     expect(result.status).toBe("review_required");
-    expect(result.data).toBeUndefined();
+    expect(result.data).toEqual({
+      sorPctRounded: 1,
+      reducedSub: 1750,
+      reducedUnsub: 1000,
+      reducedGradPlus: 0,
+    });
   });
 
   it("does not echo the caller's full input while asking for missing facts", async () => {
@@ -116,7 +208,11 @@ describe("V57 MCP calculation contract", () => {
   });
 
   it("rejects identifying fields before returning a calculation", async () => {
-    const result = await call({ ...defaultInputs(), studentId: "fictional-id", studentName: "Fictional Student" });
+    const result = await call({
+      ...defaultInputs(),
+      studentId: "fictional-id",
+      studentName: "Fictional Student",
+    });
     expect(result.status).toBe("needs_input");
     expect(result.canCalculate).toBe(false);
     expect(result.data).toBeUndefined();
@@ -139,30 +235,40 @@ describe("V57 MCP calculation contract", () => {
     expect(JSON.stringify(result)).not.toContain("private student label");
   });
 
-  it("holds the same unresolved split in the advanced student tool", async () => {
+  it("preserves the preview and residual options in the advanced student tool", async () => {
     const input = defaultInputs();
     input.numStandardTerms = 2;
     input.ayFtCredits = 24;
     input.terms.term3.enabled = false;
     input.terms.term1.enrolledCredits = 8;
     const result = await call({ input, resultDetail: "summary" }, advancedStudentTool);
-    expect(result.status).toBe("review_required");
-    expect(result.estimate).toBeUndefined();
-    expect(result.data).toBeUndefined();
+    expect(result).toMatchObject({
+      status: "calculated",
+      canCalculate: true,
+      estimate: { estimatedAnnualSub: 2905 },
+      data: { reducedSub: 2905 },
+      termSplitOptions: [{ loanType: "subsidized", annualAmount: 2905 }],
+    });
   });
 
-  it("does not compare a held split with a supported scenario", async () => {
+  it("compares the modeled payouts and keeps residual options on the affected side", async () => {
     const left = defaultInputs();
     left.numStandardTerms = 2;
     left.ayFtCredits = 24;
     left.terms.term3.enabled = false;
     left.terms.term1.enrolledCredits = 8;
     const result = await call({ left, right: defaultInputs() }, compareSorTool);
-    expect(result.status).toBe("review_required");
-    expect(result.comparison).toBeUndefined();
-    expect(result.reviewReasons).toEqual(expect.arrayContaining([
-      expect.stringContaining("Left: The placement of a residual dollar"),
-    ]));
+    expect(result).toMatchObject({
+      status: "compared",
+      canCalculate: true,
+      left: {
+        status: "calculated",
+        data: { reducedSub: 2905 },
+        termSplitOptions: [{ loanType: "subsidized", annualAmount: 2905 }],
+      },
+      right: { status: "calculated" },
+    });
+    expect(result.comparison).toBeDefined();
   });
 
   it("asks for credits in a selected optional payment period", async () => {
@@ -174,7 +280,8 @@ describe("V57 MCP calculation contract", () => {
     const request = { ...input, terms: { ...input.terms, summer1: { enabled: true } } };
     const result = await call(request);
     expect(result.status).toBe("needs_input");
-    expect((result.missingInputs as Array<{ field: string }>).map((item) => item.field))
-      .toEqual(expect.arrayContaining(["terms.summer1.ftCredits", "terms.summer1.enrolledCredits"]));
+    expect((result.missingInputs as Array<{ field: string }>).map((item) => item.field)).toEqual(
+      expect.arrayContaining(["terms.summer1.ftCredits", "terms.summer1.enrolledCredits"]),
+    );
   });
 });

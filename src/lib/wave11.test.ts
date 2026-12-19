@@ -297,8 +297,8 @@ it.each([
     // R-031/032: a binding request can eliminate the dollar disagreement.
     if (faq !== handbook) {
       expect(await mcp(x)).toMatchObject({
-        status: "review_required",
-        canCalculate: false,
+        status: "calculated",
+        canCalculate: true,
         gradPlusBasisConflict: {
           primary: { basis: "FAQ 19-20", amount: faq },
           alternate: { basis: "Handbook Vol. 8 Ch. 4", amount: handbook },
