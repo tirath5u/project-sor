@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "project-sor",
-  "version": "0.1.3",
-  "description": "Source-backed Schedule of Reductions calculations and scenario review through a read-only remote MCP server.",
+  "version": "0.1.4",
+  "description": "Source-backed calculations for the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions), updated after the December 2026 FSA Training Conference.",
   "author": {
     "name": "Tirath Chhatriwala",
     "email": "tirath@outlook.com",
@@ -11,13 +11,13 @@
   "homepage": "https://sor.myproduct.life",
   "repository": "https://github.com/tirath5u/project-sor",
   "license": "MIT",
-  "keywords": ["financial-aid", "direct-loan", "schedule-of-reductions"],
+  "keywords": ["financial-aid", "direct-loan", "schedule-of-reductions", "less-than-full-time", "reduced-annual-loan-limit", "obbba"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Schedule of Reductions (SOR)",
         "shortDescription": "Direct Loan SOR calculator",
-        "longDescription": "An educational financial-aid tool for students and aid staff to review supported Direct Loan Schedule of Reductions scenarios. Run source-backed estimates, compare cases, and identify missing facts or issues that need school review. Results are estimates, not award or eligibility determinations. Schools must verify loan history, aggregate limits, COD status, and final packaging requirements. This independently developed calculator is not endorsed by the U.S. Department of Education.",
+        "longDescription": "An educational tool for students and financial aid staff to calculate and explain the reduced annual Direct Loan limit for less-than-full-time enrollment (often called the Schedule of Reductions), 2026-27 award year forward. It follows the Dec. 10, 2026 FSA Handbook and the clarifications ED gave at the December 2026 FSA Training Conference: terms below half time, Grad PLUS requests, calendars where the reduction is not required, and conflicts where ED's documents disagree. Every result shows its rule and source. Results are estimates, not award or eligibility determinations. Schools must verify loan history, aggregate limits, COD status, and final packaging. Independently developed; not endorsed by the U.S. Department of Education.",
         "developerName": "Tirath Chhatriwala",
         "category": "Education & Research",
         "capabilities": ["Read"],
@@ -28,9 +28,9 @@
         "composerIcon": "./assets/project-sor.svg",
         "logo": "./assets/project-sor.svg",
         "defaultPrompt": [
-          "Estimate a supported Schedule of Reductions scenario",
-          "Show the source and calculation steps for an SOR example",
-          "What information is needed before this SOR scenario can be calculated?"
+          "I take 6 credits each semester. Why is my loan smaller this year?",
+          "12 credits in fall and 3 in spring: what happens to the spring loan?",
+          "Show both Grad PLUS amounts when ED's FAQ and Handbook disagree"
         ]
       },
       "review": {

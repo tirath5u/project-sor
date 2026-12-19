@@ -186,7 +186,7 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
       sourceFingerprint: SOURCE_FINGERPRINT,
       deploymentMarker: DEPLOYMENT_MARKER,
       releaseId: RELEASE_ID,
-      policyStatus: awardYear === "2026-27" ? "supported-preliminary" : "confirmed",
+      policyStatus: awardYear === "2026-27" ? "supported" : "confirmed",
       sourceSet: [
         "psr-001",
         "psr-009",

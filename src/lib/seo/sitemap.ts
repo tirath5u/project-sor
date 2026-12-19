@@ -36,6 +36,7 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/releases", lastmod: "2026-10-26", changefreq: "monthly", priority: "0.6" },
   { path: "/updates", lastmod: UPDATES_LAST_CHECKED, changefreq: "weekly", priority: "0.7" },
   { path: "/changes", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.7" },
+  { path: "/guides/fsa-conference-december-2026", lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/schedule-of-reductions-calculator-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/federal-student-loan-limits-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/less-than-full-time-student-loan-reduction", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },

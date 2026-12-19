@@ -29,7 +29,7 @@ A healthy response returns `200` with:
   "sourceCommit": null,
   "sourceCommitStatus": "not_available_in_lovable_build",
   "sourceFingerprint": "<build-time SHA-256 digest>",
-  "supportedAwardYears": { "2025-26": "supported", "2026-27": "supported-preliminary" }
+  "supportedAwardYears": { "2025-26": "supported", "2026-27": "supported" }
 }
 ```
 

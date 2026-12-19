@@ -22,6 +22,28 @@ export const Route = createFileRoute("/releases")({
 
 const releases = [
   {
+    version: "Bulk calculator",
+    date: "2026-12-19",
+    title: "Calculate whole files in your browser",
+    items: [
+      "Added a free bulk calculator for CSV and Excel files up to 15,000 rows. Files are processed in your browser and never uploaded.",
+      "Each result row has a plain-language explanation, the calendar decision, rule IDs, and amounts unavailable for terms below half time.",
+      "Errors name the column to fix and never repeat the value in it.",
+    ],
+  },
+  {
+    version: "1.5.0 (Wave 1.1)",
+    date: "2026-12-19",
+    title: "Updated after the December 2026 FSA Training Conference",
+    items: [
+      "Terms below half time count toward the yearly percentage, are not paid, and their share is shown as unavailable instead of moving to other terms (FSA Handbook Vol. 8 Ch. 4).",
+      "A requested amount caps the award after the reduction, never before. A $10,000 Grad PLUS request stays $10,000, not $6,700.",
+      "When ED's FAQ and Handbook give different Grad PLUS amounts, both are shown and labeled.",
+      "Nonterm, clock-hour, and BBAY 3 programs return 'not required' instead of dollars. Unclassified nonstandard and subscription calendars ask for review.",
+      "Policy snapshot updated to the Dec. 10, 2026 FSA Handbook.",
+    ],
+  },
+  {
     version: "V57 online update",
     date: "2026-10-26",
     title: "ChatGPT access and public scenario correction",

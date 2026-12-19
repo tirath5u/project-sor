@@ -158,7 +158,7 @@ keys: `data` and `meta`. The `meta` object includes:
 - `engineVersion` - semantic version of the calculation engine (e.g. `1.4.1`)
 - `policyYear` - award year the engine was evaluated against (e.g. `2026-27`)
 - `policySnapshotDate` - ISO date of the policy snapshot used
-- `policyStatus` - `confirmed` or `supported-preliminary`
+- `policyStatus` - `confirmed` or `supported`
 - `deploymentMarker` - public deployment identifier; equals `releaseId`
 - `sourceCommit` - full build-checkout Git SHA when available, otherwise `null`
 - `sourceCommitStatus` - `build_git_checkout`, `build_environment`, `uncommitted_source`, or `not_available_in_lovable_build`

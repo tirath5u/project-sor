@@ -50,7 +50,7 @@ function Bulk() {
     setBusy(true);
     setMessage(file ? "Reading file locally..." : "Preparing template...");
     try {
-      const w = new Worker(new URL("../lib/bulk.worker.ts", import.meta.url), { type: "module" });
+      const w = new Worker("/bulk-worker.js", { type: "module" });
       worker.current = w;
       w.onerror = (e) => {
         e.preventDefault();

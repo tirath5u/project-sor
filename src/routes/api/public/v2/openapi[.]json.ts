@@ -74,10 +74,10 @@ const childTermsSchema = {
 export const spec = {
   openapi: "3.1.0",
   info: {
-    title: "Project SOR V56 API",
+    title: "SOR Calculator API: Reduced Annual Direct Loan Limits",
     version: ENGINE_VERSION,
     description:
-      "Source-backed Schedule of Reductions calculation API. V2 adds release metadata, V56 calculation stages, warnings, comparison, and student estimate routes.",
+      "Source-backed calculation API for the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions), 2026-27 forward. Rules follow the 2026-27 FSA Handbook Vol. 8 (Dec. 10, 2026) and the July 2026 ED FAQ, with December 2026 FSA Training Conference clarifications. Responses carry a status (calculated, needs_input, not_required, review_required, blocked), unavailable amounts for terms below half time, and both Grad PLUS amounts when ED guidance conflicts. Decision support, not an official ED calculator.",
     license: { name: "MIT" },
   },
   servers: [{ url: "https://sor.myproduct.life", description: "Production" }],

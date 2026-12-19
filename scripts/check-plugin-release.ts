@@ -16,8 +16,14 @@ const expected = {
   engineVersion: ENGINE_VERSION,
   mcpVersion: MCP_VERSION,
   pluginPackageVersion: plugin.version,
-  outcome: "compatible_backend_only",
+  outcome: decision.publishedPluginPackageVersion === plugin.version
+    ? "compatible_backend_only"
+    : "compatible_backend_pending_plugin_review",
 };
+
+if (typeof decision.publishedPluginPackageVersion !== "string") {
+  throw new Error("Specify the currently published ChatGPT package version separately.");
+}
 
 for (const [key, value] of Object.entries(expected)) {
   if (decision[key] !== value) {

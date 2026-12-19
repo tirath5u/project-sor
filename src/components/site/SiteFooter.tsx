@@ -59,6 +59,7 @@ export function SiteFooter() {
             <Link to="/updates" className="text-primary underline-offset-2 hover:underline">Aid Rule Watch</Link>
             <Link to="/guides/schedule-of-reductions-calculator-2026-27" className="text-primary underline-offset-2 hover:underline">SOR guide</Link>
             <Link to="/guides/federal-student-loan-limits-2026-27" className="text-primary underline-offset-2 hover:underline">Loan limits guide</Link>
+            <Link to="/guides/fsa-conference-december-2026" className="text-primary underline-offset-2 hover:underline">December 2026 FSA conference guide</Link>
             <Link to="/guides/less-than-full-time-student-loan-reduction" className="text-primary underline-offset-2 hover:underline">Less than full-time guide</Link>
           </div>
           <ShareWithOffice />

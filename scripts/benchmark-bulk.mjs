@@ -10,18 +10,11 @@ import { Readable } from "node:stream";
 let server;
 let site = process.argv[2];
 if (!site) {
-  const headers = await readFile(".output/public/_headers", "utf8");
-  const policy = headers.match(
-    /^\/assets\/bulk\.worker-\*\s+Content-Security-Policy:\s*([^\r\n]+)/im,
-  )?.[1];
-  assert.ok(policy?.includes("connect-src 'none'"), "Missing worker policy in compiled _headers");
   const { default: app } = await import("../.output/server/index.mjs");
   server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, site);
       if (/^\/(assets|fonts)\/[\w.-]+$/.test(url.pathname)) {
-        if (url.pathname.startsWith("/assets/bulk.worker-"))
-          res.setHeader("Content-Security-Policy", policy);
         res.setHeader(
           "Content-Type",
           url.pathname.endsWith(".js")
@@ -33,17 +26,23 @@ if (!site) {
         res.end(await readFile(".output/public" + url.pathname));
         return;
       }
-      if (url.pathname !== "/bulk" && !url.pathname.startsWith("/_serverFn/")) {
+      if (
+        !["/bulk", "/bulk-worker.js", "/guides/fsa-conference-december-2026"].includes(
+          url.pathname,
+        ) &&
+        !url.pathname.startsWith("/_serverFn/")
+      ) {
         res.writeHead(404).end();
         return;
       }
       const response = await app.fetch(
-        new Request(url, { headers: req.headers }),
+        new Request(url, { method: req.method, headers: req.headers }),
         {},
         { waitUntil() {} },
       );
       res.writeHead(response.status, Object.fromEntries(response.headers));
-      Readable.fromWeb(response.body).pipe(res);
+      if (response.body) Readable.fromWeb(response.body).pipe(res);
+      else res.end();
     } catch {
       res.writeHead(500).end();
     }
@@ -75,9 +74,16 @@ try {
   page.on("request", (r) => assets.add(r.url()));
   const sample = await download("Download template");
   const staticAssets = new Set(assets);
-  if (server) {
-    const url = [...staticAssets].find((u) => u.includes("/assets/bulk.worker-"));
+  {
+    const url = [...staticAssets].find((u) => u.endsWith("/bulk-worker.js"));
     assert.ok(url);
+    for (const method of ["GET", "HEAD"]) {
+      const res = await fetch(url, { method });
+      assert.equal(res.status, 200);
+      assert.match(res.headers.get("content-security-policy"), /connect-src 'none'/);
+      assert.match(res.headers.get("content-type"), /^text\/javascript/);
+      await res.body?.cancel();
+    }
     const workerReady = page.waitForEvent("worker");
     await page.evaluate((u) => {
       window.testWorker = new Worker(u, { type: "module" });
@@ -95,6 +101,12 @@ try {
     await page.evaluate(() => window.testWorker.terminate());
     console.log("Page policy present; worker fetch blocked.");
   }
+  const guide = await page.request.get(site + "/guides/fsa-conference-december-2026");
+  assert.ok(guide.ok());
+  assert.match(
+    await guide.text(),
+    /What ED Clarified at the December 2026 FSA Training Conference/,
+  );
   const [head, row] = Papa.parse(sample).data;
   const rows = Array.from({ length: 15000 }, (_, i) => {
     const r = [...row];
