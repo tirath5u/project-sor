@@ -5,6 +5,7 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { build } from "esbuild";
 import { buildSourceCommit } from "./scripts/build-source-commit.mjs";
 import { sourceFingerprint } from "./scripts/source-fingerprint.mjs";
 
@@ -14,14 +15,25 @@ export default defineConfig({
   vite: {
     plugins: [
       {
-        name: "bulk-worker-development-policy",
-        configureServer(server) {
-          server.middlewares.use((req, res, next) => {
-            if (req.url?.startsWith("/src/lib/bulk.worker.ts")) {
-              res.setHeader("Content-Security-Policy", "connect-src 'self'; script-src 'self'");
-            }
-            next();
+        name: "bulk-worker-bundle",
+        resolveId(id) {
+          if (id === "virtual:sor-bulk-worker") return "\0" + id;
+        },
+        async load(id) {
+          if (id !== "\0virtual:sor-bulk-worker") return;
+          const result = await build({
+            entryPoints: ["src/lib/bulk.worker.ts"],
+            bundle: true,
+            format: "esm",
+            platform: "browser",
+            target: "es2022",
+            write: false,
+            minify: true,
+            legalComments: "inline",
+            metafile: true,
           });
+          for (const path of Object.keys(result.metafile.inputs)) this.addWatchFile(path);
+          return "export default " + JSON.stringify(result.outputFiles[0].text);
         },
       },
     ],

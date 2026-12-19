@@ -1,2 +1,0 @@
-/assets/bulk.worker-*
-  Content-Security-Policy: default-src 'none'; connect-src 'none'

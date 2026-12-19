@@ -1352,6 +1352,11 @@ function SORCalculatorPage() {
               </Link>
             </li>
             <li>
+              <Link to="/guides/fsa-conference-december-2026" className="text-primary underline-offset-2 hover:underline">
+                What ED clarified at the December 2026 FSA conference
+              </Link>
+            </li>
+            <li>
               <Link to="/updates" className="text-primary underline-offset-2 hover:underline">
                 Aid Rule Watch: federal student aid updates
               </Link>

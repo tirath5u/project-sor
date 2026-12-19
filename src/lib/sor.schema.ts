@@ -239,7 +239,7 @@ export const CalculateOutputSchema = z
       sourceCommit: z.string().nullable(),
       sourceCommitStatus: z.string().optional(),
       deploymentMarker: z.string().optional(),
-      policyStatus: z.enum(["confirmed", "supported-preliminary"]),
+      policyStatus: z.enum(["confirmed", "supported"]),
       sourceSet: z.array(z.string()),
       citations: z.array(z.string()).optional(),
       computedAt: z.string(),

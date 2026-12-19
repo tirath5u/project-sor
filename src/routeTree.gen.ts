@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as BulkRouteImport } from './routes/bulk'
+import { Route as BulkWorkerDotjsRouteImport } from './routes/bulk-worker[.]js'
 import { Route as ChangesRouteImport } from './routes/changes'
 import { Route as ChangesDotxmlRouteImport } from './routes/changes[.]xml'
 import { Route as CompareRouteImport } from './routes/compare'
@@ -34,6 +35,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport } from './routes/[.well-known]/openai-apps-challenge'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
+import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
 import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
 import { Route as GuidesScheduleOfReductionsCalculator202627RouteImport } from './routes/guides.schedule-of-reductions-calculator-2026-27'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
@@ -75,6 +77,11 @@ const ApiDocsRoute = ApiDocsRouteImport.update({
 const BulkRoute = BulkRouteImport.update({
   id: '/bulk',
   path: '/bulk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkWorkerDotjsRoute = BulkWorkerDotjsRouteImport.update({
+  id: '/bulk-worker.js',
+  path: '/bulk-worker.js',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangesRoute = ChangesRouteImport.update({
@@ -184,6 +191,12 @@ const GuidesFederalStudentLoanLimits202627Route =
   GuidesFederalStudentLoanLimits202627RouteImport.update({
     id: '/guides/federal-student-loan-limits-2026-27',
     path: '/guides/federal-student-loan-limits-2026-27',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesFsaConferenceDecember2026Route =
+  GuidesFsaConferenceDecember2026RouteImport.update({
+    id: '/guides/fsa-conference-december-2026',
+    path: '/guides/fsa-conference-december-2026',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesLessThanFullTimeStudentLoanReductionRoute =
@@ -312,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/bulk': typeof BulkRoute
+  '/bulk-worker.js': typeof BulkWorkerDotjsRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -333,6 +347,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
@@ -361,6 +376,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/bulk': typeof BulkRoute
+  '/bulk-worker.js': typeof BulkWorkerDotjsRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -381,6 +397,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
@@ -410,6 +427,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/bulk': typeof BulkRoute
+  '/bulk-worker.js': typeof BulkWorkerDotjsRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -431,6 +449,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
@@ -461,6 +480,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/bulk'
+    | '/bulk-worker.js'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -482,6 +502,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/fsa-conference-december-2026'
     | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
@@ -510,6 +531,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/bulk'
+    | '/bulk-worker.js'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -530,6 +552,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/fsa-conference-december-2026'
     | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
@@ -558,6 +581,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/bulk'
+    | '/bulk-worker.js'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -579,6 +603,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/fsa-conference-december-2026'
     | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
@@ -608,6 +633,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
   BulkRoute: typeof BulkRoute
+  BulkWorkerDotjsRoute: typeof BulkWorkerDotjsRoute
   ChangesRoute: typeof ChangesRoute
   ChangesDotxmlRoute: typeof ChangesDotxmlRoute
   CompareRoute: typeof CompareRoute
@@ -629,6 +655,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
+  GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
   GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
   WorkSlugRoute: typeof WorkSlugRoute
@@ -678,6 +705,13 @@ declare module '@tanstack/react-router' {
       path: '/bulk'
       fullPath: '/bulk'
       preLoaderRoute: typeof BulkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-worker.js': {
+      id: '/bulk-worker.js'
+      path: '/bulk-worker.js'
+      fullPath: '/bulk-worker.js'
+      preLoaderRoute: typeof BulkWorkerDotjsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changes': {
@@ -825,6 +859,13 @@ declare module '@tanstack/react-router' {
       path: '/guides/federal-student-loan-limits-2026-27'
       fullPath: '/guides/federal-student-loan-limits-2026-27'
       preLoaderRoute: typeof GuidesFederalStudentLoanLimits202627RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/fsa-conference-december-2026': {
+      id: '/guides/fsa-conference-december-2026'
+      path: '/guides/fsa-conference-december-2026'
+      fullPath: '/guides/fsa-conference-december-2026'
+      preLoaderRoute: typeof GuidesFsaConferenceDecember2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/less-than-full-time-student-loan-reduction': {
@@ -1004,6 +1045,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
   BulkRoute: BulkRoute,
+  BulkWorkerDotjsRoute: BulkWorkerDotjsRoute,
   ChangesRoute: ChangesRoute,
   ChangesDotxmlRoute: ChangesDotxmlRoute,
   CompareRoute: CompareRoute,
@@ -1028,6 +1070,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OpenaiAppsChallengeRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
+  GuidesFsaConferenceDecember2026Route: GuidesFsaConferenceDecember2026Route,
   GuidesLessThanFullTimeStudentLoanReductionRoute:
     GuidesLessThanFullTimeStudentLoanReductionRoute,
   GuidesScheduleOfReductionsCalculator202627Route:

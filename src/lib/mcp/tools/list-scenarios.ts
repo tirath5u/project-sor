@@ -1,6 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { serializeFixturesForPublic } from "@/lib/sor.fixtures";
+import { conferenceScenarios } from "@/lib/sor-conference-scenarios";
 import { ENGINE_VERSION, POLICY_YEAR, RELEASE_ID } from "@/lib/sor.version";
 
 export default defineTool({
@@ -23,7 +24,7 @@ export default defineTool({
     openWorldHint: false,
   },
   handler: async ({ id }) => {
-    const all = serializeFixturesForPublic();
+    const all = [...serializeFixturesForPublic(), ...conferenceScenarios];
     const scenarios = id ? all.filter((s) => s.id === id) : all;
     if (id && scenarios.length === 0) {
       return {

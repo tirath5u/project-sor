@@ -13,7 +13,8 @@ export function buildSourceCommit({ env = process.env, gitHead, gitDirty } = {})
       }).trim();
       dirty = Boolean(execFileSync("git", [
         "status", "--porcelain=v1", "--untracked-files=all", "--",
-        "src", "package.json", "bun.lock", "vite.config.ts", "scripts",
+        "src", "public", "package.json", "bun.lock", "vite.config.ts", "scripts",
+        ":(exclude)src/routeTree.gen.ts",
       ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim());
     } catch {
       checkoutHead = null;

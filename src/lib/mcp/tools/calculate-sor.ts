@@ -326,7 +326,7 @@ export default defineTool({
   name: "calculate_sor",
   title: "Calculate Schedule of Reductions",
   description:
-    "Calculate Direct Loan Schedule of Reductions using source-backed rules. Missing facts produce specific follow-up questions, not demo defaults. Returns gross eligibility and grossTermPayouts; paidSub and paidUnsub in termResults are prior paid history, not the calculated payout. Use detailLevel=detailed for full calculation stages.",
+    "Calculate the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions) with source-backed rules. Returns a status first: calculated, needs_input, not_required, review_required, or blocked. When calculated, returns the rounded percentage, reduced Sub, Unsub, and Grad PLUS, gross term payouts, and unavailable amounts for terms below half time. When the Grad PLUS methods in ED's FAQ and Handbook differ, returns both (FAQ first, Handbook alternate) with status review_required. Missing facts produce one specific follow-up question, never a default. paidSub and paidUnsub are prior paid history, not the calculated payout. Use detailLevel=detailed for each calculation stage with its rule.",
   inputSchema: InputSchema,
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: async (rawInput) => {

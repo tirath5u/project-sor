@@ -50,10 +50,10 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
         const spec = {
           openapi: "3.1.0",
           info: {
-            title: "Public Schedule of Reductions (SOR) Calculation API",
+            title: "SOR Calculator API: Reduced Annual Direct Loan Limits",
             version: ENGINE_VERSION,
             description:
-              "Public, free, source-backed implementation of the V56 Direct Loan SOR (Schedule of Reductions) calculation engine. " +
+              "Public, free, source-backed implementation of the Direct Loan reduced annual limit (Schedule of Reductions) calculation engine. " +
               "Source code, fixtures, and parity tests are open. See /api-docs for usage guidance.",
             license: { name: "MIT" },
           },
@@ -166,7 +166,7 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                             sourceCommit: null,
                             sourceCommitStatus: "not_available_in_lovable_build",
                             deploymentMarker: RELEASE_ID,
-                            policyStatus: "supported-preliminary",
+                            policyStatus: "supported",
                             sourceSet: ["direct-loan-sor-v1", "project-sor-v56-rule-corrections"],
                             citations: [],
                             computedAt: "2026-04-26T00:00:00.000Z",
@@ -581,7 +581,7 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                   sourceFingerprint: { type: "string", pattern: "^[a-f0-9]{64}$" },
                   policyStatus: {
                     type: "string",
-                    enum: ["confirmed", "supported-preliminary"],
+                    enum: ["confirmed", "supported"],
                   },
                   sourceSet: {
                     type: "array",

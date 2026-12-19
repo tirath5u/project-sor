@@ -13,7 +13,7 @@
  *   inferred from a request header or the current remote branch.
  */
 
-export const ENGINE_VERSION = "1.5.0-rc.1" as const;
+export const ENGINE_VERSION = "1.5.0" as const;
 export const POLICY_YEAR = "2026-27" as const;
 // Publication date of the latest reviewed written source, not the build date.
 export const POLICY_SNAPSHOT_DATE = "2026-12-10" as const;
@@ -52,7 +52,7 @@ export const SOURCE_FINGERPRINT: string =
  */
 export const SUPPORTED_AWARD_YEARS = {
   "2025-26": "supported",
-  "2026-27": "supported-preliminary",
+  "2026-27": "supported",
 } as const;
 
 export type AwardYearStatus = (typeof SUPPORTED_AWARD_YEARS)[keyof typeof SUPPORTED_AWARD_YEARS];
