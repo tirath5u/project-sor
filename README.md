@@ -112,6 +112,7 @@ Always validate against the current COD Technical Reference Volume 2 and the mos
 | `/api/public/v2/health`       | GET    | Current health, engine, MCP, release, and source metadata          |
 | `/api/public/v2/calculate`    | POST   | Current calculation contract with stages and release metadata      |
 | `/api/public/v2/student-estimate` | POST | Standard Fall and Spring student estimate                     |
+| `/api/public/v2/student-quick` | POST | Standard-semester student estimate with visible assumptions and follow-up questions |
 | `/api/public/v2/compare` | POST | Compare two complete V2 scenarios without storing payloads |
 | `/api/public/v2/student-advanced` | POST | Institution-specific advanced student projection |
 | `/api/public/v2/migration-compare` | POST | Approved V55 versus V56 migration comparison |
@@ -148,6 +149,8 @@ V2 also accepts structured review context for Parent PLUS basis and aggregate us
 ### Student estimate boundaries
 
 The student route is intentionally narrower than the staff calculator. It covers a standard two-term Fall and Spring estimate using the same engine, but does not model modules, child terms, summer or winter terms, single-term scope, paid history, R2T4, COD, NSLDS, aggregate limits, or final school packaging. It is an estimate, not an award, approval, or guarantee. The school determines the applicable full-time definition and final eligibility.
+
+The separate `student-quick` route and `quick_student_estimate` MCP tool use the same engine for 2026-27 standard-semester planning, including an optional summer and a known single-term loan. Keep the assumptions next to the estimate. The tool asks for graduate full-time credits first and provides labeled examples at 6, 9, and 12 only after the student says they do not know. Unresolved calendar, paid-history, remaining-period proration, transfer, and exception or aggregate questions need school review. For Ask SOR integrations, use this tool first for a student estimate, then use `calculate_sor` once school-specific inputs are available.
 
 **Rate limit:** 30 requests per minute and 5,000 per day per IP, best-effort per edge isolate. No keys, no signup. Header `X-RateLimit-Policy: best-effort-per-isolate` documents the constraint honestly.
 

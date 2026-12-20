@@ -38,6 +38,39 @@ const termSchema = {
   properties: termProperties,
 };
 
+const quickCredits = { type: "number", minimum: 0, maximum: 60 };
+const quickFullTime = { type: "number", exclusiveMinimum: 0, maximum: 60 };
+const quickMoney = { type: "number", minimum: 0, maximum: 10_000_000 };
+const quickTerm = {
+  type: "object",
+  additionalProperties: false,
+  required: ["credits"],
+  properties: { credits: quickCredits, fullTimeCredits: quickFullTime },
+};
+const quickStudentSchema = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    level: { type: "string", enum: ["undergraduate", "graduate"] },
+    grade: { type: "string", enum: ["firstYear", "secondYear", "thirdYearOrHigher", "graduate", "professional"] },
+    dependency: { type: "string", enum: ["dependent", "independent"] },
+    terms: { type: "array", minItems: 1, maxItems: 4, items: quickTerm },
+    fullTimeCreditsPerTerm: quickFullTime,
+    graduateFullTimeUnknown: { type: "boolean" },
+    numberOfTerms: { type: "integer", enum: [1, 2, 3, 4] },
+    summer: quickTerm,
+    interimException: { type: "boolean" },
+    costOfAttendance: quickMoney,
+    otherAid: quickMoney,
+    financialNeed: quickMoney,
+    requestedGradPlus: quickMoney,
+    distribution: { type: "string", enum: ["equal", "proportional"] },
+    singleTermPaymentPeriod: { type: "string", enum: ["term1", "term2", "term3", "term4", "summer1"] },
+    calendar: { type: "string", enum: ["standardSemesters", "otherOrUnknown"] },
+    schoolReview: { type: "string", enum: ["remainingPeriodProration", "paidHistory", "withdrawalOrTransfer", "enrollmentDefinition", "exceptionOrAggregate"] },
+  },
+};
+
 const childTermsSchema = {
   type: "object",
   additionalProperties: false,
@@ -156,6 +189,36 @@ export const spec = {
             },
           },
           "422": { description: "Invalid estimate inputs" },
+        },
+      },
+    },
+    "/api/public/v2/student-quick": {
+      post: {
+        summary: "Quick standard-semester student planning estimate",
+        description: "Returns an estimate with explicit assumptions, a follow-up question, or a school-review status. Graduate full-time credits are requested first; if the student does not know, explicitly request the 6, 9, and 12 credit examples.",
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: quickStudentSchema } },
+        },
+        responses: {
+          "200": { description: "Estimate, missing facts, or school review", content: {
+            "application/json": { schema: {
+              type: "object", required: ["status", "askNext", "disclaimer", "sources", "meta"],
+              properties: {
+                status: { type: "string", enum: ["estimated", "needs_input", "review_required"] },
+                askNext: { type: "array", maxItems: 2, items: { type: "string" } },
+                disclaimer: { type: "string" },
+                estimate: { type: "object" },
+                assumptions: { type: "array", items: { type: "object", required: ["fact", "value", "explanation", "ifWrong"] } },
+                examples: { type: "array", items: { type: "object" } },
+              },
+            } },
+          } },
+          "400": { description: "Invalid JSON" },
+          "413": { description: "Request too large" },
+          "415": { description: "Unsupported media type" },
+          "422": { description: "Invalid or unsupported fields" },
+          "429": { description: "Rate limited" },
         },
       },
     },

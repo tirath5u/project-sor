@@ -58,6 +58,7 @@ import { Route as ApiPublicV2OpenapiDotjsonRouteImport } from './routes/api/publ
 import { Route as ApiPublicV2ScenariosRouteImport } from './routes/api/public/v2/scenarios'
 import { Route as ApiPublicV2StudentAdvancedRouteImport } from './routes/api/public/v2/student-advanced'
 import { Route as ApiPublicV2StudentEstimateRouteImport } from './routes/api/public/v2/student-estimate'
+import { Route as ApiPublicV2StudentQuickRouteImport } from './routes/api/public/v2/student-quick'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -319,6 +320,11 @@ const ApiPublicV2StudentEstimateRoute =
     path: '/api/public/v2/student-estimate',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV2StudentQuickRoute = ApiPublicV2StudentQuickRouteImport.update({
+  id: '/api/public/v2/student-quick',
+  path: '/api/public/v2/student-quick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -370,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/api/public/v2/scenarios': typeof ApiPublicV2ScenariosRoute
   '/api/public/v2/student-advanced': typeof ApiPublicV2StudentAdvancedRoute
   '/api/public/v2/student-estimate': typeof ApiPublicV2StudentEstimateRoute
+  '/api/public/v2/student-quick': typeof ApiPublicV2StudentQuickRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -420,6 +427,7 @@ export interface FileRoutesByTo {
   '/api/public/v2/scenarios': typeof ApiPublicV2ScenariosRoute
   '/api/public/v2/student-advanced': typeof ApiPublicV2StudentAdvancedRoute
   '/api/public/v2/student-estimate': typeof ApiPublicV2StudentEstimateRoute
+  '/api/public/v2/student-quick': typeof ApiPublicV2StudentQuickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -472,6 +480,7 @@ export interface FileRoutesById {
   '/api/public/v2/scenarios': typeof ApiPublicV2ScenariosRoute
   '/api/public/v2/student-advanced': typeof ApiPublicV2StudentAdvancedRoute
   '/api/public/v2/student-estimate': typeof ApiPublicV2StudentEstimateRoute
+  '/api/public/v2/student-quick': typeof ApiPublicV2StudentQuickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -525,6 +534,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/scenarios'
     | '/api/public/v2/student-advanced'
     | '/api/public/v2/student-estimate'
+    | '/api/public/v2/student-quick'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -575,6 +585,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/scenarios'
     | '/api/public/v2/student-advanced'
     | '/api/public/v2/student-estimate'
+    | '/api/public/v2/student-quick'
   id:
     | '__root__'
     | '/'
@@ -626,6 +637,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/scenarios'
     | '/api/public/v2/student-advanced'
     | '/api/public/v2/student-estimate'
+    | '/api/public/v2/student-quick'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -675,6 +687,7 @@ export interface RootRouteChildren {
   ApiPublicV2ScenariosRoute: typeof ApiPublicV2ScenariosRoute
   ApiPublicV2StudentAdvancedRoute: typeof ApiPublicV2StudentAdvancedRoute
   ApiPublicV2StudentEstimateRoute: typeof ApiPublicV2StudentEstimateRoute
+  ApiPublicV2StudentQuickRoute: typeof ApiPublicV2StudentQuickRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1022,6 +1035,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV2StudentEstimateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v2/student-quick': {
+      id: '/api/public/v2/student-quick'
+      path: '/api/public/v2/student-quick'
+      fullPath: '/api/public/v2/student-quick'
+      preLoaderRoute: typeof ApiPublicV2StudentQuickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1092,6 +1112,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV2ScenariosRoute: ApiPublicV2ScenariosRoute,
   ApiPublicV2StudentAdvancedRoute: ApiPublicV2StudentAdvancedRoute,
   ApiPublicV2StudentEstimateRoute: ApiPublicV2StudentEstimateRoute,
+  ApiPublicV2StudentQuickRoute: ApiPublicV2StudentQuickRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

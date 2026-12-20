@@ -1,0 +1,9 @@
+# Quick student estimate: Fix 2 review
+
+Branch: `codex/sor-quick-student-estimate`. Not deployed. Public package 0.1.4 is unchanged.
+
+- Shared engine remains 1.5.0. Candidate MCP 0.9.0 adds a sixth read-only tool and the matching POST `/api/public/v2/student-quick` route. The staff transport contracts do not inherit the student defaults.
+- All 46 numeric-tagged IDs from the question bank and its referenced numeric inventory are mapped in `src/lib/quick-student-question-bank.test.ts`. There are 26 calculation paths, four question-first paths, and 16 school-review paths. All have exact numerical assertions on a supported input. Supplied or illustrative inputs in those tests are not proof that the original natural-language prompts contained all personal facts. No LLM routing or natural-language extraction is part of this branch.
+- Q5 and Q16 have supported conditional examples, not verified award explanations. Offer amounts are not treated as statutory caps. The Q16 test distinguishes two terms at 11 + 12 credits from a true one-term loan at 11 of 12.
+- The quick path disables the optional post-reduction Sub-to-Unsub refill. The shared engine already shifts unused need in its initial baseline. Without this setting, the legacy second pass can refill a reduced budget ceiling (for example, $5,000 COA, $1,000 aid, $3,000 need and 44% enrollment returned $880 Unsub versus $440 from the constrained baseline). The staff path is unchanged; review the existing behavior separately before making any engine changes.
+- Do not present the six-tool candidate as live. After approval and deployment, verify the hosted release, replay the tool and REST route, rescan OpenAI's MCP tools and verify availability, and test routing in a fresh ChatGPT session. The broader Ask SOR application and any plugin package change are separate.
