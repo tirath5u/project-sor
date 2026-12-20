@@ -76,8 +76,7 @@ function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-foreground">Cookies and service providers</h2>
           <p className="mt-3 text-muted-foreground">
-            The staff-site access gate uses an encrypted, HTTP-only session cookie. Cloudflare may set a
-            security cookie such as <code>__cf_bm</code> to protect the site; Cloudflare states that this cookie
+            Cloudflare may set a security cookie such as <code>__cf_bm</code> to protect the site; Cloudflare states that this cookie
             expires after 30 minutes of inactivity. Cloudflare hosts and protects the site, Lovable manages
             publishing, and Supabase supports the separate lab quota. If you use the MCP server through
             ChatGPT or another AI client, that client also processes the scenario under its own privacy terms.

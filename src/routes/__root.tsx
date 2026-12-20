@@ -9,8 +9,6 @@ import {
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AccessGate } from "@/components/sor/AccessGate";
-import { getGateStatus } from "@/lib/gate.functions";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
@@ -37,20 +35,6 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRoute({
-  // The server decides the gate before any page markup is rendered, so a
-  // locked visitor's HTML holds the password form and never the gated page.
-  // Loaded once per visit; AccessGate refreshes it after a successful unlock.
-  staleTime: Infinity,
-  preloadStaleTime: Infinity,
-  loader: async () => {
-    try {
-      const status = await getGateStatus();
-      return { unlocked: status.unlocked };
-    } catch {
-      // Fail closed: an unreadable session is treated as locked.
-      return { unlocked: false };
-    }
-  },
   head: ({ matches }) => {
     const isNotFound = matches.some((match) => match._notFound || match.status === "notFound");
 
@@ -145,18 +129,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <TooltipProvider delayDuration={200} skipDelayDuration={100}>
-      <AccessGate>
-        {/* One maroon palette and type system on every route, including "/". */}
-        <div className="theme-brand flex min-h-screen flex-col">
-          {/* One nav model everywhere; the brand theme just recolors it. */}
-          <SiteHeader />
-          <div className="flex-1">
-            <Outlet />
-          </div>
-          <SiteFooter />
-          <Toaster />
+      <div className="theme-brand flex min-h-screen flex-col">
+        <SiteHeader />
+        <div className="flex-1">
+          <Outlet />
         </div>
-      </AccessGate>
+        <SiteFooter />
+        <Toaster />
+      </div>
     </TooltipProvider>
   );
 }
