@@ -13,13 +13,14 @@ Tirath confirmed on October 6, 2026 that he is authorized to publish the code, v
 
 ## Review-only or excluded scenarios
 
-- Two payable terms with an unresolved odd-dollar residual allocation and no paid history.
-- Single-term requests that include paid history or a later disbursement question.
+- Single-term requests that include paid history or a later disbursement question. The modeled limit and percentage may be shown, not the payout.
 - Parent PLUS documented exceptional circumstances or other unverified basis.
 - Nonstandard calendars whose SOR treatment remains unresolved, and subscription programs pending review.
 - Nonterm credit-hour and clock-hour programs, where this SOR tool does not apply.
 - Traditional remaining-period proration, overlapping-loan eligibility, remaining aggregate or lifetime room, and any caller-provided cap not applied by the engine.
 - Student-reported Loan Limit Exception facts that need school and COD verification.
+
+With MCP 0.8.7, the two-term residual case returns the annual result and valid one-dollar placements with a review warning. Grad PLUS basis conflicts return labeled annual estimates side by side.
 
 ## Before public submission
 
@@ -34,6 +35,11 @@ Tirath confirmed on October 6, 2026 that he is authorized to publish the code, v
 9. The 0.1.3 upload was verified in the portal: public name, all five positive case tabs, all three negative case tabs, video URL, and release notes are present. The privacy-policy assessment remains non-blocking but inconclusive while provider retention timelines are unconfirmed. Lovable's October 9 written response and a factual note are saved in ignored `dist/review-evidence/` and `dist/project-sor-private-review-evidence-0.1.3.zip`; they are not in the public repository or downloadable plugin ZIP. The portal has no private privacy-evidence attachment field. An OpenAI Support conversation was opened to ask for human guidance on the retention disclosure; no determination has been received. The response does not establish a deletion period. Final portal submission requires the publisher to accept OpenAI's Terms and attest compliance with its Guidelines and applicable laws. Tirath must assess and make those attestations personally; Codex must not check them on his behalf.
 
 ## Current artifact and evidence
+
+- Version 0.1.4: five positive tool cases passed against production MCP 0.8.7. Three negative routing prompts were tested separately in the publisher's ChatGPT account with 0.1.3 publicly listed; no SOR tool call was visible. Retention disclosures remain unchanged from 0.1.3.
+- Local reviewer video: `D:/Downloads/Schedule-of-Reductions-SOR-plugin-demo-0.1.4.mp4` (6:57.94, 7,759,998 bytes). SHA-256: `62337918ECAA3D9C03A888FECA2BA1E6D9D6BAE55A3514DB5563169268B150A4`. Case 4 is new footage; the seven retained cases are labeled original review footage. FFmpeg decoded the full file and sampled frames verified the splice and key screens. The raw GitHub URL returned HTTP 200 without credentials and is set in the corrected package.
+- Portal status, December 20, 2026: Tirath published 0.1.4. Platform showed the success confirmation and 0.1.4 Published. The public listing showed the graduate starter and a fresh student-estimate chat invoked SOR and returned the expected gross amounts and school verification without the raw denominator field. The prior MCP rescan showed five Published tools and no findings; all five positive production cases passed again. The three negative routing cases were verified earlier under public 0.1.3, not rerun after publication. Codex did not submit, accept attestations, or publish.
+- Corrected local package: `dist/project-sor-plugin-0.1.4-review-video.zip`. SHA-256: `B2087B09A4578B968795E63D85A535511B748D177717DA4C3ADA677C0C26E53F`. The ZIP diff is limited to the video URL; both case lists and release notes are unchanged. The Portal's Download release ZIP action failed, so the approved package's precise video URL and archive hash are not independently verified. This is an archive reconciliation follow-up, not a reason to resubmit a published release.
 
 - Local package: `dist/project-sor-plugin-0.1.0.zip` (ignored build output). SHA-256: `41D9B06829EFFF30AF5C961D9668DB51AA0883131259B59DB0CAC3E5DD266C62`.
 - Active metadata package: `dist/project-sor-plugin-0.1.1.zip` (ignored build output). SHA-256: `CFB18715ABA07026B5F5EE86C5E3967D022B9D24DC735806093BC949258BB2E6`.

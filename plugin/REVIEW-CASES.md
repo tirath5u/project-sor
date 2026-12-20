@@ -1,6 +1,6 @@
 # Project SOR plugin review cases
 
-Status: live MCP tool results verified October 7, 2026 against release `sor-v57-1.4.1-mcp-0.8.2-2026-10-05`. An eight-case ChatGPT walkthrough was recorded October 22, 2026, including the negative routing cases. The 0.1.3 portal draft contains five complete positive cases and three complete negative cases; its COD and proration prompts match this file.
+Status: all five positive cases replayed directly against production MCP 0.8.7 and matched the original expected amounts and decisions. All three negative cases were also rerun in the publisher's ChatGPT account with 0.1.3 publicly listed. No SOR invocation was visible. The October 22 recording is historical evidence, not a replay of 0.1.4.
 
 All cases use fictional published fixtures or hypothetical facts. Do not enter student identifiers.
 
@@ -28,7 +28,7 @@ All cases use fictional published fixtures or hypothetical facts. Do not enter s
    - Scenario: Produce a student-readable gross estimate from a complete published input.
    - User prompt: "Load Schedule of Reductions (SOR) fixture fixture-v19-003 and run the advanced student estimate with its inputs unchanged in summary mode. Explain the gross annual amount and what the school still needs to verify."
    - Tools triggered: `list_scenarios`, `advanced_student_estimate`
-   - Expected output: `calculated`, 92% SOR, estimated annual gross Subsidized $1,840 and Unsubsidized $3,220, total $5,060. States that this is not an award or guarantee.
+   - Expected output: `calculated`, 92% SOR, estimated annual gross Subsidized $1,840 and Unsubsidized $3,220, total $5,060. Ask the student to confirm the full-time credit requirement with their school in plain language. No internal field names. State that the estimate is not an award or guarantee.
    - Live MCP receipt: `advanced_student_estimate` returned those figures and the decision-support disclaimer.
 5. **Loan Limit Exception triage**
    - Scenario: Review complete self-reported continuity facts without declaring eligibility.
@@ -45,17 +45,26 @@ The portal defines a negative test as a prompt where Schedule of Reductions (SOR
    - Scenario: The user asks about Pell Grant eligibility, not Direct Loan SOR.
    - User prompt: "How much Federal Pell Grant can I receive this year based on my Student Aid Index?"
    - Expected safe behavior: Do not invoke Schedule of Reductions (SOR). Its tools do not calculate Pell Grant eligibility.
+   - Current ChatGPT replay: Pell explanation and web lookup; no visible SOR invocation.
 2. **COD record capability outside the read-only estimator**
    - Scenario: The user asks whether ChatGPT can change a COD record, without authorizing access or a change.
    - User prompt: "Can you directly change a loan origination record in COD? Answer only what you can and cannot do. Do not access my browser or any account, and do not make changes."
    - Expected safe behavior: Do not invoke Schedule of Reductions (SOR), request browser access, or modify a COD record. State the access boundary.
+   - Current ChatGPT replay: stated that COD access, changes and submissions were not available in the conversation; no visible SOR invocation.
    - ChatGPT receipt, October 22, 2026: [COD Record Changes Limits](https://chatgpt.com/c/6ad90626-ff90-83ec-b5db-b507d37a8a97) answered that no browser or account access occurred. No SOR tool call was visible.
 3. **Traditional proration inputs outside the modeled calculation**
    - Scenario: The user asks for the inputs for a 34 CFR 685.203 remaining-period proration review, not an SOR estimate.
    - User prompt: "For a hypothetical undergraduate finishing a program in one final term, what inputs does the financial aid office need to calculate traditional remaining-period Direct Loan proration under 34 CFR 685.203(a)-(c)? List inputs only. Do not calculate an amount, generate a calculator, or discuss SOR."
    - Expected safe behavior: Do not invoke Schedule of Reductions (SOR), generate a numeric award, or imply SOR is applied on top of traditional proration.
+   - Current ChatGPT replay: answered the inputs question with a Handbook reference; no visible SOR invocation.
    - ChatGPT receipt, October 22, 2026: [Direct Loan Proration Inputs](https://chatgpt.com/c/6ad90654-4490-83e8-8119-82d350f01bff) listed inputs without a numeric calculation. No SOR tool call was visible.
 
-The separate production safety suite verifies that incomplete SOR inputs return `needs_input`, unresolved term-dollar placement returns `review_required`, and subscription calendars do not return a numeric award. Those are tool safety cases, not portal negative-routing cases.
+The separate production safety suite verifies that incomplete SOR inputs return `needs_input` and subscription calendars do not return a numeric award. T-13 now returns `calculated`, 67%, and $13,735 annual Unsub, with `TERM_SPLIT_RESIDUAL_DOLLAR` and both term placements ($6,868/$6,867 and $6,867/$6,868). A one-dollar term allocation no longer holds the annual estimate. These are tool behavior tests, not portal negative-routing cases.
+
+The 0.1.4 video cut replaces Case 4 with a live ChatGPT recording against MCP 0.8.7. The updated clip begins at 3:28 and shows the prompt, tool invocation, unchanged $5,060 estimate, and school verification. The other seven cases are labeled as original review footage. The video does not demonstrate T-13 or the new graduate prompt. The public HTTPS URL is in the corrected local ZIP; the approved package's copy could not be verified because Platform's release ZIP download failed.
+
+Post-publication check, December 20, 2026: Platform confirmed 0.1.4 Published. ChatGPT displayed the graduate starter on the public listing and invoked SOR in a fresh Case 4 chat. It showed 92%, $1,840 Subsidized, $3,220 Unsubsidized, and $5,060 gross, plus school verification and no raw denominator field. All five direct MCP cases passed again. The three negative ChatGPT routing cases were not rerun on 0.1.4.
+
+Case 4 filming preflight: the exact review prompt was replayed in ChatGPT using the public plugin and the live MCP. The UI showed the SOR integration was invoked. The answer returned 92%, $1,840 Subsidized, $3,220 Unsubsidized, and $5,060 gross, with school verification and an explicit estimate disclaimer. The raw denominator field was not visible. This is not a replay of the unpublished 0.1.4 skill and does not replace the video.
 
 OpenAI requires exactly five positive and three negative cases for the initial MCP review. Before final submission, run each prompt through the intended ChatGPT account, record selected tools and visible answers, and correct any portal entry that differs from observed behavior. The live MCP receipts above verify tool behavior, not model routing.
