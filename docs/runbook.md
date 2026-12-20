@@ -108,6 +108,15 @@ These are documented gaps, not bugs. Do **not** page anyone for them.
 
 ## 6. Reporting a security issue
 
+Ask SOR is optional. With no server-side `ANTHROPIC_API_KEY`, `/ask` serves
+the student-estimate and ChatGPT links without contacting Anthropic. Store the
+key only in server secrets and set a provider spending limit before enabling
+it. The in-memory visitor quota is scoped to a worker instance; it is not a
+global billing control. To test the enabled deployment, run
+`bun scripts/ask-eval.ts https://sor.myproduct.life` from this repository.
+This makes paid model requests. Do not claim the AI feature is verified until
+the live eval and a manual clarity review pass.
+
 See [`SECURITY.md`](../SECURITY.md). Do not open a public GitHub issue for
 suspected vulnerabilities.
 

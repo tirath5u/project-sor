@@ -41,6 +41,7 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "SOR in ChatGPT",
         blurb: "Ask about supported scenarios in a ChatGPT chat",
       },
+      { to: "/ask", label: "Ask SOR", blurb: "Questions about reduced Direct Loan limits" },
       {
         to: "/student/advanced",
         label: "Advanced student SOR estimate",

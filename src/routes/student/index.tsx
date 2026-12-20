@@ -170,6 +170,9 @@ function StudentEstimatePage() {
               winter terms, and prior payments, using the same tested engine behind this page.
             </p>
             <div className="mt-5 flex flex-wrap gap-3 text-sm font-medium">
+              <Link to="/ask" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 hover:bg-muted">
+                Ask SOR <ArrowUpRight className="h-4 w-4" />
+              </Link>
               <Link
                 to="/student/advanced"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
