@@ -116,4 +116,3 @@ suspected vulnerabilities.
 Maintainer: **Tirath Chhatriwala** - see the contact line in
 [`README.md`](../README.md). This is a personal open-source project; there
 is no on-call rotation. Best-effort response, no SLA.
-
