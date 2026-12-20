@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { handleCalculateRequest } from "./api-calculate";
 import { conferenceScenarios } from "./sor-conference-scenarios";
 import list from "./mcp/tools/list-scenarios";
+import advanced from "./mcp/tools/advanced-student-estimate";
 
 it.each(conferenceScenarios)("replays $id against v2", async (scenario) => {
   const response = await handleCalculateRequest(
@@ -36,4 +37,12 @@ it("lists all six conference cases through MCP and supports exact ID lookups", a
   for (const { id } of conferenceScenarios) {
     expect((await handler({ id })).structuredContent.scenarios).toHaveLength(1);
   }
+});
+it("uses plain language for the school full-time-credit verification step", async () => {
+  const { handler } = advanced as unknown as {
+    handler: (input: unknown) => Promise<{structuredContent: {schoolVerification: string}}>;
+  };
+  const result = await handler({input: conferenceScenarios[0].input, resultDetail: "summary"});
+  expect(result.structuredContent.schoolVerification).toContain("confirm how many credits count as full time");
+  expect(JSON.stringify(result.structuredContent)).not.toContain("ayDenominatorVerified");
 });

@@ -122,6 +122,7 @@ export default defineTool({
         ...estimates,
         grossBasis: true,
       },
+      schoolVerification: "Ask your school to confirm how many credits count as full time for this academic year or loan period.",
       data:
         parsed.data.resultDetail === "detailed" || review.termAllocationRequiresSchoolReview
           ? run.data

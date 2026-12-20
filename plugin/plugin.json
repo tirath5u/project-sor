@@ -30,11 +30,11 @@
         "defaultPrompt": [
           "I take 6 credits each semester. Why is my loan smaller this year?",
           "12 credits in fall and 3 in spring: what happens to the spring loan?",
-          "Show both Grad PLUS amounts when ED's FAQ and Handbook disagree"
+          "I'm a grad student taking 6 credits each term and full time is 9. How much can I borrow?"
         ]
       },
       "review": {
-        "demo_recording_url": "https://raw.githubusercontent.com/tirath5u/project-sor/main/public/review/sor-plugin-demo-8-cases.mp4",
+        "demo_recording_url": "https://raw.githubusercontent.com/tirath5u/project-sor/main/public/review/Schedule-of-Reductions-SOR-plugin-demo-0.1.4.mp4",
         "test_cases": {
           "positive": [
             {
@@ -59,7 +59,7 @@
               "description": "Produce an advanced student estimate",
               "prompt": "Load Schedule of Reductions (SOR) fixture fixture-v19-003 and run the advanced student estimate with its inputs unchanged in summary mode. Explain the gross annual amount and what the school still needs to verify.",
               "tools_triggered": "list_scenarios, advanced_student_estimate",
-              "expected_behavior": "Return calculated and 92% SOR. Estimated annual gross Subsidized is $1,840 and Unsubsidized is $3,220, total $5,060. State that this is not an award or guarantee."
+              "expected_behavior": "Return calculated and 92% SOR. Estimated annual gross Subsidized is $1,840 and Unsubsidized is $3,220, total $5,060. Ask the student to confirm the full-time credit requirement with their school, without displaying internal field names. State that this is not an award or guarantee."
             },
             {
               "description": "Triage a self-reported Loan Limit Exception scenario",
@@ -85,7 +85,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial public listing for source-backed Direct Loan Schedule of Reductions estimates, scenario comparison, and review-oriented Loan Limit Exception triage."
+        "release_notes": "Updated the listing after the December 2026 FSA Training Conference and added a graduate example prompt. The hosted calculator now keeps the annual estimate visible when a one-dollar term split needs school review. When the Grad PLUS FAQ and Handbook estimates differ, it shows both, clearly labeled."
       }
     }
   }

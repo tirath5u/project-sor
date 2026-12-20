@@ -1,6 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import {
+  activeKeys,
   calculateSORWithChildTerms,
   calendarGate,
   defaultInputs,
@@ -64,6 +65,7 @@ const TermKeyEnum = z.enum([
   "winter1",
   "winter2",
 ]);
+const STANDARD_TERMS = ["term1", "term2", "term3", "term4"] as const;
 const ChildPaidGrossSchema = z
   .object({
     sub: z.number().min(0).nullable().optional(),
@@ -315,7 +317,7 @@ function getMissingInputs(input: Record<string, unknown>) {
   const terms = input.terms as Record<string, Record<string, unknown>> | undefined;
   const count = typeof input.numStandardTerms === "number" ? input.numStandardTerms : 0;
   if (terms && count > 0) {
-    for (const key of (["term1", "term2", "term3", "term4"] as const).slice(0, count)) {
+    for (const key of STANDARD_TERMS.slice(0, count)) {
       const term = terms[key];
       if (!term) {
         missing.push({
@@ -357,6 +359,29 @@ function getMissingInputs(input: Record<string, unknown>) {
   return missing;
 }
 
+function deriveAcademicYearCredits(
+  input: z.infer<typeof RequiredField>,
+  merged: SORInputs,
+): number | undefined {
+  if (!input.numStandardTerms || !input.terms) return undefined;
+  const configuredTerms: TermKey[] = [
+    ...STANDARD_TERMS.slice(0, input.numStandardTerms),
+    ...(input.includeSummer1 ? ["summer1" as const] : []),
+    ...(input.includeSummer2 ? ["summer2" as const] : []),
+    ...(input.includeWinter1 ? ["winter1" as const] : []),
+    ...(input.includeWinter2 ? ["winter2" as const] : []),
+  ];
+  if (configuredTerms.some((key) => !input.terms?.[key])) return undefined;
+  // Never sum full-time credits supplied by the merge defaults.
+  let total = 0;
+  for (const key of activeKeys(merged)) {
+    const ft = input.terms[key]?.ftCredits;
+    if (ft === undefined || ft <= 0) return undefined;
+    total += ft;
+  }
+  return total > 0 && total <= 200 ? total : undefined;
+}
+
 function explanation(data: Record<string, unknown>) {
   return {
     summary:
@@ -388,7 +413,7 @@ export default defineTool({
   name: "calculate_sor",
   title: "Calculate Schedule of Reductions",
   description:
-    "Calculate the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions) with source-backed rules. Returns a status first: calculated, needs_input, not_required, review_required, or blocked. When calculated, returns the rounded percentage, reduced Sub, Unsub, and Grad PLUS, gross term payouts, and unavailable amounts for terms below half time. When termSplitOptions is present, show the two one-dollar placements and ask the school which to use. When the Grad PLUS methods differ, show both annual estimates (FAQ first, Handbook alternate); the modeled Grad PLUS payouts use the FAQ estimate. A review-required single-term estimate is not a payout. Missing facts produce follow-up questions, never a default. paidSub and paidUnsub are prior paid history, not the calculated payout. Use detailLevel=detailed for each calculation stage with its rule.",
+    "Calculate the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions) with source-backed rules. Returns a status first: calculated, needs_input, not_required, review_required, or blocked. When calculated, returns the rounded percentage, reduced Sub, Unsub, and Grad PLUS, gross term payouts, and unavailable amounts for terms below half time. When termSplitOptions is present, show the two one-dollar placements and ask the school which to use. When the Grad PLUS methods differ, show both annual estimates (FAQ first, Handbook alternate); the modeled Grad PLUS payouts use the FAQ estimate. A review-required single-term estimate is not a payout. Do not ask graduates for dependency status. If full-time credits are provided for every active term, omit the academic-year full-time total unless the school supplied a different total. Ask for other missing facts without guessing. paidSub and paidUnsub are prior paid history, not the calculated payout. Use detailLevel=detailed for each calculation stage with its rule.",
   inputSchema: InputSchema,
   annotations: {
     readOnlyHint: true,
@@ -420,25 +445,8 @@ export default defineTool({
       };
     }
 
-    const missingInputs = getMissingInputs(input);
-    if (missingInputs.length > 0) {
-      const result = {
-        status: "needs_input",
-        canCalculate: false,
-        missingInputs,
-        nextQuestions: missingInputs.slice(0, 3).map((item) => item.question),
-        engineVersion: ENGINE_VERSION,
-        mcpVersion: MCP_VERSION,
-        releaseId: RELEASE_ID,
-      };
-      return {
-        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-        structuredContent: result as Record<string, unknown>,
-      };
-    }
-
     const base = defaultInputs();
-    const { detailLevel, ...calculationInput } = input;
+    const { detailLevel, ...calculationInput } = parse.data;
     const merged: SORInputs = {
       ...base,
       ...(calculationInput as Partial<SORInputs>),
@@ -464,6 +472,32 @@ export default defineTool({
       }
     }
     for (const key of TERM_ORDER) if (!merged.terms[key]) merged.terms[key] = base.terms[key];
+
+    const dependency =
+      calculationInput.programLevel === "graduate" ? "independent" : calculationInput.dependency;
+    const ayFtCredits =
+      calculationInput.ayFtCredits ??
+      (calculationInput.ayDenominatorOverride && calculationInput.ayDenominatorOverride > 0
+        ? calculationInput.ayDenominatorOverride
+        : deriveAcademicYearCredits(calculationInput, merged));
+    const missingInputs = getMissingInputs({ ...calculationInput, dependency, ayFtCredits });
+    if (missingInputs.length > 0) {
+      const result = {
+        status: "needs_input",
+        canCalculate: false,
+        missingInputs,
+        nextQuestions: missingInputs.slice(0, 3).map((item) => item.question),
+        engineVersion: ENGINE_VERSION,
+        mcpVersion: MCP_VERSION,
+        releaseId: RELEASE_ID,
+      };
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        structuredContent: result as Record<string, unknown>,
+      };
+    }
+    if (dependency !== undefined) merged.dependency = dependency;
+    if (ayFtCredits !== undefined) merged.ayFtCredits = ayFtCredits;
 
     const parsed = CalculateV2InputSchema.safeParse(merged);
     if (!parsed.success) {
