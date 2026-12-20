@@ -12,8 +12,9 @@ describe("isPublicPath", () => {
     expect(isPublicPath("/changes")).toBe(true);
     expect(isPublicPath("/guides/federal-student-loan-limits-2026-27")).toBe(true);
   });
-  it("keeps the calculator and lookalike paths gated", () => {
-    expect(isPublicPath("/")).toBe(false);
+  it("keeps the calculator public and staff-only lookalike paths gated", () => {
+    expect(isPublicPath("/")).toBe(true);
+    expect(isPublicPath("/?scenario=example")).toBe(true);
     expect(isPublicPath("/compare")).toBe(false);
     expect(isPublicPath("/updatesx")).toBe(false);
     expect(isPublicPath("/updates/secret")).toBe(false);

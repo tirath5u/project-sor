@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeader, useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
+import { passwordStamp, sessionUnlocked, type GateSession } from "./gate.server";
 
 /**
  * Shared-password site gate.
@@ -8,10 +9,10 @@ import { createHash, timingSafeEqual } from "node:crypto";
  * The expected password lives in the server-only SITE_PASSWORD env var and is
  * compared inside a server function, so it never ships in the client bundle.
  * The unlocked flag lives in an encrypted, httpOnly session cookie, so it
- * cannot be forged from devtools the way a localStorage flag could.
+ * cannot be forged from devtools the way a localStorage flag could. The
+ * session also records which password opened it, so changing SITE_PASSWORD
+ * locks everyone who unlocked with the old one.
  */
-
-type GateSession = { unlocked?: boolean };
 
 function sessionConfig() {
   return {
@@ -48,7 +49,12 @@ export const getGateStatus = createServerFn({ method: "GET" }).handler(async () 
   // and served to someone else.
   setResponseHeader("Cache-Control", "private, no-store");
   const session = await useSession<GateSession>(sessionConfig());
-  return { unlocked: session.data.unlocked === true, gateEnabled: true as const };
+  const unlocked = sessionUnlocked(
+    session.data,
+    process.env["SITE_PASSWORD"],
+    process.env["SESSION_SECRET"],
+  );
+  return { unlocked, gateEnabled: true as const };
 });
 
 export const unlockSite = createServerFn({ method: "POST" })
@@ -65,7 +71,10 @@ export const unlockSite = createServerFn({ method: "POST" })
       return { ok: false as const };
     }
     const session = await useSession<GateSession>(sessionConfig());
-    await session.update({ unlocked: true });
+    await session.update({
+      unlocked: true,
+      stamp: passwordStamp(expected, process.env["SESSION_SECRET"]!),
+    });
     return { ok: true as const };
   });
 
