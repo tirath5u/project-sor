@@ -8,7 +8,7 @@
   "mcp": {
     "server": {
       "name": "project-sor-mcp",
-      "version": "0.8.7",
+      "version": "0.9.0",
       "title": "Project SOR: Schedule of Reductions"
     },
     "tools": [
@@ -616,6 +616,145 @@
               "enum": [
                 "compact",
                 "detailed"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "quick_student_estimate",
+        "title": "Estimate reduced Direct Loans for students",
+        "description": "Call this first when a student asks how much they can borrow based on credits and what counts as full time, even if they do not give a budget, financial need, or dependency status. Example: a grad student taking 6 credits each term with 9 credits full time maps to level graduate, two terms of 6, and fullTimeCreditsPerTerm 9. Call the tool before answering or searching the web; use its rounded percentage and show its assumptions beside the estimate. Ask only what askNext lists. If a graduate says they do not know their full-time threshold after being asked, set graduateFullTimeUnknown and label all three estimates as examples. Use calculate_sor for complete school-specific cases. Do not call for Pell-only questions, changing COD records, traditional final-period proration, paid history, or a final award. Never infer a confirmed interim exception from a prior loan or send identifiers.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "undergraduate",
+                "graduate"
+              ]
+            },
+            "grade": {
+              "type": "string",
+              "enum": [
+                "firstYear",
+                "secondYear",
+                "thirdYearOrHigher",
+                "graduate",
+                "professional"
+              ]
+            },
+            "dependency": {
+              "type": "string",
+              "enum": [
+                "dependent",
+                "independent"
+              ]
+            },
+            "terms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "credits": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 60
+                  },
+                  "fullTimeCredits": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 60,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "credits"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 4
+            },
+            "fullTimeCreditsPerTerm": {
+              "$ref": "#/properties/terms/items/properties/fullTimeCredits"
+            },
+            "graduateFullTimeUnknown": {
+              "type": "boolean",
+              "description": "Use only after the student says they do not know their school's full-time credits."
+            },
+            "numberOfTerms": {
+              "type": "number",
+              "enum": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "summer": {
+              "$ref": "#/properties/terms/items"
+            },
+            "interimException": {
+              "type": "boolean",
+              "description": "Use true only for a school-confirmed interim exception."
+            },
+            "costOfAttendance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            "otherAid": {
+              "$ref": "#/properties/costOfAttendance"
+            },
+            "financialNeed": {
+              "$ref": "#/properties/costOfAttendance"
+            },
+            "requestedGradPlus": {
+              "$ref": "#/properties/costOfAttendance"
+            },
+            "distribution": {
+              "type": "string",
+              "enum": [
+                "equal",
+                "proportional"
+              ]
+            },
+            "singleTermPaymentPeriod": {
+              "type": "string",
+              "enum": [
+                "term1",
+                "term2",
+                "term3",
+                "term4",
+                "summer1"
+              ]
+            },
+            "calendar": {
+              "type": "string",
+              "enum": [
+                "standardSemesters",
+                "otherOrUnknown"
+              ]
+            },
+            "schoolReview": {
+              "type": "string",
+              "enum": [
+                "remainingPeriodProration",
+                "paidHistory",
+                "withdrawalOrTransfer",
+                "enrollmentDefinition",
+                "exceptionOrAggregate"
               ]
             }
           },
