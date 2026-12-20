@@ -1331,8 +1331,9 @@ function assemble(args: {
   let shiftedToUnsub = 0;
   // The ordinary split already shifted unused need before constraints. Do
   // not refill the capped bucket from unused statutory room afterward.
+  const budgetBinds = Math.max(0, (inp.coa ?? 0) - (inp.otherAid ?? 0)) < caps.combined;
   if (inp.applySubUnsubShift && loanPeriodScope !== "singleTerm" &&
-      limits?.combined == null && limits?.sub == null && limits?.unsub == null) {
+      !budgetBinds && limits?.combined == null && limits?.sub == null && limits?.unsub == null) {
     const subStatCeiling = round(caps.sub * pct);
     const unsubStatCeiling = round(caps.unsub * pct);
     const subUnused = Math.max(0, subStatCeiling - reducedSubRaw);
