@@ -10,6 +10,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessGate } from "@/components/sor/AccessGate";
+import { getGateStatus } from "@/lib/gate.functions";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
@@ -36,6 +37,20 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRoute({
+  // The server decides the gate before any page markup is rendered, so a
+  // locked visitor's HTML holds the password form and never the gated page.
+  // Loaded once per visit; AccessGate refreshes it after a successful unlock.
+  staleTime: Infinity,
+  preloadStaleTime: Infinity,
+  loader: async () => {
+    try {
+      const status = await getGateStatus();
+      return { unlocked: status.unlocked };
+    } catch {
+      // Fail closed: an unreadable session is treated as locked.
+      return { unlocked: false };
+    }
+  },
   head: ({ matches }) => {
     const isNotFound = matches.some((match) => match._notFound || match.status === "notFound");
 

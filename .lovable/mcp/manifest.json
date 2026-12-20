@@ -8,14 +8,14 @@
   "mcp": {
     "server": {
       "name": "project-sor-mcp",
-      "version": "0.8.5",
+      "version": "0.8.7",
       "title": "Project SOR: Schedule of Reductions"
     },
     "tools": [
       {
         "name": "calculate_sor",
         "title": "Calculate Schedule of Reductions",
-        "description": "Calculate Direct Loan Schedule of Reductions using source-backed rules. Missing facts produce specific follow-up questions, not demo defaults. Returns gross eligibility, term payouts, warnings, and public source links. Use detailLevel=detailed for full calculation stages.",
+        "description": "Calculate the reduced annual Direct Loan limit for less-than-full-time enrollment (Schedule of Reductions) with source-backed rules. Returns a status first: calculated, needs_input, not_required, review_required, or blocked. When calculated, returns the rounded percentage, reduced Sub, Unsub, and Grad PLUS, gross term payouts, and unavailable amounts for terms below half time. When termSplitOptions is present, show the two one-dollar placements and ask the school which to use. When the Grad PLUS methods differ, show both annual estimates (FAQ first, Handbook alternate); the modeled Grad PLUS payouts use the FAQ estimate. A review-required single-term estimate is not a payout. Do not ask graduates for dependency status. If full-time credits are provided for every active term, omit the academic-year full-time total unless the school supplied a different total. Ask for other missing facts without guessing. paidSub and paidUnsub are prior paid history, not the calculated payout. Use detailLevel=detailed for each calculation stage with its rule.",
         "annotations": {
           "readOnlyHint": true,
           "destructiveHint": false,
@@ -89,7 +89,8 @@
               "enum": [
                 "SAY",
                 "BBAY1",
-                "BBAY2"
+                "BBAY2",
+                "BBAY3"
               ]
             },
             "calType": {
@@ -106,6 +107,7 @@
               "enum": [
                 "standardTerm",
                 "nonstandardEqualNineWeeks",
+                "nonstandardNonSE9W",
                 "nonstandardNeedsReview",
                 "nontermCreditHour",
                 "clockHour",
@@ -682,6 +684,7 @@
                   "enum": [
                     "standardTerm",
                     "nonstandardEqualNineWeeks",
+                    "nonstandardNonSE9W",
                     "nonstandardNeedsReview",
                     "nontermCreditHour",
                     "clockHour",
@@ -708,7 +711,8 @@
                   "enum": [
                     "SAY",
                     "BBAY1",
-                    "BBAY2"
+                    "BBAY2",
+                    "BBAY3"
                   ]
                 },
                 "loanPeriodScope": {
@@ -1280,6 +1284,7 @@
                   "enum": [
                     "standardTerm",
                     "nonstandardEqualNineWeeks",
+                    "nonstandardNonSE9W",
                     "nonstandardNeedsReview",
                     "nontermCreditHour",
                     "clockHour",
@@ -1306,7 +1311,8 @@
                   "enum": [
                     "SAY",
                     "BBAY1",
-                    "BBAY2"
+                    "BBAY2",
+                    "BBAY3"
                   ]
                 },
                 "loanPeriodScope": {

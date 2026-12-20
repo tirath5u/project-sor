@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useLocation } from "@tanstack/react-router";
+import { useLoaderData, useLocation, useRouter } from "@tanstack/react-router";
 import { Calculator, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +18,14 @@ export function AccessGate({ children }: { children: React.ReactNode }) {
 }
 
 function StaffGate({ children }: { children: React.ReactNode }) {
-  const [unlocked, setUnlocked] = React.useState<boolean | null>(null);
+  // Decided on the server by the root loader. It is missing only when the
+  // gate is mounted without that loader, and then nothing gated is rendered
+  // until the server has answered.
+  const serverStatus: { unlocked: boolean } | undefined = useLoaderData({ from: "__root__" });
+  const router = useRouter();
+  const [unlocked, setUnlocked] = React.useState<boolean | null>(
+    serverStatus ? serverStatus.unlocked : null,
+  );
   const [pw, setPw] = React.useState("");
   const [error, setError] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
@@ -55,6 +62,8 @@ function StaffGate({ children }: { children: React.ReactNode }) {
       if (ok) {
         setUnlocked(true);
         setError(false);
+        // Refresh the server's decision so other staff pages open unlocked.
+        void router.invalidate();
       } else {
         setError(true);
       }
