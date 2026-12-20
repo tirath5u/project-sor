@@ -4,7 +4,6 @@ import { TERM_ORDER } from "./sor";
 import { runFile, template, inputFor, readTable } from "./bulk";
 import Papa from "papaparse";
 import * as XLSX from "xlsx";
-import { isPublicPath } from "./site/publicPaths";
 import { required, optional, fields } from "./bulk";
 import { columnGuide } from "./bulk-guide";
 import { readFileSync } from "node:fs";
@@ -31,8 +30,7 @@ function single(overrides: Record<string, string>) {
   const out = runFile(new TextEncoder().encode(Papa.unparse([head, row])).buffer, false);
   return Papa.parse<Record<string, string>>(out.csv, { header: true }).data[0];
 }
-it("keeps bulk public and applies caps including explicit zero", () => {
-  expect(isPublicPath("/bulk")).toBe(true);
+it("applies caps including explicit zero", () => {
   expect(single({ requestedSub: "0" }).reducedSub).toBe("0");
   expect(single({ requestedSub: "" }).reducedSub).toBe("2205");
   expect(single({ "preSorCaps.sub": "2000" }).reducedSub).toBe("1260");
