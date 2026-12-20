@@ -7,6 +7,7 @@ export function isPublicPath(input: string): boolean {
   const pathname = input.split(/[?#]/, 1)[0] ?? "";
   const path = pathname.replace(/\/+$/, "") || "/";
   return (
+    path === "/" ||
     path === "/bulk" ||
     path === "/student" ||
     path === "/student/advanced" ||
