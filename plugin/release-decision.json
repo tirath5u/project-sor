@@ -1,17 +1,18 @@
 {
   "reviewedSourceFingerprint": "becb3d90883eadfbd89faa88143d1cccc5b7a5e9d241eda249a7e00b87cde39b",
-  "liveSourceFingerprint": "af3a8953ee89a336da0fcec1dd65d460fe6ed4abbf3027fb037b853345e18eed",
-  "packageSha256": "B2087B09A4578B968795E63D85A535511B748D177717DA4C3ADA677C0C26E53F",
-  "packagePath": "dist/project-sor-plugin-0.1.4-review-video.zip",
-  "portalDraftStatus": "published_verified_approved_archive_not_retrieved",
-  "mcpPortalRescanStatus": "completed_no_findings_five_tools_published",
+  "liveSourceFingerprint": "9837c1c64078ef66cc3b60bb655a96cfb5152d8d7e71eb2d2aa780701d5aeef5",
+  "packageSha256": "6FA16AE5807EF020CA22992571374E370EFB85F9A92D967D49D9D7518A1C3F80",
+  "packagePath": "dist/project-sor-plugin-0.1.5.zip",
+  "reviewVideoSha256": "29AC61559E86E5EFE72910594A458A72D3D56D1598EDF921E59DC35EE1F0970C",
+  "portalDraftStatus": "not_uploaded_pending_publisher_review",
+  "mcpPortalRescanStatus": "completed_quick_student_estimate_published",
   "releaseId": "sor-v57-1.5.1-mcp-0.9.0-wave-1-1",
   "engineVersion": "1.5.1",
   "mcpVersion": "0.9.0",
-  "pluginPackageVersion": "0.1.4",
+  "pluginPackageVersion": "0.1.5",
   "publishedPluginPackageVersion": "0.1.4",
-  "outcome": "compatible_backend_only",
+  "outcome": "compatible_backend_pending_plugin_review",
   "reviewedAt": "2026-12-20",
-  "pendingBackendChanges": "Engine 1.5.1 staff COA refill fix, not deployed. Audited V57 Excel (SHA-256 638B244AEB5215D279A5AC0BBFBE5087C08473DEEBFE310F3654ABC47D71F99A) returned 50%, $1,500 Sub, $500 Unsub, and $250 Unsub per term for the reviewed inputs. The prior engine returned $750 Unsub.",
-  "reason": "OpenAI Platform showed Plugin published and 0.1.4 Published. The public listing displayed the graduate starter. A fresh ChatGPT run invoked SOR, returned the expected Case 4 figures and school checks, and did not show the raw denominator field. Hosted MCP 0.8.7 passed all five positive cases again. Prior ChatGPT negative checks under 0.1.3 showed no visible SOR calls; those checks were not repeated after publication. Privacy disclosures are unchanged. The corresponding server wording improvement is local and not deployed. The replacement recording is public and the corrected local archive differs from the earlier draft ZIP only in the recording URL. The dashboard release ZIP download failed, so the exact reviewer URL and archive hash for the published package were not independently confirmed. The live fingerprint is a recorded observation, not a match to this local checkout."
+  "pendingBackendChanges": "None required for this package. Fix 2 and the neutral tool description are deployed. The observed Lovable fingerprint differs from the reviewed Git checkout; behavior was checked directly.",
+  "reason": "OpenAI shows quick_student_estimate Published. Direct MCP and the recorded ChatGPT retake returned 67% and $13,735. The retake visibly used SOR and also searched the web. It added one question beyond the tool's two suggestions, so candidate skill compliance remains unverified. The first take did not visibly invoke SOR. The recording replaces Case 1 and retains Cases 2 through 8. Privacy disclosures are unchanged; plugin 0.1.4 remains published and 0.1.5 has not been uploaded."
 }
