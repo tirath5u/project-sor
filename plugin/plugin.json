@@ -34,7 +34,7 @@
         ]
       },
       "review": {
-        "demo_recording_url": "https://raw.githubusercontent.com/tirath5u/project-sor/main/public/review/Schedule-of-Reductions-SOR-plugin-demo-0.1.4.mp4",
+        "demo_recording_url": "https://raw.githubusercontent.com/tirath5u/project-sor/main/public/review/Schedule-of-Reductions-SOR-plugin-demo-0.1.5.mp4",
         "test_cases": {
           "positive": [
             {
@@ -85,7 +85,7 @@
         }
       },
       "publication": {
-        "release_notes": "Student questions now use a quick estimate that shows its assumptions and asks only the follow-up questions that matter. The estimate is for planning and is not an award."
+        "release_notes": "Students can get a quick Direct Loan estimate from their credit load and full-time threshold. The calculator provides its assumptions and suggested follow-up questions. The estimate is for planning and is not an award."
       }
     }
   }
