@@ -154,6 +154,106 @@ describe("V57 MCP calculation contract", () => {
     });
   });
 
+  it.each([undefined, "dependent"])(
+    "uses graduate independence and 18 derived full-time credits with dependency %s",
+    async (dependency) => {
+      const input = graduate(6, 6);
+      const result = await call({
+        ...input,
+        dependency,
+        ayFtCredits: undefined,
+        detailLevel: "detailed",
+      });
+      expect(result).toMatchObject({
+        status: "calculated",
+        data: {
+          ftSumAll: 18,
+          sorPctRounded: 0.67,
+          reducedSub: 0,
+          reducedUnsub: 13735,
+          reducedGradPlus: 0,
+          unavailableUnsub: 0,
+          grossTermPayouts: [
+            { key: "term1", unsubsidized: 6868 },
+            { key: "term2", unsubsidized: 6867 },
+          ],
+        },
+        contract: {
+          termAllocationRequiresSchoolReview: true,
+          warnings: expect.arrayContaining([
+            expect.objectContaining({ id: "TERM_SPLIT_RESIDUAL_DOLLAR" }),
+          ]),
+        },
+        termSplitOptions: [
+          { placements: [{ term1: 6868, term2: 6867 }, { term1: 6867, term2: 6868 }] },
+        ],
+      });
+      expect(result.data).toEqual((await call({ ...input, detailLevel: "detailed" })).data);
+    },
+  );
+
+  it("does not ask graduates for dependency when other facts still need input", async () => {
+    const result = await call({ programLevel: "graduate" });
+    expect(result.status).toBe("needs_input");
+    expect(result.data).toBeUndefined();
+    const fields = (result.missingInputs as Array<{ field: string }>).map(({ field }) => field);
+    expect(fields).not.toContain("dependency");
+    expect(fields).toEqual(expect.arrayContaining(["coa", "gradeLevel", "terms"]));
+  });
+
+  it("still asks an undergraduate for dependency even when the AY total is derivable", async () => {
+    const result = await call({ ...defaultInputs(), dependency: undefined, ayFtCredits: undefined });
+    expect(result.status).toBe("needs_input");
+    expect(result.missingInputs).toMatchObject([{ field: "dependency" }]);
+  });
+
+  it("includes enabled optional terms, but excludes inactive supplied terms from the derived total", async () => {
+    const input = graduate(6, 6);
+    input.includeSummer1 = true;
+    Object.assign(input.terms.summer1, { enabled: true, ftCredits: 6, enrolledCredits: 6 });
+    const result = await call({ ...input, ayFtCredits: undefined, detailLevel: "detailed" });
+    expect(result).toMatchObject({
+      status: "calculated",
+      data: { ftSumAll: 24, sorPctRounded: 0.75 },
+    });
+  });
+
+  it("does not derive an AY total from missing or zero full-time credit values", async () => {
+    const input = graduate(6, 6);
+    input.includeSummer1 = true;
+    for (const ftCredits of [undefined, 0]) {
+      const result = await call({
+        ...input,
+        ayFtCredits: undefined,
+        terms: { ...input.terms, summer1: { enabled: true, enrolledCredits: 0, ftCredits } },
+      });
+      expect(result.status).toBe("needs_input");
+      expect(result.data).toBeUndefined();
+      expect(result.missingInputs).toEqual(
+        expect.arrayContaining([expect.objectContaining({ field: "ayFtCredits" })]),
+      );
+    }
+  });
+
+  it("keeps an explicit year denominator and a positive school override", async () => {
+    const input = graduate(6, 6);
+    const explicit = await call({ ...input, ayFtCredits: 24, detailLevel: "detailed" });
+    expect(explicit).toMatchObject({
+      status: "calculated",
+      data: { ftSumAll: 24, sorPctRounded: 0.5, reducedUnsub: 10250 },
+    });
+    const override = await call({
+      ...input,
+      ayFtCredits: undefined,
+      ayDenominatorOverride: 24,
+      detailLevel: "detailed",
+    });
+    expect(override).toMatchObject({
+      status: "calculated",
+      data: { ftSumAll: 24, sorPctRounded: 0.5, reducedUnsub: 10250 },
+    });
+  });
+
   it("T-14 preserves the half-time exclusion and unavailable amount", async () => {
     const result = await call(graduate(9, 4));
     expect(result).toMatchObject({
@@ -201,7 +301,7 @@ describe("V57 MCP calculation contract", () => {
   });
 
   it("does not echo the caller's full input while asking for missing facts", async () => {
-    const input = { ...defaultInputs(), ayFtCredits: undefined };
+    const input = { ...defaultInputs(), coa: undefined };
     const result = await call(input);
     expect(result.status).toBe("needs_input");
     expect(result.normalizedInputState).toBeUndefined();
