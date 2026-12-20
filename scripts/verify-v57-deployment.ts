@@ -161,7 +161,11 @@ try {
   check(init.serverInfo?.version === expectedMcpVersion, "MCP server version differs");
   const listed = await mcp("tools/list");
   const tools = listed.tools as Array<{ name: string; annotations?: Record<string, boolean> }>;
-  check(tools.length === 5, "MCP public tool count differs");
+  const expectedTools = [
+    "advanced_student_estimate", "calculate_sor", "check_loan_limit_exception",
+    "compare_sor", "list_scenarios", "quick_student_estimate",
+  ];
+  check(tools.map((tool) => tool.name).sort().join() === expectedTools.join(), "MCP public tool inventory differs");
   check(
     !tools.some((tool) => tool.name === "compare_sor_versions"),
     "Historical migration tool is public",
