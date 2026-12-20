@@ -1,17 +1,17 @@
 {
-  "reviewedSourceFingerprint": "93fd45b35e5d123076babd889cf70e39693a560c64284e1ab0b44475f7c81526",
+  "reviewedSourceFingerprint": "0a2a0e3ded57329e54d7d1ac8b1f42fc3ba1f65c4fc6bafa8e6553d3ebf621a4",
   "liveSourceFingerprint": "af3a8953ee89a336da0fcec1dd65d460fe6ed4abbf3027fb037b853345e18eed",
   "packageSha256": "B2087B09A4578B968795E63D85A535511B748D177717DA4C3ADA677C0C26E53F",
   "packagePath": "dist/project-sor-plugin-0.1.4-review-video.zip",
   "portalDraftStatus": "published_verified_approved_archive_not_retrieved",
   "mcpPortalRescanStatus": "completed_no_findings_five_tools_published",
-  "releaseId": "sor-v57-1.5.0-mcp-0.9.0-wave-1-1",
-  "engineVersion": "1.5.0",
+  "releaseId": "sor-v57-1.5.1-mcp-0.9.0-wave-1-1",
+  "engineVersion": "1.5.1",
   "mcpVersion": "0.9.0",
   "pluginPackageVersion": "0.1.4",
   "publishedPluginPackageVersion": "0.1.4",
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-20",
-  "pendingBackendChanges": "Separate staff COA refill fix, not deployed. Audited V57 Excel (SHA-256 638B244AEB5215D279A5AC0BBFBE5087C08473DEEBFE310F3654ABC47D71F99A) returned 50%, $1,500 Sub, $500 Unsub, and $250 Unsub per term for the reviewed inputs. The prior engine returned $750 Unsub. Bump release versions before deploying this branch.",
+  "pendingBackendChanges": "Engine 1.5.1 staff COA refill fix, not deployed. Audited V57 Excel (SHA-256 638B244AEB5215D279A5AC0BBFBE5087C08473DEEBFE310F3654ABC47D71F99A) returned 50%, $1,500 Sub, $500 Unsub, and $250 Unsub per term for the reviewed inputs. The prior engine returned $750 Unsub.",
   "reason": "OpenAI Platform showed Plugin published and 0.1.4 Published. The public listing displayed the graduate starter. A fresh ChatGPT run invoked SOR, returned the expected Case 4 figures and school checks, and did not show the raw denominator field. Hosted MCP 0.8.7 passed all five positive cases again. Prior ChatGPT negative checks under 0.1.3 showed no visible SOR calls; those checks were not repeated after publication. Privacy disclosures are unchanged. The corresponding server wording improvement is local and not deployed. The replacement recording is public and the corrected local archive differs from the earlier draft ZIP only in the recording URL. The dashboard release ZIP download failed, so the exact reviewer URL and archive hash for the published package were not independently confirmed. The live fingerprint is a recorded observation, not a match to this local checkout."
 }
