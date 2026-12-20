@@ -1,0 +1,338 @@
+[
+  {
+    "id": "R-001",
+    "rule": "When a borrower is enrolled less than full time for the academic year, the annual loan limit is multiplied by (total credits enrolled across the academic year / credits that equal full time for the academic year).",
+    "status": "Published",
+    "citation": "FAQ 1, 9, 17; 34 CFR 685.203(m); Federal Policy Update slides",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-002",
+    "rule": "When the period of enrollment is shorter than an academic year (a single-term loan), the percentage is (credits enrolled in the term / credits that equal full time for that term), not the full-year fraction.",
+    "status": "Published",
+    "citation": "FAQ 1, 19, 24; 34 CFR 685.203(m)(1)(i); Federal Policy Update transfer example",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-003",
+    "rule": "Parent PLUS Loans are never reduced for less-than-full-time enrollment.",
+    "status": "Published",
+    "citation": "FAQ 2, 3; Federal Policy Update",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-005",
+    "rule": "Students who keep pre-July 1, 2026 limits under the interim exception are still subject to the reduction.",
+    "status": "Published",
+    "citation": "FAQ 1, 2, 19; LL FAQ IE-Q22",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-006",
+    "rule": "Graduate PLUS is available only to interim exception borrowers, and when it is, it is reduced too.",
+    "status": "Published",
+    "citation": "FAQ 3, 19, 20; LL FAQ; Policy Implementation Update (Grad PLUS retired no later than July 1, 2029)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-007",
+    "rule": "The reduction applies to any period of enrollment beginning on or after July 1, 2026; if a loan period or BBAY began before July 1, 2026, disbursements for the 2025-26 award year are not reduced, but any loan for 2026-27 or later is.",
+    "status": "Published",
+    "citation": "FAQ 4",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-008",
+    "rule": "Full time is the institution's definition, subject to regulatory minimums for undergraduates (12 hours per standard term; 24 semester or 36 quarter hours per academic year for nonterm); graduate full time has no regulatory minimum and is set per term by the school.",
+    "status": "Published",
+    "citation": "FAQ 5; 34 CFR 668.2(b)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-009",
+    "rule": "For an SE9W term, full-time credits for the term = (weeks of instructional time in the term / weeks in the program's academic year) x academic-year credit hours.",
+    "status": "Published",
+    "citation": "FAQ 5",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-010",
+    "rule": "The reduction is required for scheduled academic year term-based programs, BBAY 1, SE9W nonstandard terms, BBAY 2, and modules that are not part of nonterm programs.",
+    "status": "Published",
+    "citation": "FAQ 6",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-011",
+    "rule": "The reduction is not required for clock-hour, nonterm credit-hour, BBAY 3, and modules inside nonterm programs.",
+    "status": "Published",
+    "citation": "FAQ 6",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-012",
+    "rule": "Nonstandard-term programs without SE9W use BBAY 3 (Vol. 8 Ch. 3 and Ch. 6 headings: \"BBAY 3 for Clock-Hour, Non-Term Credit-Hour, and Non-SE9W Nonstandard-Term Programs\"), and Vol. 8 Ch. 4 (\"Institutions are not required to reduce the annual loan limit ... Clock hours, Non-term credit hours, Borrower-based Academic Year (BBAY3), Modules in non-term programs\") lists BBAY 3 as not required to reduce. The text says \"not required,\" not \"prohibited\" (see F-09 residual question).",
+    "status": "Published",
+    "citation": "Handbook Vol. 8 Ch. 3, Ch. 4, Ch. 6; FAQ 6",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-013",
+    "rule": "In subscription periods 1 and 2, the school reduces the limit based on enrollment status and the credits it calculates the student must complete before later disbursements.",
+    "status": "Published",
+    "citation": "FAQ 7; 34 CFR 685.203(m)(1)(ii); Handbook (Subscription-Based Programs)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-014",
+    "rule": "From subscription period 3 on, the school must apply the coursework completion requirement before establishing disbursement eligibility, and cannot set eligibility before the student meets it.",
+    "status": "Published",
+    "citation": "FAQ 7",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-015",
+    "rule": "Order of operations: first find the initial maximum annual limit after every other constraint (COA, OFA, need for Sub, aggregate, lifetime; for a short period, the portion of the year the term represents), then apply the reduction percentage to that amount.",
+    "status": "Published",
+    "citation": "FAQ 9a, 9b; Handbook Vol. 8 Ch. 4 Step 1 and Example 6; OBBBA Webinars (June 17 retracted June 10 order; confirmed June 30 and July 10)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-016",
+    "rule": "The reduction percentage rounds to the nearest whole percent with standard rounding (0 to 4 down, 5 to 9 up).",
+    "status": "Published",
+    "citation": "FAQ 1, 9b, 11; Handbook Vol. 8 Ch. 4; Federal Policy Update examples (87.5 to 88, 66.7 to 67)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-017",
+    "rule": "Dollar results with cents round to the nearest whole dollar with standard rounding.",
+    "status": "Published",
+    "citation": "FAQ 11; Federal Policy Update ($4,187.50 to $4,188)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-018",
+    "rule": "Only the reduction percentage is rounded to a whole percent; proportional distribution shares use exact enrollment fractions and must never be rounded.",
+    "status": "Published",
+    "citation": "Handbook Vol. 8 Ch. 4 Examples 10 and 11 (\"this fraction should never be rounded\"); June 10 Webinar Q2",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-019",
+    "rule": "Substantially equal disbursements are not required when the reduction applies; the school may disburse equally or proportionally, and a proportional disbursement may exceed 50% of the reduced loan.",
+    "status": "Published (>50% detail Spoken)",
+    "citation": "FAQ 10 (34 CFR 685.303(d)(5) exception); Handbook Vol. 8 Ch. 3 and Ch. 4; Federal Policy Update (>50% stated explicitly)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-020",
+    "rule": "Proportional distribution weights each term by (term enrolled credits / total enrolled credits for the academic year), not by the term's full-time credits; reconcile to the reduced annual limit, identifying any unavailable share separately (R-035).",
+    "status": "Published",
+    "citation": "Handbook Vol. 8 Ch. 4 Examples 10 and 11; ED sample spreadsheet; June 10 Webinar Q2 (school resolves $1 rounding sum differences)",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-022",
+    "rule": "Enrollment status is measured on the date the school determines eligibility for each disbursement (34 CFR 668.164(b)(3)); the school may package on expected enrollment but must confirm and recalculate before each disbursement.",
+    "status": "Published",
+    "citation": "FAQ 12, 16",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-023",
+    "rule": "A disbursement already made does not have to be recalculated when enrollment later changes; the school may choose to recalculate and adjust it.",
+    "status": "Published",
+    "citation": "FAQ 13, 17, 23; Federal Policy Update",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-024",
+    "rule": "Before any later disbursement in the same loan period, the school must recalculate; remaining eligibility = reduced annual limit minus amount disbursed; if zero or negative, cancel the future disbursement and do not claw back a valid prior disbursement.",
+    "status": "Published",
+    "citation": "FAQ 13, 17, 23",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-025",
+    "rule": "The school chooses when to adjust: at the time it learns of the enrollment change, or at the next disbursement.",
+    "status": "Published",
+    "citation": "FAQ 17; Federal Policy Update (\"You choose whatever is best for you on your campus\")",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-026",
+    "rule": "When standard undergraduate proration under 34 CFR 685.203(a) through (c) applies (program or remaining period shorter than an academic year), do not also apply the less-than-full-time reduction.",
+    "status": "Published",
+    "citation": "FAQ 14 (pp. 6-7 of July 2026 PDF); Handbook Vol. 8 Ch. 4 and Ch. 5",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-027",
+    "rule": "For Sub and Unsub, if the borrower requests less than the reduced limit, award the lower amount; if more, award no more than the reduced limit.",
+    "status": "Published",
+    "citation": "FAQ 15",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-029",
+    "rule": "An earned F, incomplete, or no-credit grade does not by itself reduce the next disbursement, because the calculation uses enrollment, not completion; the school still needs its unofficial-withdrawal procedure.",
+    "status": "Published",
+    "citation": "FAQ 18",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-030",
+    "rule": "Grad PLUS order: reduce the Unsub first; then COA (for the actual enrollment status) minus OFA, counting the reduced Unsub as OFA, gives the initial Grad PLUS limit; then apply the reduction percentage to that.",
+    "status": "Published",
+    "citation": "FAQ 19, 20",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-031",
+    "rule": "Direct inspection of 2026-27 FSA Handbook Vol. 8 Ch. 4 (Calculating the Reduced Annual Loan Limit for Direct PLUS Loans, Examples 1 and 2) confirms the Handbook instructs subtracting the Unsubsidized amount \"determined before application of the reduced annual loan limit,\" directly conflicting with FAQ 19 and 20; ED promised Dec. 16 to issue a Handbook correction.",
+    "status": "Conflict (two Published docs)",
+    "citation": "Handbook Vol. 8 Ch. 4 (Dec. 10, 2026) vs FAQ 19, 20; Developers roundtable",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-032",
+    "rule": "A requested loan amount below the reduced annual limit caps the final award after the reduction percentage is applied to the initial maximum annual loan limit (never before).",
+    "status": "Published",
+    "citation": "FAQ 15 (Sub/Unsub); Handbook Vol. 8 Ch. 4 (\"How to calculate...\", applies to all Direct Loans); June 10 Webinar Q7 (explicitly for Grad PLUS)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-033",
+    "rule": "COA still caps the award but is based on the borrower's current enrollment status.",
+    "status": "Published",
+    "citation": "FAQ 8",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-034",
+    "rule": "The student must be at least half time to receive any Direct Loan disbursement, so a less-than-half-time term gets $0.",
+    "status": "Published",
+    "citation": "FAQ 8; 34 CFR 668.32(a)(2); Handbook Vol. 8 Ch. 1 and Ch. 4",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-035",
+    "rule": "A payment period in which the borrower is less than half time may be included in determining the reduced annual loan limit percentage, but proportional distribution does not create disbursement eligibility there and the method alone cannot shift that period's share to another period.",
+    "status": "Published (with non-shift rule)",
+    "citation": "Handbook Vol. 8 Ch. 4 (Proportional Distribution Method); Developers roundtable (Tamy Abernathy: \"you can count the hours\")",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-036",
+    "rule": "A single-term loan cannot exceed 50% of the annual loan limit (even for a final 1/3 summer term per July 23 webinar); apply the single-term limit first, then the term-based reduction.",
+    "status": "Published (semester); Spoken (non-semester 1/2)",
+    "citation": "FAQ 19; Handbook Vol. 8 Ch. 3 and Ch. 4 Example 7; Federal Policy Update; July 23 Webinar (Tamy Abernathy)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-037",
+    "rule": "A mid-year transfer student's single-term loan starts at the lesser of 50% of the annual limit or the remaining eligibility after what the prior school disbursed, then is reduced for less-than-full-time enrollment in the term.",
+    "status": "Conflict (guidance history)",
+    "citation": "Federal Policy Update example; developers roundtable; vendor reported ED answers changed March 2026 (per-term), June 2026 (remaining annual), Handbook (per-term)",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-038",
+    "rule": "A withdrawal that triggers R2T4 ends the academic-year loan period; any re-entry loan in that year accounts for amounts previously disbursed, and a return for one remaining term (e.g., Fall withdrawal, Spring return) is a single-term loan with a term-based reduction.",
+    "status": "Published (re-entry accounting); Spoken (1-term re-entry rule)",
+    "citation": "Handbook Vol. 8 Ch. 4 (Equal Disbursement Method); Federal Policy Update slide; July 10 and Aug. 6 Webinars",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-041",
+    "rule": "In standard-term and SE9W programs, a mid-year grade-level increase applies to remaining terms and any increased eligibility must be evaluated under the reduced annual loan limit for less-than-full-time enrollment.",
+    "status": "Published (eval required); Spoken (quarter split details)",
+    "citation": "Handbook Vol. 8 Ch. 6 (\"Annual Loan Limit Increase Based on Grade Level Progression\"); Developers roundtable",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-044",
+    "rule": "The reduction is a separate requirement from standard proration and from Return of Title IV Funds.",
+    "status": "Published",
+    "citation": "FAQ 8; Federal Policy Update",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-045",
+    "rule": "SAP, NSLDS enrollment reporting, late disbursement, and cancellation rules apply as before.",
+    "status": "Published",
+    "citation": "FAQ 8",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-046",
+    "rule": "Aggregate limits (applied first in Example 6) and the $257,500 lifetime limit restrict Initial Maximum Annual Loan Eligibility before the reduction percentage is applied; Parent PLUS does not count toward the student lifetime limit.",
+    "status": "Published",
+    "citation": "FAQ 8, 9a; Handbook Vol. 8 Ch. 4 Step 1 and Example 6; LL FAQ LL-Q2; June 30 and July 10 Webinars",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-047",
+    "rule": "For 2026-27, schools report the reduction percentage to COD in Enrollment Intensity on each new Direct Loan disbursement.",
+    "status": "Published",
+    "citation": "FAQ 21; COD session (Enrollment Intensity kept for the rest of 2026-27)",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-048",
+    "rule": "COD does not validate substantially equal disbursements; it only checks each new disbursement is above $0 and disbursements total the award.",
+    "status": "Published",
+    "citation": "FAQ 22",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-049",
+    "rule": "Reductions or cancellations of amounts already reported to COD use existing COD correction processes.",
+    "status": "Published",
+    "citation": "FAQ 23",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-050",
+    "rule": "For 2027-28 and later, COD collects `ReducedAnnualLimit` (award level, whole number 0 to 999, nillable) and `CreditHours` and `FullTimeCreditHours` (disbursement level, 0 to 99.99, 2 decimals, nillable).",
+    "status": "Published (format); edit numbers TBD",
+    "citation": "Schema 5.0e XSD (posted Dec. 2, 2026); COD session slide 18",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-053",
+    "rule": "The basis for `CreditHours` and `FullTimeCreditHours` is unsettled: at the COD session the presenter said credit hours for the payment period and full time for the aid year, while at the developers roundtable she agreed `FullTimeCreditHours` is for the payment period of that disbursement (including optional summer); FAQ 24 and Vol. 8 Ch. 4 base the reduction on academic-year credits.",
+    "status": "Conflict",
+    "citation": "COD session; developers roundtable; FAQ 24; Handbook Vol. 8 Ch. 4",
+    "publicSource": "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf"
+  },
+  {
+    "id": "R-062",
+    "rule": "Interim exception: enrolled in the program of study as of June 30, 2026 and received a Direct Loan for that program prior to July 1, 2026; keeps prior limits for expected time to credential (lesser of 3 academic years or published length minus completed credits converted to academic years); ends June 30, 2029; continuous enrollment, not borrowing, runs the clock (approved LOA and optional nonattendance terms excluded).",
+    "status": "Published",
+    "citation": "LL FAQ IE-Q1, IE-Q6, ETC-Q20; Handbook Vol. 8 Ch. 1 and Ch. 4; Federal Policy Update",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-063",
+    "rule": "Expected time to credential fractions of a term round up to the nearest whole term / half academic year (0.5 stays 0.5; 1.667 rounds to 2; 1.58 rounds to 2).",
+    "status": "Published",
+    "citation": "Handbook Vol. 8 Ch. 1 (\"Definition of Expected Time to Credential\"); Federal Policy Update examples",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-064",
+    "rule": "New limits from July 1, 2026: graduate Unsub $20,500/yr ($100,000 agg); professional $50,000/yr ($200,000 agg); Parent PLUS lesser of $20,000/yr or COA minus OFA ($65,000 agg per dependent; no dependent additional Unsub once $65,000 reached; full additional Unsub if denied under $65,000); $257,500 lifetime; Grad PLUS eliminated; undergraduate unchanged.",
+    "status": "Published (except Spoken for denied under $65,000)",
+    "citation": "LL FAQ PPLL-Q3, PPLL-Q4; Handbook Vol. 8 Ch. 1 and Ch. 4; Aug. 6 Webinar (adverse credit below $65k)",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  },
+  {
+    "id": "R-065",
+    "rule": "When ESED is not sent at 2026-27 origination, COD applies the new loan limits (affects the interim exception flag, not the reduction math).",
+    "status": "Published (requirement); timing Conflict",
+    "citation": "COD session; ED COD-26-05 (updated July 31, 2026: Edit 994 suppression extended into fall 2026 vs Dec. 16 presenter saying off all 2026-27)",
+    "publicSource": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
+  }
+]

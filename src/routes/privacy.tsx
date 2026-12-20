@@ -83,6 +83,15 @@ function PrivacyPage() {
           </p>
         </section>
         <section>
+          <h2 className="text-lg font-semibold text-foreground">Ask SOR</h2>
+          <p className="mt-3 text-muted-foreground">
+            When Ask SOR is enabled, your question and current conversation are sent to Anthropic to generate a reply.
+            Project SOR does not save conversation text or intentionally log it. Provider processing and retention
+            are separate and subject to <a href="https://www.anthropic.com/legal/commercial-terms" className="text-primary underline">Anthropic's terms</a>.
+            Do not enter names, identifiers, dates of birth, or school names.
+          </p>
+        </section>
+        <section>
           <h2 className="text-lg font-semibold text-foreground">Your choices</h2>
           <p className="mt-3 text-muted-foreground">
             Use fictional or de-identified scenario facts. You can clear this site's local storage and cookies

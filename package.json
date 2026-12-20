@@ -16,6 +16,7 @@
     "postman:run": "bunx newman@6.2.1 run postman/project-sor.postman_collection.json -e postman/project-sor.postman_environment.json"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@cloudflare/vite-plugin": "^1.25.5",
     "@hookform/resolvers": "^5.2.2",
     "@lovable.dev/mcp-js": "^0.24.0",
@@ -76,7 +77,8 @@
     "vite-tsconfig-paths": "^6.0.2",
     "vitest": "^4.1.10",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "zod": "^3.24.2"
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
