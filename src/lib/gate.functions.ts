@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { useSession } from "@tanstack/react-start/server";
+import { setResponseHeader, useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 /**
@@ -44,6 +44,9 @@ function gateActive(): boolean {
 
 export const getGateStatus = createServerFn({ method: "GET" }).handler(async () => {
   if (!gateActive()) return { unlocked: true as const, gateEnabled: false as const };
+  // The answer depends on this visitor's cookie, so it must never be cached
+  // and served to someone else.
+  setResponseHeader("Cache-Control", "private, no-store");
   const session = await useSession<GateSession>(sessionConfig());
   return { unlocked: session.data.unlocked === true, gateEnabled: true as const };
 });

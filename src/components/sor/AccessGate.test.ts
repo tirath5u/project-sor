@@ -14,10 +14,11 @@ vi.mock("@/lib/gate.functions", () => ({
 
 afterEach(() => vi.unstubAllEnvs());
 
-async function renderPage(path: string, gated = true) {
+async function renderPage(path: string, gated = true, serverStatus?: { unlocked: boolean }) {
   vi.stubEnv("SITE_GATE_ENABLED", "true");
   vi.stubEnv("SITE_PASSWORD", "test-only");
   const root = createRootRoute({
+    ...(serverStatus ? { loader: () => serverStatus } : {}),
     component: () => h(TooltipProvider, {
       children: gated ? h(AccessGate, { children: h(Outlet) }) : h(Outlet),
     }),
@@ -46,4 +47,16 @@ it("omits staff calculator HTML before session confirmation for a locked visitor
 
 it.each(["/student", "/guides/example", "/changes"])("renders public content at %s during SSR", async path => {
   expect(await renderPage(path)).toContain("Public guide");
+});
+
+it("sends a locked visitor the password form and no calculator HTML", async () => {
+  const html = await renderPage("/", true, { unlocked: false });
+  expect(html).toContain("Access password");
+  expect(html.includes("Schedule of Reductions - One Big Beautiful Bill")).toBe(false);
+});
+
+it("server renders the calculator once the server confirms access", async () => {
+  const html = await renderPage("/", true, { unlocked: true });
+  expect(html).toContain("Schedule of Reductions - One Big Beautiful Bill");
+  expect(html.includes("Access password")).toBe(false);
 });
