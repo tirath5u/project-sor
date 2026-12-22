@@ -1,9 +1,11 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
 import { keepStatedFacts, parseReading, readerPrompt } from "./read-question";
+import { privateInput } from "./private-input";
 import { saveQuestion } from "./question-log.server";
+import { visitorOf } from "./visitor";
 
 const MODEL = "claude-haiku-5-5";
 const Body = z.object({
@@ -12,10 +14,10 @@ const Body = z.object({
     content: z.string().trim().min(1).max(4000),
     signature: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   }).strict().refine((m) => m.role === "assistant" || m.content.length <= 2000)).min(1).max(23),
+  cameFrom: z.string().regex(/^[a-z0-9.-]{1,80}$/i).optional(),
 }).strict();
 const buckets = new Map<string, { reset: number; count: number }>();
 const hour = 3600000;
-const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is\b(?!\s+(?:on|a|an|not|using|doing|saying|telling|making|cutting|reducing|clock|nonterm|non-term|term|standard|semester|quarter)\b))\b)/i;
 const rates = { input: 0.10, output: 0.50, write: 0.125, read: 0.01 };
 function reserve(request: Request, key: string) {
   const address = request.headers.get("cf-connecting-ip");
@@ -80,9 +82,10 @@ export async function handleAsk(request: Request, deps = {
     if (history.length % 2 === 0 || history.some((m, i) => m.role !== (i % 2 ? "assistant" : "user"))) return fallback("invalid_input");
     // Test runs send this header so they do not mix with real questions.
     const isTest = request.headers.get("x-ask-test") === "1";
-    const save = async (outcome: Parameters<typeof saveQuestion>[0]["outcome"], usedCalculator = false) => {
+    const ref = randomUUID();
+    const save = async (outcome: Parameters<typeof saveQuestion>[0]["outcome"], usedCalculator = false, answer?: string) => {
       if (isTest) return;
-      await deps.save({ question: history.at(-1)!.content, outcome, followUp: history.length > 1, usedCalculator });
+      await deps.save({ question: history.at(-1)!.content, outcome, followUp: history.length > 1, usedCalculator, ref, answer, visitor: visitorOf(request, parsed.data.cameFrom) });
     };
     if (parsed.data.messages.some(({ content }) => privateInput.test(content))) {
       if (deps.reserve(request, deps.key)) await save("private_info_blocked");
@@ -124,9 +127,9 @@ export async function handleAsk(request: Request, deps = {
         const facts = keepStatedFacts(reading, student.map((text) => text.replaceAll("\n", " ")).join("\n"), asked);
         const { answer, tools } = composeAnswer(facts);
         answered = true;
-        await save("answered", tools.length > 0);
+        await save("answered", tools.length > 0, answer);
         return reply({
-          status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools, cost: cost(),
+          status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools, cost: cost(), ref,
           ...(isTest ? { reading: facts } : {}),
         });
       }

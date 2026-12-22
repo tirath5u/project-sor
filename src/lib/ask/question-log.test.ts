@@ -2,6 +2,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import { handleAsk } from "./ask.server";
 import { redact, saveQuestion, topicOf } from "./question-log.server";
 
+const ref = "3f0c1f0e-6a0b-4c1e-9a53-0d7c5a3b2e11";
+const visitor = { device: "Phone", system: "iOS", browser: "Safari", country: "US", cameFrom: null };
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc } }));
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
@@ -21,7 +23,7 @@ it("saves each question once with its outcome", async () => {
   const good = await ask("How many credits do I need?", '{"topics":["start"]}');
   expect(good.status).toBe("answered");
   expect(good.save).toHaveBeenCalledOnce();
-  expect(good.save).toHaveBeenCalledWith({ question: "How many credits do I need?", outcome: "answered", followUp: false, usedCalculator: false });
+  expect(good.save).toHaveBeenCalledWith(expect.objectContaining({ question: "How many credits do I need?", outcome: "answered", followUp: false, usedCalculator: false }));
   const down = await ask("How many credits do I need?", null);
   expect(down.status).toBe("fallback");
   expect(down.save).toHaveBeenCalledOnce();
@@ -35,7 +37,7 @@ it("never stores the text of a question blocked for private information", async 
   expect(save).toHaveBeenCalledWith(expect.objectContaining({ outcome: "private_info_blocked" }));
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
   rpc.mockReturnValue({ abortSignal: async () => ({ error: null }) });
-  await saveQuestion({ question: "My SSN is 123-45-6789", outcome: "private_info_blocked", followUp: false, usedCalculator: false });
+  await saveQuestion({ question: "My SSN is 123-45-6789", outcome: "private_info_blocked", followUp: false, usedCalculator: false, ref, visitor });
   expect(JSON.stringify(rpc.mock.calls)).not.toContain("6789");
   expect(rpc.mock.calls[0]![1]).toMatchObject({ p_question: null });
 });
@@ -44,6 +46,15 @@ it("removes contact details but keeps loan amounts and credits", () => {
   expect(redact("Call 555-123-4567 or a@b.co, born 1/2/2004, see https://x.test/a")).not.toMatch(/4567|b\.co|2004|x\.test/);
   const plain = "I take 6.5 of 12 credits in 2026-27 with $100,000 cost and 20500 in loans";
   expect(redact(plain)).toBe(plain);
+});
+
+it("saves the result and falls back until the database is updated", async () => {
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
+  rpc.mockReset().mockReturnValueOnce({ abortSignal: async () => ({ error: { code: "PGRST202" } }) }).mockReturnValue({ abortSignal: async () => ({ error: null }) });
+  await saveQuestion({ question: "x", outcome: "answered", followUp: false, usedCalculator: true, ref, visitor, answer: "Based on: y\n\nEstimated limit for the year: $14,760 Unsubsidized.\n\nWhy: z" });
+  expect(rpc.mock.calls[0]).toEqual(["save_ask_question_v2", expect.objectContaining({ p_ref: ref, p_result: "Estimated limit for the year: $14,760 Unsubsidized.", p_device: "Phone" })]);
+  expect(rpc.mock.calls[1]![0]).toBe("save_ask_question");
+  expect(rpc.mock.calls[1]![1]).not.toHaveProperty("p_device");
 });
 
 it("labels topics", () => {
@@ -55,5 +66,5 @@ it("labels topics", () => {
 it("ignores storage failures", async () => {
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
   rpc.mockReturnValue({ abortSignal: async () => { throw new Error("storage"); } });
-  await expect(saveQuestion({ question: "x", outcome: "answered", followUp: false, usedCalculator: false })).resolves.toBeUndefined();
+  await expect(saveQuestion({ question: "x", outcome: "answered", followUp: false, usedCalculator: false, ref, visitor })).resolves.toBeUndefined();
 });

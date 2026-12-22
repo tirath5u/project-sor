@@ -36,6 +36,8 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport } from './routes/[.well-known]/openai-apps-challenge'
 import { Route as ApiAskRouteImport } from './routes/api/ask'
+import { Route as ApiAskExportRouteImport } from './routes/api/ask-export'
+import { Route as ApiAskFeedbackRouteImport } from './routes/api/ask-feedback'
 import { Route as ExamplesIndexRouteImport } from './routes/examples.index'
 import { Route as ExamplesSlugRouteImport } from './routes/examples.$slug'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
@@ -200,6 +202,16 @@ const Char91DotwellKnownChar93OpenaiAppsChallengeRoute =
 const ApiAskRoute = ApiAskRouteImport.update({
   id: '/api/ask',
   path: '/api/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAskExportRoute = ApiAskExportRouteImport.update({
+  id: '/api/ask-export',
+  path: '/api/ask-export',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAskFeedbackRoute = ApiAskFeedbackRouteImport.update({
+  id: '/api/ask-feedback',
+  path: '/api/ask-feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamplesIndexRoute = ExamplesIndexRouteImport.update({
@@ -378,6 +390,8 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/api/ask': typeof ApiAskRoute
+  '/api/ask-export': typeof ApiAskExportRoute
+  '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
@@ -433,6 +447,8 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/api/ask': typeof ApiAskRoute
+  '/api/ask-export': typeof ApiAskExportRoute
+  '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
@@ -490,6 +506,8 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/api/ask': typeof ApiAskRoute
+  '/api/ask-export': typeof ApiAskExportRoute
+  '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
@@ -548,6 +566,8 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/api/ask'
+    | '/api/ask-export'
+    | '/api/ask-feedback'
     | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
@@ -603,6 +623,8 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/api/ask'
+    | '/api/ask-export'
+    | '/api/ask-feedback'
     | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
@@ -659,6 +681,8 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/api/ask'
+    | '/api/ask-export'
+    | '/api/ask-feedback'
     | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
@@ -716,6 +740,8 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   ApiAskRoute: typeof ApiAskRoute
+  ApiAskExportRoute: typeof ApiAskExportRoute
+  ApiAskFeedbackRoute: typeof ApiAskFeedbackRoute
   ExamplesSlugRoute: typeof ExamplesSlugRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
@@ -931,6 +957,20 @@ declare module '@tanstack/react-router' {
       path: '/api/ask'
       fullPath: '/api/ask'
       preLoaderRoute: typeof ApiAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ask-export': {
+      id: '/api/ask-export'
+      path: '/api/ask-export'
+      fullPath: '/api/ask-export'
+      preLoaderRoute: typeof ApiAskExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ask-feedback': {
+      id: '/api/ask-feedback'
+      path: '/api/ask-feedback'
+      fullPath: '/api/ask-feedback'
+      preLoaderRoute: typeof ApiAskFeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/examples/': {
@@ -1170,6 +1210,8 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute:
     Char91DotwellKnownChar93OpenaiAppsChallengeRoute,
   ApiAskRoute: ApiAskRoute,
+  ApiAskExportRoute: ApiAskExportRoute,
+  ApiAskFeedbackRoute: ApiAskFeedbackRoute,
   ExamplesSlugRoute: ExamplesSlugRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
