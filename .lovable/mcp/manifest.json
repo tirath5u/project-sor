@@ -8,7 +8,7 @@
   "mcp": {
     "server": {
       "name": "project-sor-mcp",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "title": "Project SOR: Schedule of Reductions"
     },
     "tools": [
@@ -189,6 +189,14 @@
             "requestedGradPlus": {
               "type": "number",
               "minimum": 0
+            },
+            "gradPlusBasis": {
+              "type": "string",
+              "enum": [
+                "faq",
+                "handbook"
+              ],
+              "description": "Grad PLUS method for a reduced 2026-27 loan. Default faq (FAQ 19-20). Use handbook (Vol. 8 Ch. 4) only when the user or school names that method. Both amounts are still returned when they differ."
             },
             "overrideLimits": {
               "type": "boolean"
@@ -1116,6 +1124,13 @@
                 "requestedGradPlus": {
                   "$ref": "#/properties/left/properties/terms/additionalProperties/properties/coaCapGradPlus"
                 },
+                "gradPlusBasis": {
+                  "type": "string",
+                  "enum": [
+                    "faq",
+                    "handbook"
+                  ]
+                },
                 "childTerms": {
                   "type": "object",
                   "properties": {
@@ -1731,6 +1746,13 @@
                 },
                 "requestedGradPlus": {
                   "$ref": "#/properties/input/properties/terms/additionalProperties/properties/coaCapGradPlus"
+                },
+                "gradPlusBasis": {
+                  "type": "string",
+                  "enum": [
+                    "faq",
+                    "handbook"
+                  ]
                 },
                 "childTerms": {
                   "type": "object",
