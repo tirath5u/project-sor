@@ -1,3 +1,4 @@
+import Anthropic from "@anthropic-ai/sdk";
 import { expect, it, vi } from "vitest";
 import { handleAsk, signReply } from "./ask.server";
 
@@ -82,4 +83,15 @@ it("accepts only prior replies this server gave to the same conversation", async
     expect(await (await handleAsk(request(forged), deps(model))).json()).toMatchObject({ status: "fallback", reason: "invalid_input" });
   }
   expect(model).toHaveBeenCalledTimes(2);
+});
+
+it("logs why Anthropic refused a request without its message, the question or the key", async () => {
+  const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const refused = Anthropic.APIError.generate(401, { type: "error", error: { type: "authentication_error", message: "Graduate mock-key" } }, "Graduate mock-key", new Headers({ "request-id": "req_1" }));
+    const body = await (await handleAsk(request(), deps(vi.fn().mockRejectedValue(refused)))).json();
+    expect(body).toEqual({ status: "fallback", reason: "unavailable" });
+    expect(log).toHaveBeenCalledWith("Ask SOR failure", { status: 401, type: "authentication_error", requestId: "req_1" });
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/Graduate|mock-key/);
+  } finally { log.mockRestore(); }
 });

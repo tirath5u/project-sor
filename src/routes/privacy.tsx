@@ -85,13 +85,15 @@ function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-foreground">Ask SOR</h2>
           <p className="mt-3 text-muted-foreground">
-            When Ask SOR is enabled, your question and current conversation are sent to Anthropic to generate a reply.
+            When Ask SOR is enabled, your question and current conversation are sent to an outside AI
+            service to generate a reply. That service is an independent company, not Anthropic, and it passes them
+            on to a Claude model.
             Project SOR saves the questions you type, with the time, a topic label, whether you got an answer, whether
             it was a follow-up, and whether the calculator was used. This shows what people need help with. It does not
             save your IP address, any visitor ID, or the reply. Contact details and long numbers are removed when
             they are recognized, and a question blocked for private information is counted but its text is not saved.
             Saved questions are deleted after 90 days, the next time a question is saved. Provider processing and retention
-            are separate and subject to <a href="https://www.anthropic.com/legal/commercial-terms" className="text-primary underline">Anthropic's terms</a>.
+            are separate and follow that service's own terms. Project SOR cannot confirm how long it keeps them.
             Do not enter names, identifiers, dates of birth, or school names.
           </p>
         </section>

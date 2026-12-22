@@ -65,7 +65,14 @@ function genuineHistory(key: string, turns: (Turn & { signature?: string | undef
     return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(signReply(key, turns.slice(0, i + 1)), "hex"));
   });
 }
-export const askEnabled = () => !!process.env["ANTHROPIC_API_KEY"];
+const apiKey = () => process.env["ANTHROPIC_API_KEY"]?.trim();
+export const askEnabled = () => !!apiKey();
+// Status and error type only. The message can repeat request content, so it is never logged.
+function logFailure(error: unknown) {
+  if (!(error instanceof Anthropic.APIError)) return console.warn("Ask SOR failure", { kind: error instanceof Error ? error.name : "unknown" });
+  const body = error.error as { error?: { type?: string } } | undefined;
+  console.warn("Ask SOR failure", { status: error.status ?? null, type: body?.error?.type ?? null, requestId: error.requestID ?? null });
+}
 
 async function runTool(name: string, input: unknown, request: Request) {
   if (name === "quick_student_estimate") {
@@ -86,7 +93,7 @@ async function runTool(name: string, input: unknown, request: Request) {
 }
 
 export async function handleAsk(request: Request, deps = {
-  key: process.env["ANTHROPIC_API_KEY"],
+  key: apiKey(),
   reserve,
   create: (key: string) => new Anthropic({ apiKey: key, timeout: 20000, maxRetries: 0 }).messages,
   save: saveQuestion,
@@ -163,7 +170,8 @@ export async function handleAsk(request: Request, deps = {
       if (!answered) await save("no_answer", results.length > 0);
       if (Object.values(usage).some(Boolean)) console.info("Ask SOR usage", { ...usage, cost: cost() });
     }
-  } catch {
+  } catch (error) {
+    logFailure(error);
     return fallback("unavailable");
   }
 }
