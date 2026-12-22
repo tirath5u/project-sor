@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { createHmac } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { QuickStudentInput, quickStudentEstimate } from "@/lib/quick-student-estimate";
 import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { handleCalculateRequest } from "@/lib/api-calculate";
@@ -14,6 +14,7 @@ const Body = z.object({
   messages: z.array(z.object({
     role: z.enum(["user", "assistant"]),
     content: z.string().trim().min(1).max(2000),
+    signature: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   }).strict()).min(1).max(23),
 }).strict();
 const buckets = new Map<string, { reset: number; count: number }>();
@@ -51,6 +52,18 @@ function reserve(request: Request, key: string) {
 
 const fallback = (reason: string) => Response.json({ status: "fallback", reason }, { headers: { "Cache-Control": "no-store" } });
 const reply = (data: object) => Response.json(data, { headers: { "Cache-Control": "no-store" } });
+type Turn = { role: "user" | "assistant"; content: string };
+// Proof that an assistant turn is the reply this server gave to exactly the conversation before it.
+export function signReply(key: string, turns: Turn[]) {
+  return createHmac("sha256", key).update("ask-reply|" + JSON.stringify(turns.map(({ role, content }) => [role, content]))).digest("hex");
+}
+function genuineHistory(key: string, turns: (Turn & { signature?: string | undefined })[]) {
+  return turns.every(({ role, signature }, i) => {
+    if (role === "user") return true;
+    if (!signature) return false;
+    return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(signReply(key, turns.slice(0, i + 1)), "hex"));
+  });
+}
 export const askEnabled = () => !!process.env["ANTHROPIC_API_KEY"];
 
 async function runTool(name: string, input: unknown, request: Request) {
@@ -93,11 +106,13 @@ export async function handleAsk(request: Request, deps = {
     }
     const parsed = Body.safeParse(JSON.parse(raw + decoder.decode()));
     if (!parsed.success) return fallback("invalid_input");
-    const messages: MessageParam[] = parsed.data.messages;
+    const history: Turn[] = parsed.data.messages.map(({ role, content }) => ({ role, content }));
+    const messages: MessageParam[] = [...history];
     if (messages.length % 2 === 0 || messages.some((m, i) => m.role !== (i % 2 ? "assistant" : "user"))) return fallback("invalid_input");
     if (parsed.data.messages.some(({ content }) => privateInput.test(content))) {
       return reply({ status: "privacy", answer: "I do not need names, school names, or identifying information. Remove it and try again.", tools: [], cost: 0 });
     }
+    if (!genuineHistory(deps.key, parsed.data.messages)) return fallback("invalid_input");
     if (!deps.reserve(request, deps.key)) return fallback("visitor_limit");
     const model = deps.create(deps.key);
     const results: { name: string; result: unknown }[] = [];
@@ -129,7 +144,7 @@ export async function handleAsk(request: Request, deps = {
         } else {
           const answer = response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n").trim();
           if (!answer || unsupportedNumbers(answer, results.map(({ result }) => result)).length) break;
-          return reply({ status: "answered", answer, tools: results, cost: cost() });
+          return reply({ status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: results, cost: cost() });
         }
       }
       return fallback("unavailable");

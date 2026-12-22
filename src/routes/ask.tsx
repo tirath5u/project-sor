@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const status = createServerFn({ method: "GET" }).handler(async () =>
   (await import("@/lib/ask/ask.server")).askEnabled());
 const plugin = "https://chatgpt.com/plugins/plugin_asdk_app_6ac5658b32908191b846907bb1ef577d";
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; signature?: string };
 
 export const Route = createFileRoute("/ask")({
   loader: () => status(),
@@ -42,7 +42,7 @@ function AskPage() {
         setQuestion(submitted);
         setPrivacy(result.answer);
       } else if (result.status === "answered") {
-        setMessages([...next, { role: "assistant", content: result.answer }]);
+        setMessages([...next, { role: "assistant", content: result.answer, signature: result.signature }]);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
       } else {
         setFallback(result.reason === "visitor_limit" ? "Ask SOR has reached its request limit." : "Ask SOR is unavailable right now.");
