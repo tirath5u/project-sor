@@ -83,9 +83,9 @@ function PrivacyPage() {
           </p>
         </section>
         <section>
-          <h2 className="text-lg font-semibold text-foreground">Ask SOR</h2>
+          <h2 className="text-lg font-semibold text-foreground">Ask Ed</h2>
           <p className="mt-3 text-muted-foreground">
-            When Ask SOR is enabled, your question and current conversation are sent to an outside AI
+            When Ask Ed is enabled, your question and current conversation are sent to an outside AI
             service to generate a reply. That service is an independent company, not Anthropic, and it passes them
             on to a Claude model.
             Project SOR saves the questions you type, with the time, a topic label, whether you got an answer, whether

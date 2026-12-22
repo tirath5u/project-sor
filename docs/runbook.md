@@ -108,7 +108,7 @@ These are documented gaps, not bugs. Do **not** page anyone for them.
 
 ## 6. Reporting a security issue
 
-Ask SOR is optional. With no server-side `ANTHROPIC_API_KEY`, `/ask` serves
+Ask Ed is optional. With no server-side `ANTHROPIC_API_KEY`, `/ask` serves
 the student-estimate and ChatGPT links without contacting Anthropic. Store the
 key only in server secrets and set a provider spending limit before enabling
 it. The in-memory visitor quota is scoped to a worker instance; it is not a
