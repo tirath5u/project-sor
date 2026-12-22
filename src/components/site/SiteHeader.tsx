@@ -10,7 +10,7 @@ import { ENGINE_VERSION, POLICY_YEAR } from "@/lib/sor.version";
  * orphan URL any more. Colors come from theme tokens only, so the header
  * inherits the maroon student theme or the default palette automatically.
  */
-export function SiteHeader() {
+export function SiteHeader({ showVersion = true }: { showVersion?: boolean }) {
   const [open, setOpen] = React.useState<string | null>(null);
   const [mobile, setMobile] = React.useState(false);
 
@@ -77,12 +77,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link
+          {showVersion ? <Link
             to="/releases"
             className="hidden rounded-full border border-primary/25 bg-primary/5 px-3 py-1 text-[11px] font-medium text-primary sm:inline-flex"
           >
             Engine v{ENGINE_VERSION} · {POLICY_YEAR}
-          </Link>
+          </Link> : null}
           <a
             href="https://github.com/tirath5u/project-sor/issues/new?template=scenario-challenge.yml"
             target="_blank"

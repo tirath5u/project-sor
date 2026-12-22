@@ -4,6 +4,7 @@ import {
   createRootRoute,
   HeadContent,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
@@ -127,10 +128,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  const askEd = useRouterState({ select: (state) => state.location.pathname === "/ask" });
   return (
     <TooltipProvider delayDuration={200} skipDelayDuration={100}>
-      <div className="theme-brand flex min-h-screen flex-col">
-        <SiteHeader />
+      <div className={`theme-brand flex min-h-screen flex-col ${askEd ? "theme-ed" : ""}`}>
+        <SiteHeader showVersion={!askEd} />
         <div className="flex-1">
           <Outlet />
         </div>

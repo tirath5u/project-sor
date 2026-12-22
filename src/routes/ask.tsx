@@ -1,25 +1,53 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Answer } from "@/components/ask/Answer";
+import { AskStory } from "@/components/ask/AskStory";
+import { EdSlot } from "@/components/ask/EdSlot";
+import { useEd } from "@/components/ask/useEd";
+import styles from "@/components/ask/ask-ed.css?url";
 
 const status = createServerFn({ method: "GET" }).handler(async () =>
-  (await import("@/lib/ask/ask.server")).askEnabled());
+  (await import("@/lib/ask/ask.server")).askEnabled(),
+);
 const plugin = "https://chatgpt.com/plugins/plugin_asdk_app_6ac5658b32908191b846907bb1ef577d";
 type Message = { role: "user" | "assistant"; content: string; signature?: string };
 
+const title = "Ask Ed | Federal student loan limit answers";
+const description =
+  "Ask how taking fewer credits changes your federal student loan limit. Free, plain answers with planning estimates. Independent of the U.S. Department of Education.";
+const thinking = [
+  "Finding the right page.",
+  "Counting credits. My favorite part, sadly.",
+  "Checking the footnotes. There are always footnotes.",
+  "Straightening my tie. Almost there.",
+];
+
 export const Route = createFileRoute("/ask")({
   loader: () => status(),
-  head: () => ({ meta: [{ title: "Ask Ed | Direct Loan estimates" }, { name: "description", content: "Ask about the reduced annual Direct Loan limit for less-than-full-time enrollment." }] }),
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: "https://sor.myproduct.life/ask" },
+      { property: "og:image", content: "https://sor.myproduct.life/ed/ask-ed-share.png" },
+      { property: "og:image:alt", content: "Ask Ed, a hedgehog in a navy suit holding rulebooks" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: "https://sor.myproduct.life/ed/ask-ed-share.png" },
+    ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Caprasimo&display=swap",
+      },
+      { rel: "stylesheet", href: styles },
+    ],
+  }),
   component: AskPage,
 });
-
-// Only links to the official Education Department site become clickable.
-function withLinks(text: string) {
-  return text.split(/(https:\/\/fsapartners\.ed\.gov\/\S+)/).map((part, i) => i % 2
-    ? <a key={i} href={part} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{part.endsWith(".pdf") ? "Open the ED FAQ" : "Open the FSA Handbook chapter"}</a> : part);
-}
 
 function AskPage() {
   const enabled = Route.useLoaderData();
@@ -28,7 +56,38 @@ function AskPage() {
   const [pending, setPending] = useState(false);
   const [fallback, setFallback] = useState("");
   const [privacy, setPrivacy] = useState("");
-  async function send(event: FormEvent<HTMLFormElement>) {
+  const [started, setStarted] = useState(false);
+  const [typing, setTyping] = useState(false);
+  const [justAnswered, setJustAnswered] = useState(false);
+  const [line, setLine] = useState(0);
+  const page = useRef<HTMLElement>(null);
+  const thread = useRef<HTMLOListElement>(null);
+  useEd(
+    page,
+    started,
+    pending ? "thinking" : justAnswered ? "answering" : typing ? "listening" : "idle",
+  );
+
+  // Keep the newest question at the top, so a long answer is read from its start.
+  useEffect(() => {
+    if (!messages.length) return;
+    thread.current?.lastElementChild?.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [messages]);
+  useEffect(() => {
+    if (!pending) return;
+    const timer = setInterval(() => setLine((n) => (n + 1) % thinking.length), 2600);
+    return () => clearInterval(timer);
+  }, [pending]);
+  useEffect(() => {
+    if (!justAnswered) return;
+    const timer = setTimeout(() => setJustAnswered(false), 6000);
+    return () => clearTimeout(timer);
+  }, [justAnswered]);
+
+  async function send(event: FormEvent) {
     event.preventDefault();
     if (!question.trim() || pending || fallback) return;
     const submitted = question.trim();
@@ -36,10 +95,14 @@ function AskPage() {
     setMessages(next);
     setQuestion("");
     setPrivacy("");
+    setStarted(true);
+    setJustAnswered(false);
+    setLine(0);
     setPending(true);
     try {
       const response = await fetch("/api/ask", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),
       });
       const result = await response.json();
@@ -48,10 +111,18 @@ function AskPage() {
         setQuestion(submitted);
         setPrivacy(result.answer);
       } else if (result.status === "answered") {
-        setMessages([...next, { role: "assistant", content: result.answer, signature: result.signature }]);
+        setMessages([
+          ...next,
+          { role: "assistant", content: result.answer, signature: result.signature },
+        ]);
+        setJustAnswered(true);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
       } else {
-        setFallback(result.reason === "visitor_limit" ? "Ask Ed has reached its request limit." : "Ask Ed is unavailable right now.");
+        setFallback(
+          result.reason === "visitor_limit"
+            ? "Ask Ed has reached its request limit."
+            : "Ask Ed is unavailable right now.",
+        );
       }
     } catch {
       setFallback("Ask Ed is unavailable right now.");
@@ -60,41 +131,102 @@ function AskPage() {
     }
   }
 
+  const turns = messages.flatMap((message, i) =>
+    message.role === "user"
+      ? [{ question: message.content, answer: messages[i + 1]?.content }]
+      : [],
+  );
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-semibold text-foreground">Ask Ed</h1>
-      <p className="mt-2 text-muted-foreground">How part-time enrollment changes your federal Direct Loan limit</p>
-      {messages.length > 0 && (
-        <ol aria-live="polite" className="mt-6 space-y-4">
-          {messages.map((message, i) => <li key={i} className="min-w-0 border-b pb-4">
-            <p className="mb-1 text-sm font-semibold">{message.role === "user" ? "You" : "Ask Ed"}</p>
-            <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.role === "user" ? message.content : withLinks(message.content)}</p>
-          </li>)}
-        </ol>
-      )}
-      {!enabled || fallback ? (
-        <section className="mt-6 border-y py-5" aria-live="polite">
-          <p>{fallback || "Ask Ed is not available right now."}</p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
-            <Link to="/student" className="underline underline-offset-4">Student estimate</Link>
-            <a href={plugin} className="inline-flex items-center gap-1 underline underline-offset-4">Ask in ChatGPT <ArrowUpRight className="size-4" /></a>
+    <main ref={page} className="ask-ed">
+      <section className="ed-hero" data-talking={started || undefined}>
+        <h1 aria-label="Ask Ed">
+          <span aria-hidden="true">Ask</span>
+          <EdSlot name="hero" />
+          <span aria-hidden="true">Ed</span>
+        </h1>
+        <p className="ed-lead">
+          Questions about the reduced annual loan limit? The rules changed, and the answers are all
+          over the place. Start here.
+        </p>
+        <div className="ed-desk">
+          <EdSlot name="rail" />
+          <div>
+            <ol ref={thread} className="ed-thread">
+              {turns.map((turn, i) => (
+                <li key={i}>
+                  <p className="ed-question">{turn.question}</p>
+                  {turn.answer && <Answer text={turn.answer} />}
+                </li>
+              ))}
+            </ol>
+            <div role="status">
+              {pending ? (
+                <p className="ed-thinking">{thinking[line]}</p>
+              ) : justAnswered ? (
+                <span className="sr-only">Ed answered.</span>
+              ) : null}
+            </div>
+            <div className="ed-ask">
+              {!enabled || fallback ? (
+                <section className="ed-closed" aria-live="polite">
+                  <p>{fallback || "Ask Ed is not available right now."}</p>
+                  <div>
+                    <Link to="/student">Student estimate</Link>
+                    <a href={plugin}>Ask in ChatGPT</a>
+                  </div>
+                </section>
+              ) : (
+                <form onSubmit={send}>
+                  <label htmlFor="sor-question" className="sr-only">
+                    Your question about reduced loan limits
+                  </label>
+                  <div className="ed-form">
+                    <textarea
+                      id="sor-question"
+                      value={question}
+                      rows={1}
+                      maxLength={2000}
+                      aria-describedby="sor-privacy"
+                      placeholder={turns.length ? "Ask a follow-up" : "Ask in your own words"}
+                      onFocus={() => setTyping(true)}
+                      onBlur={() => setTyping(false)}
+                      onChange={(event) => setQuestion(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (
+                          event.key === "Enter" &&
+                          !event.shiftKey &&
+                          !event.nativeEvent.isComposing
+                        ) {
+                          event.preventDefault();
+                          event.currentTarget.form?.requestSubmit();
+                        }
+                      }}
+                    />
+                    <button type="submit" disabled={pending || !question.trim()}>
+                      Ask
+                    </button>
+                  </div>
+                  {privacy && (
+                    <p className="ed-alert" role="alert">
+                      {privacy}
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
+            <p id="sor-privacy" className="ed-note">
+              Do not include names, IDs, or school names. An outside AI service reads your question,
+              and we may use questions to improve answers. <Link to="/privacy">Privacy</Link>
+            </p>
+            <p className="ed-note">
+              Ask Ed is an independent tool. It is not the U.S. Department of Education (ED).
+              Answers are for planning, not official guidance. Your financial aid office makes the
+              final decision.
+            </p>
           </div>
-        </section>
-      ) : (
-        <form onSubmit={send} className="mt-6">
-          <label htmlFor="sor-question" className="text-sm font-medium">Your question</label>
-          <div className="mt-2 flex items-end gap-2">
-            <textarea id="sor-question" value={question} onChange={(event) => setQuestion(event.target.value)}
-              rows={3} maxLength={2000} className="min-w-0 flex-1 rounded-md border bg-background p-3 text-sm"
-              aria-describedby="sor-privacy" />
-            <Button size="icon" type="submit" aria-label="Send question" title="Send question" disabled={pending || !question.trim()}><ArrowUp className="size-4" /></Button>
-          </div>
-          <p id="sor-privacy" className="mt-2 text-sm text-muted-foreground">Questions are saved to improve Ask Ed and are sent to an outside AI service. Do not include names, IDs, or school names. <Link to="/privacy" className="underline">Privacy</Link></p>
-          {privacy && <p className="mt-2 text-sm" role="alert">{privacy}</p>}
-          {pending && <p className="mt-2 text-sm" role="status">Working on your answer...</p>}
-        </form>
-      )}
-      <footer className="mt-6 text-sm text-muted-foreground">Ask Ed is an independent tool. It is not the U.S. Department of Education (ED). Estimate for planning. Not official guidance. Your financial aid office makes the final decision.</footer>
+        </div>
+      </section>
+      <AskStory />
     </main>
   );
 }

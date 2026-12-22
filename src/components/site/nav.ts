@@ -36,7 +36,7 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "Student SOR estimate",
         blurb: "Fast Fall and Spring loan limit estimate for students",
       },
-      { to: "/examples", label: "Worked examples", blurb: "Real part-time loan questions, with the math" },
+      { to: "/examples", label: "Worked examples", blurb: "Real student loan questions, with the math" },
       {
         to: "/mcp-guide",
         label: "SOR in ChatGPT",
