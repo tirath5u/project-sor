@@ -2,7 +2,7 @@ import { hasHistoricalActivity, type SORInputs, type SORResults } from "@/lib/so
 import type { V2Normalization, V2Warning } from "@/lib/sor-v2-contract";
 
 export function publicReviewReasons(input: SORInputs, normalized: V2Normalization): string[] {
-  const reasons = [...normalized.externalChecks];
+  const reasons = [...normalized.externalChecks, ...normalized.awardReviewReasons];
   const hasPaidHistory = Object.values(input.terms).some(
     (term) => (term.paidSub ?? 0) > 0 || (term.paidUnsub ?? 0) > 0 || (term.paidGradPlus ?? 0) > 0,
   );
@@ -25,6 +25,7 @@ export function heldLoanPeriodEstimate(
   if (
     normalized.blocked ||
     normalized.externalChecks.length ||
+    normalized.awardReviewReasons.length ||
     normalized.missingRequiredInputs.length ||
     input.loanPeriodScope !== "singleTerm"
   )

@@ -1226,13 +1226,23 @@ function SORCalculatorPage() {
           </div>
         </Section>
 
-        {calendar ? <section id="results-region" role="status">{calendar.reviewReasons[0]}</section> : <>
+        {calendar ? <section id="results-region" role="status">{calendar.reviewReasons[0]}</section>
+          : inputs.traditionalProrationApplies ? <section id="results-region" role="status">
+            Review required. This page does not accept the two externally calculated prorated loan limits.
+            Use the workbook or the v2 API with the school-calculated Subsidized and Unsubsidized caps.
+          </section> : <>
         <ChildTermsPanel
           inputs={inputs}
           results={results}
           activeTermKeys={activeTermKeys}
           onChange={(childTerms) => update({ childTerms })}
         />
+
+        {results.gradPlusBasisConflict && <p role="status">
+          ED sources conflict. FAQ annual estimate: ${results.gradPlusBasisConflict.primary.amount.toLocaleString("en-US")};
+          Handbook annual estimate: ${results.gradPlusBasisConflict.alternate.amount.toLocaleString("en-US")}.
+          Confirm the basis with the school before awarding.
+        </p>}
 
         {/* Results layout - Matrix or Cards + sticky summary */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_360px]">

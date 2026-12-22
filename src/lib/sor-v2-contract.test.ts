@@ -71,9 +71,8 @@ describe("V2 contract normalization", () => {
       }),
     );
     expect(normalized.engineInput.parentPlusDenied).toBe(false);
-    expect(normalized.externalChecks).toContain(
-      "The documented exceptional-circumstances basis needs a school eligibility review; it is not treated as an adverse-credit denial.",
-    );
+    expect(normalized.engineInput.parentPlusExceptional).toBe(true);
+    expect(normalized.externalChecks).toEqual([]);
   });
 
   it("emits stable warning objects without duplicating messages", () => {

@@ -23,6 +23,9 @@ export const TraditionalProrationStatusSchema = z.enum([
 ]);
 
 const NullableMoneySchema = z.number().finite().min(0).nullable().optional();
+export const SubsidizedCapReasonSchema = z.enum([
+  "subsidizedAggregate", "priorAcademicYearBorrowing", "schoolSubsidizedOnly", "schoolCombined", "multiple",
+]);
 
 export const V2StructuredFieldsSchema = z
   .object({
@@ -36,6 +39,8 @@ export const V2StructuredFieldsSchema = z
         sub: NullableMoneySchema,
         unsub: NullableMoneySchema,
         gradPlus: NullableMoneySchema,
+        subReason: SubsidizedCapReasonSchema.optional(),
+        totalStillAvailable: NullableMoneySchema,
       })
       .strict()
       .optional(),
@@ -48,6 +53,7 @@ export const V2StructuredFieldsSchema = z
     remainingAggregateUnsub: NullableMoneySchema,
     remainingAggregateCombined: NullableMoneySchema,
     coaScope: z.enum(["academicYear", "singleTerm"]).optional(),
+    loanPeriodNeed: NullableMoneySchema,
     // Student-facing exception triage inputs. These are self-reported review
     // signals. They never become the authoritative `loanLimitException` engine
     // input on their own.
@@ -71,11 +77,12 @@ export type CalculateV2Input = z.infer<typeof CalculateV2InputSchema>;
 export type V2StructuredFields = z.infer<typeof V2StructuredFieldsSchema>;
 
 export interface V2Normalization {
-  engineInput: CalculateInput & { constraints?: LoanConstraints };
+  engineInput: CalculateInput & Pick<SORInputs, "constraints" | "parentPlusExceptional" | "loanPeriodNeed">;
   structured: V2StructuredFields;
   externalChecks: string[];
   warnings: string[];
   blocked: boolean;
+  awardReviewReasons: string[];
   missingRequiredInputs: Array<{ field: string; question: string }>;
   /**
    * Present only when the caller supplied student triage inputs. Consumers must
@@ -109,6 +116,7 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     remainingAggregateUnsub,
     remainingAggregateCombined,
     coaScope,
+    loanPeriodNeed,
     loanLimitExceptionEvidence,
     programContinuity,
     professionalClassification,
@@ -132,6 +140,7 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     remainingAggregateUnsub,
     remainingAggregateCombined,
     coaScope,
+    loanPeriodNeed,
     loanLimitExceptionEvidence,
     programContinuity,
     professionalClassification,
@@ -139,8 +148,13 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
   };
   const externalChecks: string[] = [];
   const warnings: string[] = [];
+  const awardReviewReasons: string[] = [];
   const missingRequiredInputs: Array<{ field: string; question: string }> = [];
   let blocked = false;
+  if (loanPeriodNeed != null) {
+    if (input.loanPeriodScope === "singleTerm") engineInput.loanPeriodNeed = loanPeriodNeed;
+    else awardReviewReasons.push("Loan-period need is only applicable to a single-term loan. Enter annual need for an annual loan.");
+  }
 
   if ((input.calType === 3 || input.calType === 4)
     && (!input.calendarCategory || input.calendarCategory === "standardTerm")) {
@@ -248,20 +262,17 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
   }
 
   if (parentPlusEligibilityBasis !== undefined) {
-    // The legacy engine boolean specifically models adverse-credit denial.
-    // Other structured bases must remain external until their rule path is
-    // implemented, rather than being broadened into the denial uplift.
+    // These are separate documented bases, even though both can qualify for additional Unsubsidized.
     engineInput.parentPlusDenied = parentPlusEligibilityBasis === "adverseCreditDenied";
-    if (parentPlusEligibilityBasis === "documentedExceptionalCircumstances") {
-      addExternal(externalChecks, "The documented exceptional-circumstances basis needs a school eligibility review; it is not treated as an adverse-credit denial.");
-    }
+    engineInput.parentPlusExceptional = parentPlusEligibilityBasis === "documentedExceptionalCircumstances";
   }
   engineInput.parentPlusAggregateUsed = parentPlusAggregateUsed ?? null;
-  if (engineInput.parentPlusDenied && input.dependency === "dependent"
-    && input.awardYear === "2026-27" && input.loanLimitException !== true) {
+  if ((engineInput.parentPlusDenied || engineInput.parentPlusExceptional)
+    && input.programLevel === "undergraduate" && input.dependency === "dependent"
+    && input.awardYear !== "2025-26" && input.loanLimitException !== true) {
     if (parentPlusAggregateUsed === null || parentPlusAggregateUsed === undefined) {
       warnings.push(
-        "Parent PLUS aggregate usage is missing for the adverse-credit additional Unsubsidized calculation.",
+        "Parent PLUS aggregate usage is missing for the additional Unsubsidized calculation.",
       );
       addExternal(externalChecks, "Provide school-validated Parent PLUS aggregate used before calculating the additional dependent Unsubsidized amount.");
       missingRequiredInputs.push({
@@ -269,17 +280,48 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
         question: "What Parent PLUS aggregate amount has the parent already used? Please use the school's verified record.",
       });
     }
+    if (engineInput.parentPlusExceptional && (parentPlusAggregateUsed ?? 0) >= 65000) {
+      addExternal(externalChecks, "No additional Unsubsidized is modeled at the Parent PLUS aggregate limit. ED has not addressed whether a separate documented exceptional circumstance still qualifies; confirm with the school.");
+    }
   }
 
   const active = preSorCaps?.enabled ? preSorCaps : undefined;
+  const useProration = engineInput.traditionalProrationApplies === true;
+  if (useProration && (blocked || input.programLevel !== "undergraduate" || active?.sub == null || active.unsub == null)) {
+    awardReviewReasons.push("Confirm traditional undergraduate proration and enter both school-calculated prorated limits before using any dollar amount.");
+  }
+  if (remainingAnnualSub != null && remainingAnnualCombined == null) {
+    awardReviewReasons.push("Enter the school-verified total Subsidized plus Unsubsidized still available this academic year.");
+  }
+  if (active?.sub != null && !useProration) {
+    if (!active.subReason && active.unsub == null)
+      awardReviewReasons.push("Why is Subsidized limited? Provide the reason for the cap, or enter both explicitly allocated loan caps.");
+    if (active.subReason && ["priorAcademicYearBorrowing", "schoolCombined", "multiple"].includes(active.subReason)
+      && active.totalStillAvailable == null) {
+      awardReviewReasons.push("Enter total Subsidized plus Unsubsidized still available for this cap.");
+    }
+    if (active.subReason === "schoolSubsidizedOnly") {
+      warnings.push("Shifting a school Subsidized-only cap to Unsubsidized is inferred; ED has not addressed this. Confirm your school's policy.");
+    }
+    if (active.subReason === "subsidizedAggregate" && active.totalStillAvailable == null) {
+      warnings.push("Enter the combined amount still available if close to the combined aggregate limit.");
+    }
+  }
+  if (input.loanPeriodScope === "singleTerm" && input.singleTermPaymentPeriod
+    && Object.entries(input.terms).some(([key, term]) => key !== input.singleTermPaymentPeriod && hasHistoricalActivity(term))) {
+    awardReviewReasons.push("Previous disbursements outside this single-term loan must be reviewed separately. Use the workbook Withdrawal and Return sheet or confirm remaining eligibility with the school.");
+  }
   function minimum(...amounts: Array<number | null | undefined>) {
     const values = amounts.filter((value): value is number => value != null);
     return values.length ? Math.min(...values) : undefined;
   }
-  const limits = {
+  const reallocate = remainingAggregateSub != null || remainingAnnualSub != null
+    || active?.subReason !== undefined || active?.totalStillAvailable != null;
+  const limits: LoanConstraints = {
     sub: minimum(active?.sub, remainingAnnualSub, remainingAggregateSub),
     unsub: minimum(active?.unsub, remainingAnnualUnsub, remainingAggregateUnsub),
-    combined: minimum(remainingAnnualCombined, remainingAggregateCombined),
+    combined: minimum(active?.totalStillAvailable, remainingAnnualCombined, remainingAggregateCombined),
+    reallocateSubRoom: reallocate ? true : undefined,
     gradPlus: active?.gradPlus ?? undefined,
     requestedSub: requestedSub ?? undefined,
     requestedUnsub: requestedUnsub ?? undefined,
@@ -358,8 +400,19 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
     externalChecks,
     warnings,
     blocked,
+    awardReviewReasons,
     missingRequiredInputs,
     loanLimitExceptionTriage,
+  };
+}
+
+export function awardReviewDecision(reasons: string[]) {
+  return {
+    status: "review_required" as const,
+    canCalculate: false,
+    reviewReasons: reasons,
+    nextQuestions: reasons,
+    contract: { authoritative: false, calculationStatus: "review_required" as const },
   };
 }
 

@@ -8,6 +8,7 @@ import {
   type SORInputs,
 } from "./sor";
 import { CalculateV2InputSchema, normalizeV2Input } from "./sor-v2-contract";
+import { SubsidizedCapReasonSchema } from "./sor-v2-contract";
 
 export const required = [
   "awardYear",
@@ -66,11 +67,14 @@ export const optional = [
   "applySubUnsubShift",
   "coaScope",
   "requestedSub",
+  "loanPeriodNeed",
   "requestedUnsub",
   "requestedGradPlus",
   "preSorCaps.sub",
   "preSorCaps.unsub",
   "preSorCaps.gradPlus",
+  "preSorCaps.subReason",
+  "preSorCaps.totalStillAvailable",
   "remainingAnnualSub",
   "remainingAnnualUnsub",
   "remainingAnnualCombined",
@@ -224,7 +228,11 @@ export function inputFor(head: string[], cells: string[]) {
       continue;
     }
     if (prefix === "preSorCaps") {
-      caps[field] = numeric(s, key);
+      if (field === "subReason") {
+        const reason = SubsidizedCapReasonSchema.safeParse(s);
+        if (!reason.success) invalid(key, "must be a supported Subsidized cap reason");
+        caps[field] = s;
+      } else caps[field] = numeric(s, key);
       continue;
     }
     active.add(prefix);
@@ -442,6 +450,8 @@ function calculate(input: ReturnType<typeof inputFor>) {
   ];
   if (cal && category !== "standardTerm") return decision();
   const n = normalizeV2Input(input);
+  if (n.awardReviewReasons.length)
+    return ["review_required", basis, rules.join(";"), "", n.awardReviewReasons.join(" ")];
   if (n.missingRequiredInputs.length)
     return ["needs_input", basis, rules.join(";"), "", n.missingRequiredInputs[0].question];
   if (cal) return decision();

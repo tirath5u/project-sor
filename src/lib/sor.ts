@@ -109,6 +109,7 @@ export interface LoanConstraints {
   unsub?: number;
   gradPlus?: number;
   combined?: number;
+  reallocateSubRoom?: true;
   requestedSub?: number;
   requestedUnsub?: number;
 }
@@ -135,12 +136,14 @@ export interface SORInputs {
   dependency: Dependency;
   /** Dependent undergrad whose parents were denied PLUS - unlocks Independent Unsub cap. */
   parentPlusDenied: boolean;
+  parentPlusExceptional?: boolean;
   /** School-validated Parent PLUS aggregate used. Null means not yet verified. */
   parentPlusAggregateUsed?: number | null;
   /** Override the lookup with manual statutory caps. */
   overrideLimits: boolean;
   /** Single-input v18 model: total annual financial need; engine splits Sub/Unsub. */
   annualNeed: number;
+  loanPeriodNeed?: number | null;
   subStatutory: number;
   unsubStatutory: number;
   /** v18 § G - per-term share model. */
@@ -623,7 +626,7 @@ function computeIntensityPct(termsInOrder: TermInput[], effectiveCredits: number
 }
 
 export function qualifyingParentPlusDenial(inp: SORInputs): boolean {
-  if (!inp.parentPlusDenied || inp.dependency !== "dependent" || isGradOrProf(inp.gradeLevel)) {
+  if (!(inp.parentPlusDenied || inp.parentPlusExceptional) || inp.dependency !== "dependent" || isGradOrProf(inp.gradeLevel)) {
     return false;
   }
   if (inp.awardYear === "2025-26" || inp.loanLimitException === true) return true;
@@ -658,6 +661,16 @@ function computeDisplayRows(args: {
  *  disbursement. */
 function limitedAmount(value: number, ceiling?: number, request?: number) {
   return Math.min(value, Math.floor(ceiling ?? Infinity), Math.floor(request ?? Infinity));
+}
+
+function remainingReducedCombined(sub: number, unsub: number, pct: number, combined?: number) {
+  if (combined == null) return Infinity;
+  const reduced = Math.min(Math.floor(combined), round((sub + unsub) * pct));
+  return Math.max(0, reduced - limitedAmount(round(sub * pct), sub));
+}
+
+function effectiveSubCeiling(limits: LoanConstraints | undefined, base: number) {
+  return limits?.combined != null && limits.reallocateSubRoom ? base : limits?.sub;
 }
 
 function computeSnapshot(
@@ -695,8 +708,10 @@ function computeSnapshot(
   }, 0);
   const ayPctRaw = ayFtUsed > 0 ? enrolledSum / ayFtUsed : 0;
   const ayPctRounded = sorApplies ? Math.min(1, round(ayPctRaw * 100) / 100) : 1;
-  const annualSub = limitedAmount(round(initialSub * ayPctRounded), limits?.sub, limits?.requestedSub);
-  const annualUnsub = limitedAmount(round(initialUnsub * ayPctRounded), limits?.unsub, limits?.requestedUnsub);
+  const annualSub = limitedAmount(round(initialSub * ayPctRounded), effectiveSubCeiling(limits, initialSub), limits?.requestedSub);
+  const annualUnsub = limitedAmount(round(initialUnsub * ayPctRounded), Math.min(
+    limits?.unsub ?? Infinity, remainingReducedCombined(initialSub, initialUnsub, ayPctRounded, limits?.combined),
+  ), limits?.requestedUnsub);
 
   // Step 3 - per-term SHARE across all enabled terms. Historical anchoring
   // and balance-forward catch-up are reconciled later in distributeRemainingPool.
@@ -807,14 +822,18 @@ export function constrainedBases(inp: SORInputs, single: boolean) {
   const caps = resolveCaps(inp);
   const room = Math.max(0, (inp.coa ?? 0) - (inp.otherAid ?? 0));
   const need = Math.max(0, Math.min(caps.sub, inp.annualNeed));
-  const ordinarySub = Math.min(single ? need / 2 : need, room);
-  const ordinaryUnsub = single
-    ? Math.min(Math.max(0, Math.min(caps.combined - need, caps.unsub)) / 2, room - ordinarySub)
-    : Math.min(caps.combined - ordinarySub, room - ordinarySub);
+  const scopedNeed = single ? Math.min(caps.sub / 2, inp.loanPeriodNeed ?? need / 2) : need;
+  const ordinarySub = Math.min(scopedNeed, room);
+  const budget = Math.min(caps.combined / (single ? 2 : 1), room);
+  const ordinaryUnsub = budget - ordinarySub;
   const limits = inp.constraints;
   const shared = limits?.combined ?? Infinity;
   const sub = Math.min(ordinarySub, limits?.sub ?? Infinity, shared);
-  const unsub = Math.min(ordinaryUnsub, limits?.unsub ?? Infinity, shared);
+  const unsub = Math.min(
+    limits?.reallocateSubRoom ? Math.min(budget, shared) - sub : ordinaryUnsub,
+    limits?.unsub ?? Infinity,
+    shared,
+  );
   const unresolved = sub + unsub > shared + 1e-8;
   return unresolved ? { sub: 0, unsub: 0, unresolved } : { sub, unsub, unresolved };
 }
@@ -1326,7 +1345,7 @@ function assemble(args: {
   const reducedUnsubRaw = round(reductionUnsubBase * pct);
   const additionalUnsubReduced = round(additionalUnsubBase * pct);
   const limits = inp.constraints;
-  const reducedSub = limitedAmount(reducedSubRaw, limits?.sub, limits?.requestedSub);
+  const reducedSub = limitedAmount(reducedSubRaw, effectiveSubCeiling(limits, reductionSubBase), limits?.requestedSub);
   let reducedUnsub = reducedUnsubRaw;
   let shiftedToUnsub = 0;
   // The ordinary split already shifted unused need before constraints. Do
@@ -1341,7 +1360,9 @@ function assemble(args: {
     shiftedToUnsub = round(Math.min(subUnused, unsubHeadroom));
     reducedUnsub = reducedUnsubRaw + shiftedToUnsub;
   }
-  reducedUnsub = limitedAmount(reducedUnsub, limits?.unsub, limits?.requestedUnsub);
+  reducedUnsub = limitedAmount(reducedUnsub, Math.min(
+    limits?.unsub ?? Infinity, remainingReducedCombined(reductionSubBase, reductionUnsubBase, pct, limits?.combined),
+  ), limits?.requestedUnsub);
 
   // v19 - Grad PLUS bucket (DLGP). Third parallel track alongside Sub/Unsub.
   // R-032: the request limits the reduced result, not the underlying COA gap.
@@ -1457,12 +1478,10 @@ function assemble(args: {
     const calcGradPlus = displayGradPlus.calc[i];
     // Final = MIN(Step 5 Calc, COA cap). No averaging, no override -
     // Final must rigidly mirror the Step-5 output to preserve history anchoring.
-    const cappedSub = round(t.coaCapSub > 0 ? Math.min(calcSub, t.coaCapSub) : calcSub);
-    const cappedUnsub = round(t.coaCapUnsub > 0 ? Math.min(calcUnsub, t.coaCapUnsub) : calcUnsub);
+    const cappedSub = lockedSubDisplay[i] !== null ? calcSub : limitedAmount(calcSub, t.coaCapSub || undefined);
+    const cappedUnsub = lockedUnsubDisplay[i] !== null ? calcUnsub : limitedAmount(calcUnsub, t.coaCapUnsub || undefined);
     const coaCapGradPlus = t.coaCapGradPlus ?? 0;
-    const cappedGradPlus = round(
-      coaCapGradPlus > 0 ? Math.min(calcGradPlus, coaCapGradPlus) : calcGradPlus,
-    );
+    const cappedGradPlus = lockedGradPlusDisplay[i] !== null ? calcGradPlus : limitedAmount(calcGradPlus, coaCapGradPlus || undefined);
     const netPaidSub = Math.max(0, (t.paidSub || 0) - (t.refundSub || 0));
     const netPaidUnsub = Math.max(0, (t.paidUnsub || 0) - (t.refundUnsub || 0));
     const netPaidGradPlus = Math.max(0, (t.paidGradPlus || 0) - (t.refundGradPlus || 0));

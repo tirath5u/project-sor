@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   CalculateV2InputSchema,
   normalizeV2Input,
+  awardReviewDecision,
   toV2Warnings,
   v2PolicyDecision,
 } from "@/lib/sor-v2-contract";
@@ -143,9 +144,13 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
           externalChecks: [],
           warnings: [],
           blocked: false,
+          awardReviewReasons: v1RequiredInputReview?.awardReviewReasons ?? [],
           missingRequiredInputs: v1RequiredInputReview?.missingRequiredInputs ?? [],
         };
 
+  if (normalized.awardReviewReasons.length) {
+    return jsonResponse(awardReviewDecision(normalized.awardReviewReasons), { headers: { "X-Request-Id": requestId } });
+  }
   if (normalized.missingRequiredInputs.length > 0) {
     return jsonResponse({
       status: "needs_input",
