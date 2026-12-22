@@ -21,12 +21,15 @@ function AskPage() {
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState(false);
   const [fallback, setFallback] = useState("");
+  const [privacy, setPrivacy] = useState("");
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!question.trim() || pending || fallback) return;
-    const next: Message[] = [...messages, { role: "user", content: question.trim() }];
+    const submitted = question.trim();
+    const next: Message[] = [...messages, { role: "user", content: submitted }];
     setMessages(next);
     setQuestion("");
+    setPrivacy("");
     setPending(true);
     try {
       const response = await fetch("/api/ask", {
@@ -34,7 +37,11 @@ function AskPage() {
         body: JSON.stringify({ messages: next }),
       });
       const result = await response.json();
-      if (result.status === "answered" || result.status === "privacy") {
+      if (result.status === "privacy") {
+        setMessages(messages);
+        setQuestion(submitted);
+        setPrivacy(result.answer);
+      } else if (result.status === "answered") {
         setMessages([...next, { role: "assistant", content: result.answer }]);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
       } else {
@@ -77,6 +84,7 @@ function AskPage() {
             <Button size="icon" type="submit" aria-label="Send question" title="Send question" disabled={pending || !question.trim()}><ArrowUp className="size-4" /></Button>
           </div>
           <p id="sor-privacy" className="mt-2 text-sm text-muted-foreground">Do not include names, IDs, or school names. <Link to="/privacy" className="underline">Privacy</Link></p>
+          {privacy && <p className="mt-2 text-sm" role="alert">{privacy}</p>}
           {pending && <p className="mt-2 text-sm" role="status">Working on your answer...</p>}
         </form>
       )}

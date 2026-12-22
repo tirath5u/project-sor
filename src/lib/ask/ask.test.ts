@@ -42,3 +42,22 @@ it("rejects identifier text and more than 12 turns before sending to Anthropic",
   expect((await (await handleAsk(tooLong, deps(model))).json()).reason).toBe("invalid_input");
   expect(model).not.toHaveBeenCalled();
 });
+
+it.each(["I attend part time", "I attend half time", "I attend full-time", "I attend less than full time"])("accepts ordinary enrollment wording: %s", async (content) => {
+  const model = vi.fn().mockResolvedValue(response("Tell me your enrolled credits."));
+  expect((await (await handleAsk(request([{ role: "user", content }]), deps(model))).json()).status).toBe("answered");
+  expect(model).toHaveBeenCalledOnce();
+});
+
+it("still blocks private information anywhere in history, but accepts a corrected conversation", async () => {
+  const model = vi.fn().mockResolvedValue(response("Tell me your enrolled credits."));
+  const history = [{ role: "user", content: "I am a graduate student." }, { role: "assistant", content: "Tell me your enrolled credits." }];
+  for (const content of ["I attend Example University", "My student ID is 123456789", "My email is student@example.test", "My SSN is 123-45-6789"]) {
+    const flagged = [...history, { role: "user", content }];
+    expect((await (await handleAsk(request(flagged), deps(model))).json()).status).toBe("privacy");
+    expect((await (await handleAsk(request([...flagged, { role: "assistant", content: "Remove it and try again." }, { role: "user", content: "I attend part time" }]), deps(model))).json()).status).toBe("privacy");
+  }
+  expect(model).not.toHaveBeenCalled();
+  expect((await (await handleAsk(request([...history, { role: "user", content: "I attend part time" }]), deps(model))).json()).status).toBe("answered");
+  expect(model).toHaveBeenCalledOnce();
+});
