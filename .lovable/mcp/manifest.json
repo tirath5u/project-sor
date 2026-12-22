@@ -8,7 +8,7 @@
   "mcp": {
     "server": {
       "name": "project-sor-mcp",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "title": "Project SOR: Schedule of Reductions"
     },
     "tools": [
@@ -158,6 +158,17 @@
             "annualNeed": {
               "type": "number",
               "minimum": 0
+            },
+            "loanPeriodNeed": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "subStatutory": {
               "type": "number",
@@ -503,6 +514,27 @@
                   ]
                 },
                 "gradPlus": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "subReason": {
+                  "type": "string",
+                  "enum": [
+                    "subsidizedAggregate",
+                    "priorAcademicYearBorrowing",
+                    "schoolSubsidizedOnly",
+                    "schoolCombined",
+                    "multiple"
+                  ]
+                },
+                "totalStillAvailable": {
                   "anyOf": [
                     {
                       "type": "number",
@@ -1249,6 +1281,19 @@
                     },
                     "gradPlus": {
                       "$ref": "#/properties/left/properties/preSorCaps/properties/sub"
+                    },
+                    "subReason": {
+                      "type": "string",
+                      "enum": [
+                        "subsidizedAggregate",
+                        "priorAcademicYearBorrowing",
+                        "schoolSubsidizedOnly",
+                        "schoolCombined",
+                        "multiple"
+                      ]
+                    },
+                    "totalStillAvailable": {
+                      "$ref": "#/properties/left/properties/preSorCaps/properties/sub"
                     }
                   },
                   "additionalProperties": false
@@ -1283,6 +1328,9 @@
                     "academicYear",
                     "singleTerm"
                   ]
+                },
+                "loanPeriodNeed": {
+                  "$ref": "#/properties/left/properties/preSorCaps/properties/sub"
                 },
                 "loanLimitExceptionEvidence": {
                   "type": "string",
@@ -1849,6 +1897,19 @@
                     },
                     "gradPlus": {
                       "$ref": "#/properties/input/properties/preSorCaps/properties/sub"
+                    },
+                    "subReason": {
+                      "type": "string",
+                      "enum": [
+                        "subsidizedAggregate",
+                        "priorAcademicYearBorrowing",
+                        "schoolSubsidizedOnly",
+                        "schoolCombined",
+                        "multiple"
+                      ]
+                    },
+                    "totalStillAvailable": {
+                      "$ref": "#/properties/input/properties/preSorCaps/properties/sub"
                     }
                   },
                   "additionalProperties": false
@@ -1883,6 +1944,9 @@
                     "academicYear",
                     "singleTerm"
                   ]
+                },
+                "loanPeriodNeed": {
+                  "$ref": "#/properties/input/properties/preSorCaps/properties/sub"
                 },
                 "loanLimitExceptionEvidence": {
                   "type": "string",
