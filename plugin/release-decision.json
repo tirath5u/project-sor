@@ -1,18 +1,18 @@
 {
-  "reviewedSourceFingerprint": "7340e577c22ad72f39ce1f1df3cb6abbf949287d7203778e1d975de675508f90",
+  "reviewedSourceFingerprint": "ee798851e9c6cbe49c570db847f6b5f20cc9a5842de96d0b187f2970f3cfe65d",
   "liveSourceFingerprint": "9837c1c64078ef66cc3b60bb655a96cfb5152d8d7e71eb2d2aa780701d5aeef5",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
   "reviewVideoSha256": "29AC61559E86E5EFE72910594A458A72D3D56D1598EDF921E59DC35EE1F0970C",
   "portalDraftStatus": "not_reverified_for_v59_1",
   "mcpPortalRescanStatus": "not_run_for_v59_1",
-  "releaseId": "sor-v57-1.5.2-rc.2-mcp-0.9.1-rc.2-wave-1-1",
-  "engineVersion": "1.5.2-rc.2",
-  "mcpVersion": "0.9.1-rc.2",
+  "releaseId": "sor-v59.1-1.5.2-mcp-0.9.1",
+  "engineVersion": "1.5.2",
+  "mcpVersion": "0.9.1",
   "pluginPackageVersion": "0.1.5",
   "publishedPluginPackageVersion": "0.1.4",
   "outcome": "compatible_backend_pending_plugin_review",
   "reviewedAt": "2026-12-22",
-  "pendingBackendChanges": "V59.1 is local only. Deploy only after approval, then verify live build provenance and rerun public MCP and ChatGPT checks.",
-  "reason": "Local candidate record, not a publication or portal receipt. The published version field is carried forward from the repository record and was not reverified. The prior package and video hashes are unchanged. No new privacy or retention claim."
+  "pendingBackendChanges": "Engine 1.5.2 and MCP 0.9.1 are reviewed but not yet confirmed live. After deployment, compare the live fingerprint, rescan the MCP tools and rerun the five positive plugin cases.",
+  "reason": "Backend change only; the plugin package and video are unchanged. The live fingerprint is the value observed before this release. The published plugin version is carried forward from the repository record and was not reverified."
 }

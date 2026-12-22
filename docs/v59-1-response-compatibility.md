@@ -1,6 +1,6 @@
 # V59.1 Response Compatibility
 
-Local candidate only. Compare V59.1 with the public 1.5.1 / MCP 0.9.0 contract and, where noted, with the unreleased V59 candidate. There is no new supported award year or approved plugin package in this release.
+Release: engine 1.5.2, MCP 0.9.1. Compare V59.1 with the public 1.5.1 / MCP 0.9.0 contract and, where noted, with the unreleased V59 candidate. There is no new supported award year or approved plugin package in this release.
 
 | Surface | Response change | Client action |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Local candidate only. Compare V59.1 with the public 1.5.1 / MCP 0.9.0 contract a
 | REST v2 calculate | School, prior-borrowing and multiple-reason cap paths include a school-confirmation warning. Documented Parent PLUS exceptional circumstances can qualify for additional Unsub below the limit; at the limit the ordinary amount can be shown with an external check, not an additional amount. | Read review and external-check fields. Do not treat the result as a final award. |
 | REST v2 compare and student-advanced | The same award holds omit calculation data and estimates instead of comparing or presenting usable dollars. | Handle the no-data response before reading comparison sides or estimate. |
 | MCP calculate_sor, compare_sor, advanced_student_estimate | Related calculation amounts and cap inputs change as in v2. On an award hold for another term's payments, no partial loan-period dollar estimate is returned for that side. Missing reasons and required totals show Review. A separate exceptional circumstance at the aggregate limit goes to school review rather than returning usable dollars. | Use statuses and next questions. Do not interpret missing dollars as $0. Scope proportional no-shift wording to the proportional method. |
-| MCP metadata and REST health/response metadata | Candidate release ID, engine version, MCP version and source fingerprint change. Build-only diagnostic names dirty source paths without including their contents or changing the health schema. | Update pins after an approved deploy. Do not infer a SHA from a null source commit. |
+| MCP metadata and REST health/response metadata | Release ID, engine version, MCP version and source fingerprint change. Build-only diagnostic names dirty source paths without including their contents or changing the health schema. | Update pins after an approved deploy. Do not infer a SHA from a null source commit. |
 | Unchanged | The REST and MCP Handbook Grad PLUS alternative already respects a validated Unsub cap; the workbook now matches it. No equal-method allocation change. No new routing or amount behavior for quick student estimates, exception triage or the scenario catalog. | Refresh schema/compatibility checks after publish; confirm the actual plugin version and test routing separately. |
 
 The [FSA Handbook](https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits) describes the 2026-27 Parent PLUS annual and aggregate limits and legacy interim-exception lane. The validator's “not 2025-26” guard fixes a real defaulting case: omitted award year means 2026-27, not legacy. The current schema only accepts 2025-26 and 2026-27. Do not describe this as supporting any later year without a separate policy and release check.

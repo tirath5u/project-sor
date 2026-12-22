@@ -109,6 +109,17 @@ type VersionEntry = { version: string; headline: string; changes: string[] };
 
 const VERSION_HISTORY: VersionEntry[] = [
   {
+    version: "v59.1",
+    headline: "Clearer loan caps, safer review holds, and Ask SOR",
+    changes: [
+      "A cap on Subsidized now asks for the reason, so eligible Unsubsidized is not understated.",
+      "Payments from another term hold a single-term loan for review on this page, in the API, and in the MCP tools.",
+      "Added documented Parent PLUS exceptional circumstances.",
+      "Traditional proration needs both school-calculated loan limits before any amount is shown.",
+      "Added Ask SOR for plain-language student questions.",
+    ],
+  },
+  {
     version: "v57",
     headline: "Single-term selection, calendar applicability, and validated history inputs",
     changes: [

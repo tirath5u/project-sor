@@ -13,12 +13,12 @@
  *   inferred from a request header or the current remote branch.
  */
 
-export const ENGINE_VERSION = "1.5.2-rc.2" as const;
+export const ENGINE_VERSION = "1.5.2" as const;
 export const POLICY_YEAR = "2026-27" as const;
 // Publication date of the latest reviewed written source, not the build date.
 export const POLICY_SNAPSHOT_DATE = "2026-12-10" as const;
-export const MCP_VERSION = "0.9.1-rc.2" as const;
-export const RELEASE_ID = `sor-v57-${ENGINE_VERSION}-mcp-${MCP_VERSION}-wave-1-1` as const;
+export const MCP_VERSION = "0.9.1" as const;
+export const RELEASE_ID = `sor-v59.1-${ENGINE_VERSION}-mcp-${MCP_VERSION}` as const;
 
 export const DEPLOYMENT_MARKER: string = RELEASE_ID;
 
