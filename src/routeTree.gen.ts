@@ -36,6 +36,8 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport } from './routes/[.well-known]/openai-apps-challenge'
 import { Route as ApiAskRouteImport } from './routes/api/ask'
+import { Route as ExamplesIndexRouteImport } from './routes/examples.index'
+import { Route as ExamplesSlugRouteImport } from './routes/examples.$slug'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
 import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
 import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
@@ -198,6 +200,16 @@ const Char91DotwellKnownChar93OpenaiAppsChallengeRoute =
 const ApiAskRoute = ApiAskRouteImport.update({
   id: '/api/ask',
   path: '/api/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamplesIndexRoute = ExamplesIndexRouteImport.update({
+  id: '/examples/',
+  path: '/examples/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamplesSlugRoute = ExamplesSlugRouteImport.update({
+  id: '/examples/$slug',
+  path: '/examples/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidesFederalStudentLoanLimits202627Route =
@@ -366,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/api/ask': typeof ApiAskRoute
+  '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -373,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/examples/': typeof ExamplesIndexRoute
   '/student/': typeof StudentIndexRoute
   '/work/': typeof WorkIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -419,6 +433,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/api/ask': typeof ApiAskRoute
+  '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -426,6 +441,7 @@ export interface FileRoutesByTo {
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/examples': typeof ExamplesIndexRoute
   '/student': typeof StudentIndexRoute
   '/work': typeof WorkIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -474,6 +490,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/api/ask': typeof ApiAskRoute
+  '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -481,6 +498,7 @@ export interface FileRoutesById {
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/examples/': typeof ExamplesIndexRoute
   '/student/': typeof StudentIndexRoute
   '/work/': typeof WorkIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -530,6 +548,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/api/ask'
+    | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/less-than-full-time-student-loan-reduction'
@@ -537,6 +556,7 @@ export interface FileRouteTypes {
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
+    | '/examples/'
     | '/student/'
     | '/work/'
     | '/.mcp/invoke-tool/$tool'
@@ -583,6 +603,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/api/ask'
+    | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/less-than-full-time-student-loan-reduction'
@@ -590,6 +611,7 @@ export interface FileRouteTypes {
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
+    | '/examples'
     | '/student'
     | '/work'
     | '/.mcp/invoke-tool/$tool'
@@ -637,6 +659,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/openai-apps-challenge'
     | '/api/ask'
+    | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/less-than-full-time-student-loan-reduction'
@@ -644,6 +667,7 @@ export interface FileRouteTypes {
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
+    | '/examples/'
     | '/student/'
     | '/work/'
     | '/.mcp/invoke-tool/$tool'
@@ -692,11 +716,13 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   ApiAskRoute: typeof ApiAskRoute
+  ExamplesSlugRoute: typeof ExamplesSlugRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
   GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
   WorkSlugRoute: typeof WorkSlugRoute
+  ExamplesIndexRoute: typeof ExamplesIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicLabExplainRoute: typeof ApiPublicLabExplainRoute
@@ -905,6 +931,20 @@ declare module '@tanstack/react-router' {
       path: '/api/ask'
       fullPath: '/api/ask'
       preLoaderRoute: typeof ApiAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples/': {
+      id: '/examples/'
+      path: '/examples'
+      fullPath: '/examples/'
+      preLoaderRoute: typeof ExamplesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples/$slug': {
+      id: '/examples/$slug'
+      path: '/examples/$slug'
+      fullPath: '/examples/$slug'
+      preLoaderRoute: typeof ExamplesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/federal-student-loan-limits-2026-27': {
@@ -1130,6 +1170,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute:
     Char91DotwellKnownChar93OpenaiAppsChallengeRoute,
   ApiAskRoute: ApiAskRoute,
+  ExamplesSlugRoute: ExamplesSlugRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
   GuidesFsaConferenceDecember2026Route: GuidesFsaConferenceDecember2026Route,
@@ -1138,6 +1179,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesScheduleOfReductionsCalculator202627Route:
     GuidesScheduleOfReductionsCalculator202627Route,
   WorkSlugRoute: WorkSlugRoute,
+  ExamplesIndexRoute: ExamplesIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicLabExplainRoute: ApiPublicLabExplainRoute,
