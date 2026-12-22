@@ -322,6 +322,7 @@ export interface SORResults {
   verifyGradPlus: number;
   /** Per-term cap diagnostic = reducedAnnual ÷ active term count (spec §4.8). */
   perTermCapSub: number;
+  /** Informational active-term average, not an eligibility or payment cap. */
   perTermCapUnsub: number;
   perTermCapGradPlus: number;
   /** True when the OBBB table is still mirroring Legacy values (drives banner). */

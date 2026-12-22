@@ -4,6 +4,47 @@ import tool from "./mcp/tools/calculate-sor";
 import { spec } from "@/routes/api/public/v2/openapi[.]json";
 import { compareApprovedMigrationFixture } from "./migration";
 
+function graduate591(fall: number, spring: number) {
+  const x = annual(fall, spring);
+  x.terms.term1.ftCredits = x.terms.term2.ftCredits = 9;
+  Object.assign(x, { gradeLevel: "g6", dependency: "independent", programLevel: "graduate", ayFtCredits: 18, coa: 41000 });
+  return x;
+}
+
+it("V59.1 R2: two caps do not waive a missing Sub cap reason", async () => {
+  const x = { ...annual(), gradeLevel: "g3", dependency: "independent", coa: 100000, preSorCaps: { enabled: true, sub: 0, unsub: 12500 } };
+  for (const run of [api, mcp]) {
+    const held = await run(x);
+    expect(held).toMatchObject({ status: "review_required", canCalculate: false, reviewReasons: [expect.stringContaining("Why is Subsidized limited?")] });
+    expect(held.data).toBeUndefined();
+  }
+});
+
+it("V59.1 R1: a graduate's verified combined cap limits pre-reduction Unsub", async () => {
+  const x = { ...graduate591(9, 9), preSorCaps: { enabled: true, subReason: "schoolCombined", totalStillAvailable: 7000 } };
+  for (const run of [api, mcp]) {
+    expect((await run(x)).data).toMatchObject({ reducedSub: 0, reducedUnsub: 7000 });
+    const held = await run({ ...x, preSorCaps: { enabled: true, subReason: "schoolCombined" } });
+    expect(held).toMatchObject({ status: "review_required", canCalculate: false });
+    expect(held.data).toBeUndefined();
+  }
+});
+
+it("V59.1 R4: the Handbook uses capped pre-reduction Unsub", async () => {
+  const input = { ...graduate591(6, 6), loanLimitException: true, requestedGradPlus: 90000, preSorCaps: { enabled: true, unsub: 10000 } };
+  const rest = (await api(input)).data;
+  expect(rest).toMatchObject({ reducedUnsub: 6700, gradPlusBasisConflict: { primary: { amount: 22981 }, alternate: { amount: 20770 } } });
+  expect(await mcp(input)).toMatchObject({ gradPlusBasisConflict: rest.gradPlusBasisConflict });
+});
+
+it("V59.1 equal split assigns the full reduced limit to the only eligible term", async () => {
+  const x = { ...graduate591(9, 4), distributionModel: "equal" };
+  const r = (await api(x)).data;
+  expect(r).toMatchObject({ reducedUnsub: 14760, unavailableUnsub: 0, perTermCapUnsub: 7380 });
+  expect(r.termResults.map((t: { finalUnsub: number }) => t.finalUnsub)).toEqual([14760, 0]);
+  expect(await mcp(x)).toMatchObject({ data: { unavailableUnsub: 0, grossTermPayouts: [{ unsubsidized: 14760 }, { unsubsidized: 0 }] } });
+});
+
 it("V59: aggregate Sub cap frees room, but prior borrowing must supply the remaining combined limit", async () => {
   const x = { ...annual(), gradeLevel: "g3", dependency: "independent", annualNeed: 100000, coa: 100000 };
   for (const run of [api, mcp]) {
@@ -280,7 +321,7 @@ it("R-032 requests bind after SOR and cannot be shifted away", async () => {
     ...annual(6, 6),
     requestedSub: 350.51,
     requestedUnsub: 0,
-    preSorCaps: { enabled: true, sub: 1200, unsub: 1000 },
+    preSorCaps: { enabled: true, sub: 1200, unsub: 1000, subReason: "priorAcademicYearBorrowing", totalStillAvailable: 5500 },
     remainingAnnualSub: 900,
     remainingAnnualCombined: 5500,
     remainingAggregateSub: 800,
@@ -300,7 +341,7 @@ it("R-032 requests bind after SOR and cannot be shifted away", async () => {
 });
 
 it.each([0.49, 0.5, 0.51])("hard caps never round past %f", async (cents) => {
-  const preSorCaps = { enabled: true, sub: 498 + cents, unsub: 100 + cents };
+  const preSorCaps = { enabled: true, sub: 498 + cents, unsub: 100 + cents, subReason: "schoolCombined", totalStillAvailable: 600 };
   expect((await api({ ...annual(), preSorCaps })).data).toMatchObject({
     reducedSub: 498,
     reducedUnsub: 100,
@@ -342,7 +383,7 @@ it.each(["remainingAnnualCombined", "remainingAggregateCombined"])(
       reducedUnsub: 0,
     });
     expect(
-      (await api({ ...input, preSorCaps: { enabled: true, sub: 600, unsub: 400 } })).data,
+      (await api({ ...input, preSorCaps: { enabled: true, sub: 600, unsub: 400, subReason: "schoolCombined", totalStillAvailable: 1000 } })).data,
     ).toMatchObject({ reducedSub: 300, reducedUnsub: 200 });
   },
 );

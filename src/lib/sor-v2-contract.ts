@@ -293,15 +293,18 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
   if (remainingAnnualSub != null && remainingAnnualCombined == null) {
     awardReviewReasons.push("Enter the school-verified total Subsidized plus Unsubsidized still available this academic year.");
   }
-  if (active?.sub != null && !useProration) {
-    if (!active.subReason && active.unsub == null)
-      awardReviewReasons.push("Why is Subsidized limited? Provide the reason for the cap, or enter both explicitly allocated loan caps.");
+  if (active && !useProration) {
+    if (active.sub != null && !active.subReason)
+      awardReviewReasons.push("Why is Subsidized limited? Provide the reason for the cap.");
     if (active.subReason && ["priorAcademicYearBorrowing", "schoolCombined", "multiple"].includes(active.subReason)
       && active.totalStillAvailable == null) {
       awardReviewReasons.push("Enter total Subsidized plus Unsubsidized still available for this cap.");
     }
     if (active.subReason === "schoolSubsidizedOnly") {
-      warnings.push("Shifting a school Subsidized-only cap to Unsubsidized is inferred; ED has not addressed this. Confirm your school's policy.");
+      warnings.push("Shifting a school Subsidized-only cap to Unsubsidized is inferred; ED has not addressed this. Confirm with the school.");
+    }
+    if (active.subReason && ["priorAcademicYearBorrowing", "schoolCombined", "multiple"].includes(active.subReason)) {
+      warnings.push("Confirm with the school how much combined Subsidized and Unsubsidized eligibility is still available.");
     }
     if (active.subReason === "subsidizedAggregate" && active.totalStillAvailable == null) {
       warnings.push("Enter the combined amount still available if close to the combined aggregate limit.");

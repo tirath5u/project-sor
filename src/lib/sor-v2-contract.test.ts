@@ -4,6 +4,15 @@ import { CalculateV2InputSchema, normalizeV2Input, toV2Warnings, v2PolicyDecisio
 import { calculateSOR } from "./sor";
 
 describe("V2 contract normalization", () => {
+  it("requires verified Parent PLUS usage in the default year but not in 2025-26 or the interim exception lane", () => {
+    for (const basis of ["adverseCreditDenied", "documentedExceptionalCircumstances"] as const) {
+      const input = { ...defaultInputs(), awardYear: undefined, parentPlusEligibilityBasis: basis, parentPlusAggregateUsed: null };
+      const missing = (patch = {}) => normalizeV2Input(CalculateV2InputSchema.parse({ ...input, ...patch })).missingRequiredInputs;
+      expect(missing()).toContainEqual(expect.objectContaining({ field: "parentPlusAggregateUsed" }));
+      expect(missing({ awardYear: "2025-26" })).not.toContainEqual(expect.objectContaining({ field: "parentPlusAggregateUsed" }));
+      expect(missing({ loanLimitException: true })).not.toContainEqual(expect.objectContaining({ field: "parentPlusAggregateUsed" }));
+    }
+  });
   it("preserves explicit structured fields and discloses fields not modeled by the engine", () => {
     const input = CalculateV2InputSchema.parse({
       ...defaultInputs(),

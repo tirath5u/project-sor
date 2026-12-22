@@ -11,11 +11,16 @@ export function buildSourceCommit({ env = process.env, gitHead, gitDirty } = {})
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
       }).trim();
-      dirty = Boolean(execFileSync("git", [
-        "status", "--porcelain=v1", "--untracked-files=all", "--",
+      const status = execFileSync("git", [
+        "status", "--porcelain=v1", "-z", "--untracked-files=all", "--",
         "src", "public", "package.json", "bun.lock", "vite.config.ts", "scripts",
         ":(exclude)src/routeTree.gen.ts",
-      ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim());
+      ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+      dirty = status.length > 0;
+      if (dirty) {
+        // Log only porcelain status and paths, never file contents or environment values.
+        console.warn(`[sor-build] uncommitted_source: ${JSON.stringify(status.split("\0").filter(Boolean))}`);
+      }
     } catch {
       checkoutHead = null;
     }

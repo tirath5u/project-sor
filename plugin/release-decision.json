@@ -1,18 +1,18 @@
 {
-  "reviewedSourceFingerprint": "eecc8faac0b8e87dc18e67498a6502170abf7212eece524e8dc464802870cb7a",
+  "reviewedSourceFingerprint": "7340e577c22ad72f39ce1f1df3cb6abbf949287d7203778e1d975de675508f90",
   "liveSourceFingerprint": "9837c1c64078ef66cc3b60bb655a96cfb5152d8d7e71eb2d2aa780701d5aeef5",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
   "reviewVideoSha256": "29AC61559E86E5EFE72910594A458A72D3D56D1598EDF921E59DC35EE1F0970C",
-  "portalDraftStatus": "not_uploaded_pending_publisher_review",
-  "mcpPortalRescanStatus": "completed_quick_student_estimate_published",
-  "releaseId": "sor-v57-1.5.1-mcp-0.9.0-wave-1-1",
-  "engineVersion": "1.5.1",
-  "mcpVersion": "0.9.0",
+  "portalDraftStatus": "not_reverified_for_v59_1",
+  "mcpPortalRescanStatus": "not_run_for_v59_1",
+  "releaseId": "sor-v57-1.5.2-rc.2-mcp-0.9.1-rc.2-wave-1-1",
+  "engineVersion": "1.5.2-rc.2",
+  "mcpVersion": "0.9.1-rc.2",
   "pluginPackageVersion": "0.1.5",
   "publishedPluginPackageVersion": "0.1.4",
   "outcome": "compatible_backend_pending_plugin_review",
-  "reviewedAt": "2026-12-20",
-  "pendingBackendChanges": "None required for this package. Fix 2 and the neutral tool description are deployed. The observed Lovable fingerprint differs from the reviewed Git checkout; behavior was checked directly.",
-  "reason": "OpenAI shows quick_student_estimate Published. Direct MCP and the recorded ChatGPT retake returned 67% and $13,735. The retake visibly used SOR and also searched the web. It added one question beyond the tool's two suggestions, so candidate skill compliance remains unverified. The first take did not visibly invoke SOR. The recording replaces Case 1 and retains Cases 2 through 8. Privacy disclosures are unchanged; plugin 0.1.4 remains published and 0.1.5 has not been uploaded."
+  "reviewedAt": "2026-12-22",
+  "pendingBackendChanges": "V59.1 is local only. Deploy only after approval, then verify live build provenance and rerun public MCP and ChatGPT checks.",
+  "reason": "Local candidate record, not a publication or portal receipt. The published version field is carried forward from the repository record and was not reverified. The prior package and video hashes are unchanged. No new privacy or retention claim."
 }
