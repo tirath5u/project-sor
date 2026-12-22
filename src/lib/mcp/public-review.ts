@@ -107,7 +107,9 @@ export function publicCalculationReview(input: SORInputs, data: SORResults) {
       id: "GRAD_PLUS_BASIS_CONFLICT",
       severity: "review",
       message:
-        "Grad PLUS estimates differ. The FAQ estimate is shown first and is the basis for the modeled payouts; the Handbook amount is an alternate annual estimate. Confirm the applicable basis with your school.",
+        data.gradPlusBasisConflict.primary.basis === "FAQ 19-20"
+          ? "Grad PLUS estimates differ. The FAQ estimate is shown first and is the basis for the modeled payouts; the Handbook amount is an alternate annual estimate. Confirm the applicable basis with your school."
+          : "Grad PLUS estimates differ. The Handbook estimate was selected and is the basis for the modeled payouts; the FAQ amount is an alternate annual estimate. Confirm the applicable basis with your school.",
     });
   }
   return {

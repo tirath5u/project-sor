@@ -127,10 +127,10 @@ const unavailable = {
   type: "number", minimum: 0,
   description: "Gross dollars unavailable under proportional distribution for below-half-time periods. Not available for redistribution.",
 };
-function basisAmount(basis: string) {
+function basisAmount() {
   return {
     type: "object", required: ["basis", "amount"],
-    properties: { basis: {type: "string", enum: [basis]}, amount: {type: "number", minimum: 0} },
+    properties: { basis: {type: "string", enum: ["FAQ 19-20", "Handbook Vol. 8 Ch. 4"]}, amount: {type: "number", minimum: 0} },
   };
 }
 export const distributionFields = {
@@ -143,10 +143,10 @@ export const distributionFields = {
   unavailableGradPlus: unavailable,
   gradPlusBasisConflict: {
     type: "object", required: ["primary", "alternate", "status"],
-    description: "Only present when the final Grad PLUS amounts differ. Review the FAQ estimate and Handbook alternative before awarding.",
+    description: "Only present when the final Grad PLUS amounts differ. primary is the method in use (gradPlusBasis, default FAQ) and sizes the term payouts; alternate is the other method. Review both before awarding.",
     properties: {
-      primary: basisAmount("FAQ 19-20"),
-      alternate: basisAmount("Handbook Vol. 8 Ch. 4"),
+      primary: basisAmount(),
+      alternate: basisAmount(),
       status: {type:"string",enum:["Conflict"]},
     },
   },
@@ -222,6 +222,7 @@ export const CalculateInputSchema = z
     coa: optionalMoney,
     otherAid: optionalMoney,
     requestedGradPlus: optionalMoney,
+    gradPlusBasis: z.enum(["faq", "handbook"]).optional(),
     childTerms: ChildTermsSchema.optional(),
     feeSubUnsubPercent: z.number().finite().min(0).max(100).optional().default(1.057),
     feeGradPlusPercent: z.number().finite().min(0).max(100).optional().default(4.228),

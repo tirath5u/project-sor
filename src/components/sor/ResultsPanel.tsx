@@ -314,7 +314,7 @@ export function ResultsPanel({
         ) : null}
       </div>
 
-      {results.initialGradPlus > 0 ? (
+      {results.initialGradPlus > 0 || results.gradPlusBasisConflict ? (
         <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
           <h3 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-foreground">
             Grad PLUS (DLGP)
@@ -329,7 +329,7 @@ export function ResultsPanel({
           {results.gradPlusBasisConflict && (
             <div className="mb-3 space-y-2 text-sm">
               <p>Grad PLUS estimates differ. Confirm the basis before awarding.
-                Term amounts below use the FAQ estimate.</p>
+                Term amounts use the {results.gradPlusBasisConflict.primary.basis === "FAQ 19-20" ? "FAQ" : "Handbook"} estimate.</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <Stat label={results.gradPlusBasisConflict.primary.basis}
                   value={fmtCurrency(results.gradPlusBasisConflict.primary.amount)} />

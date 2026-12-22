@@ -915,7 +915,7 @@ describe("SOR engine - LTHT warnings", () => {
 describe("deployment markers", () => {
   it("uses releaseId as the authoritative deployment marker", () => {
     expect(DEPLOYMENT_MARKER).toBe(RELEASE_ID);
-    expect(RELEASE_ID).toBe("sor-v59.1-1.5.2-mcp-0.9.1");
+    expect(RELEASE_ID).toBe("sor-v60-1.6.0-mcp-0.10.0");
   });
 
   it("reports a build SHA or an honest unavailable status", () => {

@@ -455,6 +455,12 @@ export const spec = {
           coa: { type: "number", minimum: 0 },
           otherAid: { type: "number", minimum: 0 },
           requestedGradPlus: { type: "number", minimum: 0 },
+          gradPlusBasis: {
+            type: "string",
+            enum: ["faq", "handbook"],
+            default: "faq",
+            description: "Method for a reduced 2026-27 Grad PLUS loan. faq subtracts the reduced Unsubsidized amount (FAQ 19-20). handbook subtracts the Unsubsidized amount before reduction (Handbook Vol. 8 Ch. 4). When the amounts differ, the response still shows both and stays review_required.",
+          },
           requestedSub: { type: ["number", "null"], minimum: 0 },
           requestedUnsub: { type: ["number", "null"], minimum: 0 },
           preSorCaps: {

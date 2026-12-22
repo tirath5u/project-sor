@@ -126,6 +126,12 @@ const InputSchema = {
   coa: z.number().min(0).optional(),
   otherAid: z.number().min(0).optional(),
   requestedGradPlus: z.number().min(0).optional(),
+  gradPlusBasis: z
+    .enum(["faq", "handbook"])
+    .optional()
+    .describe(
+      "Grad PLUS method for a reduced 2026-27 loan. Default faq (FAQ 19-20). Use handbook (Vol. 8 Ch. 4) only when the user or school names that method. Both amounts are still returned when they differ.",
+    ),
   overrideLimits: z.boolean().optional(),
   distributionModel: z.enum(["equal", "proportional"]).optional(),
   applySubUnsubShift: z.boolean().optional(),

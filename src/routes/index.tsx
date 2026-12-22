@@ -109,6 +109,15 @@ type VersionEntry = { version: string; headline: string; changes: string[] };
 
 const VERSION_HISTORY: VersionEntry[] = [
   {
+    version: "v60",
+    headline: "Choose the FAQ or Handbook method for Grad PLUS",
+    changes: [
+      "Graduate students with the loan limit exception get a Grad PLUS method switch: FAQ or Handbook.",
+      "FAQ stays the default, so existing results don't change. Both amounts still show when they differ.",
+      "The API and MCP accept the same choice as gradPlusBasis.",
+    ],
+  },
+  {
     version: "v59.1",
     headline: "Clearer loan caps, safer review holds, and Ask SOR",
     changes: [
@@ -746,6 +755,39 @@ function SORCalculatorPage() {
             />
           </div>
 
+          {gradLocked && inputs.loanLimitException && inputs.awardYear !== "2025-26" ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="flex items-center gap-1.5">
+                <Label id="grad-plus-method" className="text-xs font-medium">
+                  Grad PLUS method
+                </Label>
+                <InfoTip label="About the Grad PLUS method">
+                  ED has published two methods for a reduced Grad PLUS loan. The July 2026 FAQ
+                  (questions 19 and 20) subtracts the reduced Unsubsidized amount. The FSA Handbook
+                  (Vol. 8, Ch. 4) subtracts the Unsubsidized amount before the reduction. Your
+                  school decides which one to follow.
+                </InfoTip>
+              </div>
+              <RadioGroup
+                aria-labelledby="grad-plus-method"
+                value={inputs.gradPlusBasis ?? "faq"}
+                onValueChange={(v) => update({ gradPlusBasis: v as SORInputs["gradPlusBasis"] })}
+                className="flex gap-4"
+              >
+                {([["faq", "FAQ"], ["handbook", "Handbook"]] as const).map(([value, label]) => (
+                  <Label
+                    key={value}
+                    htmlFor={`gp-basis-${value}`}
+                    className="flex cursor-pointer items-center gap-2 text-sm font-normal"
+                  >
+                    <RadioGroupItem id={`gp-basis-${value}`} value={value} />
+                    {label}
+                  </Label>
+                ))}
+              </RadioGroup>
+            </div>
+          ) : null}
+
           {showAmounts && !results.sorApplicable ? (
             <div className="mt-2 rounded-lg border border-muted bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground">
               <span className="font-semibold text-foreground">SOR not applicable</span> for award
@@ -1281,8 +1323,13 @@ function SORCalculatorPage() {
         </ul>}
 
         {results.gradPlusBasisConflict && <p role="status">
-          ED sources conflict. FAQ annual estimate: ${results.gradPlusBasisConflict.primary.amount.toLocaleString("en-US")};
-          Handbook annual estimate: ${results.gradPlusBasisConflict.alternate.amount.toLocaleString("en-US")}.
+          ED sources conflict.{" "}
+          {[results.gradPlusBasisConflict.primary, results.gradPlusBasisConflict.alternate].map((e, i) => (
+            <React.Fragment key={e.basis}>
+              {e.basis === "FAQ 19-20" ? "FAQ" : "Handbook"} annual estimate: {fmtCurrency(e.amount)}
+              {i === 0 ? " (in use); " : ". "}
+            </React.Fragment>
+          ))}
           Confirm the basis with the school before awarding.
         </p>}
 
