@@ -26,6 +26,7 @@ const system = [
   "Explain reduced annual Direct Loan limits in 2026-27 and later in plain language. Never decide eligibility. Use only the rules excerpt and cite its public sources. Keep conflicts labeled; do not invent a rule or resolve an open question.",
   "When you know the student's level, credits per term, and the school's full-time number, call quick_student_estimate before asking anything else. Ask only for facts the student can answer, one short question at a time. After the estimate, ask only the questions it lists in askNext. Ask year and dependency only for undergraduates. Do not ask for an annual total if given full-time credits per term.",
   "Every dollar amount and percentage must appear in a tool result from this conversation. Do not calculate numbers yourself. Show the tool's stated assumptions and rounded percentage. Explain what changed, why it applies, the math, and why last year differed only if asked. Close with an aid office step only when the answer depends on a school decision.",
+  "Write plain text without Markdown. Never announce a calculation: call the tool. Nonstandard terms are covered only when substantially equal and at least 9 weeks long; other nonstandard terms use BBAY 3, where the reduction is not required.",
   "Do not ask for or repeat identifiers, names, dates of birth, or school names. No tool for Pell, repayment, changing COD records, or traditional remaining-period proration. For unrelated questions refer to studentaid.gov. For clock hour, nonterm, or BBAY 3, explain not required without a dollar estimate. For unresolved calendars give no amounts.",
   "Rules excerpt: " + JSON.stringify(rules),
 ].join("\n");
@@ -52,6 +53,8 @@ function reserve(request: Request, key: string) {
 }
 
 const fallback = (reason: string) => Response.json({ status: "fallback", reason }, { headers: { "Cache-Control": "no-store" } });
+// Internal notes that should never reach a visitor.
+const leaked = /<\/?think(?:ing)?>|^\s*\[thinking\]/i;
 const reply = (data: object) => Response.json(data, { headers: { "Cache-Control": "no-store" } });
 type Turn = { role: "user" | "assistant"; content: string };
 // Proof that an assistant turn is the reply this server gave to exactly the conversation before it.
@@ -133,9 +136,11 @@ export async function handleAsk(request: Request, deps = {
     const results: { name: string; result: unknown }[] = [];
     const usage = { input: 0, output: 0, write: 0, read: 0 };
     const cost = () => (Object.keys(usage) as (keyof typeof usage)[]).reduce((total, k) => total + usage[k] * rates[k], 0) / 1e6;
-    let answered = false;
+    let answered = false, retried = false, detail = "stopped";
+    // Test runs also get the reason, never any text.
+    const failed = () => request.headers.get("x-ask-test") === "1" ? reply({ status: "fallback", reason: "unavailable", detail }) : fallback("unavailable");
     try {
-      for (let round = 0; round < 3; round++) {
+      for (let round = 0; round < 4; round++) {
         const response = await model.create({
           model: MODEL, max_tokens: 2500, output_config: { effort: "low" },
           system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
@@ -145,7 +150,7 @@ export async function handleAsk(request: Request, deps = {
         usage.output += response.usage.output_tokens;
         usage.write += response.usage.cache_creation_input_tokens ?? 0;
         usage.read += response.usage.cache_read_input_tokens ?? 0;
-        if (response.stop_reason === "refusal" || response.stop_reason === "max_tokens") break;
+        if (response.stop_reason === "refusal" || response.stop_reason === "max_tokens") { detail = response.stop_reason; break; }
         if (response.stop_reason === "tool_use") {
           const blocks = response.content.filter((block) => block.type === "tool_use");
           if (!blocks.length || results.length + blocks.length > 4) break;
@@ -159,13 +164,25 @@ export async function handleAsk(request: Request, deps = {
           messages.push({ role: "user", content });
         } else {
           const answer = response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n").trim();
-          if (!answer || unsupportedNumbers(answer, results.map(({ result }) => result)).length) break;
+          if (!answer || leaked.test(answer)) { detail = answer ? "internal_text" : "empty"; break; }
+          if (unsupportedNumbers(answer, results.map(({ result }) => result)).length) {
+            detail = "unsupported_number";
+            if (retried) break;
+            retried = true;
+            messages.push({ role: "assistant", content: response.content }, { role: "user", content:
+              "Rewrite that answer. Use only dollar amounts and percentages that appear in a tool result. Call the tool first if you have the facts. Leave out every other amount, including base limits. Do not mention this request." });
+            continue;
+          }
           answered = true;
           await save("answered", results.length > 0);
           return reply({ status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: results, cost: cost() });
         }
       }
-      return fallback("unavailable");
+      return failed();
+    } catch (error) {
+      logFailure(error);
+      detail = error instanceof Anthropic.APIError ? `service_${error.status ?? "unreachable"}` : "error";
+      return failed();
     } finally {
       if (!answered) await save("no_answer", results.length > 0);
       if (Object.values(usage).some(Boolean)) console.info("Ask SOR usage", { ...usage, cost: cost() });
