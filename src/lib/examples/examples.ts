@@ -219,7 +219,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   {
     slug: "graduate-7-credits-not-half",
     audience: "Graduate",
-    question: "Does part time mean I only get half my loan?",
+    question: "Does taking fewer credits mean I only get half my loan?",
     student:
       "New graduate student taking 7 credits a term. Full time is 9 credits a term. The school splits the limit equally.",
     input: graduate([7, 7]),
@@ -425,7 +425,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   {
     slug: "loan-limit-exception-part-time",
     audience: "Graduate",
-    question: "I have the loan limit exception. Do the part-time rules still lower my loans?",
+    question: "I have the loan limit exception. Does taking fewer credits still lower my loans?",
     student:
       "Graduate student whose school confirmed the loan limit exception. Takes 9 credits in Fall and 6 in Spring, with a $48,000 cost of attendance, no other aid, and Grad PLUS requested up to the limit.",
     input: graduate([9, 6], {
@@ -433,7 +433,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       patch: { loanLimitException: true, coa: 48000, requestedGradPlus: 48000 },
     }),
     answer: (f) =>
-      `Yes. The exception keeps the earlier loan limits, including Grad PLUS, but part-time enrollment still reduces them. The Unsubsidized limit here is ${usd(f.unsub)} instead of ${usd(f.fullLimit)}.`,
+      `Yes. The exception keeps the earlier loan limits, including Grad PLUS, but taking fewer credits than full time still reduces them. The Unsubsidized limit here is ${usd(f.unsub)} instead of ${usd(f.fullLimit)}.`,
     why: (f) => [
       yearShare(f),
       yearLimit(f),
