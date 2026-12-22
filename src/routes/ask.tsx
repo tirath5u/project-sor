@@ -11,7 +11,7 @@ type Message = { role: "user" | "assistant"; content: string; signature?: string
 
 export const Route = createFileRoute("/ask")({
   loader: () => status(),
-  head: () => ({ meta: [{ title: "Ask SOR | Direct Loan estimates" }, { name: "description", content: "Ask about the reduced annual Direct Loan limit for less-than-full-time enrollment." }] }),
+  head: () => ({ meta: [{ title: "Ask Ed | Direct Loan estimates" }, { name: "description", content: "Ask about the reduced annual Direct Loan limit for less-than-full-time enrollment." }] }),
   component: AskPage,
 });
 
@@ -51,10 +51,10 @@ function AskPage() {
         setMessages([...next, { role: "assistant", content: result.answer, signature: result.signature }]);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
       } else {
-        setFallback(result.reason === "visitor_limit" ? "Ask SOR has reached its request limit." : "Ask SOR is unavailable right now.");
+        setFallback(result.reason === "visitor_limit" ? "Ask Ed has reached its request limit." : "Ask Ed is unavailable right now.");
       }
     } catch {
-      setFallback("Ask SOR is unavailable right now.");
+      setFallback("Ask Ed is unavailable right now.");
     } finally {
       setPending(false);
     }
@@ -62,19 +62,19 @@ function AskPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-semibold text-foreground">Ask SOR</h1>
-      <p className="mt-2 text-muted-foreground">Reduced annual Direct Loan limits</p>
+      <h1 className="text-3xl font-semibold text-foreground">Ask Ed</h1>
+      <p className="mt-2 text-muted-foreground">How part-time enrollment changes your federal Direct Loan limit</p>
       {messages.length > 0 && (
         <ol aria-live="polite" className="mt-6 space-y-4">
           {messages.map((message, i) => <li key={i} className="min-w-0 border-b pb-4">
-            <p className="mb-1 text-sm font-semibold">{message.role === "user" ? "You" : "Ask SOR"}</p>
+            <p className="mb-1 text-sm font-semibold">{message.role === "user" ? "You" : "Ask Ed"}</p>
             <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.role === "user" ? message.content : withLinks(message.content)}</p>
           </li>)}
         </ol>
       )}
       {!enabled || fallback ? (
         <section className="mt-6 border-y py-5" aria-live="polite">
-          <p>{fallback || "Ask SOR is not available right now."}</p>
+          <p>{fallback || "Ask Ed is not available right now."}</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
             <Link to="/student" className="underline underline-offset-4">Student estimate</Link>
             <a href={plugin} className="inline-flex items-center gap-1 underline underline-offset-4">Ask in ChatGPT <ArrowUpRight className="size-4" /></a>
@@ -89,12 +89,12 @@ function AskPage() {
               aria-describedby="sor-privacy" />
             <Button size="icon" type="submit" aria-label="Send question" title="Send question" disabled={pending || !question.trim()}><ArrowUp className="size-4" /></Button>
           </div>
-          <p id="sor-privacy" className="mt-2 text-sm text-muted-foreground">Questions are saved to improve Ask SOR and are sent to an outside AI service. Do not include names, IDs, or school names. <Link to="/privacy" className="underline">Privacy</Link></p>
+          <p id="sor-privacy" className="mt-2 text-sm text-muted-foreground">Questions are saved to improve Ask Ed and are sent to an outside AI service. Do not include names, IDs, or school names. <Link to="/privacy" className="underline">Privacy</Link></p>
           {privacy && <p className="mt-2 text-sm" role="alert">{privacy}</p>}
           {pending && <p className="mt-2 text-sm" role="status">Working on your answer...</p>}
         </form>
       )}
-      <footer className="mt-6 text-sm text-muted-foreground">Estimate for planning. Not official guidance. Your financial aid office makes the final decision.</footer>
+      <footer className="mt-6 text-sm text-muted-foreground">Ask Ed is an independent tool. It is not the U.S. Department of Education (ED). Estimate for planning. Not official guidance. Your financial aid office makes the final decision.</footer>
     </main>
   );
 }
