@@ -107,6 +107,23 @@ const allowed = new Set([
   ...optional,
   ...TERM_ORDER.flatMap((k) => fields.map((f) => k + "." + f)),
 ]);
+/** Sheet name the upload skips, so the Excel template can carry its own guide. */
+export const GUIDE_SHEET = "Read me";
+const starterHead = [
+  ...required,
+  ...["term1", "term2"].flatMap((k) => ["ftCredits", "enrolledCredits", "disbursed"].map((f) => k + "." + f)),
+];
+/** The short template most offices need: required columns, two terms, three made-up rows. */
+export function starterRows(): (string | number)[][] {
+  const undergraduate = ["2026-27", "g1", "dependent", "undergraduate", 1, "standardTerm", "SAY", 24, 2];
+  return [
+    starterHead,
+    [...undergraduate, "equal", 18000, 4000, 9000, "N", 12, 9, "N", 12, 9, "N"],
+    [...undergraduate, "proportional", 18000, 4000, 9000, "N", 12, 6, "N", 12, 12, "N"],
+    ["2026-27", "g8", "independent", "graduate", 1, "standardTerm", "SAY", 18, 2, "equal", 40000, 0, 40000, "N", 9, 6, "N", 9, 6, "N"],
+  ];
+}
+/** Every accepted term 1 and term 2 column, with one row per calendar type. */
 export function template() {
   const head = [
     ...required,
@@ -189,7 +206,7 @@ function numeric(s: string, key: string) {
   ) {
     s = s.replace(/[$,\s]/g, "");
   }
-  if (!/^(?:\d{1,8}(?:\.\d+)?|\.\d+)$/.test(s)) invalid(key, "must be a number");
+  if (!/^(?:\d{1,8}(?:\.\d+)?|\.\d+)$/.test(s)) invalid(key, "must be a number, 0 or more");
   return Number(s);
 }
 function value(key: string, s: string, column = key) {
@@ -252,7 +269,11 @@ export function inputFor(head: string[], cells: string[]) {
     term.enabled = standard ? Number(k.slice(-1)) <= Number(raw.numStandardTerms) : active.has(k);
     if (!standard) raw["include" + k[0].toUpperCase() + k.slice(1)] = term.enabled;
     if (!term.enabled) {
-      if (active.has(k)) invalid("numStandardTerms", "does not include " + k);
+      if (active.has(k))
+        invalid(
+          "numStandardTerms",
+          "is " + raw.numStandardTerms + ", but " + k + " has values. Clear the " + k + " cells or change the number of terms",
+        );
       term.enrolledCredits = 0;
       continue;
     }
@@ -549,8 +570,9 @@ export function readTable(bytes: ArrayBuffer, xlsx: boolean) {
     cellDates: true,
     sheetRows: 15002,
   });
-  if (book.SheetNames.length !== 1) throw new FileIssue("Use one worksheet.");
-  const sheet = book.Sheets[book.SheetNames[0]];
+  const names = book.SheetNames.filter((n) => n !== GUIDE_SHEET);
+  if (names.length !== 1) throw new FileIssue("Keep your rows on one worksheet and remove the others.");
+  const sheet = book.Sheets[names[0]];
   const range = XLSX.utils.decode_range(sheet["!fullref"] ?? sheet["!ref"] ?? "A1");
   if (range.s.r || range.s.c) throw new FileIssue("Row 1: start headers in column A.");
   if (range.e.r > 15000 || range.e.c > 512)
@@ -593,20 +615,23 @@ export function runFile(
   const total = rows.length - 1;
   if (total < 1 || total > 15000) throw new FileIssue("Use 1 to 15,000 data rows.");
   const counts: Record<string, number> = {};
-  const chunks = [columns.join(",")];
+  const chunks = [Papa.unparse([[columns[0], ...head, ...columns.slice(1)]])];
   let batch: unknown[][] = [];
   for (let i = 1; i <= total; i++) {
     let result: unknown[];
+    let own = rows[i];
     try {
       result = calculate(inputFor(head, rows[i]));
     } catch (e) {
       if (!(e instanceof RowIssue)) throw e;
       result = ["invalid_input", "", "", "", "Row " + (i + 1) + ": " + e.message];
+      // A rejected cell can hold anything, so its row is not repeated.
+      own = head.map(() => "");
     }
     const status = String(result[0]);
     counts[status] = (counts[status] ?? 0) + 1;
-    const line = [i + 1, ...result];
-    line.length = columns.length;
+    const line = [i + 1, ...own, ...result];
+    line.length = columns.length + head.length;
     batch.push(line);
     if (i % 1000 === 0 || i === total) {
       chunks.push(Papa.unparse(batch, { escapeFormulae: true }));

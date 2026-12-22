@@ -1,11 +1,7 @@
-import { runFile, template, FileIssue } from "./bulk";
+import { runFile, FileIssue } from "./bulk";
 
-self.onmessage = async ({ data }: { data: File | null }) => {
+self.onmessage = async ({ data }: { data: File }) => {
   try {
-    if (!data) {
-      self.postMessage({ csv: template() });
-      return;
-    }
     if (data.size > 32 * 1024 * 1024) throw new FileIssue("File exceeds 32 MB.");
     const result = runFile(await data.arrayBuffer(), /\.xlsx$/i.test(data.name), (done, total) =>
       self.postMessage({ done, total }),

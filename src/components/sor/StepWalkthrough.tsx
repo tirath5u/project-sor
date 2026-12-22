@@ -71,7 +71,7 @@ export function StepWalkthrough({ inputs, results }: { inputs: SORInputs; result
             ? " Additional Unsub headroom (PLUS denial) is added to the Unsub ceiling."
             : ""}
           {results.doubleReductionApplied
-            ? " Double-reduction: Need is reduced by SOR % FIRST (per 4/15 VFG)."
+            ? " Double-reduction: Need is reduced by SOR % FIRST."
             : ""}
         </p>
         <div className="grid grid-cols-2 gap-2">

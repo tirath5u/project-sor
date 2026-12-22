@@ -6,7 +6,7 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { build } from "esbuild";
-import { buildSourceCommit } from "./scripts/build-source-commit.mjs";
+import { buildSourceChanges, buildSourceCommit } from "./scripts/build-source-commit.mjs";
 import { sourceFingerprint } from "./scripts/source-fingerprint.mjs";
 
 const provenance = buildSourceCommit();
@@ -41,6 +41,7 @@ export default defineConfig({
       __SOR_SOURCE_FINGERPRINT__: JSON.stringify(sourceFingerprint()),
       __SOR_SOURCE_COMMIT__: JSON.stringify(provenance.commit),
       __SOR_SOURCE_COMMIT_STATUS__: JSON.stringify(provenance.status),
+      __SOR_SOURCE_CHANGES__: JSON.stringify(buildSourceChanges()),
     },
   },
   // The MCP routes are committed and owned here so raw input can be checked

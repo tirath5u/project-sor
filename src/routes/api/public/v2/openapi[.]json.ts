@@ -354,6 +354,8 @@ export const spec = {
           sourceCommit: { type: ["string", "null"], example: null },
           sourceCommitStatus: { type: "string", example: "not_available_in_lovable_build" },
           sourceFingerprint: { type: "string", pattern: "^[a-f0-9]{64}$", description: "SHA-256 of the normalized reviewed application source at build time." },
+          sourceBaseCommit: { type: ["string", "null"], description: "Commit the build started from, when known." },
+          sourceChangedFiles: { type: "array", items: { type: "string" }, description: "Repository paths the build changed after that commit. Empty when none or unknown." },
           supportedAwardYears: { type: "object", additionalProperties: { type: "string" } },
         },
       },

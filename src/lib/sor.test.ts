@@ -627,7 +627,7 @@ describe("SOR engine - v19 Award Year gate", () => {
   });
 });
 
-describe("SOR engine - Jennifer-scope regressions", () => {
+describe("SOR engine - graduate and professional scope regressions", () => {
   function profTwoTerm(grade: "g8" | "g9" | "g10" | "g11" | "g12" | "g13") {
     const inp = defaultInputs();
     inp.awardYear = "2026-27";

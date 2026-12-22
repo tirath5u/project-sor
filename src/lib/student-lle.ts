@@ -13,8 +13,6 @@
  * - July 2026 COD Technical Reference, Volume 2, Loan Limit Exception section:
  *   continuity is evaluated from Program CIP Code and Program Credential Level
  *   in CIP Number 1 of all disbursements.
- * - `knowledge/curated/2026-08-07-jennifer-atsu-edit150-cip1-program-continuity.md`
- * - `knowledge/curated/cod-obbb-implementation-guide.md`
  *
  * The Department FAQ establishes that a valid dual-program student can retain
  * the interim exception even when COD's automated CIP Number 1 match does not

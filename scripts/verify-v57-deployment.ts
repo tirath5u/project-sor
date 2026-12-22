@@ -63,7 +63,7 @@ try {
     check(response.body.releaseId === expectedRelease, `${version} release ID differs`);
     check(
       response.body.sourceFingerprint === expectedFingerprint,
-      `${version} source fingerprint differs`,
+      `${version} source fingerprint differs (base ${response.body.sourceBaseCommit ?? "unknown"}, changed: ${JSON.stringify(response.body.sourceChangedFiles ?? [])})`,
     );
     check(
       response.body.sourceCommit === null || /^[0-9a-f]{40}$/.test(response.body.sourceCommit),

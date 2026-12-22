@@ -1,6 +1,6 @@
 import { defineConfig } from "vitest/config";
 import path from "node:path";
-import { buildSourceCommit } from "./scripts/build-source-commit.mjs";
+import { buildSourceChanges, buildSourceCommit } from "./scripts/build-source-commit.mjs";
 import { sourceFingerprint } from "./scripts/source-fingerprint.mjs";
 
 // Standalone Vitest config - bypasses the TanStack Start Vite plugin so the
@@ -12,6 +12,7 @@ export default defineConfig({
     __SOR_SOURCE_FINGERPRINT__: JSON.stringify(sourceFingerprint()),
     __SOR_SOURCE_COMMIT__: JSON.stringify(provenance.commit),
     __SOR_SOURCE_COMMIT_STATUS__: JSON.stringify(provenance.status),
+    __SOR_SOURCE_CHANGES__: JSON.stringify(buildSourceChanges()),
   },
   resolve: {
     alias: {

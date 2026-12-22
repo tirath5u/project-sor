@@ -152,7 +152,7 @@ export interface SORInputs {
   distributionModel: DistributionModel;
   /** Apply Sub→Unsub shift after Step 2 (combined cap behavior per OBBBA). */
   applySubUnsubShift: boolean;
-  /** Per the 4/15 VFG: when Need < statutory, reduce Need to the SOR cap FIRST,
+  /** Not used by the public tools: when Need < statutory, reduce Need to the SOR cap FIRST,
    *  then re-apply SOR % to that reduced Need. ("Double-reduction".) */
   applyDoubleReduction: boolean;
   /** Count LTHT (below-half-time) credits in the AY-pct numerator (term still pays $0). */
@@ -670,7 +670,7 @@ function computeDisplayRows(args: {
 
 /** Compute Steps 2-5 for a snapshot (used by both plan + disbursement-walker).
  *  When `countLthtInAyPct` is true, below-half-time terms still contribute their
- *  credits to the AY% numerator (per 4/15 VFG) but remain ineligible for any
+ *  credits to the AY% numerator but remain ineligible for any
  *  disbursement. */
 function limitedAmount(value: number, ceiling?: number, request?: number) {
   return Math.min(value, Math.floor(ceiling ?? Infinity), Math.floor(request ?? Infinity));

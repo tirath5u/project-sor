@@ -14,7 +14,7 @@ if (!site) {
   server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, site);
-      if (/^\/(assets|fonts)\/[\w.-]+$/.test(url.pathname)) {
+      if (/^\/(assets|fonts)\/[\w.-]+$|^\/bulk-template[\w-]*\.(csv|xlsx)$/.test(url.pathname)) {
         res.setHeader(
           "Content-Type",
           url.pathname.endsWith(".js")
@@ -60,9 +60,9 @@ try {
   const response = await page.goto(site + "/bulk", { waitUntil: "networkidle", timeout: 90000 });
   assert.equal(response.status(), 200);
   assert.match(response.headers()["content-security-policy"], /connect-src 'self'/);
-  await page.getByText("Column guide and sample rows").click();
-  assert.match(await page.locator("main details").innerText(), /Result row N matches input row N/);
-  assert.match(await page.locator("main details").innerText(), /4 = nonterm/);
+  assert.match(await page.locator("main").innerText(), /Option 1: Start with our template[\s\S]*Option 2: Use your own file/);
+  await page.getByText("Advanced (most offices can skip)").click();
+  assert.match(await page.locator("main").innerText(), /preSorCaps\.sub/);
   const download = async (name) => {
     const [d] = await Promise.all([
       page.waitForEvent("download"),
@@ -70,9 +70,9 @@ try {
     ]);
     return readFile(await d.path(), "utf8");
   };
-  const assets = new Set();
+  const assets = new Set([site + "/bulk-worker.js"]);
   page.on("request", (r) => assets.add(r.url()));
-  const sample = await download("Download template");
+  const sample = await download("Download the template with every column");
   const staticAssets = new Set(assets);
   {
     const url = [...staticAssets].find((u) => u.endsWith("/bulk-worker.js"));
@@ -118,6 +118,18 @@ try {
   const book = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([head, ...rows]));
   const xlsx = XLSX.write(book, { type: "buffer", bookType: "xlsx", compression: true });
+  // The Excel template must work as downloaded, including its guide sheet.
+  {
+    const [d] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByText("Download Excel template", { exact: true }).click(),
+    ]);
+    await page.locator("input[type=file]").setInputFiles({ buffer: await readFile(await d.path()), name: "t.xlsx", mimeType: "application/octet-stream" });
+    const out = Papa.parse(await download("Download results"), { header: true }).data;
+    assert.deepEqual(out.map((r) => r.status), ["calculated", "calculated", "calculated"]);
+    assert.equal(out[0].gradeLevel, "g1");
+    await page.getByText("Clear", { exact: true }).click();
+  }
   const requests = [];
   page.on("request", (r) => requests.push(r));
   const input = page.locator("input[type=file]");
@@ -145,7 +157,7 @@ try {
       "ms with download",
       buffer.length,
       "bytes",
-      await page.locator("main section dl").innerText(),
+      await page.locator("main section dl").first().innerText(),
     );
     const parsed = Papa.parse(result, { header: true }).data;
     assert.equal(parsed.length, 15000);

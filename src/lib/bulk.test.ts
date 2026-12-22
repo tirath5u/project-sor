@@ -1,7 +1,8 @@
 import { it, expect } from "vitest";
 import { handleCalculateRequest } from "./api-calculate";
 import { TERM_ORDER } from "./sor";
-import { runFile, template, inputFor, readTable } from "./bulk";
+import { GUIDE_SHEET, runFile, starterRows, template, inputFor, readTable } from "./bulk";
+import { calendarHelp, guideSheetRows, optionalHelp, requiredHelp, resultHelp } from "./bulk-help";
 import Papa from "papaparse";
 import * as XLSX from "xlsx";
 import { required, optional, fields } from "./bulk";
@@ -112,7 +113,7 @@ it("rejects unsupported workbook headers before calculating", () => {
   );
 });
 it("names fields without returning unsafe content", () => {
-  expect(single({ coa: "secret" }).explanation).toBe("Row 2: coa must be a number");
+  expect(single({ coa: "secret" }).explanation).toBe("Row 2: coa must be a number, 0 or more");
   expect(single({ "term1.disbursed": "unknown" }).explanation).toContain("term1.disbursed");
   expect(single({ gradeLevel: "private" }).explanation).toContain("gradeLevel");
   expect(single({ coa: "1,23" }).status).toBe("invalid_input");
@@ -231,4 +232,50 @@ it("matches 50 single v2 calls through the exported CSV", async () => {
   for (const s of ["needs_input", "not_required", "review_required", "blocked"])
     expect(seen.has(s)).toBe(true);
   expect(seen.size).toBeGreaterThan(4);
+});
+
+const bytesOf = (path: string) => {
+  const f = readFileSync(path);
+  return f.buffer.slice(f.byteOffset, f.byteOffset + f.length) as ArrayBuffer;
+};
+it("ships templates that match the code and calculate as downloaded", () => {
+  const rows = starterRows().map((r) => r.map(String));
+  expect(readTable(bytesOf("public/bulk-template.csv"), false)).toEqual(rows);
+  expect(readTable(bytesOf("public/bulk-template.xlsx"), true)).toEqual(rows);
+  expect(readTable(bytesOf("public/bulk-template-all-columns.csv"), false)).toEqual(readTable(new TextEncoder().encode(template()).buffer, false));
+  const guide = XLSX.read(bytesOf("public/bulk-template.xlsx"), { type: "array" }).Sheets[GUIDE_SHEET];
+  expect(XLSX.utils.sheet_to_json(guide, { header: 1, blankrows: true })).toEqual(guideSheetRows());
+  expect(runFile(bytesOf("public/bulk-template.xlsx"), true).counts).toEqual({ calculated: 3 });
+});
+it("explains every required column in plain words and uses only real column names", () => {
+  const term = ["term1.ftCredits", "term1.enrolledCredits", "term1.disbursed"];
+  expect(requiredHelp.map((h) => h.column)).toEqual([...required, ...term]);
+  for (const h of optionalHelp) expect([...optional, ...fields.map((f) => "term1." + f)]).toContain(h.column);
+  const header = runFile(bytesOf("public/bulk-template.csv"), false).csv.split("\r\n")[0].split(",");
+  for (const c of resultHelp.flatMap((r) => r.column.split(", "))) expect(header).toContain(c);
+});
+it("says what really happens for each calendar type", () => {
+  const status: Record<string, string> = { Calculated: "calculated", "Not required": "not_required", "Needs review": "review_required", "Not calculated": "blocked" };
+  for (const c of calendarHelp) {
+    const ayType = c.category === "nonstandardNonSE9W" ? "BBAY3" : c.calType === "3" ? "BBAY1" : "SAY";
+    expect([c.category, single({ calType: c.calType[0], calendarCategory: c.category, ayType }).status]).toEqual([c.category, status[c.result]]);
+  }
+});
+it("returns the user's rows in order, and blanks a rejected row", () => {
+  const [head, a] = starterRows().map((r) => r.map(String));
+  const bad = [...a];
+  bad[head.indexOf("coa")] = "123-45-6789";
+  const out = runFile(new TextEncoder().encode(Papa.unparse([head, a, bad, a])).buffer, false);
+  const rows = Papa.parse<Record<string, string>>(out.csv, { header: true }).data;
+  expect(rows.map((r) => r.rowIndex)).toEqual(["2", "3", "4"]);
+  expect(head.map((k) => rows[2][k])).toEqual(a);
+  expect(head.map((k) => rows[1][k]).join("")).toBe("");
+  expect(out.csv).not.toContain("123-45-6789");
+});
+it("says how to fix credits in a term the row does not use", () => {
+  const [head, a] = starterRows().map((r) => r.map(String));
+  const file = Papa.unparse([[...head, "term3.ftCredits", "term3.enrolledCredits", "term3.disbursed"], [...a, "12", "12", "N"], [...a, "", "", ""]]);
+  const out = runFile(new TextEncoder().encode(file).buffer, false);
+  expect(out.csv).toContain("numStandardTerms is 2, but term3 has values. Clear the term3 cells or change the number of terms");
+  expect(out.counts).toEqual({ invalid_input: 1, calculated: 1 });
 });

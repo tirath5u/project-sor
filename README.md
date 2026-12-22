@@ -262,7 +262,7 @@ Every fixture and rule traces back to a source labeled with one of five statuses
 | Label                       | Meaning                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
 | `confirmed`                 | Published in a Dear Colleague Letter, Electronic Announcement, the COD Tech Ref, or final ED Q&A |
-| `operational-clarification` | Confirmed by ED in a vendor focus group or written response to a vendor question                 |
+| `operational-clarification` | Explained by ED in a public webinar or conference session                                         |
 | `inferred`                  | Derived from regulation text or analogy to an existing rule, not yet published                   |
 | `pending-federal-guidance`  | Known open question; current behavior is the safest default until ED confirms                    |
 | `school-policy-dependent`   | Permitted variability where institutional policy controls the answer                             |

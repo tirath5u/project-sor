@@ -361,6 +361,8 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                   sourceCommit: { type: ["string", "null"], example: null },
                   sourceCommitStatus: { type: "string", example: "not_available_in_lovable_build" },
                   sourceFingerprint: { type: "string", pattern: "^[a-f0-9]{64}$" },
+                  sourceBaseCommit: { type: ["string", "null"], description: "Commit the build started from, when known." },
+                  sourceChangedFiles: { type: "array", items: { type: "string" }, description: "Repository paths the build changed after that commit. Empty when none or unknown." },
                   supportedAwardYears: {
                     type: "object",
                     additionalProperties: { type: "string" },

@@ -1,6 +1,6 @@
 {
-  "reviewedSourceFingerprint": "03272eeb4d3c46cf9b411a46b7d442ebf48cbc0a7f3de4da2328ede6aef2bbe9",
-  "liveSourceFingerprint": "d9703e8484e7939b51e76ff35a41054f40e8d22fc4dc2dcb6842e114d1dc54e8",
+  "reviewedSourceFingerprint": "17fecf6e23748bf2f5377a5dc7b4dc6261edb43f106b8f2e538aada065acc9d6",
+  "liveSourceFingerprint": "82e508d17e9e3776627185d83b127935e383e37c48732cb90e425f6302790cf1",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
   "reviewVideoSha256": "29AC61559E86E5EFE72910594A458A72D3D56D1598EDF921E59DC35EE1F0970C",
@@ -13,6 +13,6 @@
   "publishedPluginPackageVersion": "0.1.5",
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-22",
-  "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 add an optional gradPlusBasis input and are not published yet. After publishing, run the release checks, rescan the MCP tools and rerun the five positive plugin cases.",
-  "reason": "Additive backend change; the default result, plugin package, skill and video are unchanged. The tool schema change needs an MCP rescan, not a new package. Package 0.1.5 was published and tested in ChatGPT on 2026-12-20. The live fingerprint was observed on 2026-12-22 on engine 1.5.2 and matches no commit checked."
+  "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
+  "reason": "Bulk page help, templates and export layout, build reporting and comment wording only; the engine, tool schemas, plugin package, skill and video are unchanged. The live fingerprint was observed on 2026-12-22 on engine 1.6.0. The hosting build reports uncommitted source, so it differs from the reviewed commit; the health endpoints will name the changed files after the next publish."
 }
