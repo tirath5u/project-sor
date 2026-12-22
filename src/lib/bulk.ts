@@ -206,7 +206,7 @@ function numeric(s: string, key: string) {
   ) {
     s = s.replace(/[$,\s]/g, "");
   }
-  if (!/^(?:\d{1,8}(?:\.\d+)?|\.\d+)$/.test(s)) invalid(key, "must be a number");
+  if (!/^(?:\d{1,8}(?:\.\d+)?|\.\d+)$/.test(s)) invalid(key, "must be a number, 0 or more");
   return Number(s);
 }
 function value(key: string, s: string, column = key) {
@@ -269,7 +269,11 @@ export function inputFor(head: string[], cells: string[]) {
     term.enabled = standard ? Number(k.slice(-1)) <= Number(raw.numStandardTerms) : active.has(k);
     if (!standard) raw["include" + k[0].toUpperCase() + k.slice(1)] = term.enabled;
     if (!term.enabled) {
-      if (active.has(k)) invalid("numStandardTerms", "does not include " + k);
+      if (active.has(k))
+        invalid(
+          "numStandardTerms",
+          "is " + raw.numStandardTerms + ", but " + k + " has values. Clear the " + k + " cells or change the number of terms",
+        );
       term.enrolledCredits = 0;
       continue;
     }

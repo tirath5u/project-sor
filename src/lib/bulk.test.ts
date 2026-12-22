@@ -113,7 +113,7 @@ it("rejects unsupported workbook headers before calculating", () => {
   );
 });
 it("names fields without returning unsafe content", () => {
-  expect(single({ coa: "secret" }).explanation).toBe("Row 2: coa must be a number");
+  expect(single({ coa: "secret" }).explanation).toBe("Row 2: coa must be a number, 0 or more");
   expect(single({ "term1.disbursed": "unknown" }).explanation).toContain("term1.disbursed");
   expect(single({ gradeLevel: "private" }).explanation).toContain("gradeLevel");
   expect(single({ coa: "1,23" }).status).toBe("invalid_input");
@@ -271,4 +271,11 @@ it("returns the user's rows in order, and blanks a rejected row", () => {
   expect(head.map((k) => rows[2][k])).toEqual(a);
   expect(head.map((k) => rows[1][k]).join("")).toBe("");
   expect(out.csv).not.toContain("123-45-6789");
+});
+it("says how to fix credits in a term the row does not use", () => {
+  const [head, a] = starterRows().map((r) => r.map(String));
+  const file = Papa.unparse([[...head, "term3.ftCredits", "term3.enrolledCredits", "term3.disbursed"], [...a, "12", "12", "N"], [...a, "", "", ""]]);
+  const out = runFile(new TextEncoder().encode(file).buffer, false);
+  expect(out.csv).toContain("numStandardTerms is 2, but term3 has values. Clear the term3 cells or change the number of terms");
+  expect(out.counts).toEqual({ invalid_input: 1, calculated: 1 });
 });
