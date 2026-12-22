@@ -1,44 +1,22 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 import { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { QuickStudentInput, quickStudentEstimate } from "@/lib/quick-student-estimate";
-import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
-import { handleCalculateRequest } from "@/lib/api-calculate";
-import { unsupportedNumbers } from "./evidence";
+import { composeAnswer } from "./compose";
+import { keepStatedFacts, parseReading, readerPrompt } from "./read-question";
 import { saveQuestion } from "./question-log.server";
-import rules from "./rules.json";
 
 const MODEL = "claude-haiku-5-5";
 const Body = z.object({
   messages: z.array(z.object({
     role: z.enum(["user", "assistant"]),
-    content: z.string().trim().min(1).max(2000),
+    content: z.string().trim().min(1).max(4000),
     signature: z.string().regex(/^[0-9a-f]{64}$/).optional(),
-  }).strict()).min(1).max(23),
+  }).strict().refine((m) => m.role === "assistant" || m.content.length <= 2000)).min(1).max(23),
 }).strict();
 const buckets = new Map<string, { reset: number; count: number }>();
 const hour = 3600000;
-const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is)\b)/i;
+const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is\b(?!\s+(?:on|a|an|not|using|doing|saying|telling|making|cutting|reducing|clock|nonterm|non-term|term|standard|semester|quarter)\b))\b)/i;
 const rates = { input: 0.10, output: 0.50, write: 0.125, read: 0.01 };
-const system = [
-  "Explain reduced annual Direct Loan limits in 2026-27 and later in plain language. Never decide eligibility. Use only the rules excerpt and cite its public sources. Keep conflicts labeled; do not invent a rule or resolve an open question.",
-  "When you know the student's level, credits per term, and the school's full-time number, call quick_student_estimate before asking anything else. Ask only for facts the student can answer, one short question at a time. After the estimate, ask only the questions it lists in askNext. Ask year and dependency only for undergraduates. Do not ask for an annual total if given full-time credits per term.",
-  "Every dollar amount and percentage must appear in a tool result from this conversation. Do not calculate numbers yourself. Show the tool's stated assumptions and rounded percentage. Explain what changed, why it applies, the math, and why last year differed only if asked. Close with an aid office step only when the answer depends on a school decision.",
-  "Write plain text without Markdown. Never announce a calculation: call the tool. Nonstandard terms are covered only when substantially equal and at least 9 weeks long; other nonstandard terms use BBAY 3, where the reduction is not required.",
-  "Do not ask for or repeat identifiers, names, dates of birth, or school names. No tool for Pell, repayment, changing COD records, or traditional remaining-period proration. For unrelated questions refer to studentaid.gov. For clock hour, nonterm, or BBAY 3, explain not required without a dollar estimate. For unresolved calendars give no amounts.",
-  "Rules excerpt: " + JSON.stringify(rules),
-].join("\n");
-
-function toolSchema(schema: z.ZodTypeAny) {
-  return zodToJsonSchema(schema, { $refStrategy: "none" }) as Anthropic.Tool.InputSchema;
-}
-const tools: Anthropic.Tool[] = [
-  { name: "quick_student_estimate", description: "Estimate annual Direct Loans from level, enrolled credits and full-time credits.", input_schema: toolSchema(QuickStudentInput) },
-  { name: "calculate_sor", description: "Calculate a complete school-specific scenario using the SOR v2 contract.", input_schema: toolSchema(CalculateV2InputSchema) },
-];
-
 function reserve(request: Request, key: string) {
   const address = request.headers.get("cf-connecting-ip");
   if (!address) return false;
@@ -53,8 +31,6 @@ function reserve(request: Request, key: string) {
 }
 
 const fallback = (reason: string) => Response.json({ status: "fallback", reason }, { headers: { "Cache-Control": "no-store" } });
-// Internal notes that should never reach a visitor.
-const leaked = /<\/?think(?:ing)?>|^\s*\[thinking\]/i;
 const reply = (data: object) => Response.json(data, { headers: { "Cache-Control": "no-store" } });
 type Turn = { role: "user" | "assistant"; content: string };
 // Proof that an assistant turn is the reply this server gave to exactly the conversation before it.
@@ -77,24 +53,6 @@ function logFailure(error: unknown) {
   console.warn("Ask SOR failure", { status: error.status ?? null, type: body?.error?.type ?? null, requestId: error.requestID ?? null });
 }
 
-async function runTool(name: string, input: unknown, request: Request) {
-  if (name === "quick_student_estimate") {
-    const parsed = QuickStudentInput.safeParse(input);
-    return parsed.success ? quickStudentEstimate(parsed.data) : { status: "needs_input" };
-  }
-  if (name !== "calculate_sor" || !CalculateV2InputSchema.safeParse(input).success) return { status: "needs_input" };
-  const headers = new Headers({ "Content-Type": "application/json" });
-  const address = request.headers.get("cf-connecting-ip");
-  if (address) headers.set("cf-connecting-ip", address);
-  const response = await handleCalculateRequest(new Request(new URL("/api/public/v2/calculate", request.url), {
-    method: "POST", headers, body: JSON.stringify(input),
-  }), "v2");
-  if (!response.ok) return { status: "needs_input" };
-  const data = await response.json();
-  const { meta: _meta, requestId: _requestId, ...calculation } = data;
-  return calculation;
-}
-
 export async function handleAsk(request: Request, deps = {
   key: apiKey(),
   reserve,
@@ -113,17 +71,17 @@ export async function handleAsk(request: Request, deps = {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 24_000) { await reader.cancel(); return fallback("invalid_input"); }
+      if (size > 80_000) { await reader.cancel(); return fallback("invalid_input"); }
       raw += decoder.decode(value, { stream: true });
     }
     const parsed = Body.safeParse(JSON.parse(raw + decoder.decode()));
     if (!parsed.success) return fallback("invalid_input");
     const history: Turn[] = parsed.data.messages.map(({ role, content }) => ({ role, content }));
-    const messages: MessageParam[] = [...history];
-    if (messages.length % 2 === 0 || messages.some((m, i) => m.role !== (i % 2 ? "assistant" : "user"))) return fallback("invalid_input");
+    if (history.length % 2 === 0 || history.some((m, i) => m.role !== (i % 2 ? "assistant" : "user"))) return fallback("invalid_input");
     // Test runs send this header so they do not mix with real questions.
+    const isTest = request.headers.get("x-ask-test") === "1";
     const save = async (outcome: Parameters<typeof saveQuestion>[0]["outcome"], usedCalculator = false) => {
-      if (request.headers.get("x-ask-test") === "1") return;
+      if (isTest) return;
       await deps.save({ question: history.at(-1)!.content, outcome, followUp: history.length > 1, usedCalculator });
     };
     if (parsed.data.messages.some(({ content }) => privateInput.test(content))) {
@@ -133,58 +91,48 @@ export async function handleAsk(request: Request, deps = {
     if (!genuineHistory(deps.key, parsed.data.messages)) return fallback("invalid_input");
     if (!deps.reserve(request, deps.key)) return fallback("visitor_limit");
     const model = deps.create(deps.key);
-    const results: { name: string; result: unknown }[] = [];
     const usage = { input: 0, output: 0, write: 0, read: 0 };
     const cost = () => (Object.keys(usage) as (keyof typeof usage)[]).reduce((total, k) => total + usage[k] * rates[k], 0) / 1e6;
-    let answered = false, retried = false, detail = "stopped";
-    // Test runs also get the reason, never any text.
-    const failed = () => request.headers.get("x-ask-test") === "1" ? reply({ status: "fallback", reason: "unavailable", detail }) : fallback("unavailable");
+    // The model needs what the student said and the last thing it was asked, not every earlier answer.
+    const student = history.filter(({ role }) => role === "user").map(({ content }) => content);
+    const asked = history.at(-2)?.content;
+    const content = JSON.stringify({ earlierStudentMessages: student.slice(0, -1), lastReplyShown: asked, latestStudentMessage: student.at(-1) });
+    let answered = false, detail = "stopped";
     try {
-      for (let round = 0; round < 4; round++) {
-        const response = await model.create({
-          model: MODEL, max_tokens: 2500, output_config: { effort: "low" },
-          system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
-          tools, messages,
-        });
+      // One more try covers an unreadable form or a brief service error.
+      for (let attempt = 0; attempt < 2 && !answered; attempt++) {
+        let response;
+        try {
+          response = await model.create({
+            model: MODEL, max_tokens: 1000, thinking: { type: "disabled" }, output_config: { effort: "low" },
+            system: [{ type: "text", text: readerPrompt, cache_control: { type: "ephemeral" } }],
+            messages: [{ role: "user", content }],
+          });
+        } catch (error) {
+          logFailure(error);
+          detail = error instanceof Anthropic.APIError ? `service_${error.status ?? "unreachable"}` : "error";
+          if (error instanceof Anthropic.APIError && (error.status === undefined || error.status === 429 || error.status >= 500)) continue;
+          break;
+        }
         usage.input += response.usage.input_tokens;
         usage.output += response.usage.output_tokens;
         usage.write += response.usage.cache_creation_input_tokens ?? 0;
         usage.read += response.usage.cache_read_input_tokens ?? 0;
-        if (response.stop_reason === "refusal" || response.stop_reason === "max_tokens") { detail = response.stop_reason; break; }
-        if (response.stop_reason === "tool_use") {
-          const blocks = response.content.filter((block) => block.type === "tool_use");
-          if (!blocks.length || results.length + blocks.length > 4) break;
-          messages.push({ role: "assistant", content: response.content });
-          const content = [];
-          for (const { name, input, id } of blocks) {
-            const result = JSON.stringify(input).match(privateInput) ? { status: "needs_input" } : await runTool(name, input, request);
-            results.push({ name, result });
-            content.push({ type: "tool_result" as const, tool_use_id: id, content: JSON.stringify(result) });
-          }
-          messages.push({ role: "user", content });
-        } else {
-          const answer = response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n").trim();
-          if (!answer || leaked.test(answer)) { detail = answer ? "internal_text" : "empty"; break; }
-          if (unsupportedNumbers(answer, results.map(({ result }) => result)).length) {
-            detail = "unsupported_number";
-            if (retried) break;
-            retried = true;
-            messages.push({ role: "assistant", content: response.content }, { role: "user", content:
-              "Rewrite that answer. Use only dollar amounts and percentages that appear in a tool result. Call the tool first if you have the facts. Leave out every other amount, including base limits. Do not mention this request." });
-            continue;
-          }
-          answered = true;
-          await save("answered", results.length > 0);
-          return reply({ status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: results, cost: cost() });
-        }
+        if (response.stop_reason === "refusal") { detail = "refusal"; break; }
+        const reading = parseReading(response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n"));
+        if (!reading) { detail = "unreadable"; continue; }
+        const facts = keepStatedFacts(reading, student.map((text) => text.replaceAll("\n", " ")).join("\n"), asked);
+        const { answer, tools } = composeAnswer(facts);
+        answered = true;
+        await save("answered", tools.length > 0);
+        return reply({
+          status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools, cost: cost(),
+          ...(isTest ? { reading: facts } : {}),
+        });
       }
-      return failed();
-    } catch (error) {
-      logFailure(error);
-      detail = error instanceof Anthropic.APIError ? `service_${error.status ?? "unreachable"}` : "error";
-      return failed();
+      return isTest ? reply({ status: "fallback", reason: "unavailable", detail }) : fallback("unavailable");
     } finally {
-      if (!answered) await save("no_answer", results.length > 0);
+      if (!answered) await save("no_answer");
       if (Object.values(usage).some(Boolean)) console.info("Ask SOR usage", { ...usage, cost: cost() });
     }
   } catch (error) {

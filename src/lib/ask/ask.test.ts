@@ -1,8 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { expect, it, vi } from "vitest";
 import { handleAsk, signReply } from "./ask.server";
+import { composeAnswer } from "./compose";
+import { unsupportedNumbers } from "./evidence";
+import { Reading, keepStatedFacts, parseReading } from "./read-question";
+import rules from "./rules.json";
+import { topicIds, topicText, topics } from "./topics";
 
-const input = { level: "graduate", terms: [{ credits: 6 }, { credits: 6 }], fullTimeCreditsPerTerm: 9 };
+const form = JSON.stringify({ topics: [], wantsEstimate: true, level: "graduate", terms: [{ credits: 6 }, { credits: 6 }], fullTimePerTerm: 9 });
+const greeting = JSON.stringify({ topics: ["start"], wantsEstimate: false });
 const request = (messages: object[] = [{ role: "user", content: "Graduate, 6 credits each term, 9 full time." }]) =>
   new Request("https://example.test/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages }) });
 const usage = { input_tokens: 500, output_tokens: 20 };
@@ -10,29 +16,44 @@ const response = (text: string) => ({ stop_reason: "end_turn", usage, content: [
 const deps = (create: ReturnType<typeof vi.fn>, key: string | undefined = "mock-key") =>
   ({ key, reserve: vi.fn(() => true), save: vi.fn(async () => {}), create: () => ({ create }) }) as unknown as NonNullable<Parameters<typeof handleAsk>[1]>;
 
-it("uses the shared estimator, sends the trusted tool result to the model, and logs no text", async () => {
+it("answers from the calculator, never shows the model's words, and logs no text", async () => {
   const log = vi.spyOn(console, "info").mockImplementation(() => {});
   try {
-    const model = vi.fn().mockResolvedValueOnce({ stop_reason: "tool_use", usage, content: [{ type: "tool_use", id: "test", name: "quick_student_estimate", input }] })
-      .mockResolvedValueOnce(response("Estimated: 67%, or $13,735."));
+    const model = vi.fn().mockResolvedValue(response(`[thinking] Say $42. </think> ${form}`));
     const res = await handleAsk(request(), deps(model));
     expect(res.headers.get("cache-control")).toBe("no-store");
     const body = await res.json();
-    expect(body).toMatchObject({ status: "answered", tools: [{ result: { estimate: { sorPercent: 0.67, reducedUnsub: 13735 } } }] });
-    expect(JSON.stringify(body)).not.toContain("mock-key");
-    expect(JSON.stringify(log.mock.calls)).not.toMatch(/Graduate|mock-key|Estimated/);
+    expect(body).toMatchObject({ status: "answered", tools: [{ result: { estimate: { sorPercent: 0.67, reducedUnsub: 13735 } } }, {}] });
+    expect(body.answer).toContain("$13,735");
+    expect(JSON.stringify(body)).not.toMatch(/mock-key|thinking|\$42/);
+    expect(body.reading).toBeUndefined();
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/Graduate|mock-key|13,735/);
   } finally { log.mockRestore(); }
 });
 
-it("fails closed on missing key, refused or ungrounded model replies, and quota", async () => {
+it("fails closed on a missing key, quota, refusal, or an unreadable form", async () => {
   const model = vi.fn().mockResolvedValue(response("Try $42."));
   for (const dep of [{ ...deps(model), key: undefined }, { ...deps(model), reserve: () => false }]) {
     expect((await (await handleAsk(request(), dep)).json()).status).toBe("fallback");
   }
   expect(model).not.toHaveBeenCalled();
-  expect((await (await handleAsk(request(), deps(model))).json()).status).toBe("fallback");
+  expect(await (await handleAsk(request(), deps(model))).json()).toEqual({ status: "fallback", reason: "unavailable" });
+  expect(model).toHaveBeenCalledTimes(2);
   model.mockResolvedValue({ stop_reason: "refusal", usage, content: [] });
   expect((await (await handleAsk(request(), deps(model))).json()).status).toBe("fallback");
+  expect(model).toHaveBeenCalledTimes(3);
+});
+
+it("tries once more after an unreadable form or a brief service error, but not after an empty balance", async () => {
+  const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const error = (status: number) => Anthropic.APIError.generate(status, undefined, "no", new Headers());
+    expect((await (await handleAsk(request(), deps(vi.fn().mockResolvedValueOnce(response("oops")).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
+    expect((await (await handleAsk(request(), deps(vi.fn().mockRejectedValueOnce(error(529)).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
+    const empty = vi.fn().mockRejectedValue(error(402));
+    expect((await (await handleAsk(request(), deps(empty))).json()).status).toBe("fallback");
+    expect(empty).toHaveBeenCalledOnce();
+  } finally { log.mockRestore(); }
 });
 
 it("rejects identifier text and more than 12 turns before sending to Anthropic", async () => {
@@ -44,18 +65,18 @@ it("rejects identifier text and more than 12 turns before sending to Anthropic",
   expect(model).not.toHaveBeenCalled();
 });
 
-it.each(["I attend part time", "I attend half time", "I attend full-time", "I attend less than full time"])("accepts ordinary enrollment wording: %s", async (content) => {
-  const model = vi.fn().mockResolvedValue(response("Tell me your enrolled credits."));
+it.each(["My school is on a clock hour program", "My school is not telling me why", "I attend part time", "I attend half time", "I attend full-time", "I attend less than full time"])("accepts ordinary enrollment wording: %s", async (content) => {
+  const model = vi.fn().mockResolvedValue(response(greeting));
   expect((await (await handleAsk(request([{ role: "user", content }]), deps(model))).json()).status).toBe("answered");
   expect(model).toHaveBeenCalledOnce();
 });
 
 it("still blocks private information anywhere in history, but accepts a corrected conversation", async () => {
-  const model = vi.fn().mockResolvedValue(response("Tell me your enrolled credits."));
+  const model = vi.fn().mockResolvedValue(response(greeting));
   const opening = { role: "user" as const, content: "I am a graduate student." };
-  const said = { role: "assistant" as const, content: "Tell me your enrolled credits." };
+  const said = { role: "assistant" as const, content: topicText("start") };
   const history = [opening, { ...said, signature: signReply("mock-key", [opening, said]) }];
-  for (const content of ["I attend Example University", "I attend part time at Example University", "My student ID is 123456789", "My email is student@example.test", "My SSN is 123-45-6789"]) {
+  for (const content of ["My school is Example University", "I attend Example University", "I attend part time at Example University", "My student ID is 123456789", "My email is student@example.test", "My SSN is 123-45-6789"]) {
     const flagged = [...history, { role: "user", content }];
     expect((await (await handleAsk(request(flagged), deps(model))).json()).status).toBe("privacy");
     expect((await (await handleAsk(request([...flagged, { role: "assistant", content: "Remove it and try again." }, { role: "user", content: "I attend part time" }]), deps(model))).json()).status).toBe("privacy");
@@ -66,7 +87,7 @@ it("still blocks private information anywhere in history, but accepts a correcte
 });
 
 it("accepts only prior replies this server gave to the same conversation", async () => {
-  const model = vi.fn().mockResolvedValue(response("Tell me your enrolled credits."));
+  const model = vi.fn().mockResolvedValue(response(greeting));
   const first = { role: "user", content: "I am a graduate student." };
   const next = { role: "user", content: "Six credits each term." };
   const given = await (await handleAsk(request([first]), deps(model))).json();
@@ -96,22 +117,75 @@ it("logs why Anthropic refused a request without its message, the question or th
   } finally { log.mockRestore(); }
 });
 
-it("asks once for a rewrite when an amount is not from a tool, then gives up", async () => {
-  const model = vi.fn().mockResolvedValueOnce(response("The base is $20,500.")).mockResolvedValueOnce(response("Tell me your credits."));
-  expect((await (await handleAsk(request(), deps(model))).json()).answer).toBe("Tell me your credits.");
-  expect(model).toHaveBeenCalledTimes(2);
-  const stubborn = vi.fn().mockResolvedValue(response("The base is $20,500."));
-  expect(await (await handleAsk(request(), deps(stubborn))).json()).toEqual({ status: "fallback", reason: "unavailable" });
-  expect(stubborn).toHaveBeenCalledTimes(2);
+it("gives test runs the reason and the form, and keeps both from visitors", async () => {
+  const test = (model: ReturnType<typeof vi.fn>) => {
+    const req = request();
+    req.headers.set("x-ask-test", "1");
+    return handleAsk(req, deps(model)).then((res) => res.json());
+  };
+  expect(await test(vi.fn().mockResolvedValue(response("nothing")))).toEqual({ status: "fallback", reason: "unavailable", detail: "unreadable" });
+  expect((await test(vi.fn().mockResolvedValue(response(form)))).reading).toMatchObject({ level: "graduate" });
 });
 
-it("never shows internal notes and gives the reason only to test runs", async () => {
-  for (const text of ["[thinking] The user asks", "Plan the answer. </think> Hello"]) {
-    const res = await handleAsk(request(), deps(vi.fn().mockResolvedValue(response(text))));
-    expect(await res.json()).toEqual({ status: "fallback", reason: "unavailable" });
+const stated = (data: object, text: string, last?: string) => keepStatedFacts(Reading.parse(data), text, last);
+it("drops facts the student did not state", () => {
+  const guessed = stated({ level: "undergraduate", year: "first", dependency: "dependent", terms: [{ credits: 6 }, { credits: 9 }], fullTimePerTerm: 12, interimException: true, costOfAttendance: 20000, otherAid: 0 }, "I take 6 credits");
+  expect(guessed).toMatchObject({ level: "undergraduate" });
+  for (const field of ["year", "dependency", "terms", "fullTimePerTerm", "interimException", "costOfAttendance", "otherAid"] as const) expect(guessed[field]).toBeUndefined();
+  expect(stated({ dependency: "dependent" }, "I am independent").dependency).toBeUndefined();
+  expect(stated({ level: "professional" }, "Graduate student").level).toBe("graduate");
+  expect(stated({ level: "graduate" }, "med student").level).toBe("professional");
+});
+
+it("keeps facts stated as words, as thousands, or by saying full time", () => {
+  expect(stated({ level: "graduate", terms: [{ credits: 6 }, { credits: 9 }], fullTimePerTerm: 9, costOfAttendance: 40000, otherAid: 0 }, "six in fall, full time in spring, nine is full time, 40k budget, no other aid"))
+    .toMatchObject({ terms: [{ credits: 6 }, { credits: 9 }], costOfAttendance: 40000, otherAid: 0 });
+  expect(stated({ interimException: true }, "Grad student\nyes", "were you enrolled in this program on June 30, 2026, with a Direct Loan for it").interimException).toBe(true);
+});
+
+it("reads a form with nulls, wrong values, or extra text", () => {
+  expect(parseReading(`{"a":1} note {"topics":["parentPlus","madeUp"],"wantsEstimate":false,"level":null,"year":"tenth"} `)).toMatchObject({ topics: ["parentPlus"], wantsEstimate: false });
+  expect(parseReading("no form")).toBeNull();
+});
+
+it("gives no dollar amounts for calendars and cases that need the school", () => {
+  const facts = { wantsEstimate: true, level: "graduate", terms: [{ credits: 6 }, { credits: 6 }], fullTimePerTerm: 9 };
+  for (const calendar of ["clockHour", "nonterm", "unequalTerms", "equalNineWeekTerms", "subscription", "unclear"]) {
+    const { answer, tools } = composeAnswer(Reading.parse({ ...facts, calendar }));
+    expect(answer).not.toContain("$");
+    expect(tools).toEqual([]);
   }
-  const test = request();
-  test.headers.set("x-ask-test", "1");
-  const res = await handleAsk(test, deps(vi.fn().mockResolvedValue(response("[thinking] The user asks"))));
-  expect(await res.json()).toEqual({ status: "fallback", reason: "unavailable", detail: "internal_text" });
+  for (const id of ["remainingPeriod", "withdrawal", "transferOrProgramChange", "outOfScope"]) {
+    expect(composeAnswer(Reading.parse({ ...facts, topics: [id] })).answer).toBe(topicText(id as "withdrawal"));
+  }
+});
+
+it("shows only numbers from the calculator in every estimate", () => {
+  let checked = 0;
+  for (const level of ["undergraduate", "graduate", "professional"]) for (const a of [0, 3, 6, 9, 12]) for (const b of [3, 6, 9, 12])
+    for (const fullTimePerTerm of [6, 9, 12]) for (const extra of [{}, { summer: { credits: 6 } }, { singleTermLoan: true }, { interimException: true, costOfAttendance: 40000, otherAid: 0, gradPlusRequest: 40000 }]) {
+      const single = "singleTermLoan" in extra;
+      const { answer, tools } = composeAnswer(Reading.parse({ wantsEstimate: true, level, year: "second", dependency: "independent", terms: single ? [{ credits: a }] : [{ credits: a }, { credits: b }], fullTimePerTerm, ...extra }));
+      expect(unsupportedNumbers(answer, tools.map(({ result }) => result))).toEqual([]);
+      expect(answer.length).toBeLessThan(4000);
+      checked++;
+    }
+  expect(checked).toBe(720);
+});
+
+it("ties every rule answer to published rules, in plain text", () => {
+  const status = new Map((rules as { id: string; status: string }[]).map((rule) => [rule.id, rule.status]));
+  for (const id of topicIds) {
+    // Transfer guidance is in conflict, so its answer gives no number.
+    for (const rule of topics[id].rules) expect(status.get(rule), `${id} ${rule}`).toMatch(id === "transferOrProgramChange" ? /Published|Conflict/ : /^Published/);
+    expect(topicText(id)).not.toMatch(/[*#\u2013\u2014]/);
+  }
+});
+
+it("links each answer to the official document it cites", () => {
+  expect(topicText("remainingPeriod").match(/https:\S+/g)).toHaveLength(2);
+  expect(topicText("exceptionLength")).not.toContain("https:");
+  expect(topicText("belowHalfTime")).toContain("ch4-annual-aggregate");
+  const { answer } = composeAnswer(Reading.parse({ wantsEstimate: true, level: "graduate", terms: [{ credits: 6 }, { credits: 6 }], fullTimePerTerm: 9 }));
+  expect(answer.match(/https:\S+/g)).toHaveLength(1);
 });
