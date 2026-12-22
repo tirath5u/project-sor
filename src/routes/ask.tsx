@@ -15,6 +15,12 @@ export const Route = createFileRoute("/ask")({
   component: AskPage,
 });
 
+// Only links to the official Education Department site become clickable.
+function withLinks(text: string) {
+  return text.split(/(https:\/\/fsapartners\.ed\.gov\/\S+)/).map((part, i) => i % 2
+    ? <a key={i} href={part} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{part.endsWith(".pdf") ? "Open the ED FAQ" : "Open the FSA Handbook chapter"}</a> : part);
+}
+
 function AskPage() {
   const enabled = Route.useLoaderData();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -62,7 +68,7 @@ function AskPage() {
         <ol aria-live="polite" className="mt-6 space-y-4">
           {messages.map((message, i) => <li key={i} className="min-w-0 border-b pb-4">
             <p className="mb-1 text-sm font-semibold">{message.role === "user" ? "You" : "Ask SOR"}</p>
-            <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.content}</p>
+            <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.role === "user" ? message.content : withLinks(message.content)}</p>
           </li>)}
         </ol>
       )}

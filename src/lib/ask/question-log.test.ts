@@ -18,7 +18,7 @@ const ask = async (content: string, text: string | null, headers = {}) => {
 };
 
 it("saves each question once with its outcome", async () => {
-  const good = await ask("How many credits do I need?", "Tell me your level.");
+  const good = await ask("How many credits do I need?", '{"topics":["start"]}');
   expect(good.status).toBe("answered");
   expect(good.save).toHaveBeenCalledOnce();
   expect(good.save).toHaveBeenCalledWith({ question: "How many credits do I need?", outcome: "answered", followUp: false, usedCalculator: false });
@@ -26,7 +26,7 @@ it("saves each question once with its outcome", async () => {
   expect(down.status).toBe("fallback");
   expect(down.save).toHaveBeenCalledOnce();
   expect(down.save).toHaveBeenCalledWith(expect.objectContaining({ outcome: "no_answer" }));
-  expect((await ask("How many credits?", "Tell me.", { "x-ask-test": "1" })).save).not.toHaveBeenCalled();
+  expect((await ask("How many credits?", '{"topics":["start"]}', { "x-ask-test": "1" })).save).not.toHaveBeenCalled();
 });
 
 it("never stores the text of a question blocked for private information", async () => {
