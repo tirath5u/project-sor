@@ -7,6 +7,7 @@ import { QuickStudentInput, quickStudentEstimate } from "@/lib/quick-student-est
 import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { handleCalculateRequest } from "@/lib/api-calculate";
 import { unsupportedNumbers } from "./evidence";
+import { saveQuestion } from "./question-log.server";
 import rules from "./rules.json";
 
 const MODEL = "claude-haiku-5-5";
@@ -88,6 +89,7 @@ export async function handleAsk(request: Request, deps = {
   key: process.env["ANTHROPIC_API_KEY"],
   reserve,
   create: (key: string) => new Anthropic({ apiKey: key, timeout: 20000, maxRetries: 0 }).messages,
+  save: saveQuestion,
 }) {
   if (!deps.key) return fallback("unavailable");
   if (request.headers.get("origin") && request.headers.get("origin") !== new URL(request.url).origin) return fallback("unavailable");
@@ -109,7 +111,13 @@ export async function handleAsk(request: Request, deps = {
     const history: Turn[] = parsed.data.messages.map(({ role, content }) => ({ role, content }));
     const messages: MessageParam[] = [...history];
     if (messages.length % 2 === 0 || messages.some((m, i) => m.role !== (i % 2 ? "assistant" : "user"))) return fallback("invalid_input");
+    // Test runs send this header so they do not mix with real questions.
+    const save = async (outcome: Parameters<typeof saveQuestion>[0]["outcome"], usedCalculator = false) => {
+      if (request.headers.get("x-ask-test") === "1") return;
+      await deps.save({ question: history.at(-1)!.content, outcome, followUp: history.length > 1, usedCalculator });
+    };
     if (parsed.data.messages.some(({ content }) => privateInput.test(content))) {
+      if (deps.reserve(request, deps.key)) await save("private_info_blocked");
       return reply({ status: "privacy", answer: "I do not need names, school names, or identifying information. Remove it and try again.", tools: [], cost: 0 });
     }
     if (!genuineHistory(deps.key, parsed.data.messages)) return fallback("invalid_input");
@@ -118,6 +126,7 @@ export async function handleAsk(request: Request, deps = {
     const results: { name: string; result: unknown }[] = [];
     const usage = { input: 0, output: 0, write: 0, read: 0 };
     const cost = () => (Object.keys(usage) as (keyof typeof usage)[]).reduce((total, k) => total + usage[k] * rates[k], 0) / 1e6;
+    let answered = false;
     try {
       for (let round = 0; round < 3; round++) {
         const response = await model.create({
@@ -144,11 +153,14 @@ export async function handleAsk(request: Request, deps = {
         } else {
           const answer = response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n").trim();
           if (!answer || unsupportedNumbers(answer, results.map(({ result }) => result)).length) break;
+          answered = true;
+          await save("answered", results.length > 0);
           return reply({ status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: results, cost: cost() });
         }
       }
       return fallback("unavailable");
     } finally {
+      if (!answered) await save("no_answer", results.length > 0);
       if (Object.values(usage).some(Boolean)) console.info("Ask SOR usage", { ...usage, cost: cost() });
     }
   } catch {

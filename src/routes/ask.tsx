@@ -83,7 +83,7 @@ function AskPage() {
               aria-describedby="sor-privacy" />
             <Button size="icon" type="submit" aria-label="Send question" title="Send question" disabled={pending || !question.trim()}><ArrowUp className="size-4" /></Button>
           </div>
-          <p id="sor-privacy" className="mt-2 text-sm text-muted-foreground">Do not include names, IDs, or school names. <Link to="/privacy" className="underline">Privacy</Link></p>
+          <p id="sor-privacy" className="mt-2 text-sm text-muted-foreground">Questions are saved to improve Ask SOR. Do not include names, IDs, or school names. <Link to="/privacy" className="underline">Privacy</Link></p>
           {privacy && <p className="mt-2 text-sm" role="alert">{privacy}</p>}
           {pending && <p className="mt-2 text-sm" role="status">Working on your answer...</p>}
         </form>

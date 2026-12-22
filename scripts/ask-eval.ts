@@ -28,7 +28,7 @@ const rows = [];
 let cost = 0;
 for (const [index, [content, expected]] of cases.entries()) {
   const res = await fetch(new URL("/api/ask", base), {
-    method: "POST", headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json", "x-ask-test": "1" },
     body: JSON.stringify({ messages: [{ role: "user", content }] }),
   });
   const data = await res.json();
