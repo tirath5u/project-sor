@@ -3,6 +3,12 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/**
+ * The hosting build regenerates this client on every publish and no page uses it, so it can
+ * never match the reviewed commit. A test fails if the site starts using it.
+ */
+export const HOST_GENERATED_FILE = "src/integrations/supabase/client.ts";
+
 function sourceFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
@@ -16,6 +22,7 @@ function sourceFiles(directory) {
 export function sourceFingerprint(root = process.cwd()) {
   const base = resolve(root);
   const files = [...sourceFiles(join(base, "src")), join(base, "package.json")]
+    .filter((file) => relative(base, file).split(sep).join("/") !== HOST_GENERATED_FILE)
     .sort((left, right) => left.localeCompare(right));
   const hash = createHash("sha256");
   for (const file of files) {
