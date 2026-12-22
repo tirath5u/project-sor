@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      ask_questions: {
+        Row: {
+          asked_at: string
+          follow_up: boolean
+          id: number
+          outcome: string
+          question: string | null
+          topic: string
+          used_calculator: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          asked_at?: string
+          follow_up?: boolean
+          id?: never
+          outcome: string
+          question?: string | null
+          topic: string
+          used_calculator?: boolean
+        }
+        Update: {
+          asked_at?: string
+          follow_up?: boolean
+          id?: never
+          outcome?: string
+          question?: string | null
+          topic?: string
+          used_calculator?: boolean
+        }
+        Relationships: []
+      }
       lab_call_reservations: {
         Row: {
           id: number
@@ -39,6 +70,16 @@ export type Database = {
     }
     Functions: {
       reserve_lab_call: { Args: { p_visitor_hash: string }; Returns: Json }
+      save_ask_question: {
+        Args: {
+          p_follow_up: boolean
+          p_outcome: string
+          p_question: string
+          p_topic: string
+          p_used_calculator: boolean
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
