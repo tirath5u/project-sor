@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { HOST_GENERATED_FILE } from "./source-fingerprint.mjs";
 
 const SHA_PATTERN = /^[0-9a-f]{40}$/i;
 
@@ -38,7 +39,7 @@ export function buildSourceCommit({ env = process.env, gitHead, gitDirty } = {})
       }).trim();
       const status = execFileSync("git", [
         "status", "--porcelain=v1", "-z", "--untracked-files=all", "--",
-        ...WATCHED,
+        ...WATCHED, `:(exclude)${HOST_GENERATED_FILE}`,
       ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
       dirty = status.length > 0;
       if (dirty) {
