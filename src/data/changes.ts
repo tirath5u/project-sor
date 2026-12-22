@@ -14,6 +14,19 @@ export type ChangeEntry = {
 
 export const CHANGES: ChangeEntry[] = [
   {
+    id: "grad-plus-method",
+    date: "2026-12-22",
+    title: "Choose the FAQ or Handbook method for a reduced Grad PLUS loan",
+    summary:
+      "ED's July 2026 FAQ and the 2026-27 FSA Handbook give different Grad PLUS amounts when a student is enrolled less than full time. The staff calculator, API, and MCP now let you choose which method sets the term payouts. FAQ stays the default, and both amounts still show.",
+    affectsCalculator: "yes",
+    status: "live",
+    sources: [
+      { label: "FSA Handbook, Vol. 8 Ch. 4", url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits", asOf: "2026-12-10" },
+      { label: "ED FAQ, questions 19 and 20", url: "https://fsapartners.ed.gov/sites/default/files/2026-08/FAQReducingAnnualLoanLimitsLessthanFullTimeEnrollment.pdf", asOf: "2026-12-22" },
+    ],
+  },
+  {
     id: "wave-1-1-calendar",
     date: "2026-12-18",
     title: "API and plugin change: some calendars now return a decision instead of dollars",

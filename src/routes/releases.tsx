@@ -22,6 +22,16 @@ export const Route = createFileRoute("/releases")({
 
 const releases = [
   {
+    version: "1.6.0",
+    date: "2026-12-22",
+    title: "Choose the FAQ or Handbook method for Grad PLUS",
+    items: [
+      "Added a Grad PLUS method switch to the staff calculator for graduate students with the loan limit exception. The API and MCP accept the same choice as gradPlusBasis (faq or handbook).",
+      "FAQ stays the default, so existing results don't change.",
+      "When the two amounts differ, both still show and the result still asks for school review. The chosen method sets the term payouts.",
+    ],
+  },
+  {
     version: "Bulk calculator",
     date: "2026-12-19",
     title: "Calculate whole files in your browser",

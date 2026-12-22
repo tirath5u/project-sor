@@ -114,6 +114,8 @@ export interface LoanConstraints {
   requestedUnsub?: number;
 }
 
+export type GradPlusBasis = "faq" | "handbook";
+
 export interface SORInputs {
   constraints?: LoanConstraints;
   viewMode: ViewMode;
@@ -168,6 +170,10 @@ export interface SORInputs {
   otherAid?: number;
   /** v19 - Student-requested Grad PLUS amount (the borrowing ceiling). */
   requestedGradPlus?: number;
+  /** Which ED method sizes a reduced 2026-27 Grad PLUS loan. Default "faq".
+   *  "faq" subtracts the reduced Unsub (FAQ 19-20); "handbook" subtracts the
+   *  Unsub before reduction (Handbook Vol. 8 Ch. 4 Examples 1 and 2). */
+  gradPlusBasis?: GradPlusBasis;
   /** Optional V56 parent-term child/module allocation layer. */
   childTerms?: ChildTermsInput;
   /** FY27 Direct Loan fee percentages used only for net display. */
@@ -240,6 +246,11 @@ export interface RecalcEvent {
   note: string;
 }
 
+export interface GradPlusEstimate {
+  basis: "FAQ 19-20" | "Handbook Vol. 8 Ch. 4";
+  amount: number;
+}
+
 export interface SORResults {
   enrolledSumAll: number;
   ftSumAll: number;
@@ -310,8 +321,9 @@ export interface SORResults {
   initialGradPlus: number;
   reducedGradPlus: number;
   gradPlusBasisConflict?: {
-    primary: { basis: "FAQ 19-20"; amount: number };
-    alternate: { basis: "Handbook Vol. 8 Ch. 4"; amount: number };
+    /** The method in use: it sizes reducedGradPlus and every term payout. */
+    primary: GradPlusEstimate;
+    alternate: GradPlusEstimate;
     status: "Conflict";
   };
   paidGradPlusTotal: number;
@@ -1385,31 +1397,38 @@ function assemble(args: {
       "Grad PLUS output does not model OBBBA aggregate or lifetime remaining eligibility. Apply NSLDS limits before relying on the result.",
     );
   }
-  const initialGradPlus = gradPlusAllowed && requestedGradPlus > 0
-    ? Math.min(limits?.gradPlus ?? Infinity, Math.max(0, coa - otherAid - reducedSub - reducedUnsub))
+  const gradPlusGap = (unsubCounted: number) => gradPlusAllowed && requestedGradPlus > 0
+    ? Math.min(limits?.gradPlus ?? Infinity, Math.max(0, coa - otherAid - reducedSub - unsubCounted))
     : 0;
+  const faqGradPlusGap = gradPlusGap(reducedUnsub);
+  const handbookGradPlusGap = gradPlusGap(reductionUnsubBase);
+  // The two methods only differ when a 2026-27 reduction applies.
+  const useHandbookBasis = inp.gradPlusBasis === "handbook" && awardYear === "2026-27" && pct < 1;
+  const initialGradPlus = useHandbookBasis ? handbookGradPlusGap : faqGradPlusGap;
   // A single-term COA gap is already scoped to the loan period. Do not halve
   // it again. The SOR percentage is applied once after the gap is established.
-  const gradPlusReductionBase =
-    loanPeriodScope === "singleTerm" ? (singleTermEligible ? initialGradPlus : 0) : initialGradPlus;
+  const gradPlusReductionBase = (gap: number) =>
+    loanPeriodScope === "singleTerm" && !singleTermEligible ? 0 : gap;
   const capRequest = (gap: number) => limitedAmount(
     round(Math.min(gap, limits?.gradPlus ?? Infinity) * pct), limits?.gradPlus, requestedGradPlus,
   );
-  const reducedGradPlus = capRequest(gradPlusReductionBase);
-  const handbookAmount = capRequest(Math.max(0, coa - otherAid - reducedSub - reductionUnsubBase));
+  const faqEstimate: GradPlusEstimate = {
+    basis: "FAQ 19-20", amount: capRequest(gradPlusReductionBase(faqGradPlusGap)),
+  };
+  const handbookEstimate: GradPlusEstimate = {
+    basis: "Handbook Vol. 8 Ch. 4", amount: capRequest(gradPlusReductionBase(handbookGradPlusGap)),
+  };
+  const [primaryEstimate, alternateEstimate] = useHandbookBasis
+    ? [handbookEstimate, faqEstimate] : [faqEstimate, handbookEstimate];
+  const reducedGradPlus = primaryEstimate.amount;
   const gradPlusBasisConflict = gradPlusAllowed && awardYear === "2026-27" &&
-    pct < 1 && gradPlusReductionBase > 0 && reducedGradPlus !== handbookAmount
-    ? {
-        primary: { basis: "FAQ 19-20", amount: reducedGradPlus },
-        alternate: {
-          basis: "Handbook Vol. 8 Ch. 4",
-          amount: handbookAmount,
-        },
-        status: "Conflict",
-      } as const
+    pct < 1 && faqEstimate.amount !== handbookEstimate.amount
+    ? { primary: primaryEstimate, alternate: alternateEstimate, status: "Conflict" as const }
     : undefined;
   if (gradPlusBasisConflict) {
-    warnings.push("Grad PLUS basis conflict: FAQ 19-20 is shown first. Review the Handbook alternative before awarding.");
+    warnings.push(useHandbookBasis
+      ? "Grad PLUS basis conflict: the Handbook method is in use. Review the FAQ 19-20 alternative before awarding."
+      : "Grad PLUS basis conflict: FAQ 19-20 is shown first. Review the Handbook alternative before awarding.");
   }
 
   const enrolledSum = ordered.reduce((s, t, i) => {
