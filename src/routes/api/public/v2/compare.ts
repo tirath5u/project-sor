@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
 import { z } from "zod";
-import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
+import { awardReviewDecision, CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { compareCanonicalRuns, runCanonicalV2 } from "@/lib/phase-b";
 import { calendarGate } from "@/lib/sor";
 import {
@@ -73,6 +73,9 @@ export const Route = createFileRoute("/api/public/v2/compare")({
           if (gate) return jsonResponse(gate, {headers: {"X-Request-Id":requestId}});
           const left = runCanonicalV2(parsed.data.left);
           const right = runCanonicalV2(parsed.data.right);
+          const awardReviewReasons = [...left.normalized.awardReviewReasons, ...right.normalized.awardReviewReasons];
+          if (awardReviewReasons.length)
+            return jsonResponse(awardReviewDecision(awardReviewReasons), { headers: { "X-Request-Id": requestId } });
           const missingInputs = [
             ...left.normalized.missingRequiredInputs.map((item) => ({ ...item, field: `left.${item.field}` })),
             ...right.normalized.missingRequiredInputs.map((item) => ({ ...item, field: `right.${item.field}` })),

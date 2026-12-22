@@ -36,6 +36,7 @@ import {
   type Dependency,
 } from "@/lib/loanLimits";
 import { SCENARIOS, type Scenario } from "@/lib/scenarios";
+import { normalizeV2Input, type CalculateV2Input } from "@/lib/sor-v2-contract";
 import { ENGINE_VERSION, POLICY_YEAR, POLICY_SNAPSHOT_DATE } from "@/lib/sor.version";
 import { Section } from "@/components/sor/Section";
 import { NumberField } from "@/components/sor/NumberField";
@@ -107,6 +108,17 @@ const OPTIONAL_KEYS: { key: TermKey; toggle: keyof SORInputs }[] = [
 type VersionEntry = { version: string; headline: string; changes: string[] };
 
 const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "v59.1",
+    headline: "Clearer loan caps, safer review holds, and Ask SOR",
+    changes: [
+      "A cap on Subsidized now asks for the reason, so eligible Unsubsidized is not understated.",
+      "Payments from another term hold a single-term loan for review on this page, in the API, and in the MCP tools.",
+      "Added documented Parent PLUS exceptional circumstances.",
+      "Traditional proration needs both school-calculated loan limits before any amount is shown.",
+      "Added Ask SOR for plain-language student questions.",
+    ],
+  },
   {
     version: "v57",
     headline: "Single-term selection, calendar applicability, and validated history inputs",
@@ -210,7 +222,18 @@ function SORCalculatorPage() {
   const [inputs, setInputs] = React.useState<SORInputs>(() => defaultInputs());
   const [activeScenario, setActiveScenario] = React.useState<string>("");
   const [resultView, setResultView] = React.useState<"table" | "cards">("table");
+  const [requiresSchoolCaps, setRequiresSchoolCaps] = React.useState(false);
   const calendar = calendarGate(inputs);
+  const intake = React.useMemo(() => normalizeV2Input({
+    ...inputs,
+    ...(inputs.parentPlusExceptional ? { parentPlusEligibilityBasis: "documentedExceptionalCircumstances" } : {}),
+  } as CalculateV2Input), [inputs]);
+  const awardHolds = [
+    ...intake.awardReviewReasons,
+    ...intake.missingRequiredInputs.map(({question}) => question),
+    ...(requiresSchoolCaps ? ["Enter the school-verified loan caps and Subsidized cap reason in the workbook or v2 API."] : []),
+  ];
+  const showAmounts = !calendar && !awardHolds.length;
   const results = React.useMemo(() => calculateSORWithChildTerms(inputs), [inputs]);
 
   const update = (patch: Partial<SORInputs>) => {
@@ -222,6 +245,7 @@ function SORCalculatorPage() {
     setInputs((p) => ({ ...p, terms: { ...p.terms, [key]: { ...p.terms[key], ...patch } } }));
   };
   const loadScenario = (s: Scenario) => {
+    setRequiresSchoolCaps(false);
     const built = s.build();
     // Normalize statutory caps from the lookup table whenever the scenario
     // does NOT explicitly use overrideLimits, so a stale or omitted scenario
@@ -426,6 +450,7 @@ function SORCalculatorPage() {
                 onClick={() => {
                   setInputs(defaultInputs());
                   setActiveScenario("");
+                  setRequiresSchoolCaps(false);
                 }}
                 className="rounded-lg"
               >
@@ -689,7 +714,7 @@ function SORCalculatorPage() {
               prefix="$"
               value={inputs.annualNeed}
               onChange={(v) => update({ annualNeed: v })}
-              hint={calendar ? undefined : `Sub baseline ${fmtCurrency(results.subBaseline)} · Unsub baseline ${fmtCurrency(results.unsubBaseline)}`}
+              hint={!showAmounts ? undefined : `Sub baseline ${fmtCurrency(results.subBaseline)} · Unsub baseline ${fmtCurrency(results.unsubBaseline)}`}
               tooltip="Cost of Attendance minus EFC/SAI minus other aid. Drives the Sub baseline. Unsub is NOT need-based - it is calculated from the Combined Limit Shifting Rule."
             />
 
@@ -713,7 +738,7 @@ function SORCalculatorPage() {
               value={inputs.requestedGradPlus ?? 0}
               onChange={(v) => update({ requestedGradPlus: v })}
               hint={
-                calendar ? undefined : gradLocked
+                !showAmounts ? undefined : gradLocked
                   ? `Initial Max DLGP: ${fmtCurrency(results.initialGradPlus)}`
                   : "Grad/Professional only"
               }
@@ -721,7 +746,7 @@ function SORCalculatorPage() {
             />
           </div>
 
-          {!calendar && !results.sorApplicable ? (
+          {showAmounts && !results.sorApplicable ? (
             <div className="mt-2 rounded-lg border border-muted bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground">
               <span className="font-semibold text-foreground">SOR not applicable</span> for award
               year {results.awardYear} - pre-OBBB rules in effect, no enrollment-based reduction
@@ -883,7 +908,7 @@ function SORCalculatorPage() {
               <Switch
                 checked={inputs.parentPlusDenied}
                 disabled={gradLocked || inputs.dependency !== "dependent"}
-                onCheckedChange={(v) => update({ parentPlusDenied: v })}
+                onCheckedChange={(v) => update({ parentPlusDenied: v, parentPlusExceptional: false })}
               />
               <span className="font-medium">Parent PLUS denied</span>
               <InfoTip>
@@ -891,10 +916,18 @@ function SORCalculatorPage() {
                 was denied a PLUS loan.
               </InfoTip>
             </Label>
-            {inputs.parentPlusDenied &&
+            <Label className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-3 text-xs">
+              <Switch
+                checked={Boolean(inputs.parentPlusExceptional)}
+                disabled={gradLocked || inputs.dependency !== "dependent"}
+                onCheckedChange={(v) => update({ parentPlusExceptional: v, parentPlusDenied: false })}
+              />
+              <span>Documented Parent PLUS exceptional circumstances</span>
+            </Label>
+            {(inputs.parentPlusDenied || inputs.parentPlusExceptional) &&
             inputs.dependency === "dependent" &&
             !gradLocked &&
-            inputs.awardYear === "2026-27" &&
+            inputs.awardYear !== "2025-26" &&
             !inputs.loanLimitException ? (
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
@@ -930,7 +963,7 @@ function SORCalculatorPage() {
 
           {inputs.overrideLimits ? (
             <OverrideCapsBlock inputs={inputs} update={update} />
-          ) : calendar ? null : (
+          ) : !showAmounts ? null : (
             <div className="mt-3 border-t border-border/60 pt-3">
               <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-relaxed text-foreground">
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
@@ -950,7 +983,7 @@ function SORCalculatorPage() {
                 </span>
                 {results.additionalUnsubBase > 0 ? (
                   <span className="font-semibold text-accent-foreground">
-                    · + {fmtCurrency(results.additionalUnsubBase)} PLUS-denial Unsub
+                    · + {fmtCurrency(results.additionalUnsubBase)} additional Unsub
                   </span>
                 ) : null}
                 <InfoTip>
@@ -1222,17 +1255,36 @@ function SORCalculatorPage() {
                   suppresses a second SOR reduction so the two reduction methods do not stack.
                 </InfoTip>
               </Label>
+              <Label className="flex h-8 cursor-pointer items-center gap-2 rounded-md border border-border/60 bg-muted/30 px-2.5 text-[11px]">
+                <Switch checked={requiresSchoolCaps} onCheckedChange={setRequiresSchoolCaps} />
+                <span>School eligibility caps apply</span>
+              </Label>
             </div>
           </div>
         </Section>
 
-        {calendar ? <section id="results-region" role="status">{calendar.reviewReasons[0]}</section> : <>
+        {calendar ? <section id="results-region" role="status">{calendar.reviewReasons[0]}</section>
+          : awardHolds.length ? <section id="results-region" role="status">
+            <p>Review required. No award or payout amounts are shown.</p>
+            <ul>{awardHolds.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+            <p>Use the SOR workbook to document the school-verified inputs.</p>
+          </section> : <>
         <ChildTermsPanel
           inputs={inputs}
           results={results}
           activeTermKeys={activeTermKeys}
           onChange={(childTerms) => update({ childTerms })}
         />
+
+        {intake.externalChecks.length > 0 && <ul role="status">
+          {intake.externalChecks.map((check) => <li key={check}>{check}</li>)}
+        </ul>}
+
+        {results.gradPlusBasisConflict && <p role="status">
+          ED sources conflict. FAQ annual estimate: ${results.gradPlusBasisConflict.primary.amount.toLocaleString("en-US")};
+          Handbook annual estimate: ${results.gradPlusBasisConflict.alternate.amount.toLocaleString("en-US")}.
+          Confirm the basis with the school before awarding.
+        </p>}
 
         {/* Results layout - Matrix or Cards + sticky summary */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_360px]">

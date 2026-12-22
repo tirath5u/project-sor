@@ -4,6 +4,15 @@ import { CalculateV2InputSchema, normalizeV2Input, toV2Warnings, v2PolicyDecisio
 import { calculateSOR } from "./sor";
 
 describe("V2 contract normalization", () => {
+  it("requires verified Parent PLUS usage in the default year but not in 2025-26 or the interim exception lane", () => {
+    for (const basis of ["adverseCreditDenied", "documentedExceptionalCircumstances"] as const) {
+      const input = { ...defaultInputs(), awardYear: undefined, parentPlusEligibilityBasis: basis, parentPlusAggregateUsed: null };
+      const missing = (patch = {}) => normalizeV2Input(CalculateV2InputSchema.parse({ ...input, ...patch })).missingRequiredInputs;
+      expect(missing()).toContainEqual(expect.objectContaining({ field: "parentPlusAggregateUsed" }));
+      expect(missing({ awardYear: "2025-26" })).not.toContainEqual(expect.objectContaining({ field: "parentPlusAggregateUsed" }));
+      expect(missing({ loanLimitException: true })).not.toContainEqual(expect.objectContaining({ field: "parentPlusAggregateUsed" }));
+    }
+  });
   it("preserves explicit structured fields and discloses fields not modeled by the engine", () => {
     const input = CalculateV2InputSchema.parse({
       ...defaultInputs(),
@@ -71,9 +80,8 @@ describe("V2 contract normalization", () => {
       }),
     );
     expect(normalized.engineInput.parentPlusDenied).toBe(false);
-    expect(normalized.externalChecks).toContain(
-      "The documented exceptional-circumstances basis needs a school eligibility review; it is not treated as an adverse-credit denial.",
-    );
+    expect(normalized.engineInput.parentPlusExceptional).toBe(true);
+    expect(normalized.externalChecks).toEqual([]);
   });
 
   it("emits stable warning objects without duplicating messages", () => {

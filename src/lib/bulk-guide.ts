@@ -21,6 +21,7 @@ const guide: Record<string, [string, string]> = {
   coa: ["Cost of attendance for the selected scope", money],
   otherAid: ["Other aid excluding these loans", money],
   annualNeed: ["Annual financial need", "$0 to $1,000,000"],
+  loanPeriodNeed: ["Verified need for a single-term loan; otherwise half of annual need is used", money],
   loanLimitException: ["School-confirmed loan limit exception", flag],
   viewMode: ["Planning or payment history", "plan (default) or disbursement"],
   summerPosition: ["Summer placement in the year", "none, header or trailer"],
@@ -41,6 +42,8 @@ const guide: Record<string, [string, string]> = {
   ayDenominatorVerified: ["School verified the academic-year denominator", flag],
   applySubUnsubShift: ["Allow unused subsidized eligibility to shift to unsubsidized", flag],
   coaScope: ["Period covered by cost of attendance", "academicYear or singleTerm"],
+  "preSorCaps.subReason": ["Why Subsidized is limited", "subsidizedAggregate, priorAcademicYearBorrowing, schoolSubsidizedOnly, schoolCombined or multiple"],
+  "preSorCaps.totalStillAvailable": ["School-verified combined Subsidized and Unsubsidized still available", money],
   loanType: ["Loan for the two shorthand amount fields", "Sub, Unsub or GradPlus"],
   requestedAmount: ["Amount requested for loanType instead of a named request", money],
   preSorAggregateRemaining: [

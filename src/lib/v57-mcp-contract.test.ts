@@ -292,12 +292,8 @@ describe("V57 MCP calculation contract", () => {
     input.terms.term1.paidSub = 100;
     const result = await call(input);
     expect(result.status).toBe("review_required");
-    expect(result.data).toEqual({
-      sorPctRounded: 1,
-      reducedSub: 1750,
-      reducedUnsub: 1000,
-      reducedGradPlus: 0,
-    });
+    expect(result.data).toBeUndefined();
+    expect(result.reviewReasons).toEqual([expect.stringContaining("Withdrawal and Return")]);
   });
 
   it("does not echo the caller's full input while asking for missing facts", async () => {

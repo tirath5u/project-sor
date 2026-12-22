@@ -74,7 +74,7 @@ async function runTool(name: string, input: unknown, request: Request) {
 export async function handleAsk(request: Request, deps = {
   key: process.env["ANTHROPIC_API_KEY"],
   reserve,
-  create: (key: string) => new Anthropic({ apiKey: key, timeout: 12000, maxRetries: 0 }).messages,
+  create: (key: string) => new Anthropic({ apiKey: key, timeout: 20000, maxRetries: 0 }).messages,
 }) {
   if (!deps.key) return fallback("unavailable");
   if (request.headers.get("origin") && request.headers.get("origin") !== new URL(request.url).origin) return fallback("unavailable");
@@ -106,7 +106,7 @@ export async function handleAsk(request: Request, deps = {
     try {
       for (let round = 0; round < 3; round++) {
         const response = await model.create({
-          model: MODEL, max_tokens: 900, output_config: { effort: "low" },
+          model: MODEL, max_tokens: 2500, output_config: { effort: "low" },
           system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
           tools, messages,
         });

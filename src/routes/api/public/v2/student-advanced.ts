@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
 import { z } from "zod";
-import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
+import { awardReviewDecision, CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { runCanonicalV2 } from "@/lib/phase-b";
 import { calendarGate } from "@/lib/sor";
 import {
@@ -72,6 +72,8 @@ export const Route = createFileRoute("/api/public/v2/student-advanced")({
           const gate = calendarGate(parsed.data.input);
           if (gate) return jsonResponse(gate, {headers: {"X-Request-Id":requestId}});
           const run = runCanonicalV2(parsed.data.input);
+          if (run.normalized.awardReviewReasons.length)
+            return jsonResponse(awardReviewDecision(run.normalized.awardReviewReasons), { headers: { "X-Request-Id": requestId } });
           if (run.normalized.missingRequiredInputs.length > 0) {
             return jsonResponse({ status: "needs_input", canCalculate: false, missingInputs: run.normalized.missingRequiredInputs, nextQuestions: run.normalized.missingRequiredInputs.map((item) => item.question) }, { status: 422, headers: { "X-Request-Id": requestId } });
           }

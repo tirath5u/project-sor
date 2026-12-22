@@ -446,6 +446,7 @@ export const spec = {
             enum: ["notApplied", "shortProgram", "remainingPeriodShorterThanAcademicYear"],
           },
           annualNeed: { type: "number", minimum: 0 },
+          loanPeriodNeed: { type: ["number", "null"], minimum: 0, description: "Verified need for a single-term loan. If omitted, single-term need defaults to half of annualNeed." },
           subStatutory: { type: "number", minimum: 0 },
           unsubStatutory: { type: "number", minimum: 0 },
           applySubUnsubShift: { type: "boolean" },
@@ -463,6 +464,8 @@ export const spec = {
             properties: {
               enabled: { type: "boolean" },
               sub: { type: ["number", "null"], minimum: 0 },
+              subReason: { type: "string", enum: ["subsidizedAggregate", "priorAcademicYearBorrowing", "schoolSubsidizedOnly", "schoolCombined", "multiple"] },
+              totalStillAvailable: { type: ["number", "null"], minimum: 0, description: "School-verified combined Subsidized and Unsubsidized remaining eligibility." },
               unsub: { type: ["number", "null"], minimum: 0 },
               gradPlus: { type: ["number", "null"], minimum: 0 },
             },

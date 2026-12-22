@@ -33,7 +33,8 @@ function single(overrides: Record<string, string>) {
 it("applies caps including explicit zero", () => {
   expect(single({ requestedSub: "0" }).reducedSub).toBe("0");
   expect(single({ requestedSub: "" }).reducedSub).toBe("2205");
-  expect(single({ "preSorCaps.sub": "2000" }).reducedSub).toBe("1260");
+  expect(single({ "preSorCaps.sub": "2000" }).status).toBe("review_required");
+  expect(single({ "preSorCaps.sub": "2000", "preSorCaps.subReason": "subsidizedAggregate" }).reducedSub).toBe("1260");
   expect(
     single({ parentPlusEligibilityBasis: "adverseCreditDenied", parentPlusAggregateUsed: "65000" })
       .reducedUnsub,
@@ -127,6 +128,7 @@ it("accepts formatted currency and flag spellings", () => {
         annualNeed: "5,500",
         loanLimitException: flag,
         "preSorCaps.sub": "$2,000",
+        "preSorCaps.subReason": "subsidizedAggregate",
       }).reducedSub,
     ).toBe("1260");
   }
@@ -157,7 +159,7 @@ it("separates warnings and explains the actual result, limits and decisions", ()
   expect(result.notes).toContain("gross Direct Loan");
   expect(single({ requestedSub: "100" }).explanation).toContain("Sub request");
   expect(single({ requestedSub: "9000" }).explanation).not.toContain("Sub request");
-  expect(single({ "preSorCaps.sub": "2000" }).explanation).toContain("Sub cap");
+  expect(single({ "preSorCaps.sub": "2000", "preSorCaps.subReason": "subsidizedAggregate" }).explanation).toContain("Sub cap");
   expect(single({ calendarCategory: "clockHour", calType: "4" }).explanation).toMatch(
     /clock.hour.*not required/i,
   );

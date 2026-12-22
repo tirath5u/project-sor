@@ -12,6 +12,8 @@ import {
 import {
   CalculateV2InputSchema,
   normalizeV2Input,
+  awardReviewDecision,
+  SubsidizedCapReasonSchema,
   toV2Warnings,
   v2PolicyDecision,
 } from "@/lib/sor-v2-contract";
@@ -118,6 +120,7 @@ const InputSchema = {
   includeWinter2: z.boolean().optional(),
   ayFtCredits: z.number().positive().max(200).optional(),
   annualNeed: z.number().min(0).optional(),
+  loanPeriodNeed: z.number().min(0).nullable().optional(),
   subStatutory: z.number().min(0).optional(),
   unsubStatutory: z.number().min(0).optional(),
   coa: z.number().min(0).optional(),
@@ -154,6 +157,8 @@ const InputSchema = {
       sub: z.number().min(0).nullable().optional(),
       unsub: z.number().min(0).nullable().optional(),
       gradPlus: z.number().min(0).nullable().optional(),
+      subReason: SubsidizedCapReasonSchema.optional(),
+      totalStillAvailable: z.number().min(0).nullable().optional(),
     })
     .strict()
     .optional(),
@@ -533,6 +538,10 @@ export default defineTool({
         };
       }
       const normalized = normalizeV2Input(parsed.data);
+      if (normalized.awardReviewReasons.length) {
+        const result = awardReviewDecision(normalized.awardReviewReasons);
+        return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
+      }
       if (normalized.missingRequiredInputs.length > 0) {
         const result = {
           status: "needs_input",

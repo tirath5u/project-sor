@@ -20,10 +20,10 @@ export function runCanonicalV2(input: CalculateV2Input): CanonicalV2Run {
   const normalized = normalizeV2Input(input);
   const data = calculateSORWithChildTerms(normalized.engineInput as unknown as SORInputs);
   const authoritative = normalized.externalChecks.length === 0 && !normalized.blocked && !data.gradPlusBasisConflict
-    && normalized.missingRequiredInputs.length === 0;
+    && normalized.missingRequiredInputs.length === 0 && normalized.awardReviewReasons.length === 0;
   const status = normalized.blocked || normalized.missingRequiredInputs.length > 0
     ? "blocked"
-    : data.gradPlusBasisConflict ? "review_required"
+    : data.gradPlusBasisConflict || normalized.awardReviewReasons.length ? "review_required"
     : normalized.externalChecks.length > 0
       ? "calculated_with_external_checks"
       : "calculated";

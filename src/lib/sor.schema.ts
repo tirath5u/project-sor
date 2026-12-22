@@ -134,6 +134,10 @@ function basisAmount(basis: string) {
   };
 }
 export const distributionFields = {
+  perTermCapUnsub: {
+    type: "number",
+    description: "Informational active-term equal-share reference. It is not an enforced payout cap and is not the equal-method divisor for eligible periods.",
+  },
   unavailableSub: unavailable,
   unavailableUnsub: unavailable,
   unavailableGradPlus: unavailable,

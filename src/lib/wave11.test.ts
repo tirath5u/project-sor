@@ -4,6 +4,135 @@ import tool from "./mcp/tools/calculate-sor";
 import { spec } from "@/routes/api/public/v2/openapi[.]json";
 import { compareApprovedMigrationFixture } from "./migration";
 
+function graduate591(fall: number, spring: number) {
+  const x = annual(fall, spring);
+  x.terms.term1.ftCredits = x.terms.term2.ftCredits = 9;
+  Object.assign(x, { gradeLevel: "g6", dependency: "independent", programLevel: "graduate", ayFtCredits: 18, coa: 41000 });
+  return x;
+}
+
+it("V59.1 R2: two caps do not waive a missing Sub cap reason", async () => {
+  const x = { ...annual(), gradeLevel: "g3", dependency: "independent", coa: 100000, preSorCaps: { enabled: true, sub: 0, unsub: 12500 } };
+  for (const run of [api, mcp]) {
+    const held = await run(x);
+    expect(held).toMatchObject({ status: "review_required", canCalculate: false, reviewReasons: [expect.stringContaining("Why is Subsidized limited?")] });
+    expect(held.data).toBeUndefined();
+  }
+});
+
+it("V59.1 R1: a graduate's verified combined cap limits pre-reduction Unsub", async () => {
+  const x = { ...graduate591(9, 9), preSorCaps: { enabled: true, subReason: "schoolCombined", totalStillAvailable: 7000 } };
+  for (const run of [api, mcp]) {
+    expect((await run(x)).data).toMatchObject({ reducedSub: 0, reducedUnsub: 7000 });
+    const held = await run({ ...x, preSorCaps: { enabled: true, subReason: "schoolCombined" } });
+    expect(held).toMatchObject({ status: "review_required", canCalculate: false });
+    expect(held.data).toBeUndefined();
+  }
+});
+
+it("V59.1 R4: the Handbook uses capped pre-reduction Unsub", async () => {
+  const input = { ...graduate591(6, 6), loanLimitException: true, requestedGradPlus: 90000, preSorCaps: { enabled: true, unsub: 10000 } };
+  const rest = (await api(input)).data;
+  expect(rest).toMatchObject({ reducedUnsub: 6700, gradPlusBasisConflict: { primary: { amount: 22981 }, alternate: { amount: 20770 } } });
+  expect(await mcp(input)).toMatchObject({ gradPlusBasisConflict: rest.gradPlusBasisConflict });
+});
+
+it("V59.1 equal split assigns the full reduced limit to the only eligible term", async () => {
+  const x = { ...graduate591(9, 4), distributionModel: "equal" };
+  const r = (await api(x)).data;
+  expect(r).toMatchObject({ reducedUnsub: 14760, unavailableUnsub: 0, perTermCapUnsub: 7380 });
+  expect(r.termResults.map((t: { finalUnsub: number }) => t.finalUnsub)).toEqual([14760, 0]);
+  expect(await mcp(x)).toMatchObject({ data: { unavailableUnsub: 0, grossTermPayouts: [{ unsubsidized: 14760 }, { unsubsidized: 0 }] } });
+});
+
+it("V59: aggregate Sub cap frees room, but prior borrowing must supply the remaining combined limit", async () => {
+  const x = { ...annual(), gradeLevel: "g3", dependency: "independent", annualNeed: 100000, coa: 100000 };
+  for (const run of [api, mcp]) {
+    expect((await run({ ...x, remainingAggregateSub: 0 })).data).toMatchObject({ reducedSub: 0, reducedUnsub: 12500 });
+    expect(await run({ ...x, annualNeed: 1000, remainingAnnualSub: 0 })).toMatchObject({ status: "review_required", canCalculate: false });
+    expect((await run({ ...x, annualNeed: 1000, remainingAnnualSub: 0, remainingAnnualCombined: 7000 })).data).toMatchObject({ reducedSub: 0, reducedUnsub: 7000 });
+  }
+});
+
+it("V59: documented Parent PLUS exceptional circumstances qualify below the aggregate threshold", async () => {
+  const x = { ...annual(), parentPlusEligibilityBasis: "documentedExceptionalCircumstances", parentPlusAggregateUsed: 0 };
+  for (const run of [api, mcp]) {
+    expect((await run(x)).data).toMatchObject({ reducedUnsub: 6000 });
+  }
+});
+
+it("V59: single-term loan uses half the combined ceiling with zero annual need", async () => {
+  const x = { ...annual(), annualNeed: 0, loanPeriodScope: "singleTerm", singleTermPaymentPeriod: "term2" };
+  for (const run of [api, mcp]) {
+    expect((await run(x)).data).toMatchObject({ reducedSub: 0, reducedUnsub: 2750 });
+  }
+});
+
+it("V59: no payable amounts when the undergraduate proration flag is missing calculated caps", async () => {
+  const x = { ...annual(6, 6), traditionalProrationApplies: true };
+  for (const run of [api, mcp]) {
+    const held = await run(x);
+    expect(held).toMatchObject({ status: "review_required", canCalculate: false });
+    expect(held.data).toBeUndefined();
+    expect((await run({ ...x, preSorCaps: { enabled: true, sub: 1750, unsub: 1000 } })).data).toMatchObject({ reducedSub: 1750, reducedUnsub: 1000 });
+  }
+});
+
+it.each([
+  ["subsidizedAggregate", 0, undefined, 12, 0, 12500],
+  ["subsidizedAggregate", 0, undefined, 9, 0, 9375],
+  ["priorAcademicYearBorrowing", 0, 7000, 12, 0, 7000],
+  ["priorAcademicYearBorrowing", 3500, 10500, 12, 3500, 7000],
+  ["subsidizedAggregate", 0, 4000, 12, 0, 4000],
+  ["schoolCombined", 5500, 7000, 12, 5500, 1500],
+  ["schoolCombined", 5500, 7000, 9, 4125, 1125],
+  ["schoolCombined", 5500, 3000, 12, 3000, 0],
+  ["schoolCombined", 0, 0, 12, 0, 0],
+  ["schoolSubsidizedOnly", 0, undefined, 12, 0, 12500],
+  ["multiple", 0, 4000, 12, 0, 4000],
+] as const)("V59 cap matrix: %s, %i, %s, %i credits", async (subReason, sub, totalStillAvailable, credits, reducedSub, reducedUnsub) => {
+  const x = { ...annual(credits, credits), gradeLevel: "g3", dependency: "independent", annualNeed: 100000, coa: 100000 };
+  for (const run of [api, mcp]) {
+    expect((await run({ ...x, preSorCaps: { enabled: true, sub, subReason, totalStillAvailable } })).data).toMatchObject({ reducedSub, reducedUnsub });
+  }
+});
+
+it.each([498.49, 498.50, 498.51])("V59 combined ceiling %s in both loan scopes", async (totalStillAvailable) => {
+  const x = { ...annual(), preSorCaps: { enabled: true, sub: 100.50, subReason: "schoolCombined", totalStillAvailable } };
+  for (const scope of [{}, { loanPeriodScope: "singleTerm", singleTermPaymentPeriod: "term2" }]) {
+    for (const run of [api, mcp]) {
+      expect((await run({ ...x, ...scope })).data).toMatchObject({ reducedSub: 100, reducedUnsub: 398 });
+      expect((await run({ ...x, ...scope, preSorCaps: { enabled: true, totalStillAvailable } })).data).toMatchObject({ reducedSub: 498, reducedUnsub: 0 });
+    }
+  }
+});
+
+it("V59 prior disbursement outside a single-term loan is not charged against its modeled term payout", async () => {
+  const x = { ...annual(12, 9), loanPeriodScope: "singleTerm", singleTermPaymentPeriod: "term2" };
+  Object.assign(x.terms.term1, { paidSub: 1750, paidUnsub: 1000, actualCredits: 12 });
+  for (const run of [api, mcp]) {
+    const held = await run(x);
+    expect(held).toMatchObject({ status: "review_required", canCalculate: false, reviewReasons: [expect.stringContaining("Withdrawal and Return")] });
+    expect(held.data).toBeUndefined();
+  }
+});
+
+it("V59 annual need remains annual: a $500 annual value is halved for the single-term calculation", async () => {
+  const x = { ...annual(12, 9), annualNeed: 500, loanPeriodScope: "singleTerm", singleTermPaymentPeriod: "term2" };
+  for (const run of [api, mcp]) {
+    expect((await run(x)).data).toMatchObject({ reducedSub: 188, reducedUnsub: 1875 });
+    expect((await run({ ...x, loanPeriodNeed: 500 })).data).toMatchObject({ reducedSub: 375, reducedUnsub: 1688 });
+  }
+});
+
+it("V59 final term cap does not refill another term and cannot round up through a hard cap", async () => {
+  const x = annual(6, 6);
+  x.terms.term1.coaCapSub = 500.51;
+  const result = (await api(x)).data;
+  expect(result.reducedSub).toBe(1750);
+  expect(result.termResults.map((term: { finalSub: number }) => term.finalSub)).toEqual([500, 875]);
+});
+
 it("R-012: document the new calendar inputs and no-amount response", () => {
   const inputs = spec.components.schemas.CalculateInput.properties;
   expect(inputs.ayType.enum).toContain("BBAY3");
@@ -183,7 +312,7 @@ it.each([
   "remainingAnnualUnsub",
   "remainingAggregateUnsub",
 ])("R-015/046 %s binds before the percentage", async (field) => {
-  const result = await api({ ...annual(6, 6), [field]: 501 });
+  const result = await api({ ...annual(6, 6), [field]: 501, ...(field === "remainingAnnualSub" ? { remainingAnnualCombined: 5500 } : {}) });
   expect(result.data[field.endsWith("Unsub") ? "reducedUnsub" : "reducedSub"]).toBe(251);
 });
 
@@ -192,8 +321,9 @@ it("R-032 requests bind after SOR and cannot be shifted away", async () => {
     ...annual(6, 6),
     requestedSub: 350.51,
     requestedUnsub: 0,
-    preSorCaps: { enabled: true, sub: 1200, unsub: 1000 },
+    preSorCaps: { enabled: true, sub: 1200, unsub: 1000, subReason: "priorAcademicYearBorrowing", totalStillAvailable: 5500 },
     remainingAnnualSub: 900,
+    remainingAnnualCombined: 5500,
     remainingAggregateSub: 800,
   };
   const r = runCanonicalV2(CalculateV2InputSchema.parse(input));
@@ -211,7 +341,7 @@ it("R-032 requests bind after SOR and cannot be shifted away", async () => {
 });
 
 it.each([0.49, 0.5, 0.51])("hard caps never round past %f", async (cents) => {
-  const preSorCaps = { enabled: true, sub: 498 + cents, unsub: 100 + cents };
+  const preSorCaps = { enabled: true, sub: 498 + cents, unsub: 100 + cents, subReason: "schoolCombined", totalStillAvailable: 600 };
   expect((await api({ ...annual(), preSorCaps })).data).toMatchObject({
     reducedSub: 498,
     reducedUnsub: 100,
@@ -222,7 +352,7 @@ it("ignored disabled caps, explicit zero, and single-term caps after halving", a
   expect((await api({ ...annual(), preSorCaps: { enabled: false, sub: 0 } })).data.reducedSub).toBe(
     3500,
   );
-  expect((await api({ ...annual(), preSorCaps: { enabled: true, sub: 0 } })).data.reducedSub).toBe(
+  expect((await api({ ...annual(), preSorCaps: { enabled: true, sub: 0, subReason: "subsidizedAggregate" } })).data.reducedSub).toBe(
     0,
   );
   expect(
@@ -232,6 +362,7 @@ it("ignored disabled caps, explicit zero, and single-term caps after halving", a
         loanPeriodScope: "singleTerm",
         singleTermPaymentPeriod: "term2",
         remainingAnnualSub: 1000,
+        remainingAnnualCombined: 2750,
       })
     ).data.reducedSub,
   ).toBe(750);
@@ -252,7 +383,7 @@ it.each(["remainingAnnualCombined", "remainingAggregateCombined"])(
       reducedUnsub: 0,
     });
     expect(
-      (await api({ ...input, preSorCaps: { enabled: true, sub: 600, unsub: 400 } })).data,
+      (await api({ ...input, preSorCaps: { enabled: true, sub: 600, unsub: 400, subReason: "schoolCombined", totalStillAvailable: 1000 } })).data,
     ).toMatchObject({ reducedSub: 300, reducedUnsub: 200 });
   },
 );
