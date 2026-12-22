@@ -1,18 +1,18 @@
 {
-  "reviewedSourceFingerprint": "6685dbd7f8bed5f4e97db84348e158016bd4f126a9661514ae1a550274a591ec",
+  "reviewedSourceFingerprint": "03272eeb4d3c46cf9b411a46b7d442ebf48cbc0a7f3de4da2328ede6aef2bbe9",
   "liveSourceFingerprint": "d9703e8484e7939b51e76ff35a41054f40e8d22fc4dc2dcb6842e114d1dc54e8",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
   "reviewVideoSha256": "29AC61559E86E5EFE72910594A458A72D3D56D1598EDF921E59DC35EE1F0970C",
-  "portalDraftStatus": "not_reverified_for_v59_2",
-  "mcpPortalRescanStatus": "not_run_for_v59_2",
-  "releaseId": "sor-v59.2-1.6.0-mcp-0.10.0",
+  "portalDraftStatus": "not_reverified_for_v60",
+  "mcpPortalRescanStatus": "not_run_for_v60",
+  "releaseId": "sor-v60-1.6.0-mcp-0.10.0",
   "engineVersion": "1.6.0",
   "mcpVersion": "0.10.0",
   "pluginPackageVersion": "0.1.5",
-  "publishedPluginPackageVersion": "0.1.4",
-  "outcome": "compatible_backend_pending_plugin_review",
+  "publishedPluginPackageVersion": "0.1.5",
+  "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-22",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 add an optional gradPlusBasis input and are not published yet. After publishing, run the release checks, rescan the MCP tools and rerun the five positive plugin cases.",
-  "reason": "Additive backend change; the default result is unchanged, and the plugin package and video are unchanged. The live fingerprint was observed on 2026-12-22 on engine 1.5.2 and matches no commit checked. The published plugin version is carried forward from the repository record and was not reverified."
+  "reason": "Additive backend change; the default result, plugin package, skill and video are unchanged. The tool schema change needs an MCP rescan, not a new package. Package 0.1.5 was published and tested in ChatGPT on 2026-12-20. The live fingerprint was observed on 2026-12-22 on engine 1.5.2 and matches no commit checked."
 }

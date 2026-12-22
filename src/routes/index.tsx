@@ -109,7 +109,7 @@ type VersionEntry = { version: string; headline: string; changes: string[] };
 
 const VERSION_HISTORY: VersionEntry[] = [
   {
-    version: "v59.2",
+    version: "v60",
     headline: "Choose the FAQ or Handbook method for Grad PLUS",
     changes: [
       "Graduate students with the loan limit exception get a Grad PLUS method switch: FAQ or Handbook.",

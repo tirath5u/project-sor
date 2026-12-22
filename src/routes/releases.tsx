@@ -22,7 +22,7 @@ export const Route = createFileRoute("/releases")({
 
 const releases = [
   {
-    version: "1.6.0",
+    version: "V60 (engine 1.6.0)",
     date: "2026-12-22",
     title: "Choose the FAQ or Handbook method for Grad PLUS",
     items: [
