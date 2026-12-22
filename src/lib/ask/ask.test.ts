@@ -7,7 +7,7 @@ const request = (messages: object[] = [{ role: "user", content: "Graduate, 6 cre
 const usage = { input_tokens: 500, output_tokens: 20 };
 const response = (text: string) => ({ stop_reason: "end_turn", usage, content: [{ type: "text", text }] });
 const deps = (create: ReturnType<typeof vi.fn>, key: string | undefined = "mock-key") =>
-  ({ key, reserve: vi.fn(() => true), create: () => ({ create }) }) as unknown as NonNullable<Parameters<typeof handleAsk>[1]>;
+  ({ key, reserve: vi.fn(() => true), save: vi.fn(async () => {}), create: () => ({ create }) }) as unknown as NonNullable<Parameters<typeof handleAsk>[1]>;
 
 it("uses the shared estimator, sends the trusted tool result to the model, and logs no text", async () => {
   const log = vi.spyOn(console, "info").mockImplementation(() => {});

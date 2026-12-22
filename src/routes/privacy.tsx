@@ -27,7 +27,7 @@ function PrivacyPage() {
         crumbs={[{ label: "Home", to: "/" }, { label: "Privacy" }]}
       />
       <div className="mx-auto max-w-3xl space-y-9 px-4 py-10 text-sm leading-7 sm:px-6">
-        <p className="text-muted-foreground">Effective October 6, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>
+        <p className="text-muted-foreground">Effective December 23, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>
         <section>
           <h2 className="text-lg font-semibold text-foreground">What you provide</h2>
           <p className="mt-3 text-muted-foreground">
@@ -86,7 +86,11 @@ function PrivacyPage() {
           <h2 className="text-lg font-semibold text-foreground">Ask SOR</h2>
           <p className="mt-3 text-muted-foreground">
             When Ask SOR is enabled, your question and current conversation are sent to Anthropic to generate a reply.
-            Project SOR does not save conversation text or intentionally log it. Provider processing and retention
+            Project SOR saves the questions you type, with the time, a topic label, whether you got an answer, whether
+            it was a follow-up, and whether the calculator was used. This shows what people need help with. It does not
+            save your IP address, any visitor ID, or the reply. Contact details and long numbers are removed when
+            they are recognized, and a question blocked for private information is counted but its text is not saved.
+            Saved questions are deleted after 90 days, the next time a question is saved. Provider processing and retention
             are separate and subject to <a href="https://www.anthropic.com/legal/commercial-terms" className="text-primary underline">Anthropic's terms</a>.
             Do not enter names, identifiers, dates of birth, or school names.
           </p>
