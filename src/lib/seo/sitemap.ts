@@ -1,4 +1,5 @@
 import { UPDATES_LAST_CHECKED } from "@/lib/updates/updates";
+import { EXAMPLES_LAST_REVIEWED, WORKED_EXAMPLES } from "@/lib/examples/examples";
 
 export const BASE_URL = "https://sor.myproduct.life";
 
@@ -40,6 +41,13 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/guides/schedule-of-reductions-calculator-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/federal-student-loan-limits-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/less-than-full-time-student-loan-reduction", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
+  { path: "/examples", lastmod: EXAMPLES_LAST_REVIEWED, changefreq: "weekly", priority: "0.9" },
+  ...WORKED_EXAMPLES.map((e): SitemapEntry => ({
+    path: `/examples/${e.slug}`,
+    lastmod: EXAMPLES_LAST_REVIEWED,
+    changefreq: "monthly",
+    priority: "0.8",
+  })),
 ];
 
 export function buildSitemapXml(entries: SitemapEntry[] = SITEMAP_ENTRIES): string {
