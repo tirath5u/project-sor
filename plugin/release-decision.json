@@ -1,6 +1,6 @@
 {
-  "reviewedSourceFingerprint": "ee798851e9c6cbe49c570db847f6b5f20cc9a5842de96d0b187f2970f3cfe65d",
-  "liveSourceFingerprint": "9837c1c64078ef66cc3b60bb655a96cfb5152d8d7e71eb2d2aa780701d5aeef5",
+  "reviewedSourceFingerprint": "34e39a157693fdd159f3afaddf1e6479a0e03e41bc18575104fce258b9ed351f",
+  "liveSourceFingerprint": "64ea2a9e7335476efce8306269b3824d315644de6cec7435476e3971317586ee",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
   "reviewVideoSha256": "29AC61559E86E5EFE72910594A458A72D3D56D1598EDF921E59DC35EE1F0970C",
@@ -13,6 +13,6 @@
   "publishedPluginPackageVersion": "0.1.4",
   "outcome": "compatible_backend_pending_plugin_review",
   "reviewedAt": "2026-12-22",
-  "pendingBackendChanges": "Engine 1.5.2 and MCP 0.9.1 are reviewed but not yet confirmed live. After deployment, compare the live fingerprint, rescan the MCP tools and rerun the five positive plugin cases.",
-  "reason": "Backend change only; the plugin package and video are unchanged. The live fingerprint is the value observed before this release. The published plugin version is carried forward from the repository record and was not reverified."
+  "pendingBackendChanges": "Engine 1.5.2 and MCP 0.9.1 are live and passed the release checks except source matching: the live fingerprint does not match any commit checked. Rescan the MCP tools and rerun the five positive plugin cases.",
+  "reason": "Backend change only; the plugin package and video are unchanged. The live fingerprint was observed on 2026-12-22 after publishing. The published plugin version is carried forward from the repository record and was not reverified."
 }

@@ -18,7 +18,7 @@ const Body = z.object({
 }).strict();
 const buckets = new Map<string, { reset: number; count: number }>();
 const hour = 3600000;
-const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b)|i study at|my school is)\b)/i;
+const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is)\b)/i;
 const rates = { input: 0.10, output: 0.50, write: 0.125, read: 0.01 };
 const system = [
   "Explain reduced annual Direct Loan limits in 2026-27 and later in plain language. Never decide eligibility. Use only the rules excerpt and cite its public sources. Keep conflicts labeled; do not invent a rule or resolve an open question.",

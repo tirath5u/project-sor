@@ -52,7 +52,7 @@ it.each(["I attend part time", "I attend half time", "I attend full-time", "I at
 it("still blocks private information anywhere in history, but accepts a corrected conversation", async () => {
   const model = vi.fn().mockResolvedValue(response("Tell me your enrolled credits."));
   const history = [{ role: "user", content: "I am a graduate student." }, { role: "assistant", content: "Tell me your enrolled credits." }];
-  for (const content of ["I attend Example University", "My student ID is 123456789", "My email is student@example.test", "My SSN is 123-45-6789"]) {
+  for (const content of ["I attend Example University", "I attend part time at Example University", "My student ID is 123456789", "My email is student@example.test", "My SSN is 123-45-6789"]) {
     const flagged = [...history, { role: "user", content }];
     expect((await (await handleAsk(request(flagged), deps(model))).json()).status).toBe("privacy");
     expect((await (await handleAsk(request([...flagged, { role: "assistant", content: "Remove it and try again." }, { role: "user", content: "I attend part time" }]), deps(model))).json()).status).toBe("privacy");
