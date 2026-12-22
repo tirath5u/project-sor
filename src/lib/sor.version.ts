@@ -56,3 +56,10 @@ export const SUPPORTED_AWARD_YEARS = {
 } as const;
 
 export type AwardYearStatus = (typeof SUPPORTED_AWARD_YEARS)[keyof typeof SUPPORTED_AWARD_YEARS];
+
+declare const __SOR_SOURCE_CHANGES__: { baseCommit: string | null; changedFiles: string[] };
+/** Why a build differs from its commit: the starting commit and the changed public paths. */
+export const SOURCE_CHANGES: { baseCommit: string | null; changedFiles: string[] } =
+  typeof __SOR_SOURCE_CHANGES__ !== "undefined"
+    ? __SOR_SOURCE_CHANGES__
+    : { baseCommit: null, changedFiles: [] };
