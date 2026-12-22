@@ -40,8 +40,10 @@ for (const [index, [content, expected]] of cases.entries()) {
     unsupportedNumbers(answer, tools.map((tool) => tool.result)).length === 0 &&
     expected.every((value) => new RegExp(`\\$\\s*${value.toLocaleString("en-US").replaceAll(",", ",?")}\\b`).test(answer)) &&
     (!noDollar || !/\$\s*\d/.test(answer)) && (!noTool || tools.length === 0) &&
-    (index !== 18 || /75\s*%/.test(answer));
-  rows.push({ test: `T-${String(index + 1).padStart(2, "0")}`, status: pass ? "PASS" : "FAIL", response: data.status, tools: tools.length });
+    (index !== 18 || /75\s*%/.test(answer)) &&
+    (![7, 8].includes(index + 1) || (/\bnot\b/i.test(answer) && !/^\s*yes\b/i.test(answer))) &&
+    !/<\/?think(?:ing)?>|\[thinking\]|web_search/i.test(answer);
+  rows.push({ test: `T-${String(index + 1).padStart(2, "0")}`, status: pass ? "PASS" : "FAIL", response: data.detail ?? data.status, tools: tools.length });
   cost += data.cost ?? 0;
 }
 console.table(rows);

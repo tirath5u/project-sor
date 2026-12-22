@@ -95,3 +95,23 @@ it("logs why Anthropic refused a request without its message, the question or th
     expect(JSON.stringify(log.mock.calls)).not.toMatch(/Graduate|mock-key/);
   } finally { log.mockRestore(); }
 });
+
+it("asks once for a rewrite when an amount is not from a tool, then gives up", async () => {
+  const model = vi.fn().mockResolvedValueOnce(response("The base is $20,500.")).mockResolvedValueOnce(response("Tell me your credits."));
+  expect((await (await handleAsk(request(), deps(model))).json()).answer).toBe("Tell me your credits.");
+  expect(model).toHaveBeenCalledTimes(2);
+  const stubborn = vi.fn().mockResolvedValue(response("The base is $20,500."));
+  expect(await (await handleAsk(request(), deps(stubborn))).json()).toEqual({ status: "fallback", reason: "unavailable" });
+  expect(stubborn).toHaveBeenCalledTimes(2);
+});
+
+it("never shows internal notes and gives the reason only to test runs", async () => {
+  for (const text of ["[thinking] The user asks", "Plan the answer. </think> Hello"]) {
+    const res = await handleAsk(request(), deps(vi.fn().mockResolvedValue(response(text))));
+    expect(await res.json()).toEqual({ status: "fallback", reason: "unavailable" });
+  }
+  const test = request();
+  test.headers.set("x-ask-test", "1");
+  const res = await handleAsk(test, deps(vi.fn().mockResolvedValue(response("[thinking] The user asks"))));
+  expect(await res.json()).toEqual({ status: "fallback", reason: "unavailable", detail: "internal_text" });
+});
