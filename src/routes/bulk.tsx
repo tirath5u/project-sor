@@ -3,24 +3,74 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Download, FileSpreadsheet, LockKeyhole, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { columnGuide, termPrefixes } from "@/lib/bulk-guide";
+import {
+  PRIVACY_LINE,
+  calendarHelp,
+  optionalHelp,
+  requiredHelp,
+  resultHelp,
+  type ColumnHelp,
+} from "@/lib/bulk-help";
+import { GRADE_LABELS } from "@/lib/loanLimits";
+
+const DESCRIPTION =
+  "Calculate reduced annual Direct Loan amounts for a whole list of students. Upload a CSV or Excel file and it stays in your browser.";
 
 export const Route = createFileRoute("/bulk")({
   headers: () => ({
     "Content-Security-Policy":
       "connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'",
   }),
-  head: () => ({ meta: [{ title: "Bulk SOR calculator | Schedule of Reductions" }] }),
+  head: () => ({
+    meta: [
+      { title: "Bulk SOR calculator | Schedule of Reductions" },
+      { name: "description", content: DESCRIPTION },
+    ],
+  }),
   component: Bulk,
 });
-const labels: Record<string, string> = {
-  calculated: "Calculated",
-  calculated_with_external_checks: "External checks",
-  needs_input: "Missing information",
-  review_required: "Review required",
-  blocked: "Blocked",
-  not_required: "Not required",
-  invalid_input: "Invalid input",
+const labels: Record<string, [string, string]> = {
+  calculated: ["Calculated", "Ready for your office to review."],
+  calculated_with_external_checks: ["Calculated, with checks", "Read the notes column and confirm those items."],
+  needs_input: ["Missing information", "The explanation column says what to add."],
+  review_required: ["Needs review", "Read the explanation before using any amount."],
+  blocked: ["Not calculated", "The calculator can't handle this row. See the explanation."],
+  not_required: ["Reduction not required", "This calendar type does not use the reduction."],
+  invalid_input: ["Entry error", "The explanation names the row and column to fix."],
 };
+const advanced = Object.entries(columnGuide).filter(
+  ([key]) =>
+    ![...requiredHelp, ...optionalHelp].some((h) => h.column === key || h.column === "term1." + key),
+);
+const isTermColumn = (key: string) =>
+  /^(ftCredits|enrolledCredits|actualCredits|disbursed|moduleCredits|paid|refund|coaCap)/.test(key);
+
+function HelpList({ rows }: { rows: ColumnHelp[] }) {
+  return (
+    <dl className="mt-3 divide-y border-y">
+      {rows.map((r) => (
+        <div key={r.column} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_3fr] sm:gap-4">
+          <dt className="min-w-0">
+            <span className="block font-medium">{r.name}</span>
+            <code className="text-xs text-muted-foreground [overflow-wrap:anywhere]">{r.column}</code>
+          </dt>
+          <dd className="min-w-0 [overflow-wrap:anywhere]">
+            {r.type}.
+            <span className="block text-muted-foreground">Example: {r.example}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+function Section({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details open={open} className="border-b py-4 text-sm">
+      <summary className="cursor-pointer text-base font-semibold">{title}</summary>
+      <div className="mt-3 space-y-3">{children}</div>
+    </details>
+  );
+}
 function Bulk() {
   const worker = React.useRef<Worker | null>(null);
   const [busy, setBusy] = React.useState(false);
@@ -40,15 +90,15 @@ function Bulk() {
     setBusy(false);
     setMessage(text);
   }
-  function start(file: File | null) {
+  function start(file: File) {
     if (worker.current) return;
-    if (file) setResults(undefined);
-    if (file && !/\.(csv|xlsx)$/i.test(file.name)) {
-      stop("Choose a CSV or XLSX file.");
+    setResults(undefined);
+    if (!/\.(csv|xlsx)$/i.test(file.name)) {
+      stop("Choose a CSV or Excel (.xlsx) file.");
       return;
     }
     setBusy(true);
-    setMessage(file ? "Reading file locally..." : "Preparing template...");
+    setMessage("Reading your file in this browser...");
     try {
       const w = new Worker("/bulk-worker.js", { type: "module" });
       worker.current = w;
@@ -67,17 +117,8 @@ function Bulk() {
           return;
         }
         const url = URL.createObjectURL(new Blob([data.csv], { type: "text/csv;charset=utf-8" }));
-        if (file) {
-          setResults({ url, counts: data.counts });
-          stop(data.total.toLocaleString() + " rows processed.");
-        } else {
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = "SOR-template.csv";
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          stop("Template downloaded.");
-        }
+        setResults({ url, counts: data.counts });
+        stop(data.total.toLocaleString() + " rows processed. Your results are ready below.");
       };
       w.postMessage(file);
     } catch {
@@ -90,22 +131,47 @@ function Bulk() {
       <p className="mt-2 text-muted-foreground">
         Calculate reduced annual Direct Loan amounts and term payments for up to 15,000 rows.
       </p>
-      <div className="my-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-sm font-medium">
-          <LockKeyhole size={16} />
-          Files stay in this browser. No account required.
-        </p>
-        <Button variant="outline" disabled={busy} onClick={() => start(null)}>
-          <Download />
-          Download template
-        </Button>
+      <p className="mt-4 flex items-center gap-2 text-sm font-medium">
+        <LockKeyhole size={16} className="shrink-0" />
+        Your file stays in this browser. Nothing is uploaded, and no account is needed.
+      </p>
+      <p className="mt-3 rounded-lg border border-primary/40 bg-primary/5 px-4 py-3 text-sm font-semibold">
+        {PRIVACY_LINE}
+      </p>
+      <div className="my-6 grid gap-4 md:grid-cols-2">
+        <section className="rounded-lg border p-5">
+          <h2 className="font-semibold">Option 1: Start with our template</h2>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
+            <li>Download the template.</li>
+            <li>Replace the example rows with one row per student.</li>
+            <li>Choose the file below.</li>
+          </ol>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Button variant="outline" asChild>
+              <a href="/bulk-template.xlsx" download="SOR-template.xlsx">
+                <Download />
+                Download Excel template
+              </a>
+            </Button>
+            <a href="/bulk-template.csv" download="SOR-template.csv" className="text-sm font-medium text-primary underline">
+              CSV template
+            </a>
+          </div>
+        </section>
+        <section className="rounded-lg border p-5">
+          <h2 className="font-semibold">Option 2: Use your own file</h2>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
+            <li>Save your list as CSV or Excel (.xlsx), with headers in row 1.</li>
+            <li>Rename your column headers to match the template.</li>
+            <li>Remove any other columns.</li>
+            <li>Choose the file below.</li>
+          </ol>
+        </section>
       </div>
       <div className="rounded-lg border border-dashed border-primary/50 bg-muted/40 px-4 py-9 text-center">
         <FileSpreadsheet className="mx-auto mb-3 text-primary" size={36} />
-        <h2 className="font-semibold">Select a de-identified file</h2>
-        <p className="mt-1 mb-4 text-sm">
-          CSV or single-sheet XLSX, up to 32 MB. No names, IDs, dates of birth or contact details.
-        </p>
+        <h2 className="font-semibold">Choose your file</h2>
+        <p className="mt-1 mb-4 text-sm">CSV or Excel, one sheet of rows, up to 15,000 rows and 32 MB.</p>
         <input
           ref={picker}
           hidden
@@ -154,58 +220,111 @@ function Bulk() {
           <dl className="my-3 divide-y">
             {Object.entries(results.counts).map(([k, v]) => (
               <div key={k} className="flex justify-between py-2">
-                <dt>{labels[k]}</dt>
+                <dt>
+                  <span className="font-medium">{labels[k][0]}</span>
+                  <span className="block text-sm text-muted-foreground">{labels[k][1]}</span>
+                </dt>
                 <dd>{v.toLocaleString()}</dd>
               </div>
             ))}
           </dl>
           <p className="text-sm">
-            Row numbers include the header. Blank results are not zero. Review flagged rows before
-            using any amounts.
+            Row numbers count the header as row 1. A blank amount means it was not calculated. It does
+            not mean zero.
           </p>
         </section>
       )}
-      <details className="my-6 border-y py-4 text-sm">
-        <summary className="cursor-pointer font-medium">Column guide and sample rows</summary>
-        <div className="mt-3 space-y-2">
-          <p>
-            Result row N matches input row N, including the header. Keep student IDs in your own
-            copy. Replace the synthetic examples with your rows. Quote amounts containing commas in
-            CSV. Blank means unknown for paid amounts and actual credits; enter 0 for a known zero.
-            Set viewMode to disbursement for paid history.
-          </p>
-          <p>
-            Repeat the term1 columns with term3, term4, summer1, summer2, winter1 or winter2
-            prefixes as needed. Each active term needs full-time credits, enrolled credits and a
-            disbursement flag. Separate module credits with semicolons; their sum must equal
-            enrolled credits.
-          </p>
-          <p>
-            Use requestedSub, requestedUnsub or requestedGradPlus for loan requests. For a single
-            request, loanType accepts Sub, Unsub or GradPlus with requestedAmount. Recalculate and
-            save Excel files first. Only saved formula results are read.
-          </p>
-          <p>For term fields replace the prefix before the dot with one of: {termPrefixes}.</p>
-          <dl className="divide-y">
-            {Object.entries(columnGuide).map(([key, [meaning, values]]) => (
-              <div key={key} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_3fr]">
-                <dt className="font-mono text-xs font-semibold [overflow-wrap:anywhere]">
-                  {/^(ftCredits|enrolledCredits|actualCredits|disbursed|moduleCredits|paid|refund|coaCap)/.test(
-                    key,
-                  )
-                    ? "term1."
-                    : ""}
-                  {key}
-                </dt>
-                <dd className="min-w-0 [overflow-wrap:anywhere]">
-                  {meaning}
-                  <span className="block text-muted-foreground">{values}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+      <section className="my-8">
+        <h2 className="text-xl font-semibold">What you get back</h2>
+        <p className="mt-2 text-sm leading-6">
+          You download one CSV file that opens in Excel. Your rows stay in the same order, with new
+          columns added after yours. If a row has an entry error, its own columns are left blank. Use
+          the row number to find it in your file.
+        </p>
+        <dl className="mt-3 divide-y border-y text-sm">
+          {resultHelp.map((r) => (
+            <div key={r.column} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_3fr] sm:gap-4">
+              <dt className="min-w-0">
+                <span className="block font-medium">{r.name}</span>
+                <code className="text-xs text-muted-foreground [overflow-wrap:anywhere]">{r.column}</code>
+              </dt>
+              <dd>{r.meaning}.</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="my-8">
+        <h2 className="text-xl font-semibold">Column guide</h2>
+        <p className="mt-2 text-sm">The Excel template has this guide on its second sheet.</p>
+        <div className="mt-3 border-t">
+          <Section title="Required columns" open>
+            <p>Every row needs these. The template already has them for two terms.</p>
+            <HelpList rows={requiredHelp} />
+            <p>
+              Each term needs its own three columns. For a second term, use term2.ftCredits,
+              term2.enrolledCredits, and term2.disbursed. Other terms start with one of these:{" "}
+              {termPrefixes}.
+            </p>
+          </Section>
+          <Section title="Optional columns">
+            <p>Add a column only if it applies. Leave a cell blank if it does not apply to that student.</p>
+            <HelpList rows={optionalHelp} />
+          </Section>
+          <Section title="Grade level codes">
+            <dl className="divide-y border-y">
+              {Object.entries(GRADE_LABELS).map(([code, label]) => (
+                <div key={code} className="grid grid-cols-[4rem_1fr] py-2">
+                  <dt><code>{code}</code></dt>
+                  <dd>{label.replace(/^\d+ - /, "")}{/^g[67]$/.test(code) ? " (2025-26 only)" : ""}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+          <Section title="Calendar types">
+            <dl className="divide-y border-y">
+              {calendarHelp.map((c) => (
+                <div key={c.category} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_3fr] sm:gap-4">
+                  <dt className="font-medium">{c.calendar}</dt>
+                  <dd className="min-w-0 [overflow-wrap:anywhere]">
+                    calType {c.calType}, calendarCategory {c.category}
+                    <span className="block text-muted-foreground">Result: {c.result}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+          <Section title="Tips for Excel files">
+            <ul className="list-disc space-y-1 pl-5">
+              <li>Put your rows on one sheet, with headers in row 1 starting in column A.</li>
+              <li>If you use formulas, save the file in Excel first so the results are stored.</li>
+              <li>In a CSV file, put quotes around amounts with commas, such as "18,000".</li>
+            </ul>
+          </Section>
+          <Section title="Advanced (most offices can skip)">
+            <p>
+              For unusual cases, such as verified loan caps, returned funds, or modules.{" "}
+              <a href="/bulk-template-all-columns.csv" download="SOR-template-all-columns.csv" className="font-medium text-primary underline">
+                Download the template with every column
+              </a>
+              .
+            </p>
+            <dl className="divide-y border-y">
+              {advanced.map(([key, [meaning, values]]) => (
+                <div key={key} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_3fr] sm:gap-4">
+                  <dt className="font-mono text-xs font-semibold [overflow-wrap:anywhere]">
+                    {isTermColumn(key) ? "term1." : ""}
+                    {key}
+                  </dt>
+                  <dd className="min-w-0 [overflow-wrap:anywhere]">
+                    {meaning}
+                    <span className="block text-muted-foreground">{values}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
         </div>
-      </details>
+      </section>
       <p className="text-sm text-muted-foreground">
         Estimate for decision support only. Not an official U.S. Department of Education calculator
         and not legal or compliance advice. Confirm institutional policies, calendar classification,

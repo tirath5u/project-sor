@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "308d7aa5d7e8bb41a55594ac93ed9115b3e1ab38010a8e81f82076374780d15c",
+  "reviewedSourceFingerprint": "e00cdaa3723e35f96fdc8986444007b1e2a382e69e95981303d793ab47a1b38e",
   "liveSourceFingerprint": "82e508d17e9e3776627185d83b127935e383e37c48732cb90e425f6302790cf1",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-22",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "Build reporting and comment wording only; the engine, tool schemas, plugin package, skill and video are unchanged. The live fingerprint was observed on 2026-12-22 on engine 1.6.0. The hosting build reports uncommitted source, so it differs from the reviewed commit; the health endpoints will name the changed files after the next publish."
+  "reason": "Bulk page help, templates and export layout, build reporting and comment wording only; the engine, tool schemas, plugin package, skill and video are unchanged. The live fingerprint was observed on 2026-12-22 on engine 1.6.0. The hosting build reports uncommitted source, so it differs from the reviewed commit; the health endpoints will name the changed files after the next publish."
 }

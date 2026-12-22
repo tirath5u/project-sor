@@ -1,0 +1,4 @@
+awardYear,gradeLevel,dependency,programLevel,calType,calendarCategory,ayType,ayFtCredits,numStandardTerms,distributionModel,coa,otherAid,annualNeed,loanLimitException,term1.ftCredits,term1.enrolledCredits,term1.disbursed,term2.ftCredits,term2.enrolledCredits,term2.disbursed
+2026-27,g1,dependent,undergraduate,1,standardTerm,SAY,24,2,equal,18000,4000,9000,N,12,9,N,12,9,N
+2026-27,g1,dependent,undergraduate,1,standardTerm,SAY,24,2,proportional,18000,4000,9000,N,12,6,N,12,12,N
+2026-27,g8,independent,graduate,1,standardTerm,SAY,18,2,equal,40000,0,40000,N,9,6,N,9,6,N
