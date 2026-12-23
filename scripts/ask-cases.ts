@@ -94,6 +94,7 @@ export const cases: Case[] = [
   {say:["what happens if i drop below half time in the spring"],has:["half time"]},
   {say:["Does an incomplete count against me"],has:["incomplete"]},
   {say:["I started my masters in 2024 and had loans. Do the old limits still apply to me?"],has:["interim exception"]},
+  {say:["what are rules for loan limit exception for graduate students?"],has:["June 30, 2026","Grad PLUS","$20,500","3 academic years","withdraw"]},
   {say:["If I switch from an MA to a different program do I lose my legacy status"],has:["Changing schools or programs"]},
   {say:["Trimester school, grad, 4 credits each of 3 trimesters, 8 full time"],has:["50%","$10,250"]},
   {say:["I'm graduating in December, undergrad, only one semester left"],has:["proration"]},
