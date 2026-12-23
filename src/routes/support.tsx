@@ -54,6 +54,37 @@ function SupportPage() {
             the <Link to="/mcp-guide" className="text-primary underline-offset-2 hover:underline">MCP connection guide</Link>.
           </p>
         </section>
+        <section>
+          <h2 className="text-lg font-semibold text-foreground">Before you write</h2>
+          <p className="mt-3 text-muted-foreground">Many questions from financial aid offices are answered on these pages.</p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+            <li><Link to="/examples" className="text-primary underline-offset-2 hover:underline">Worked examples</Link> show the math for common enrollment patterns.</li>
+            <li><Link to="/changes" className="text-primary underline-offset-2 hover:underline">What changed</Link> lists rule changes and what was updated in response.</li>
+            <li><Link to="/releases" className="text-primary underline-offset-2 hover:underline">Releases</Link> lists each calculator version, so you can match the version shown with your result.</li>
+            <li><Link to="/updates" className="text-primary underline-offset-2 hover:underline">Aid Rule Watch</Link> summarizes new federal aid notices.</li>
+            <li><Link to="/ask" className="text-primary underline-offset-2 hover:underline">Ask Ed</Link> answers questions about reduced annual loan limits and shows the source.</li>
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-lg font-semibold text-foreground">Where to send what</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+            <li>
+              A result you believe is wrong: use the{" "}
+              <a href="https://github.com/tirath5u/project-sor/issues/new?template=scenario-challenge.yml" target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-2 hover:underline">scenario challenge form</a>{" "}
+              or email the details listed above.
+            </li>
+            <li>Using the calculator in your own software: see the <Link to="/api-docs" className="text-primary underline-offset-2 hover:underline">public API</Link>.</li>
+            <li>How your information is handled: see the <Link to="/privacy" className="text-primary underline-offset-2 hover:underline">privacy page</Link> and the <Link to="/terms" className="text-primary underline-offset-2 hover:underline">terms</Link>.</li>
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-lg font-semibold text-foreground">What these tools are not</h2>
+          <p className="mt-3 text-muted-foreground">
+            Project SOR is an independent project. It is not affiliated with or endorsed by the U.S. Department of
+            Education. Results are estimates, not awards. The tools do not originate loans in COD and do not read
+            NSLDS records.
+          </p>
+        </section>
       </div>
     </main>
   );

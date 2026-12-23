@@ -1,6 +1,6 @@
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeftRight, Calculator, ExternalLink } from "lucide-react";
+import { ArrowLeftRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -172,6 +172,59 @@ function MigrationPage() {
             </a>
           </section>
         ) : null}
+        <section className="max-w-3xl space-y-8 text-sm leading-7">
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Why a financial aid office would use this</h2>
+            <p className="mt-2 text-muted-foreground">
+              V55 and V56 are two releases of the calculation engine, versions 1.1.0 and 1.3.1. When a release
+              changes a calculated amount, an office that saved, shared, or packaged from earlier results needs to
+              know which kind of case moved and by how much. This page shows that difference for a case that was
+              reviewed and approved as a migration reference.
+            </p>
+            <p className="mt-2 text-muted-foreground">
+              Both sides are stored results. Nothing is recalculated when you run the comparison, so the figures
+              stay the same as the calculator keeps changing.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">The approved case</h2>
+            <p className="mt-2 text-muted-foreground">
+              A graduate student with a Grad PLUS loan who takes 5 credits in spring, which gives a Schedule of
+              Reductions percentage of 78%. V55 produced a reduced Grad PLUS amount of $11,310. V56 produces
+              $11,700, which is $390 more. The Subsidized amount ($0) and the Unsubsidized amount ($15,990) are
+              the same in both versions. In V56 the reduced Unsubsidized amount sizes the Grad PLUS gap, and the
+              reduction is applied once.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Outputs compared</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li>The rounded Schedule of Reductions percentage</li>
+              <li>Reduced annual Subsidized, Unsubsidized, and Grad PLUS amounts</li>
+              <li>Final Subsidized, Unsubsidized, and Grad PLUS totals for the loan period</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Limits to keep in mind</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li>Only approved cases are listed. This page cannot rerun an arbitrary student under an older version.</li>
+              <li>
+                The V56 Grad PLUS amount carries a review warning. It does not model aggregate or lifetime remaining
+                eligibility, so apply NSLDS limits before relying on it.
+              </li>
+              <li>Amounts are gross Direct Loan amounts, not net of loan fees.</li>
+              <li>The result is an estimate for review. It is not an award and it does not read COD or NSLDS records.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Related pages</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li><Link to="/releases" className="text-primary underline-offset-2 hover:underline">Release history</Link>, with what changed in each version</li>
+              <li><Link to="/compare" className="text-primary underline-offset-2 hover:underline">Compare two scenarios</Link> on the current calculator</li>
+              <li><Link to="/methodology" className="text-primary underline-offset-2 hover:underline">Our method and sources</Link></li>
+            </ul>
+          </div>
+        </section>
       </div>
     </main>
   );

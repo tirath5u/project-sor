@@ -5,7 +5,9 @@
 - [x] Confirm corrected deployment, complete Google verification, add the root property and submit the sitemap. Google lists the property as siteOwner and recorded the submission on 2026-12-23.
 - [x] Record the three addressed SEO findings; all 533 tests and the build pass.
 - [x] Settle the canonical site address as https://sor.myproduct.life. Verified it in Search Console as siteOwner, pointed the sitemap and crawler rules at it, and resubmitted on 2026-12-23 at 06:35 UTC. Google reports the submission pending with zero errors and zero warnings.
-- [ ] Confirm Google downloads and processes the submitted sitemap, then confirm page indexing.
+- [x] Google processed the sitemap on 2026-12-23: 46 pages, 0 errors. Page review that day: 17 indexed, 22 unknown, 2 discovered, 4 crawled not indexed, 1 soft 404 (/work/project-sor).
+- [x] Expanded /migration, /compare, /lifecycle, /support and /about, and linked /migration and /reconciliation from related pages (2026-12-23).
+- [ ] Recheck Search Console indexing for all 46 sitemap pages a few days after 2026-12-23. Waits on the owner asking in chat, nothing runs on its own.
 
 # Reconciliation review
 - [x] Fix and verify 390x844 layout and expanded passage wrapping.

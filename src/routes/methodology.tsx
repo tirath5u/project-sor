@@ -153,6 +153,12 @@ function MethodologyPage() {
             >
               Version history
             </Link>
+            <Link
+              to="/migration"
+              className="rounded-lg border border-border px-4 py-2 transition-colors hover:bg-muted"
+            >
+              Compare V55 and V56 results
+            </Link>
             <a
               href="https://github.com/tirath5u/project-sor/issues/new?template=scenario-challenge.yml"
               target="_blank"

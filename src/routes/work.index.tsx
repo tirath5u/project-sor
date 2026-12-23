@@ -77,6 +77,21 @@ function WorkIndexPage() {
           ))}
         </ul>
 
+        <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <h2 className="font-display text-xl font-semibold sm:text-2xl">Reconciliation learning lab</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            A working demonstration of how a reviewer moves from a discrepancy between two systems to a
+            defensible next step. Six fictional scenarios show what code should decide, what retrieval should
+            supply, and what a language model should only explain.
+          </p>
+          <Link
+            to="/reconciliation"
+            className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-2 hover:underline"
+          >
+            Open the reconciliation lab <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </section>
+
         <section className="mt-12 rounded-2xl border border-border bg-gradient-to-br from-primary/10 to-card p-6 sm:p-8">
           <h2 className="font-display text-xl font-semibold sm:text-2xl">Work with me</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">

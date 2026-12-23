@@ -1,6 +1,6 @@
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeftRight, Calculator, Clipboard, Save, Trash2 } from "lucide-react";
+import { ArrowLeftRight, Clipboard, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -260,6 +260,54 @@ function ComparePage() {
             </div>
           </section>
         ) : null}
+        <section className="max-w-3xl space-y-8 text-sm leading-7">
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">When this helps</h2>
+            <p className="mt-2 text-muted-foreground">
+              Use it when a student asks what happens if their enrollment changes, for example dropping from 12 to
+              9 credits in spring, or when your office wants to see how equal and proportional distribution differ
+              for the same enrollment. Each scenario runs on its own through the same calculation the staff
+              calculator uses.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">What stays fixed</h2>
+            <p className="mt-2 text-muted-foreground">
+              Both scenarios use the 2026-27 award year, two standard terms, 12 full-time credits in each term (24
+              for the academic year), and an annual need of $5,500. Only the fall credits, spring credits, and
+              distribution method change. For other calendars, more terms, paid history, or Grad PLUS, use
+              the <Link to="/calculator" className="text-primary underline-offset-2 hover:underline">staff calculator</Link>.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Reading the result</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li>Each total adds the reduced Subsidized, Unsubsidized, and Grad PLUS amounts for that scenario.</li>
+              <li>The Change column is Scenario B minus Scenario A, output by output.</li>
+              <li>Warnings added appear in Scenario B but not in A. Warnings removed appear in A but not in B.</li>
+              <li>
+                Equal distribution splits the reduced amount evenly across the terms. Proportional distribution
+                weights each term by its enrolled credits.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Privacy and limits</h2>
+            <p className="mt-2 text-muted-foreground">
+              Inputs are not stored by the service. A saved comparison stays in this browser until you clear it.
+              Results are estimates, not awards. They do not read COD or NSLDS records, and your school makes the
+              final decision.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Related pages</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li><Link to="/bulk" className="text-primary underline-offset-2 hover:underline">Bulk calculator</Link>, for a whole list from a CSV or Excel file</li>
+              <li><Link to="/migration" className="text-primary underline-offset-2 hover:underline">Migration review</Link>, which compares approved V55 and V56 results</li>
+              <li><Link to="/methodology" className="text-primary underline-offset-2 hover:underline">Our method and sources</Link></li>
+            </ul>
+          </div>
+        </section>
       </div>
     </main>
   );

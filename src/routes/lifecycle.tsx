@@ -246,6 +246,64 @@ function LifecyclePage() {
           Grad PLUS, Parent PLUS, and lifetime maximum checks require NSLDS remaining limit data and
           are outside this public SOR tool.
         </p>
+
+        <section className="max-w-3xl space-y-8 px-1 pt-4 text-sm leading-7">
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">How to use the tracker</h2>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
+              <li>Choose dependent or independent undergraduate at the top of the page.</li>
+              <li>Enter the Subsidized and Unsubsidized amounts disbursed for each academic year.</li>
+              <li>Add a row for each extra year, and include loans from earlier schools if you know them.</li>
+              <li>Read the two bars to see how much of each aggregate limit has been used.</li>
+            </ol>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Aggregate limits used</h2>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[420px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-muted-foreground">
+                    <th className="py-2 pr-3 font-medium">Undergraduate status</th>
+                    <th className="py-2 pr-3 font-medium">Subsidized limit</th>
+                    <th className="py-2 font-medium">Combined limit</th>
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums">
+                  <tr className="border-b border-border/50">
+                    <td className="py-2 pr-3">Dependent</td>
+                    <td className="py-2 pr-3">{fmtCurrency(aggregateCap("undergrad_dependent").sub)}</td>
+                    <td className="py-2">{fmtCurrency(aggregateCap("undergrad_dependent").total)}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3">Independent</td>
+                    <td className="py-2 pr-3">{fmtCurrency(aggregateCap("undergrad_independent").sub)}</td>
+                    <td className="py-2">{fmtCurrency(aggregateCap("undergrad_independent").total)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-muted-foreground">
+              The combined limit counts Subsidized and Unsubsidized loans together. A bar changes color at 85% of
+              a limit and again when the limit is reached.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">What it does not do</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li>It does not read NSLDS. It only knows the amounts you type in.</li>
+              <li>It does not decide eligibility. Your school confirms remaining aggregate room from official records.</li>
+              <li>Entries are saved in this browser only. Nothing is sent or stored elsewhere.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Related pages</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+              <li><Link to="/guides/federal-student-loan-limits-2026-27" className="text-primary underline-offset-2 hover:underline">2026-27 federal student loan limits</Link></li>
+              <li><Link to="/calculator" className="text-primary underline-offset-2 hover:underline">Staff calculator</Link>, for one student's annual limit term by term</li>
+              <li><Link to="/student" className="text-primary underline-offset-2 hover:underline">Student estimate</Link></li>
+            </ul>
+          </div>
+        </section>
       </main>
     </div>
   );

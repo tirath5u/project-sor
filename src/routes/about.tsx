@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { POSITIONING } from "@/content/work";
@@ -57,6 +57,16 @@ export const Route = createFileRoute("/about")({
   }),
 });
 
+const TOOLS: { to: LinkProps["to"]; label: string; line: string }[] = [
+  { to: "/calculator", label: "Staff calculator", line: "One student, term by term, with every step of the reduction shown." },
+  { to: "/bulk", label: "Bulk calculator", line: "A whole list of students from a CSV or Excel file." },
+  { to: "/compare", label: "Compare two scenarios", line: "See what changes between two enrollment patterns or distribution methods." },
+  { to: "/student", label: "Student estimate", line: "A short answer you can point students and families to." },
+  { to: "/updates", label: "Aid Rule Watch", line: "New federal aid notices in plain English." },
+  { to: "/api-docs", label: "Public API", line: "Run the same calculation from your own software." },
+  { to: "/reconciliation", label: "Reconciliation learning lab", line: "Six fictional cases that move from a mismatch between two systems to a next step." },
+];
+
 const PRINCIPLES = [
   {
     title: "Show the source",
@@ -93,6 +103,38 @@ function AboutPage() {
               <p className="mt-2 text-base leading-7">{item.body}</p>
             </div>
           ))}
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-semibold">What is here for financial aid offices</h2>
+          <p className="mt-2 max-w-3xl text-base leading-7">
+            The One Big Beautiful Bill Act changed annual Direct Loan limits and requires schools to apply a
+            Schedule of Reductions for less than full-time enrollment starting in 2026-27. These tools give
+            offices a shared, public reference for that calculation.
+          </p>
+          <ul className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            {TOOLS.map((tool) => (
+              <li key={tool.label} className="text-base leading-7">
+                <Link to={tool.to} className="font-semibold text-primary underline-offset-2 hover:underline">
+                  {tool.label}
+                </Link>
+                <span className="block text-muted-foreground">{tool.line}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-semibold">What these tools are not</h2>
+          <p className="mt-2 max-w-3xl text-base leading-7">
+            This is an independent project. It is not affiliated with or endorsed by the U.S. Department of
+            Education. Results are estimates, not awards. The tools do not originate loans in COD and do not read
+            NSLDS records, and your school makes the final decision. Parts of 2026-27 still depend on open
+            federal guidance, and those items are flagged where they affect a result.
+          </p>
+          <p className="mt-2 max-w-3xl text-base leading-7">
+            Found a result you disagree with? <Link to="/support" className="text-primary underline-offset-2 hover:underline">Support</Link> explains what to send.
+          </p>
         </section>
 
         <section className="rounded-2xl border border-border bg-muted/40 p-6 sm:p-8">
