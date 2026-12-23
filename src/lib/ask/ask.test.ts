@@ -38,17 +38,17 @@ it("fails closed on a missing key, quota, refusal, or an unreadable form", async
   }
   expect(model).not.toHaveBeenCalled();
   expect(await (await handleAsk(request(), deps(model))).json()).toEqual({ status: "fallback", reason: "unavailable" });
-  expect(model).toHaveBeenCalledTimes(2);
+  expect(model).toHaveBeenCalledTimes(3);
   model.mockResolvedValue({ stop_reason: "refusal", usage, content: [] });
   expect((await (await handleAsk(request(), deps(model))).json()).status).toBe("fallback");
-  expect(model).toHaveBeenCalledTimes(3);
+  expect(model).toHaveBeenCalledTimes(4);
 });
 
-it("tries once more after an unreadable form or a brief service error, but not after an empty balance", async () => {
+it("tries again after an unreadable form or a brief service error, but not after an empty balance", async () => {
   const log = vi.spyOn(console, "warn").mockImplementation(() => {});
   try {
     const error = (status: number) => Anthropic.APIError.generate(status, undefined, "no", new Headers());
-    expect((await (await handleAsk(request(), deps(vi.fn().mockResolvedValueOnce(response("oops")).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
+    expect((await (await handleAsk(request(), deps(vi.fn().mockResolvedValueOnce(response("oops")).mockResolvedValueOnce(response("I can help with that.")).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
     expect((await (await handleAsk(request(), deps(vi.fn().mockRejectedValueOnce(error(529)).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
     const empty = vi.fn().mockRejectedValue(error(402));
     expect((await (await handleAsk(request(), deps(empty))).json()).status).toBe("fallback");
