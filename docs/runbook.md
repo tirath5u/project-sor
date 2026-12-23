@@ -125,3 +125,11 @@ suspected vulnerabilities.
 Maintainer: **Tirath Chhatriwala** - see the contact line in
 [`README.md`](../README.md). This is a personal open-source project; there
 is no on-call rotation. Best-effort response, no SLA.
+
+### Ask Ed questions and feedback
+
+Real questions, ratings, and comments are saved in `ask_questions` for one year.
+The database update is `supabase/migrations/20261223200000_ask_feedback.sql`. Until it
+runs, questions are still saved, but ratings are not. `/api/ask-export` returns the
+rows only to a caller with the `ASK_EXPORT_KEY` secret (24 characters or more). With no
+secret set, it answers "Not found". Requests with the `x-ask-test: 1` header are not saved.

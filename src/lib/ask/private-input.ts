@@ -1,0 +1,2 @@
+/** Names, school names, and identifiers that should not be sent or saved. */
+export const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is\b(?!\s+(?:on|a|an|not|using|doing|saying|telling|making|cutting|reducing|clock|nonterm|non-term|term|standard|semester|quarter)\b))\b)/i;

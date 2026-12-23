@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Answer } from "@/components/ask/Answer";
 import { AskStory } from "@/components/ask/AskStory";
+import { Feedback } from "@/components/ask/Feedback";
 import { EdSlot } from "@/components/ask/EdSlot";
 import { useEd } from "@/components/ask/useEd";
 import styles from "@/components/ask/ask-ed.css?url";
@@ -12,6 +13,17 @@ const status = createServerFn({ method: "GET" }).handler(async () =>
 );
 const plugin = "https://chatgpt.com/plugins/plugin_asdk_app_6ac5658b32908191b846907bb1ef577d";
 type Message = { role: "user" | "assistant"; content: string; signature?: string };
+// The name of the site that linked here, or the "utm_source" in a shared link.
+function cameFrom() {
+  const source = new URLSearchParams(window.location.search).get("utm_source");
+  if (source && /^[a-z0-9.-]{1,80}$/i.test(source)) return source;
+  try {
+    const host = new URL(document.referrer).hostname;
+    return host && host !== window.location.hostname ? host.slice(0, 80) : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const title = "Ask Ed | Federal student loan limit answers";
 const description =
@@ -56,6 +68,7 @@ function AskPage() {
   const [pending, setPending] = useState(false);
   const [fallback, setFallback] = useState("");
   const [privacy, setPrivacy] = useState("");
+  const [refs, setRefs] = useState<Record<number, string>>({});
   const [started, setStarted] = useState(false);
   const [typing, setTyping] = useState(false);
   const [justAnswered, setJustAnswered] = useState(false);
@@ -103,7 +116,7 @@ function AskPage() {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
+        body: JSON.stringify({ messages: next, cameFrom: cameFrom() }),
       });
       const result = await response.json();
       if (result.status === "privacy") {
@@ -115,6 +128,7 @@ function AskPage() {
           ...next,
           { role: "assistant", content: result.answer, signature: result.signature },
         ]);
+        if (result.ref) setRefs((all) => ({ ...all, [next.length]: result.ref }));
         setJustAnswered(true);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
       } else {
@@ -133,7 +147,7 @@ function AskPage() {
 
   const turns = messages.flatMap((message, i) =>
     message.role === "user"
-      ? [{ question: message.content, answer: messages[i + 1]?.content }]
+      ? [{ question: message.content, answer: messages[i + 1]?.content, ref: refs[i + 1] }]
       : [],
   );
   return (
@@ -156,6 +170,7 @@ function AskPage() {
                 <li key={i}>
                   <p className="ed-question">{turn.question}</p>
                   {turn.answer && <Answer text={turn.answer} />}
+                  {turn.ref && <Feedback key={turn.ref} answerRef={turn.ref} />}
                 </li>
               ))}
             </ol>
@@ -216,7 +231,8 @@ function AskPage() {
             </div>
             <p id="sor-privacy" className="ed-note">
               Do not include names, IDs, or school names. An outside AI service reads your question,
-              and we may use questions to improve answers. <Link to="/privacy">Privacy</Link>
+              and we may use questions and feedback to improve answers.{" "}
+              <Link to="/privacy">Privacy</Link>
             </p>
             <p className="ed-note">
               Ask Ed is an independent tool. It is not the U.S. Department of Education (ED).
