@@ -2,7 +2,8 @@
 - [x] Verify the reported public-page headings in the running app.
 - [x] Correct the sitemap and crawler sitemap directive to the published project origin.
 - [x] Verify both ownership tags render in preview and request publication.
-- [ ] Complete Google verification, property setup and sitemap submission once the requested deployment serves the corrected tag and sitemap. The live check still returned the previous version.
+- [x] Confirm corrected deployment, complete Google verification, add the root property and submit the sitemap. Google lists the property as siteOwner and recorded the submission on 2026-12-23.
+- [ ] Google sitemap processing remains pending with one unspecified error. Its status response gives no cause; further diagnosis waits on Google providing details in Search Console.
 - [x] Record the three addressed SEO findings; all 533 tests and the build pass.
 
 # Reconciliation review
