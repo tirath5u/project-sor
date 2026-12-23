@@ -9,7 +9,7 @@ Built and maintained by **Tirath Chhatriwala**, Product Manager with over 14 yea
 [![Live API](https://img.shields.io/badge/API-sor.myproduct.life-7100EB.svg)](https://sor.myproduct.life/api/public/v1/health)
 [![API Docs](https://img.shields.io/badge/Docs-api--docs-4B2E83.svg)](https://sor.myproduct.life/api-docs)
 
-> **Try it now:** [sor.myproduct.life](https://sor.myproduct.life)
+> **Try it now:** [sor.myproduct.life/calculator](https://sor.myproduct.life/calculator)
 >
 > **API docs:** [sor.myproduct.life/api-docs](https://sor.myproduct.life/api-docs)
 >
@@ -332,7 +332,7 @@ This project is an independent, open implementation of the U.S. Department of Ed
 **Tirath Chhatriwala**, Product Manager, in EdTech and Higher Education with over 14 years of experience.
 
 - Hub: [myproduct.life](https://myproduct.life)
-- This tool: [sor.myproduct.life](https://sor.myproduct.life)
+- This tool: [sor.myproduct.life/calculator](https://sor.myproduct.life/calculator)
 - LinkedIn: [Tirath Chhatriwala](https://www.linkedin.com/in/tirath-c-7228b814/)
 - More projects: <https://github.com/tirath5u>
 

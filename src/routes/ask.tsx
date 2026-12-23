@@ -52,6 +52,7 @@ export const Route = createFileRoute("/ask")({
       { name: "twitter:image", content: "https://sor.myproduct.life/ed/ask-ed-share.png" },
     ],
     links: [
+      { rel: "canonical", href: "https://sor.myproduct.life/ask" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Caprasimo&display=swap",

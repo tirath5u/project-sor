@@ -17,7 +17,7 @@ export function SiteFooter() {
               <h2 className="text-base font-bold">{group.heading}</h2>
               <ul className="mt-2">
                 {group.links.map((link) => (
-                  <li key={link.href}><NavLink href={link.href} className="inline-flex min-h-8 items-center text-[15px] underline-offset-4 hover:underline">{link.label}</NavLink></li>
+                  <li key={link.href}><NavLink href={link.href} className="inline-flex min-h-8 items-center py-1 text-[15px] leading-5 underline-offset-4 hover:underline">{link.label}</NavLink></li>
                 ))}
               </ul>
             </div>
