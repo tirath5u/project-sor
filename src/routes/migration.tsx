@@ -12,7 +12,7 @@ import {
 
 const MIGRATION_TITLE = "Migration Review: Compare V55 and V56 Results | SOR Calculator";
 const MIGRATION_DESCRIPTION =
-  "Compare a stored, approved V55 baseline with the current V56 engine for a known fixture. A migration aid, not a general historical calculator.";
+  "Compare a stored, approved V55 baseline with V56 (version 1.3.1) for a known fixture. The current engine is version 1.6.0. A migration aid, not a general historical calculator.";
 const MIGRATION_URL = "https://sor.myproduct.life/migration";
 
 export const Route = createFileRoute("/migration")({
@@ -93,8 +93,9 @@ function MigrationPage() {
             Compare approved V55 and V56 results
           </h1>
           <p className="text-base leading-7 text-muted-foreground">
-            Review a stored, approved V55 baseline against the current V56 engine. This is a
-            migration aid for known fixtures, not a general historical calculator.
+            Review a stored, approved V55 baseline against V56 (version 1.3.1). The current
+            engine is version 1.6.0. This is a migration aid for known fixtures, not a general
+            historical calculator.
           </p>
         </section>
         <form
