@@ -145,7 +145,7 @@ function WelcomePage() {
           <Row to="/methodology" title="Our method and sources" line="How the calculators reach a number" />
         </ul>
         <p className="mt-10 max-w-[66ch]">
-          Looking for a different federal student aid rule? <a href={`${HUB}/ask-regs`} className={text}>Ask Regs</a> searches
+          Looking for a different federal student aid rule? <a href={`${HUB}/query-reg`} className={text}>Query Reg</a> searches
           the wider rules and links to the official text.
         </p>
       </section>

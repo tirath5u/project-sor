@@ -12,7 +12,7 @@ const paths = new Set(
 
 describe("shared menu", () => {
   it("keeps the agreed order on both sites", () => {
-    expect(NAV.map((e) => e.label)).toEqual(["Ask Ed", "Ask Regs", "Calculators", "Rules and guides", "AI and developers", "About"]);
+    expect(NAV.map((e) => e.label)).toEqual(["Ask Ed", "Query Reg", "Calculators", "Rules and guides", "AI and developers", "About"]);
   });
   it("uses full addresses, and every page on this site exists", () => {
     for (const { href } of [...menu, ...FOOTER.flatMap((g) => g.links)]) {

@@ -11,7 +11,7 @@ export type NavEntry = { label: string; href: string } | { label: string; sectio
 
 export const NAV: NavEntry[] = [
   { label: "Ask Ed", href: `${SOR}/ask` },
-  { label: "Ask Regs", href: `${HUB}/ask-regs` },
+  { label: "Query Reg", href: `${HUB}/query-reg` },
   {
     label: "Calculators",
     sections: [
@@ -72,7 +72,7 @@ export const FOOTER: { heading: string; links: { href: string; label: string }[]
     heading: "Ask",
     links: [
       { href: `${SOR}/ask`, label: "Ask Ed" },
-      { href: `${HUB}/ask-regs`, label: "Ask Regs" },
+      { href: `${HUB}/query-reg`, label: "Query Reg" },
       { href: `${SOR}/mcp-guide`, label: "Ask in ChatGPT" },
     ],
   },
