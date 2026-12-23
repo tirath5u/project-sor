@@ -17,29 +17,59 @@ export type Database = {
       ask_questions: {
         Row: {
           asked_at: string
+          browser: string | null
+          came_from: string | null
+          comment: string | null
+          country: string | null
+          device: string | null
           follow_up: boolean
           id: number
           outcome: string
           question: string | null
+          rated_at: string | null
+          rating: string | null
+          ref: string | null
+          result: string | null
+          system: string | null
           topic: string
           used_calculator: boolean
         }
         ComputedFields: never
         Insert: {
           asked_at?: string
+          browser?: string | null
+          came_from?: string | null
+          comment?: string | null
+          country?: string | null
+          device?: string | null
           follow_up?: boolean
           id?: never
           outcome: string
           question?: string | null
+          rated_at?: string | null
+          rating?: string | null
+          ref?: string | null
+          result?: string | null
+          system?: string | null
           topic: string
           used_calculator?: boolean
         }
         Update: {
           asked_at?: string
+          browser?: string | null
+          came_from?: string | null
+          comment?: string | null
+          country?: string | null
+          device?: string | null
           follow_up?: boolean
           id?: never
           outcome?: string
           question?: string | null
+          rated_at?: string | null
+          rating?: string | null
+          ref?: string | null
+          result?: string | null
+          system?: string | null
           topic?: string
           used_calculator?: boolean
         }
@@ -69,12 +99,33 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      rate_ask_question: {
+        Args: { p_comment: string; p_rating: string; p_ref: string }
+        Returns: undefined
+      }
       reserve_lab_call: { Args: { p_visitor_hash: string }; Returns: Json }
       save_ask_question: {
         Args: {
           p_follow_up: boolean
           p_outcome: string
           p_question: string
+          p_topic: string
+          p_used_calculator: boolean
+        }
+        Returns: undefined
+      }
+      save_ask_question_v2: {
+        Args: {
+          p_browser: string
+          p_came_from: string
+          p_country: string
+          p_device: string
+          p_follow_up: boolean
+          p_outcome: string
+          p_question: string
+          p_ref: string
+          p_result: string
+          p_system: string
           p_topic: string
           p_used_calculator: boolean
         }
