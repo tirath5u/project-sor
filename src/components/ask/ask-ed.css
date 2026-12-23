@@ -743,7 +743,7 @@ li:nth-child(5) > .ed-spine::before {
 }
 .ed-hero:not([data-talking]) .ed-note {
   margin-top: clamp(0.35rem, 1.2svh, 0.8rem);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 

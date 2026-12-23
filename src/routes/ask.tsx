@@ -234,16 +234,17 @@ function AskPage() {
             {turns.filter((turn) => turn.answer).length > 1 && (
               <ShareRow label="Share this whole conversation:" turns={turns} />
             )}
-            <p id="sor-privacy" className="ed-note">
-              Please do not include personal identifiers (PII). See our{" "}
-              <Link to="/privacy">Privacy</Link> and <Link to="/terms">Terms</Link>.
-            </p>
-            <p className="ed-note">
-              Ask Ed is an independent financial aid tool focused on the Reduced Annual Loan Limit
-              (Schedule of Reductions). It is not the U.S. Department of Education (ED). Your
-              financial aid office makes the final decision.
-            </p>
             {!started && <ShareRow label="Share Ask Ed:" className="ed-sharing-page" />}
+            <p id="sor-privacy" className="ed-note">
+              Please leave out personal identifiers (PII). Not the U.S. Department of Education.{" "}
+              <Link to="/privacy">Privacy</Link> and <Link to="/terms">Terms</Link>
+            </p>
+            {started && (
+              <p className="ed-note">
+                Ask Ed is an independent financial aid tool focused on the Reduced Annual Loan Limit
+                (Schedule of Reductions). Your financial aid office makes the final decision.
+              </p>
+            )}
           </div>
         </div>
       </section>

@@ -100,8 +100,9 @@ export function AskStory() {
           </li>
         </ol>
         <p className="ed-limits">
-          <strong>What Ed covers.</strong> Ed is focused on the Reduced Annual Loan Limit. Your
-          school sets the final amount.
+          <strong>What Ed covers.</strong> Ask Ed is an independent financial aid tool focused on
+          the Reduced Annual Loan Limit (Schedule of Reductions). It is not the U.S. Department of
+          Education (ED). Your financial aid office makes the final decision.
         </p>
       </section>
 
