@@ -5,6 +5,7 @@ import { Answer } from "@/components/ask/Answer";
 import { AskStory } from "@/components/ask/AskStory";
 import { Feedback } from "@/components/ask/Feedback";
 import { EdSlot } from "@/components/ask/EdSlot";
+import { ShareRow } from "@/components/ask/ShareRow";
 import { useEd } from "@/components/ask/useEd";
 import styles from "@/components/ask/ask-ed.css?url";
 
@@ -159,8 +160,8 @@ function AskPage() {
           <span aria-hidden="true">Ed</span>
         </h1>
         <p className="ed-lead">
-          Questions about the reduced annual loan limit? The rules changed, and the answers are all
-          over the place. Start here.
+          <strong>Reduced Annual Loan Limit</strong>, previously called Schedule of Reductions
+          (SOR). The rules keep changing. This is your place for answers.
         </p>
         <div className="ed-desk">
           <EdSlot name="rail" />
@@ -170,6 +171,7 @@ function AskPage() {
                 <li key={i}>
                   <p className="ed-question">{turn.question}</p>
                   {turn.answer && <Answer text={turn.answer} />}
+                  {turn.answer && <ShareRow label="Share this answer:" turns={[turn]} />}
                   {turn.ref && <Feedback key={turn.ref} answerRef={turn.ref} />}
                 </li>
               ))}
@@ -229,16 +231,20 @@ function AskPage() {
                 </form>
               )}
             </div>
+            {turns.filter((turn) => turn.answer).length > 1 && (
+              <ShareRow label="Share this whole conversation:" turns={turns} />
+            )}
+            {!started && <ShareRow label="Share Ask Ed:" className="ed-sharing-page" />}
             <p id="sor-privacy" className="ed-note">
-              Do not include names, IDs, or school names. An outside AI service reads your question,
-              and we may use questions and feedback to improve answers.{" "}
-              <Link to="/privacy">Privacy</Link>
+              Please leave out personal identifiers (PII). Not the U.S. Department of Education.{" "}
+              <Link to="/privacy">Privacy</Link> and <Link to="/terms">Terms</Link>
             </p>
-            <p className="ed-note">
-              Ask Ed is an independent tool. It is not the U.S. Department of Education (ED).
-              Answers are for planning, not official guidance. Your financial aid office makes the
-              final decision.
-            </p>
+            {started && (
+              <p className="ed-note">
+                Ask Ed is an independent financial aid tool focused on the Reduced Annual Loan Limit
+                (Schedule of Reductions). Your financial aid office makes the final decision.
+              </p>
+            )}
           </div>
         </div>
       </section>

@@ -1315,14 +1315,14 @@ export function mountEd(canvas: HTMLCanvasElement, options: EdOptions = {}): EdH
         x > 0 ? 0.07 : -0.09,
       ).rotation.y = 0.1;
   };
-  book(0.0, 0.7, 0.17, 0.52, 0.03, M.cobalt, label("HANDBOOK", C.cobalt, "#fff3d9"), [
+  book(0.0, 0.7, 0.17, 0.52, 0.03, M.cobalt, label("eCFR", C.cobalt, "#fff3d9"), [
     [0.02, M.coral],
     [-0.02, M.marigold],
   ]);
   book(0.165, 0.64, 0.155, 0.48, -0.12, M.coral, label("LOAN RULES", C.coral, "#fff3d9"), [
     [0.01, M.mint],
   ]);
-  book(0.315, 0.58, 0.14, 0.46, 0.08, M.marigold, label("FAQ", C.marigold, "#22336f"), [
+  book(0.315, 0.58, 0.14, 0.46, 0.08, M.marigold, label("FSA HANDBOOK", C.marigold, "#22336f"), [
     [0.01, M.cobalt],
     [-0.02, M.coral],
   ]);
@@ -1355,10 +1355,10 @@ export function mountEd(canvas: HTMLCanvasElement, options: EdOptions = {}): EdH
       g.strokeStyle = g.fillStyle = "#fff3d9";
       g.lineWidth = 8;
       g.strokeRect(22, 22, 212, 296);
-      g.font = "700 170px Georgia, serif";
+      g.font = "800 86px 'Aptos Display', 'Trebuchet MS', 'Segoe UI', sans-serif";
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.fillText("\u00a7", 128, 172);
+      g.fillText("eCFR", 128, 172, 190);
     }),
   );
   for (const s of [-1, 1]) {
