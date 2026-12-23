@@ -5,6 +5,13 @@ import { Reading } from "./read-question";
 
 const terms = (...credits: number[]) => credits.map((c) => ({ credits: c }));
 const graduate = { level: "graduate" }, professional = { level: "professional" };
+it("matches the calculator in the summer example", () => {
+  const pct = (summer?: number) => composeAnswer(Reading.parse({ ...graduate, terms: terms(6, 6), fullTimePerTerm: 12, ...(summer ? { summer: { credits: summer, fullTime: 12 } } : {}), topics: [], wantsEstimate: true })).answer;
+  expect(pct()).toContain("50%");
+  expect(pct(12)).toContain("67%");
+  expect(pct(6)).toContain("50%");
+});
+
 it.each([
   ["Part time MSW", { ...graduate, terms: terms(6, 6), fullTimePerTerm: 12 }],
   ["part time MBA", { ...graduate, terms: terms(3, 3), fullTimePerTerm: 9 }],

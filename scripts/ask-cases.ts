@@ -112,10 +112,10 @@ export const cases: Case[] = [
   // Adapted from questions schools publish from their students, plus everyday wordings
   {say:["Can I add a class just to avoid a loan reduction?"],has:["raise your limit"]},
   {say:["What happens if I change my enrollment?"],has:["recalculate"]},
-  {say:["Will taking summer classes get me back up to full time?"],has:["summer","full-time credits"]},
+  {say:["Will taking summer classes get me back up to full time?"],has:["can raise","full-time credits","67%"]},
   {say:["Do online classes count the same?"],has:["Your school decides"]},
   {say:["If I'm part time can I still get any federal loans at all?"],has:["half time"]},
-  {say:["Are private loans reduced too?"],has:["studentaid.gov"]},
+  {say:["Are private loans reduced too?"],has:["only to federal Direct Loans"]},
   {say:["Is my Pell Grant cut because of this too?"],has:["studentaid.gov"]},
   {say:["are they allowed to do this to us"],has:["federal rule"]},
   {say:["who came up with this"],has:["federal rule"]},
