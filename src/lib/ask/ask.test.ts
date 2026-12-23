@@ -197,7 +197,8 @@ it("ties every rule answer to published rules, in plain text", () => {
 
 it("links each answer to the official document it cites", () => {
   expect(topicText("remainingPeriod").match(/https:\S+/g)).toHaveLength(2);
-  expect(topicText("exceptionLength")).not.toContain("https:");
+  expect(topicText("exceptionLength")).toContain("ch4-annual-aggregate");
+  expect(topicText("exceptionLength")).not.toContain("FAQReducing");
   expect(topicText("belowHalfTime")).toContain("ch4-annual-aggregate");
   const { answer } = composeAnswer(Reading.parse({ wantsEstimate: true, level: "graduate", terms: [{ credits: 6 }, { credits: 6 }], fullTimePerTerm: 9 }));
   expect(answer.match(/https:\S+/g)).toHaveLength(1);
