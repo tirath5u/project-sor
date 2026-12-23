@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://project-sor.lovable.app/sitemap.xml
+Sitemap: https://sor.myproduct.life/sitemap.xml

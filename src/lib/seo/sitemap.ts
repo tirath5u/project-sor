@@ -1,7 +1,7 @@
 import { UPDATES_LAST_CHECKED } from "@/lib/updates/updates";
 import { EXAMPLES_LAST_REVIEWED, WORKED_EXAMPLES } from "@/lib/examples/examples";
 
-export const BASE_URL = "https://project-sor.lovable.app";
+export const BASE_URL = "https://sor.myproduct.life";
 
 // Derived from `git log -1 --format=%cs -- <route file> [content/data file]`.
 // Hardcoded because deployed builds do not have git history. Content sources are
