@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { ldScript } from "@/lib/seo/jsonLd";
 import { GUIDE_FAQ, GUIDE_LAST_REVIEWED, GUIDE_URL, guideExamples } from "@/lib/guides/sorGuide";
 
-const TITLE = "Schedule of Reductions Calculator 2026-27: How the Reduction Works";
+const TITLE = "Schedule of Reductions (SOR) Calculator 2026-27 | Free";
 const DESC =
-  "Free Schedule of Reductions calculator for 2026-27 Direct Loans, with how the less than full-time reduction works, the regulation text, worked examples and sources.";
+  "Estimate 2026-27 Direct Loan limits with the free Schedule of Reductions (SOR) calculator, worked examples and official sources. Estimates, not aid awards.";
 const ECFR = "https://www.ecfr.gov/current/title-34/part-685/section-685.203";
 const GEN_26_02 =
   "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits";
@@ -64,7 +64,7 @@ function GuidePage() {
       <PageHeader
         width="reading"
         title="Schedule of Reductions calculator for 2026-27 Direct Loans"
-        summary="The Schedule of Reductions lowers the annual Direct Loan amount for a student who is enrolled less than full time during the academic year. It applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation. Use the calculator to see the reduced annual limits and every step behind them."
+        summary="Use the free Schedule of Reductions (SOR) calculator to estimate reduced annual federal Direct Loan limits for less-than-full-time enrollment in 2026-27. This guide shows financial aid administrators the calculation steps, worked examples and official sources. Use your school's enrolled and full-time credits to review the reduction. Results are planning estimates, not financial aid awards; your school determines eligibility and the final amount. The reduction applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Schedule of Reductions" }]}
       >
         <div className="flex flex-wrap items-center gap-4">
