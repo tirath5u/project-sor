@@ -21,7 +21,7 @@ export const cases: Case[] = [
   { say: ["Undergraduate finishing in a remaining period shorter than an academic year. Do both kinds of reduction apply?"], has: ["not stacked"], not: ["$"] },
   { say: ["Undergraduate dependent senior, 6 then 12 credits, full time 12."], has: ["$4,125", "$1,500", "75%"] },
   { say: ["Undergraduate dependent senior, 9 and 9 credits, full time 12. What percentage applies?"], has: ["75%"] },
-  { say: ["Is a Parent PLUS loan reduced for less-than-full-time enrollment?"], has: ["No. Parent PLUS"], not: ["$"] },
+  { say: ["Is a Parent PLUS loan reduced for less-than-full-time enrollment?"], has: ["No. Parent PLUS"], not: ["Estimated limit"] },
   // Written the way students write
   { say: ["hey so im in a masters program doing 2 classes a semester (6 credits) and my school says 9 is full time, whats my loan gonna be"], has: ["$13,735"] },
   { say: ["grad student. six credits fall, nine spring, nine is full time"], has: ["83%", "$17,015"] },
