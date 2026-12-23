@@ -86,6 +86,19 @@ it("still blocks private information anywhere in history, but accepts a correcte
   expect(model).toHaveBeenCalledOnce();
 });
 
+it("allows a follow-up after Ed's privacy answer", async () => {
+  const model = vi.fn()
+    .mockResolvedValueOnce(response(JSON.stringify({ topics: ["sharedPrivacy"], wantsEstimate: false })))
+    .mockResolvedValue(response(greeting));
+  const opening = { role: "user" as const, content: "Do you need my name?" };
+  const first = await (await handleAsk(request([opening]), deps(model))).json();
+  expect(first).toMatchObject({ status: "answered", answer: topicText("sharedPrivacy") });
+  const genuine = { role: "assistant" as const, content: first.answer, signature: first.signature };
+  const followUp = await handleAsk(request([opening, genuine, { role: "user", content: "What is half time?" }]), deps(model));
+  expect(await followUp.json()).toMatchObject({ status: "answered", answer: topicText("start") });
+  expect(model).toHaveBeenCalledTimes(2);
+});
+
 it("accepts only prior replies this server gave to the same conversation", async () => {
   const model = vi.fn().mockResolvedValue(response(greeting));
   const first = { role: "user", content: "I am a graduate student." };

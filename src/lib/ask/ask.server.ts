@@ -87,7 +87,7 @@ export async function handleAsk(request: Request, deps = {
       if (isTest) return;
       await deps.save({ question: history.at(-1)!.content, outcome, followUp: history.length > 1, usedCalculator, ref, answer, visitor: visitorOf(request, parsed.data.cameFrom) });
     };
-    if (parsed.data.messages.some(({ content }) => privateInput.test(content))) {
+    if (parsed.data.messages.some(({ role, content }) => role === "user" && privateInput.test(content))) {
       if (deps.reserve(request, deps.key)) await save("private_info_blocked");
       return reply({ status: "privacy", answer: "I do not need names, school names, or identifying information. Remove it and try again.", tools: [], cost: 0 });
     }
