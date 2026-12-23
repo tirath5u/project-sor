@@ -25,7 +25,11 @@ export const Route = createFileRoute("/bulk")({
     meta: [
       { title: "Bulk SOR calculator | Schedule of Reductions" },
       { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: "Bulk SOR calculator | Schedule of Reductions" },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: "https://sor.myproduct.life/bulk" },
     ],
+    links: [{ rel: "canonical", href: "https://sor.myproduct.life/bulk" }],
   }),
   component: Bulk,
 });

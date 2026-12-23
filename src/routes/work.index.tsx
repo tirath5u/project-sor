@@ -36,10 +36,9 @@ function WorkIndexPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Proof of work"
         title="Product work: case studies in federal student aid"
         summary={POSITIONING}
-        crumbs={[{ label: "Home", to: "/" }, { label: "Work" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Work" }]}
       />
       <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
         <ul className="grid gap-5 lg:grid-cols-3">

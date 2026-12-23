@@ -4,7 +4,7 @@
  */
 export const LL_GUIDE_PATH = "/guides/federal-student-loan-limits-2026-27";
 export const LL_GUIDE_URL = `https://sor.myproduct.life${LL_GUIDE_PATH}`;
-export const LL_LAST_REVIEWED = "December 8, 2026";
+export const LL_LAST_REVIEWED = "December 23, 2026";
 
 export const LL_TITLE = "Federal Student Loan Limits for 2026-27: What Changed on July 1, 2026";
 export const LL_DESCRIPTION =
@@ -17,6 +17,9 @@ export const ECFR_685_203 =
 /** GEN-26-02 URL already used on /changes and the first guide. */
 export const GEN_26_02_URL =
   "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits";
+
+const HANDBOOK_V8C4 =
+  "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits";
 
 export type Quote = { cite: string; text: string };
 export type Section = {
@@ -33,6 +36,20 @@ export const LL_INTRO = [
 ];
 
 export const LL_SECTIONS: Section[] = [
+  {
+    id: "graduate-professional-limits",
+    heading: "Graduate and professional yearly limits",
+    paragraphs: [
+      "Whether a program counts as professional decides which limit applies. ED keeps an interim list of professional degrees under two court orders, last updated October 30, 2026 (Electronic Announcement GENERAL-26-42). Ask your school which limit applies to your program.",
+    ],
+    quotes: [
+      {
+        cite: "2026-27 FSA Handbook, Volume 8, Chapter 4",
+        text: "Graduate students may continue to borrow up to $20,500 for any academic year under the Direct Unsubsidized Loan Program, while professional students may borrow up to $50,000 for any academic year.",
+      },
+    ],
+    source: { label: "2026-27 FSA Handbook, Volume 8, Chapter 4 (read December 23, 2026)", url: HANDBOOK_V8C4 },
+  },
   {
     id: "grad-plus",
     heading: "Graduate and professional students and Direct PLUS Loans",
@@ -62,7 +79,7 @@ export const LL_SECTIONS: Section[] = [
       },
       {
         cite: "34 CFR 685.203(f)(2)(ii)",
-        text: "The limitation for annual loan limits described in paragraph (f)(2)(i) of this section shall not be applicable to parent borrowers, who borrow a loan on behalf of a dependent student, during the period of the student's expected time to credential, if- (A) the student is enrolled in a program of study at an institution as of June 30, 2026; and (B) a Direct Loan was made to the parent borrower for such program of study on behalf of the dependent student, or a Direct Loan was made to the dependent student for such pr...",
+        text: "The limitation for annual loan limits described in paragraph (f)(2)(i) of this section shall not be applicable to parent borrowers, who borrow a loan on behalf of a dependent student, during the period of the student's expected time to credential, if- (A) the student is enrolled in a program of study at an institution as of June 30, 2026; and (B) a Direct Loan was made to the parent borrower for such program of study on behalf of the dependent student, or a Direct Loan was made to the dependent student for such program of study.",
       },
     ],
     source: { label: "34 CFR 685.203(f), eCFR, point-in-time 2026-11-16", url: ECFR_685_203 },
@@ -88,13 +105,19 @@ export const LL_SECTIONS: Section[] = [
 ];
 
 export const LL_NOT_COVERED = [
-  "The other Direct Loan annual and aggregate limits and the graduate unsubsidized limits. They are not listed here because they are not quoted above; check eCFR section 685.203 and your school.",
+  "The other Direct Loan annual and aggregate limits. They are not listed here because they are not quoted above; check eCFR section 685.203 and your school.",
   "Loan fees.",
   "Interest rates.",
   "Repayment plans.",
 ];
 
 export const LL_SOURCES: { label: string; url?: string; asOf: string }[] = [
+  { label: "2026-27 FSA Handbook, Volume 8, Chapter 4", url: HANDBOOK_V8C4, asOf: "2026-12-23" },
+  {
+    label: "GENERAL-26-42, interim list of professional degrees",
+    url: "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-29/update-list-professional-degree-programs-due-court-order-updated-oct-30-2026",
+    asOf: "2026-10-30",
+  },
   { label: "34 CFR 685.200 (eCFR)", url: ECFR_685_200, asOf: "2026-11-16" },
   { label: "34 CFR 685.203 (eCFR)", url: ECFR_685_203, asOf: "2026-11-16" },
   { label: "Dear Colleague Letter GEN-26-02 (FSA Partner Connect)", url: GEN_26_02_URL, asOf: "2026-06-26" },

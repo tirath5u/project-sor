@@ -35,7 +35,7 @@ export const Route = createFileRoute("/guides/federal-student-loan-limits-2026-2
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "SOR Calculator", item: "https://sor.myproduct.life/" },
+          { "@type": "ListItem", position: 1, name: "Calculators", item: "https://sor.myproduct.life/" },
           { "@type": "ListItem", position: 2, name: "Federal student loan limits 2026-27", item: LL_GUIDE_URL },
         ],
       }),
@@ -58,10 +58,10 @@ function LoanLimitsGuide() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Guide"
+        width="reading"
         title={LL_TITLE}
         summary={LL_INTRO.join(" ")}
-        crumbs={[{ label: "Home", to: "/" }, { label: "Guides" }, { label: "Federal loan limits 2026-27" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Federal loan limits 2026-27" }]}
       >
         <p className="text-sm text-muted-foreground">Last reviewed {LL_LAST_REVIEWED}</p>
       </PageHeader>
@@ -119,8 +119,8 @@ function LoanLimitsGuide() {
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild>
-              <Link to="/">
-                Open the calculator <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Link to="/calculator">
+                Open the staff calculator <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
             <Button asChild variant="outline">

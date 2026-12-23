@@ -16,7 +16,11 @@ export interface SitemapEntry {
 }
 
 export const SITEMAP_ENTRIES: SitemapEntry[] = [
-  { path: "/", lastmod: "2026-12-08", changefreq: "weekly", priority: "1.0" },
+  { path: "/", lastmod: "2026-12-23", changefreq: "weekly", priority: "1.0" },
+  { path: "/ask", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
+  { path: "/calculator", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
+  { path: "/bulk", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
+  { path: "/student/loan-limit-exception", lastmod: "2026-12-12", changefreq: "monthly", priority: "0.7" },
   { path: "/student", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.9" },
   { path: "/student/advanced", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.8" },
   { path: "/work", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.8" },

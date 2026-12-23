@@ -120,10 +120,10 @@ function ExamplePage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow={`Example: ${example.audience.toLowerCase()} student, 2026-27`}
+        width="reading"
         title={example.question}
         crumbs={[
-          { label: "Home", to: "/" },
+          { label: "Calculators", to: "/" },
           { label: "Worked examples", to: "/examples" },
           { label: example.audience },
         ]}
@@ -211,7 +211,7 @@ function ExamplePage() {
             </Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/">Staff calculator</Link>
+            <Link to="/calculator">Staff calculator</Link>
           </Button>
         </div>
 

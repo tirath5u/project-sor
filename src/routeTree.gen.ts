@@ -15,6 +15,7 @@ import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as BulkRouteImport } from './routes/bulk'
 import { Route as BulkWorkerDotjsRouteImport } from './routes/bulk-worker[.]js'
+import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as ChangesRouteImport } from './routes/changes'
 import { Route as ChangesDotxmlRouteImport } from './routes/changes[.]xml'
 import { Route as CompareRouteImport } from './routes/compare'
@@ -94,6 +95,11 @@ const BulkRoute = BulkRouteImport.update({
 const BulkWorkerDotjsRoute = BulkWorkerDotjsRouteImport.update({
   id: '/bulk-worker.js',
   path: '/bulk-worker.js',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculatorRoute = CalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangesRoute = ChangesRouteImport.update({
@@ -369,6 +375,7 @@ export interface FileRoutesByFullPath {
   '/ask': typeof AskRoute
   '/bulk': typeof BulkRoute
   '/bulk-worker.js': typeof BulkWorkerDotjsRoute
+  '/calculator': typeof CalculatorRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -427,6 +434,7 @@ export interface FileRoutesByTo {
   '/ask': typeof AskRoute
   '/bulk': typeof BulkRoute
   '/bulk-worker.js': typeof BulkWorkerDotjsRoute
+  '/calculator': typeof CalculatorRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -485,6 +493,7 @@ export interface FileRoutesById {
   '/ask': typeof AskRoute
   '/bulk': typeof BulkRoute
   '/bulk-worker.js': typeof BulkWorkerDotjsRoute
+  '/calculator': typeof CalculatorRoute
   '/changes': typeof ChangesRoute
   '/changes.xml': typeof ChangesDotxmlRoute
   '/compare': typeof CompareRoute
@@ -545,6 +554,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/bulk'
     | '/bulk-worker.js'
+    | '/calculator'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -603,6 +613,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/bulk'
     | '/bulk-worker.js'
+    | '/calculator'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -660,6 +671,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/bulk'
     | '/bulk-worker.js'
+    | '/calculator'
     | '/changes'
     | '/changes.xml'
     | '/compare'
@@ -719,6 +731,7 @@ export interface RootRouteChildren {
   AskRoute: typeof AskRoute
   BulkRoute: typeof BulkRoute
   BulkWorkerDotjsRoute: typeof BulkWorkerDotjsRoute
+  CalculatorRoute: typeof CalculatorRoute
   ChangesRoute: typeof ChangesRoute
   ChangesDotxmlRoute: typeof ChangesDotxmlRoute
   CompareRoute: typeof CompareRoute
@@ -810,6 +823,13 @@ declare module '@tanstack/react-router' {
       path: '/bulk-worker.js'
       fullPath: '/bulk-worker.js'
       preLoaderRoute: typeof BulkWorkerDotjsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculator': {
+      id: '/calculator'
+      path: '/calculator'
+      fullPath: '/calculator'
+      preLoaderRoute: typeof CalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changes': {
@@ -1187,6 +1207,7 @@ const rootRouteChildren: RootRouteChildren = {
   AskRoute: AskRoute,
   BulkRoute: BulkRoute,
   BulkWorkerDotjsRoute: BulkWorkerDotjsRoute,
+  CalculatorRoute: CalculatorRoute,
   ChangesRoute: ChangesRoute,
   ChangesDotxmlRoute: ChangesDotxmlRoute,
   CompareRoute: CompareRoute,

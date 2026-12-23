@@ -86,21 +86,6 @@ function MigrationPage() {
   const comparison = result?.comparison;
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border/70 bg-background">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2 text-sm font-semibold">
-            <Calculator className="h-4 w-4 text-primary" /> Project SOR
-          </Link>
-          <nav className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/">Calculator</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/compare">Compare scenarios</Link>
-            </Button>
-          </nav>
-        </div>
-      </header>
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
         <section className="max-w-3xl space-y-3">
           <p className="text-sm font-medium text-primary">Migration review</p>

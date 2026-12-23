@@ -33,7 +33,7 @@ export const Route = createFileRoute("/guides/schedule-of-reductions-calculator-
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "SOR Calculator", item: "https://sor.myproduct.life/" },
+            { "@type": "ListItem", position: 1, name: "Calculators", item: "https://sor.myproduct.life/" },
             { "@type": "ListItem", position: 2, name: "Schedule of Reductions guide", item: GUIDE_URL },
           ],
         },
@@ -62,15 +62,15 @@ function GuidePage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Guide"
+        width="reading"
         title="Schedule of Reductions calculator for 2026-27 Direct Loans"
         summary="The Schedule of Reductions lowers the annual Direct Loan amount for a student who is enrolled less than full time during the academic year. It applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation. Use the calculator to see the reduced annual limits and every step behind them."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Guides" }, { label: "Schedule of Reductions" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Schedule of Reductions" }]}
       >
         <div className="flex flex-wrap items-center gap-4">
           <Button asChild>
-            <Link to="/">
-              Open the calculator <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <Link to="/calculator">
+              Open the staff calculator <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
           <p className="text-sm text-muted-foreground">

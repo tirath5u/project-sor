@@ -21,10 +21,10 @@ function PrivacyPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Project SOR"
+        width="text"
         title="Privacy"
         summary="Project SOR needs scenario facts to calculate an estimate. It does not need a student's identity."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Privacy" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Privacy" }]}
       />
       <div className="mx-auto max-w-3xl space-y-9 px-4 py-10 text-sm leading-7 sm:px-6">
         <p className="text-muted-foreground">Effective December 23, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>

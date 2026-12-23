@@ -74,7 +74,7 @@
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.975 0.005 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.446 0.043 257.281);
   --accent: oklch(0.972 0.006 20);
   --accent-foreground: oklch(0.4 0.115 18);
   --destructive: oklch(0.55 0.2 25);
@@ -212,8 +212,7 @@
 
 /*
  * myproduct.life brand theme - true maroon on cool slate neutrals. Applied via
- * .theme-brand to every route except the staff calculator at "/", which keeps
- * its existing palette. .theme-student stays as an alias for older markup.
+ * .theme-brand to every route. .theme-student stays as an alias for older markup.
  */
 .theme-brand,
 .theme-student {
@@ -229,7 +228,7 @@
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.975 0.005 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.446 0.043 257.281);
   --accent: oklch(0.972 0.006 20);
   --accent-foreground: oklch(0.4 0.115 18);
   /* warm gray, not a pink wash */
@@ -262,7 +261,8 @@
 .theme-student h2,
 .theme-student h3,
 .theme-student .font-display {
-  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 750;
   letter-spacing: -0.02em;
 }
 
@@ -363,4 +363,13 @@
     box-shadow: 0 8px 24px -8px oklch(0.129 0.042 264.695 / 0.18);
     background-color: var(--muted);
   }
+}
+
+/* The same footer on both sites. Ask Ed keeps his own colors. */
+.site-footer {
+  background: oklch(0.4 0.115 18);
+  color: oklch(1 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

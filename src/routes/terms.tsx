@@ -21,10 +21,10 @@ function TermsPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Project SOR"
+        width="text"
         title="Terms of use"
         summary="Project SOR provides calculation support, not a final financial aid determination."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Terms" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Terms" }]}
       />
       <div className="mx-auto max-w-3xl space-y-9 px-4 py-10 text-sm leading-7 sm:px-6">
         <p className="text-muted-foreground">Effective October 6, 2026. Publisher: Tirath Chhatriwala.</p>

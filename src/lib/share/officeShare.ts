@@ -11,7 +11,8 @@ export const OFFICE_SHARE_TEXT =
 
 export function buildOfficeShareUrl(origin: string, pathname: string): string {
   const url = new URL(pathname, origin);
-  url.search = new URLSearchParams(OFFICE_SHARE_UTM).toString();
+  // An older "/" share link means the staff calculator, so the welcome page needs its own name.
+  url.search = new URLSearchParams({ ...OFFICE_SHARE_UTM, ...(pathname === "/" ? { utm_campaign: "office_share_home" } : {}) }).toString();
   url.hash = "";
   return url.toString();
 }

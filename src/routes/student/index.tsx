@@ -43,7 +43,7 @@ export const Route = createFileRoute("/student/")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "SOR Calculator", item: "https://sor.myproduct.life/" },
+            { "@type": "ListItem", position: 1, name: "Calculators", item: "https://sor.myproduct.life/" },
             { "@type": "ListItem", position: 2, name: "Student SOR estimate", item: STUDENT_URL },
           ],
         },
@@ -180,7 +180,7 @@ function StudentEstimatePage() {
                 Advanced estimate <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/"
+                to="/calculator"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 transition-colors hover:bg-muted"
               >
                 Financial aid staff calculator <ArrowUpRight className="h-4 w-4" />

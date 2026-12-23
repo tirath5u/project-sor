@@ -22,10 +22,10 @@ function SupportPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Project SOR"
+        width="text"
         title="Support"
         summary="Questions about a result, source, or connection can be sent directly to the project publisher."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Support" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Support" }]}
       />
       <div className="mx-auto max-w-3xl space-y-9 px-4 py-10 text-sm leading-7 sm:px-6">
         <section>

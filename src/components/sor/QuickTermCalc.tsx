@@ -25,6 +25,7 @@ export function QuickTermCalc() {
   const [need, setNeed] = React.useState(5500);
   const [ft, setFt] = React.useState(12);
   const [enrolled, setEnrolled] = React.useState(9);
+  const [other, setOther] = React.useState(9);
 
   const result = React.useMemo(() => {
     const inp: SORInputs = defaultInputs();
@@ -42,10 +43,10 @@ export function QuickTermCalc() {
       ...inp.terms.term2,
       enabled: true,
       ftCredits: ft,
-      enrolledCredits: ft, // assume second term full-time → derives single-term ceiling
+      enrolledCredits: other,
     };
     return calculateSOR(inp);
-  }, [grade, need, ft, enrolled]);
+  }, [grade, need, ft, enrolled, other]);
 
   const term1 = result.termResults[0];
 
@@ -73,17 +74,17 @@ export function QuickTermCalc() {
           </span>
           <div>
             <div className="flex items-center gap-1 text-sm font-semibold text-foreground">
-              Quick single-term calculator
+              Quick two-term check
               <span onClick={(e) => e.stopPropagation()}>
                 <InfoTip label="About the quick calculator">
-                  Estimate one term's maximum Sub/Unsub disbursement in isolation - useful for
-                  spot-checking a single term without configuring the full annual SOR. Uses the same
-                  engine and statutory limits.
+                  Checks one term of a two-term year. The other term's credits change the yearly
+                  percentage, so enter both. Uses the same calculation and limits as the full
+                  calculator, for a dependent student.
                 </InfoTip>
               </span>
             </div>
             <div className="text-[11px] text-muted-foreground">
-              Estimate one term's max Sub/Unsub without configuring the full SOR.
+              See one term's maximum Subsidized and Unsubsidized amounts from both terms' credits.
             </div>
           </div>
         </div>
@@ -93,7 +94,7 @@ export function QuickTermCalc() {
       </div>
       {open ? (
         <div className="border-t border-border px-4 py-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="space-y-1.5">
               <Label className="text-xs font-medium">Grade Level</Label>
               <Select value={grade} onValueChange={(v) => setGrade(v as GradeLevel)}>
@@ -115,12 +116,18 @@ export function QuickTermCalc() {
               </Select>
             </div>
             <NumberField label="Annual Need" prefix="$" value={need} onChange={setNeed} />
-            <NumberField label="Term FT credits" value={ft} step={0.5} onChange={setFt} />
+            <NumberField label="Full-time credits per term" value={ft} step={0.5} onChange={setFt} />
             <NumberField
-              label="Enrolled credits"
+              label="Credits this term"
               value={enrolled}
               step={0.5}
               onChange={setEnrolled}
+            />
+            <NumberField
+              label="Credits in the other term"
+              value={other}
+              step={0.5}
+              onChange={setOther}
             />
           </div>
 

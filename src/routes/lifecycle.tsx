@@ -135,7 +135,7 @@ function LifecyclePage() {
             <Link
               to="/"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition hover:text-foreground"
-              aria-label="Back to calculator"
+              aria-label="All calculators"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>

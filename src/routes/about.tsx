@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Who builds these tools and how. Product management at the seam of federal student aid regulation and software: interpretation, contracts, evidence, shipping.",
+          "I build free federal student aid tools that show their math and link to the official source.",
       },
       {
         property: "og:title",
@@ -20,15 +20,18 @@ export const Route = createFileRoute("/about")({
       {
         property: "og:description",
         content:
-          "Product management at the seam of federal student aid regulation and software: interpretation, contracts, evidence, shipping.",
+          "I build free federal student aid tools that show their math and link to the official source.",
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "https://sor.myproduct.life/about" },
-      { name: "twitter:title", content: "About - Tirath Chhatriwala, product in federal student aid" },
+      {
+        name: "twitter:title",
+        content: "About - Tirath Chhatriwala, product in federal student aid",
+      },
       {
         name: "twitter:description",
         content:
-          "Product management at the seam of federal student aid regulation and software: interpretation, contracts, evidence, shipping.",
+          "I build free federal student aid tools that show their math and link to the official source.",
       },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/about" }],
@@ -56,20 +59,20 @@ export const Route = createFileRoute("/about")({
 
 const PRINCIPLES = [
   {
-    title: "Cite or don't claim",
-    body: "Every number this site produces traces back to a labelled source, and where the regulation is unsettled the tool says so instead of guessing quietly.",
+    title: "Show the source",
+    body: "Every number links back to an official source. Where the rule is unsettled, the tool says so instead of guessing.",
   },
   {
-    title: "Two audiences, one engine",
-    body: "Students and financial aid staff need opposite levels of detail from identical math. One tested engine, different surfaces, no forked logic.",
+    title: "Same math for everyone",
+    body: "Students get a short answer and financial aid staff get every step. Both come from the same tested calculator.",
   },
   {
-    title: "Make it checkable",
-    body: "Public scenarios, an OpenAPI contract, a scenario-challenge process. If I am wrong, I want it to be cheap for someone to prove it.",
+    title: "Easy to check",
+    body: "The examples, the code, and the calculator's rules are public. If I got something wrong, you can show me with a real case.",
   },
   {
-    title: "Ship the boring parts",
-    body: "Versioning, disclaimers, release markers, and regression fixtures are the product when the domain is compliance.",
+    title: "Keep it current",
+    body: "Federal guidance keeps changing. Each release lists what changed and is tested against earlier results.",
   },
 ];
 
@@ -77,17 +80,17 @@ function AboutPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="About"
-        title="About the product manager behind these federal student aid tools"
+        width="page"
+        title="Hi, I'm Tirath Chhatriwala"
         summary={POSITIONING}
-        crumbs={[{ label: "Home", to: "/" }, { label: "About" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "About" }]}
       />
       <div className="mx-auto max-w-[1100px] space-y-10 px-4 py-10 sm:px-6">
         <section className="grid gap-4 sm:grid-cols-2">
           {PRINCIPLES.map((item) => (
             <div key={item.title} className="rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-display text-base font-semibold">{item.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.body}</p>
+              <h2 className="font-display text-xl font-semibold">{item.title}</h2>
+              <p className="mt-2 text-base leading-7">{item.body}</p>
             </div>
           ))}
         </section>
@@ -105,7 +108,7 @@ function AboutPage() {
               to="/methodology"
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 transition-colors hover:bg-muted"
             >
-              Methodology and sources
+              Our method and sources
             </Link>
             <a
               href="https://www.linkedin.com/in/tirath-c-7228b814/"

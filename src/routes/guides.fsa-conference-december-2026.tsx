@@ -104,7 +104,7 @@ const rows = [
   ],
   [
     "More guidance",
-    "Updated FAQs are waiting to be cleared; a vendor focus group is expected in mid-January 2027.",
+    "Updated FAQs are waiting to be cleared; a vendor focus group is expected in mid-January 2027. ED began posting session recordings and slides on December 21, 2026.",
     "Said in session",
     "Tracked on What changed",
   ],

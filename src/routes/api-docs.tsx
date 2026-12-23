@@ -184,34 +184,10 @@ print(response.json()["data"])`;
 function ApiDocsPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border/70 bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <BookOpenCheck className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold">Project SOR</span>
-              <span className="block text-xs text-muted-foreground">Public API docs</span>
-            </span>
-          </Link>
-          <nav className="flex flex-wrap items-center gap-2 text-sm">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/">Calculator</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <a href="https://github.com/tirath5u/project-sor" target="_blank" rel="noreferrer">
-                GitHub
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </Button>
-          </nav>
-        </div>
-      </header>
 
       <main>
         <section className="border-b border-border/70 bg-muted/30">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_420px] lg:py-14">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:py-14 [&>*]:min-w-0">
             <div className="space-y-6">
               <div className="flex flex-wrap gap-2">
                 <Badge variant="secondary">Free public API</Badge>
@@ -272,7 +248,7 @@ function ApiDocsPage() {
             <FileJson2 className="h-5 w-5 text-primary" />
             <h2 className="text-xl font-semibold tracking-normal">Quickstart</h2>
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
             <CodePanel title="cURL" code={curlSample} />
             <CodePanel title="JavaScript" code={jsSample} />
             <CodePanel title="Python" code={pythonSample} />
@@ -304,14 +280,14 @@ function ApiDocsPage() {
             </div>
             <div className="mt-4 rounded-lg border border-border bg-background p-4 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Import URL:</span>{" "}
-              <code className="rounded bg-muted px-1.5 py-1 text-xs text-foreground">
+              <code className="break-words rounded bg-muted px-1.5 py-1 text-xs text-foreground">
                 https://sor.myproduct.life/api/public/v2/openapi.json
               </code>
             </div>
             <div className="mt-4 rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Agent integration:</span> the
               read-only remote MCP server is available at{" "}
-              <code className="rounded bg-muted px-1.5 py-1 text-xs text-foreground">
+              <code className="break-words rounded bg-muted px-1.5 py-1 text-xs text-foreground">
                 https://sor.myproduct.life/mcp
               </code>
               . It exposes <code>list_scenarios</code>, <code>calculate_sor</code>,{" "}
@@ -333,7 +309,7 @@ function ApiDocsPage() {
               <ClipboardCheck className="h-5 w-5 text-primary" />
               <h2 className="text-xl font-semibold tracking-normal">Endpoint Reference</h2>
             </div>
-            <div className="overflow-hidden rounded-lg border border-border bg-background">
+            <div className="overflow-x-auto rounded-lg border border-border bg-background">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-border bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
                   <tr>
@@ -467,7 +443,7 @@ function ApiDocsPage() {
 
 function CodePanel({ title, code }: { title: string; code: string }) {
   return (
-    <div className="rounded-lg border border-border bg-background p-4 shadow-sm">
+    <div className="min-w-0 rounded-lg border border-border bg-background p-4 shadow-sm">
       <div className="mb-3 text-sm font-semibold">{title}</div>
       <pre className="max-h-[360px] overflow-auto rounded-md bg-foreground p-4 text-xs leading-6 text-background">
         <code>{code}</code>

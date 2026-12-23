@@ -8,7 +8,9 @@ The SOR Calculator is an open, source-labeled implementation of 34 CFR 685.203 r
 
 - [Bulk calculator](/bulk): Calculate up to 15,000 rows from a CSV or Excel file in your browser. Nothing is uploaded. No login.
 
-- [SOR Calculator (staff)](/): Interactive calculator for the OBBBA Schedule of Reductions. Pick award year, grade level, dependency, term structure, and enrollment to see reduced loan limits and per-term disbursements.
+- [All calculators](/): Choose a student estimate, the staff calculator, or the bulk calculator.
+- [Ask Ed](/ask): Answers questions about the reduced annual loan limit for less-than-full-time enrollment, with sources.
+- [SOR Calculator (staff)](/calculator): Interactive calculator for the OBBBA Schedule of Reductions. Pick award year, grade level, dependency, term structure, and enrollment to see reduced loan limits and per-term disbursements.
 - [Student estimate](/student): Fast Fall/Spring estimate for students, with a plain-language walkthrough of the arithmetic.
 - [Worked examples](/examples): Real student questions about reduced 2026-27 Direct Loan limits, each answered with engine-computed math and questions to ask the school.
 - [Advanced student estimate](/student/advanced): Institution-specific inputs (COA, other aid, need, paid history) for a more detailed projection.
