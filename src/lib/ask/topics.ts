@@ -78,6 +78,8 @@ export const topics = {
     text: "No. Please do not share your name, ID numbers, Social Security number, or school name. I only need your level, your credits for each term, and your school's full-time credits." },
   privateLoans: { when: "private or state loans: whether they are reduced, or using one to cover the gap", rules: ["R-003"], source: `${FAQ}, question 3`,
     text: "No. This reduction applies only to federal Direct Loans that a student borrows. Private loans follow the lender's own rules.\n\nBefore you borrow privately, ask your aid office about any other aid you can get." },
+  codReporting: { when: "how schools report the reduction or unequal payments to COD", rules: ["R-047", "R-048", "R-049"], source: `${FAQ}, questions 10, 21, 22, and 23`,
+    text: "For 2026-27, schools report the reduction percentage in COD's Enrollment Intensity field on each new Direct Loan disbursement.\n\nUnequal payments are allowed when the reduction applies. COD does not check whether payments are equal. It checks that each new disbursement is more than $0 and that the disbursements add up to the award amount.\n\nIf an amount already reported to COD changes, the school sends a correction through the usual COD process." },
   outOfScope: { when: "Pell, repayment, forgiveness, interest rates, FAFSA help, or any subject other than loan limits and enrollment, such as the weather", rules: [],
     text: "I can't help with that here. I only cover how less-than-full-time enrollment changes federal Direct Loan limits. For other federal aid questions, use studentaid.gov or ask your aid office." },
   thanks: { when: "only thanks or goodbye", rules: [],

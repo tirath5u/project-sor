@@ -115,6 +115,12 @@ export const cases: Case[] = [
   {say:["Will taking summer classes get me back up to full time?"],has:["can raise","full-time credits","67%"]},
   {say:["Do online classes count the same?"],has:["Your school decides"]},
   {say:["If I'm part time can I still get any federal loans at all?"],has:["half time"]},
+  // From an independent test on 2026-12-23. Amounts follow ED FAQ questions 9, 17, 19, and 20.
+  {say:["i was enrolled in 12 credits in fall and got my first loan payout ($2750 total, dependent freshman). then i dropped down to 6 credits in fall and now im only taking 6 for spring. full time is 12 per term. how much will i get in spring?"],has:["$0 is left"]},
+  {say:["A fourth-year independent undergraduate (not Sub-eligible) has only $4,000 remaining under the aggregate loan limit. The student is enrolled in 6 credits Fall, 6 credits Spring, and 12 credits in a required Summer term (36 credits full-time BBAY). What is the reduced annual Direct Unsubsidized limit?"],has:["$2,680","67%"]},
+  {say:["transferring in just for spring 2027, im a dependent sophomore taking 9 credits and full time is 12 a term. how much direct loan can i get for just spring?"],has:["$1,688","$750"]},
+  {say:["For 2026-27, a continuing graduate student qualifies for the interim exception. COA is $29,000, OFA is $2,000, enrollment is 6 credits Fall and 9 credits Spring (18 credits full-time AY). What are the reduced annual Direct Unsubsidized and Grad PLUS limits?"],has:["$17,015","$8,288","$5,395"]},
+  {say:["Do we have to report uneven disbursements to COD in a special way for a reduced loan?"],has:["Enrollment Intensity","does not check whether payments are equal"]},
   {say:["Are private loans reduced too?"],has:["only to federal Direct Loans"]},
   {say:["Is my Pell Grant cut because of this too?"],has:["studentaid.gov"]},
   {say:["are they allowed to do this to us"],has:["federal rule"]},
