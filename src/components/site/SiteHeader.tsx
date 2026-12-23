@@ -1,136 +1,105 @@
 import * as React from "react";
-import { Link } from "@tanstack/react-router";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { NAV_GROUPS } from "./nav";
-import { ENGINE_VERSION, POLICY_YEAR } from "@/lib/sor.version";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { HUB, NAV } from "./nav";
+import { NavLink } from "./NavLink";
 
-/**
- * Persistent site chrome. Every route is reachable from here, so no page is an
- * orphan URL any more. Colors come from theme tokens only, so the header
- * inherits the maroon student theme or the default palette automatically.
- */
-export function SiteHeader({ showVersion = true }: { showVersion?: boolean }) {
+const ring = "outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const top = `inline-flex min-h-9 items-center gap-1 rounded-md px-3 text-[15px] font-medium hover:bg-muted aria-[current=page]:font-bold aria-[current=page]:text-primary ${ring}`;
+
+/** The same header on both sites. The name always goes to myproduct.life. */
+export function SiteHeader({ quickLinks = true }: { quickLinks?: boolean }) {
   const [open, setOpen] = React.useState<string | null>(null);
   const [mobile, setMobile] = React.useState(false);
+  const nav = React.useRef<HTMLElement>(null);
+  const menuButton = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    if (!open && !mobile) return;
+    const outside = (e: PointerEvent) => { if (!nav.current?.contains(e.target as Node)) setOpen(null); };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (open) nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+      else menuButton.current?.focus();
+      setOpen(null);
+      setMobile(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [open, mobile]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2.5 sm:px-6">
-        <Link to="/" className="font-display text-sm font-semibold tracking-tight sm:text-base">
-          myproduct<span className="text-primary">.life</span>
-        </Link>
-
-        <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
-          {NAV_GROUPS.map((group) => (
-            <div
-              key={group.label}
-              className="relative"
-              onMouseEnter={() => setOpen(group.label)}
-              onMouseLeave={() => setOpen(null)}
-            >
-              <button
-                type="button"
-                aria-expanded={open === group.label}
-                onClick={() => setOpen(open === group.label ? null : group.label)}
-                className={cn(
-                  "inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-                  open === group.label
-                    ? "bg-muted text-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
-              >
-                {group.label}
-                <ChevronDown className="h-3.5 w-3.5" />
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <a href="#content" className="skip-link">Skip to content</a>
+      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-6">
+        <a href={`${HUB}/`} className={`inline-flex min-h-9 items-center rounded-md text-base font-extrabold tracking-tight ${ring}`}>
+          <span>myproduct<span className="text-primary">.life</span></span>
+        </a>
+        <nav ref={nav} aria-label="Main" className="ml-4 hidden items-center gap-0.5 lg:flex">
+          {NAV.map((entry) => "href" in entry ? (
+            <NavLink key={entry.label} href={entry.href} className={top}>{entry.label}</NavLink>
+          ) : (
+            <div key={entry.label} className="relative" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen((o) => o === entry.label ? null : o); }}>
+              <button type="button" aria-expanded={open === entry.label} aria-controls={`menu-${entry.label.replaceAll(" ", "-")}`}
+                onClick={() => setOpen(open === entry.label ? null : entry.label)} className={`${top} ${open === entry.label ? "bg-muted" : ""}`}>
+                {entry.label}
+                <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform duration-150 motion-reduce:transition-none ${open === entry.label ? "rotate-180" : ""}`} />
               </button>
-              {open === group.label ? (
-                <div className="absolute left-0 top-full w-80 pt-1">
-                  <ul className="rounded-xl border border-border bg-popover p-2 shadow-lg">
-                    {group.caption ? (
-                      <li className="px-3 pb-2 pt-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                        {group.caption}
-                      </li>
-                    ) : null}
-                    {group.items.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          to={item.to}
-                          reloadDocument={item.to==="/bulk"}
-                          onClick={() => setOpen(null)}
-                          className="block rounded-lg px-3 py-2 transition-colors hover:bg-muted"
-                          activeProps={{ className: "bg-muted" }}
-                        >
-                          <span className="block text-sm font-medium text-foreground">
-                            {item.label}
-                          </span>
-                          <span className="block text-xs leading-5 text-muted-foreground">
-                            {item.blurb}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+              <div id={`menu-${entry.label.replaceAll(" ", "-")}`} hidden={open !== entry.label}
+                className="absolute left-0 top-full mt-2 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-lg">
+                <div className="flex gap-3">
+                  {entry.sections.map((section, i) => (
+                    <div key={i} className="w-72">
+                      {section.heading ? <p className="px-3 pb-1 pt-1 text-sm font-bold">{section.heading}</p> : null}
+                      <ul>
+                        {section.items.map((item) => (
+                          <li key={item.href}>
+                            <NavLink href={item.href} onClick={() => setOpen(null)} className={`block rounded-md px-3 py-2 hover:bg-muted aria-[current=page]:bg-muted ${ring}`}>
+                              <span className="block text-[15px] font-semibold">{item.label}</span>
+                              <span className="block text-sm leading-5 text-muted-foreground">{item.blurb}</span>
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-              ) : null}
+              </div>
             </div>
           ))}
         </nav>
-
-        <div className="ml-auto flex items-center gap-2">
-          {showVersion ? <Link
-            to="/releases"
-            className="hidden rounded-full border border-primary/25 bg-primary/5 px-3 py-1 text-[11px] font-medium text-primary sm:inline-flex"
-          >
-            Engine v{ENGINE_VERSION} · {POLICY_YEAR}
-          </Link> : null}
-          <a
-            href="https://github.com/tirath5u/project-sor/issues/new?template=scenario-challenge.yml"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded-lg border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:bg-muted lg:inline-flex"
-          >
-            Report a scenario
-          </a>
-          <button
-            type="button"
-            aria-label={mobile ? "Close menu" : "Open menu"}
-            aria-expanded={mobile}
-            onClick={() => setMobile((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border md:hidden"
-          >
-            {mobile ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
+        <button ref={menuButton} type="button" aria-expanded={mobile} aria-controls="phone-menu" onClick={() => setMobile((v) => !v)}
+          className={`ml-auto inline-flex min-h-9 items-center gap-2 rounded-md border border-current/40 px-3 text-[15px] font-semibold lg:hidden ${ring}`}>
+          {mobile ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
+          {mobile ? "Close" : "Menu"}
+        </button>
       </div>
-
-      {mobile ? (
-        <div className="border-t border-border bg-background md:hidden">
-          <div className="mx-auto max-w-[1400px] space-y-4 px-4 py-4">
-            {NAV_GROUPS.map((group) => (
-              <div key={group.label}>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  {group.label}
-                </p>
-                <ul className="mt-1.5 space-y-0.5">
-                  {group.items.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        to={item.to}
-                        reloadDocument={item.to==="/bulk"}
-                        onClick={() => setMobile(false)}
-                        className="block rounded-lg px-2 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
-                        activeProps={{ className: "bg-muted" }}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
+      {quickLinks && !mobile ? (
+        <nav aria-label="Main tools" className="flex border-t border-border lg:hidden">
+          {[NAV[0], NAV[1], { label: "Calculators", href: "https://sor.myproduct.life/" }].map((entry) => entry && "href" in entry ? (
+            <NavLink key={entry.label} href={entry.href} className={`flex min-h-11 flex-1 items-center justify-center text-[15px] font-semibold aria-[current=page]:text-primary aria-[current=page]:underline underline-offset-8 decoration-2 ${ring}`}>{entry.label}</NavLink>
+          ) : null)}
+        </nav>
+      ) : null}
+      <nav id="phone-menu" aria-label="All pages" hidden={!mobile} className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-border bg-background px-4 pb-8 pt-2 sm:px-6 lg:hidden">
+        {NAV.map((entry) => "href" in entry ? (
+          <NavLink key={entry.label} href={entry.href} onClick={() => setMobile(false)} className={`flex min-h-12 items-center border-b border-border text-lg font-bold ${ring}`}>{entry.label}</NavLink>
+        ) : (
+          <div key={entry.label} className="border-b border-border py-3">
+            <p className="text-lg font-bold">{entry.label}</p>
+            {entry.sections.map((section, i) => (
+              <div key={i}>
+                {section.heading ? <p className="mt-2 text-sm text-muted-foreground">{section.heading}</p> : null}
+                <ul>
+                  {section.items.map((item) => (
+                    <li key={item.href}><NavLink href={item.href} onClick={() => setMobile(false)} className={`flex min-h-11 items-center text-base ${ring}`}>{item.label}</NavLink></li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-        </div>
-      ) : null}
+        ))}
+      </nav>
     </header>
   );
 }

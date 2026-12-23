@@ -59,7 +59,7 @@ export const Route = createFileRoute("/updates")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "SOR Calculator", item: "https://sor.myproduct.life/" },
+            { "@type": "ListItem", position: 1, name: "Calculators", item: "https://sor.myproduct.life/" },
             { "@type": "ListItem", position: 2, name: "Aid Rule Watch", item: URL },
           ],
         },
@@ -145,7 +145,7 @@ function UpdatesPage() {
         eyebrow="Aid Rule Watch"
         title="Aid Rule Watch"
         summary="New federal student aid items, explained in plain English. Each entry links to the official document and says what changed, what it means for schools, who it affects, and whether it changes this calculator."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Aid Rule Watch" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Aid Rule Watch" }]}
       >
         <p className="text-sm text-muted-foreground">
           Last checked{" "}
@@ -236,8 +236,8 @@ function UpdatesPage() {
             not copied here.
           </p>
           <p className="mt-2">
-            <Link to="/" className={`${linkClass} ${focusRing} rounded-sm`}>
-              Back to the SOR calculator
+            <Link to="/calculator" className={`${linkClass} ${focusRing} rounded-sm`}>
+              Open the staff calculator
             </Link>
           </p>
         </div>

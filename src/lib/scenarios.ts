@@ -240,7 +240,7 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "ed-10-1",
     group: "What if a student changes mid-year?",
-    title: "Fall part-time, Spring overloads (balloon)",
+    title: "Less than full-time Fall, Spring overloads (balloon)",
     student:
       "Dependent freshman who was paid $875 of Sub in Fall (6 credits) and now enrolls in 18 credits in Spring instead of the planned 12.",
     whatsSpecial:
@@ -282,7 +282,7 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "ed-1",
     group: "Edge cases & overloads",
-    title: "Part-time Fall, overload Spring (balloon)",
+    title: "Less than full-time Fall, overload Spring (balloon)",
     student:
       "Dependent freshman with $3,500 of need, taking 6 credits in Fall and an overload of 18 in Spring (FT = 12).",
     whatsSpecial:
@@ -308,7 +308,7 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "ed-8",
     group: "Edge cases & overloads",
-    title: "Overload Fall, part-time Spring (forward catch-up)",
+    title: "Overload Fall, less than full-time Spring (forward catch-up)",
     student:
       "Dependent freshman with $3,500 of need, taking an overload of 15 in Fall and dropping to 6 in Spring.",
     whatsSpecial:

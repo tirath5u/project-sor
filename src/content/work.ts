@@ -19,16 +19,15 @@ export const POSITIONING =
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "project-sor",
-    title: "Project SOR — Schedule of Reductions calculator",
+    title: "Project SOR: Schedule of Reductions calculator",
     tagline:
       "An open calculator for the OBBBA less-than-full-time Direct Loan reduction, built for financial aid offices and the students they serve.",
     role: "Product, policy interpretation, engineering",
     period: "2026",
     metrics: [
-      { label: "Audiences served", value: "4" },
-      { label: "Regression tests", value: "160 passing" },
+      { label: "Automated tests", value: "500+ passing" },
       { label: "Public endpoints", value: "V1 + V2" },
-      { label: "Source-labelled fixtures", value: "psr-001…008" },
+      { label: "Source-labelled fixtures", value: "psr-001 to 008" },
     ],
     problem: [
       "The One Big Beautiful Bill Act changed annual Direct Loan limits and forced schools to apply a Schedule of Reductions for less-than-full-time enrollment for 2026-27.",
@@ -69,7 +68,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Shareable estimate URLs so an advisor can send a student their exact scenario.",
     ],
     links: [
-      { label: "Open the staff calculator", to: "/" },
+      { label: "Open the staff calculator", to: "/calculator" },
       { label: "Student estimate", to: "/student" },
       { label: "Methodology", to: "/methodology" },
     ],
@@ -88,7 +87,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     problem: [
       "Annual COD technical updates arrive as long, dense documents that each institution re-reads and re-summarises on its own.",
-      "The useful part — what actually changed and what it means operationally — is buried.",
+      "The useful part (what actually changed and what it means operationally) is buried.",
     ],
     constraints: [
       "Proprietary detail such as message classes and internal specifics must be redacted or gated.",
@@ -115,7 +114,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: "Product, API design",
     period: "2026",
     metrics: [
-      { label: "MCP tools", value: "5" },
+      { label: "MCP tools", value: "6" },
       { label: "Contract versions", value: "V1 + V2" },
       { label: "Auth", value: "Public, read-only" },
     ],
@@ -127,7 +126,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Every answer needs its engine version, policy year, and disclaimer attached so it cannot be laundered into advice.",
     ],
     shipped: [
-      "An MCP server exposing calculate, list-scenarios, compare, version-compare, and advanced-estimate tools.",
+      "An MCP server exposing six tools: calculate, compare, quick student estimate, advanced student estimate, published scenarios, and exception check.",
       "A V2 contract with explicit calculation status, policy decisions, external checks, and warnings on every response.",
       "A migration and compare surface so consumers can see exactly what changed between versions.",
     ],

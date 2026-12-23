@@ -40,7 +40,7 @@ function ExamplesIndex() {
         eyebrow="Worked examples"
         title="Find a question like yours"
         summary="Each page answers one question about taking fewer credits and your 2026-27 Direct Loan, with the math shown and questions to ask your school."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Worked examples" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Worked examples" }]}
       />
       <div className="mx-auto max-w-[900px] space-y-10 px-4 py-10 sm:px-6">
         {(["Undergraduate", "Graduate"] as const).map((audience) => (

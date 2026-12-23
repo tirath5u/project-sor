@@ -80,7 +80,7 @@ function AboutPage() {
         eyebrow="About"
         title="About the product manager behind these federal student aid tools"
         summary={POSITIONING}
-        crumbs={[{ label: "Home", to: "/" }, { label: "About" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "About" }]}
       />
       <div className="mx-auto max-w-[1100px] space-y-10 px-4 py-10 sm:px-6">
         <section className="grid gap-4 sm:grid-cols-2">

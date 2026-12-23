@@ -48,7 +48,7 @@ function ChangesPage() {
         eyebrow="Change log"
         title={TITLE}
         summary="This page lists federal rule and guidance changes that touch the Schedule of Reductions and what the calculator does about them. It is not legal advice. Check the sources. This is an independent project, not affiliated with or endorsed by the U.S. Department of Education."
-        crumbs={[{ label: "Home", to: "/" }, { label: "What changed" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "What changed" }]}
       >
         <p className="text-sm text-muted-foreground">
           Last checked: <span className="num font-semibold text-foreground">{LAST_CHECKED}</span>

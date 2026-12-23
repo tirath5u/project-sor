@@ -69,7 +69,7 @@ function CaseStudyPage() {
         eyebrow={`${study.period} · ${study.role}`}
         title={study.title}
         summary={study.tagline}
-        crumbs={[{ label: "Home", to: "/" }, { label: "Work", to: "/work" }, { label: study.slug }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Work", to: "/work" }, { label: study.slug }]}
       >
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {study.metrics.map((metric) => (

@@ -65,9 +65,9 @@ const STEPS = [
 
 const CAVEATS = [
   "This tool produces estimates. It is not an award, approval, or guarantee, and it does not perform COD origination or read NSLDS records.",
-  "Where 2026-27 behaviour depends on rulemaking implementing OBBBA, items are flagged as pending federal guidance in the public source register.",
+  "Where ED guidance is still open or conflicts, items are flagged as pending federal guidance in the public source register.",
   "Department proportional-distribution evidence is marked as caveated because the source workbook labels and formulas conflict.",
-  "Grad PLUS for non-grandfathered 2026-27 borrowers requires NSLDS aggregate and lifetime-limit checks performed outside this calculator.",
+  "Grad PLUS is available for 2026-27 only to borrowers under the interim exception. This calculator does not check NSLDS history.",
   "Aggregate and lifetime limits are only modelled for undergraduate dependent and undergraduate independent tiers.",
 ];
 
@@ -78,7 +78,7 @@ function MethodologyPage() {
         eyebrow="How it works"
         title="Methodology and sources for the Schedule of Reductions calculator"
         summary="A plain-language walkthrough of the calculation engine. The authoritative rules live in 34 CFR 685.203 and the annual Federal Student Aid COD Technical Reference; this page does not replace them."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Methodology" }]}
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Methodology" }]}
       >
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[

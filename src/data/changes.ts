@@ -1,5 +1,5 @@
 /** Rule and calculator change log for /changes and /changes.xml. Newest first. */
-export const LAST_CHECKED = "2026-12-18";
+export const LAST_CHECKED = "2026-12-23";
 
 export type ChangeEntry = {
   id: string;

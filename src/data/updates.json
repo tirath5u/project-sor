@@ -1,35 +1,119 @@
 {
   "$schemaNote": "See docs/UPDATES-DATA.md. Add a new entry at the top of entries[] and update lastChecked. Nothing else needs editing.",
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2026-12-23",
   "entries": [
     {
-      "id": "fr-2026-25504-reform-negotiated-rulemaking",
-      "date": "2026-12-14",
-      "dateNote": "Filed for public inspection on December 14, 2026, and scheduled to publish in the Federal Register on December 15, 2026.",
-      "sourceType": "Federal Register / eCFR",
-      "title": "Federal Register: ED plans a negotiated rulemaking committee on Title IV rules and asks for negotiator nominations",
-      "url": "https://www.federalregister.gov/public-inspection/2026-25504/intent-to-establish-a-negotiated-rulemaking-committee",
-      "sourceLabel": "Federal Register public inspection, FR Doc. 2026-25504, Intent To Establish a Negotiated Rulemaking Committee (filed December 14, 2026; scheduled publication December 15, 2026)",
-      "whatChanged": "ED announced its intent to establish the Regulatory Effectiveness, Financial Oversight, and Repayment Modernization (REFORM) Committee to develop proposed regulations for Title IV programs, and invited nominations for negotiators and advisors. The topics are changes of ownership, mergers, acquisitions and institutional eligibility; streamlining Title IV requirements that increase institutional costs; program integrity, disclosures and loan discharge regulations; and technical edits and clarifications to final Title IV rules published in 2026 to implement the Working Families Tax Cuts Act. The committee sessions are set for February 22-26, 2027 and March 22-25, 2027.",
-      "whatItMeans": "This notice does not change any current Title IV rule. Schools and other groups that want a seat can nominate negotiators by email to NegRegNominations@ed.gov. Nominations are due 20 days after the notice is published in the Federal Register.",
+      "id": "fafsa-fraud-reprocessing-app-26-16",
+      "date": "2026-12-22",
+      "dateNote": "First posted November 17, 2026. This date is FSA's latest update.",
+      "sourceType": "Electronic Announcement",
+      "title": "APP-26-16: More FAFSA forms will be reprocessed for fraud checks by December 31, 2026",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-11-17/upcoming-fafsa-fraud-reprocessing-events-updated-dec-22-2026",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement APP-26-16 (posted November 17, 2026; updated December 22, 2026)",
+      "whatChanged": "FSA says that by December 31, 2026 it will reprocess a set of 2026-27 and 2027-28 FAFSA forms with updated fraud risk evaluations, under Reprocessing Code 18. Some earlier forms rated low or moderate risk may now be rated at risk. Others were never evaluated, or their results never reached the FAFSA Processing System, because of technical issues.",
+      "whatItMeans": "Aid offices may receive new transactions for students they have already reviewed, with changed comment or reject codes. Look for Reprocessing Code 18 and check whether the student now needs identity verification.",
       "whoItAffects": [
         "Aid office"
       ],
       "affectsCalculator": "no",
-      "calculatorNote": "The notice announces a future committee and topics only, with no proposed regulatory text, so current loan limits and reduction rules are unchanged.",
+      "calculatorNote": "This is about FAFSA processing. It does not change loan limits or the reduction.",
+      "tags": [
+        "FAFSA/ISIR",
+        "Eligibility"
+      ],
+      "unclear": [
+        "How many forms are in the December group: not stated in the December 22 update."
+      ],
+      "relatedLinks": []
+    },
+    {
+      "id": "fsa-conference-recordings-general-26-83",
+      "date": "2026-12-21",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-83: December 2026 FSA conference recordings and slides are being posted",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-21/december-2026-federal-student-aid-training-conference-session-recordings-now-available",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-83 (posted December 21, 2026)",
+      "whatChanged": "FSA posted recordings and slides from the first day of the December 2026 conference and several popular sessions. The rest are expected by early January. The posted Federal Policy Update slides include worked examples of the reduced annual loan limit for a drop in credits, a spring transfer, and a fall withdrawal followed by a spring return.",
+      "whatItMeans": "Aid offices can now check several conference answers against ED's own slides. In the withdrawal example, a student who returns for spring gets a single-term loan that starts at 50% of the annual limit and is then reduced for that term's credits.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "under review",
+      "calculatorNote": "The slides give new official worked examples to test the calculator against. All of them use a scheduled academic year with semesters. They do not cover nonstandard terms, nonterm or clock-hour programs.",
+      "tags": [
+        "Loans",
+        "COD"
+      ],
+      "unclear": [
+        "Slides for the COD update session were not posted when we checked on December 23, 2026."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Federal Policy Update session page, with recording and slides",
+          "url": "https://fsapartners.ed.gov/training/federal-student-aid-fsa-training-conference/program/sessions/2026/federal-policy-update-office-postsecondary-education"
+        },
+        {
+          "label": "Policy Implementation Update session page, with recording and slides",
+          "url": "https://fsapartners.ed.gov/training/federal-student-aid-fsa-training-conference/program/sessions/2026/policy-implementation-update-federal-student-aid"
+        }
+      ]
+    },
+    {
+      "id": "edconnect-862-security-patch-general-26-80",
+      "date": "2026-12-15",
+      "dateNote": "First posted December 9, 2026. This date is FSA's latest update.",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-80: Install the EDconnect 8.6.2 security patch by January 22, 2027",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-09/mandatory-saig/fti-saig-software-upgrade-edconnect-862-security-patch-installation-jan-22-2027-updated-dec-15-2026",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-80 (posted December 9, 2026; updated December 15, 2026)",
+      "whatChanged": "FSA says all EDconnect users must install the 8.6.2 security patch by January 22, 2027 to keep access to SAIG and FTI-SAIG. On December 15, FSA removed the download because some malware scanners flagged the file. FSA says it confirmed the file has no malware and will post a new one.",
+      "whatItMeans": "If you already installed the patch, FSA says you do not need to do anything. If not, wait for the new file, then install it before the deadline with administrator rights on the computer.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is a file transfer software update. It does not change loan limits.",
+      "tags": [
+        "COD",
+        "FAFSA/ISIR"
+      ],
+      "unclear": [
+        "When the replacement file will be posted: the December 15 update says in the next few days."
+      ],
+      "relatedLinks": [
+        {
+          "label": "FSA software and other tools",
+          "url": "https://fsapartners.ed.gov/knowledge-center/topics/software-and-other-tools"
+        }
+      ]
+    },
+    {
+      "id": "fr-2026-25504-reform-negotiated-rulemaking",
+      "date": "2026-12-15",
+      "sourceType": "Federal Register / eCFR",
+      "title": "Federal Register: ED plans a negotiated rulemaking committee on Title IV rules, with nominations due January 4, 2027",
+      "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25504/intent-to-establish-a-negotiated-rulemaking-committee",
+      "sourceLabel": "Federal Register, 91 FR 82719 (December 15, 2026), FR Doc. 2026-25504",
+      "whatChanged": "ED announced the Regulatory Effectiveness, Financial Oversight, and Repayment Modernization (REFORM) Committee to develop proposed Title IV rules. Its topics include changes of ownership, lowering costs that Title IV rules add for schools, program integrity and loan discharges, and technical edits to the final rules published in 2026 under the Working Families Tax Cuts Act. The committee meets February 22-26, 2027 and March 22-25, 2027 in Washington, DC.",
+      "whatItMeans": "This notice does not change any current rule. ED must receive nominations for negotiators on or before January 4, 2027. The public can watch the sessions by livestream.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The notice lists topics only, with no proposed text, so current loan limits and reduction rules are unchanged.",
       "tags": [
         "Loans",
         "Eligibility"
       ],
       "unclear": [
-        "The calendar date of the nomination deadline: the public inspection copy says 20 days after publication and leaves the date blank.",
-        "What regulatory text the committee will consider: the notice lists topics only.",
-        "Whether the technical edits to the 2026 Title IV rules will touch loan limits or the less than full-time reduction: not stated."
+        "Whether the technical edits will touch loan limits or the less than full-time reduction: not stated."
       ],
       "relatedLinks": [
         {
-          "label": "ED negotiated rulemaking for higher education",
-          "url": "https://www.ed.gov/laws-and-policy/higher-education-laws-and-policy/higher-education-policy/negotiated-rulemaking-higher-education-2027"
+          "label": "FSA Knowledge Center posting",
+          "url": "https://fsapartners.ed.gov/knowledge-center/library/federal-registers/2026-12-15/regulatory-effectiveness-financial-oversight-and-repayment-modernization-reform-intent-establish-negotiated-rulemaking-committee"
         }
       ]
     },
@@ -63,11 +147,37 @@
       ]
     },
     {
+      "id": "fvt-ge-final-deadline-general-26-49",
+      "date": "2026-12-11",
+      "dateNote": "First posted August 11, 2026. This date is FSA's latest update.",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-49: January 15, 2027 is the final deadline for overdue FVT/GE reporting",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-08-11/guidance-fvt/ge-data-reporting-stats-early-implementation-and-next-steps-publication-updated-dec-11-2026",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-49 (posted August 11, 2026; updated December 11, 2026)",
+      "whatChanged": "ED reminded schools that January 15, 2027 is the final deadline for Financial Value Transparency and Gainful Employment (FVT/GE) data for the 2024, 2025, and 2026 reporting cycles. ED says about 1,200 institutions still have data missing, and it will not grant more extensions. A submission is not complete until all file errors are fixed.",
+      "whatItMeans": "Check ED's updated spreadsheet to see whether your school is missing any files, and leave time to fix errors. ED says it may act against schools that miss the deadline, including heightened cash monitoring, fines, or sanctions.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is program reporting. It does not change loan limits or the reduction.",
+      "tags": [
+        "Eligibility"
+      ],
+      "unclear": [],
+      "relatedLinks": [
+        {
+          "label": "ANN-26-25: FVT/GE and STATS reporting webinars",
+          "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-10-08/webinars-fvt/ge-and-stats-reporting-requirements"
+        }
+      ]
+    },
+    {
       "id": "fsa-handbook-2026-27-vol8-ann-26-27",
       "date": "2026-12-10",
       "sourceType": "Dear Colleague Letter",
       "title": "ANN-26-27: 2026-27 FSA Handbook Volume 8 (Direct Loans) is out, with the new less than full-time loan reduction rules",
-      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-12-09/2026-27-federal-student-aid-handbook-volume-8-now-available",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-12-10/2026-27-federal-student-aid-handbook-volume-8-now-available",
       "sourceLabel": "FSA Partner Connect: Dear Colleague Letter ANN-26-27 (publication date December 10, 2026)",
       "whatChanged": "FSA published Volume 8 of the 2026-27 Federal Student Aid Handbook, which covers Direct Loans. FSA says the volume now explains the new annual, aggregate and lifetime loan limits under the One Big Beautiful Bill Act, the interim exception and expected time to credential, the new definition of a professional student, and more detail and examples on reducing annual loan limits for students enrolled less than full-time.",
       "whatItMeans": "Schools now have ED's handbook guidance on how to calculate the reduced annual loan limit for less than full-time enrollment, including Grad PLUS for interim exception borrowers. FSA also says the reduction should not be applied when an undergraduate's loans are already prorated under standard proration rules, and that the substantially equal disbursements rule is waived when the reduction applies. Aid offices should compare their packaging rules and software setup against Chapters 1, 3, 4 and 5.",
@@ -98,13 +208,36 @@
       ]
     },
     {
+      "id": "active-confirmation-general-26-60",
+      "date": "2026-12-10",
+      "dateNote": "First posted October 2, 2026. This date is FSA's latest update.",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-60: Deadline to confirm FSA system users moved to January 31, 2027",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-10-02/active-confirmation-required-dec-31-2026-maintain-access-fsa-systems-deadline-extended-jan-31-2027",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-60 (posted October 2, 2026; updated December 10, 2026)",
+      "whatChanged": "FSA extended the yearly active confirmation deadline from December 31, 2026 to January 31, 2027. Administrators must confirm each user's access to FSA systems and SAIG mailboxes in FSA Partner Connect. FSA says it extended the date while it fixes problems some users had.",
+      "whatItMeans": "If your administrators do not finish by the deadline, FSA says it will deactivate your organization's users. That can stop ISIR deliveries, FAFSA corrections, and NSLDS enrollment reporting. The primary, secondary, and eligibility and oversight administrators each have their own part to complete.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is about system access. It does not change loan limits.",
+      "tags": [
+        "COD",
+        "FAFSA/ISIR"
+      ],
+      "unclear": [],
+      "relatedLinks": []
+    },
+    {
       "id": "workforce-pell-cod-qrg-general-26-79",
       "date": "2026-12-09",
       "sourceType": "Electronic Announcement",
       "title": "GENERAL-26-79: Quick reference guide for reporting Workforce Pell in COD",
       "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-09/quick-reference-guide-available-workforce-pell-reporting-cod-system",
       "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-79 (posted December 9, 2026)",
-      "whatChanged": "FSA released a quick reference guide, Workforce Pell Reporting in the COD System: Quick Reference for Schools, 2026-27 Award Year and Forward. FSA says it gives instructions for reporting Pell Grants for eligible workforce programs in COD and for managing Warning Edit 230.",
+      "whatChanged": "FSA released a quick reference guide, Workforce Pell Reporting in the COD System: Quick Reference for Schools, 2026-27 Award Year and Forward. FSA says it gives instructions for reporting Pell Grants for eligible workforce programs in COD and for managing Warning Edit 230. Warning Edit 230 appears when the Workforce Pell Eligible flag and the tuition and fees amount do not match; it is a warning and does not reject the record.",
       "whatItMeans": "Schools with eligible workforce programs that award Workforce Pell starting in 2026-27 have step by step COD reporting instructions, including how to handle Warning Edit 230. Questions go to the FSA Partner and School Relations Center at 1-800-848-0978 or CODSupport@ed.gov.",
       "whoItAffects": [
         "Aid office",
@@ -116,9 +249,7 @@
         "Pell",
         "COD"
       ],
-      "unclear": [
-        "What Warning Edit 230 checks and the exact reporting fields: covered in the guide PDF, which we have not reviewed."
-      ],
+      "unclear": [],
       "relatedLinks": [
         {
           "label": "Workforce Pell Reporting in the COD System: Quick Reference for Schools (PDF)",
@@ -197,6 +328,28 @@
       ]
     },
     {
+      "id": "fr-direct-assessment-reporting-ic",
+      "date": "2026-12-03",
+      "sourceType": "Federal Register / eCFR",
+      "title": "Federal Register: comment request on reporting additional direct assessment programs",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24492/agency-information-collection-activities-comment-request-reporting-additional-direct-assessment-programs",
+      "sourceLabel": "Federal Register notice 2026-24492 (December 3, 2026)",
+      "whatChanged": "ED proposes to extend, without change, an approved information collection on reporting additional direct assessment programs (OMB 1845-0162). The notice says 34 CFR 600.21 requires an institution to report a second or later direct assessment program that needs no further ED approval, and to report a written arrangement where an ineligible institution or organization would provide more than 25 percent of a program. Comments are due February 1, 2027 under docket ED-2026-SCC-3433.",
+      "whatItMeans": "ED proposes no new reporting step and no changes to the collection. Offices that make these reports can comment through regulations.gov by the deadline.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is a reporting notice. It does not change loan limits or the calculator.",
+      "tags": [
+        "Eligibility"
+      ],
+      "unclear": [
+        "Whether ED will change the collection after public comment: not yet stated by ED."
+      ],
+      "relatedLinks": []
+    },
+    {
       "id": "perkins-servicer-gcr-cb-26-17",
       "date": "2026-12-02",
       "sourceType": "Electronic Announcement",
@@ -233,35 +386,54 @@
       "sourceLabel": "FSA Partner Connect: COD Common Record XML Schema Version 5.0e (posted December 2, 2026)",
       "whatChanged": "FSA posted COD Common Record XML Schema 5.0e. It adds eight new tags for Direct Loans: ReducedAnnualLimit, PreviouslyClassifiedCIP, CreditHours, FullTimeCreditHours, ArticulationAgreement, TimeToCredentialMet, DualDegreeProgram and DualEnrollmentCIP. FSA says the schema supports changes tied to the One Big Beautiful Bill Act and a COD System release planned for spring 2027 (2027-28 award year).",
       "whatItMeans": "After the spring 2027 COD release, schools must send all 2027-28 Common Record documents in 5.0e. Schools can keep sending 2026-27 and earlier documents in 5.0e or an older version, and COD answers in the version the incoming document used. Unsolicited system responses and COD Web Activity responses use 5.0e for all award years. FSA also plans an EDExpress for Windows 2027-28 release with 5.0e in spring 2027.",
-      "whoItAffects": ["COD processors", "Aid office"],
+      "whoItAffects": [
+        "COD processors",
+        "Aid office"
+      ],
       "affectsCalculator": "no",
       "calculatorNote": "The SOR calculator does not produce COD files, so its math is unchanged.",
-      "tags": ["COD", "Loans"],
+      "tags": [
+        "COD",
+        "Loans"
+      ],
       "unclear": [
         "Valid values and business rules for the new tags: not yet stated by ED. FSA says more detail is planned for early 2027.",
         "We have not reviewed the Common Record Change Log attachment on the posting."
       ],
       "relatedLinks": [
-        { "label": "CommonRecord5.0e.xsd (FSA)", "url": "https://fsapartners.ed.gov/sites/default/files/attachments/2026-12/CommonRecord5.0e.xsd" }
+        {
+          "label": "CommonRecord5.0e.xsd (FSA)",
+          "url": "https://fsapartners.ed.gov/sites/default/files/attachments/2026-12/CommonRecord5.0e.xsd"
+        }
       ]
     },
     {
-      "id": "fr-direct-assessment-reporting-ic",
-      "date": "2026-12-03",
-      "sourceType": "Federal Register / eCFR",
-      "title": "Federal Register: comment request on reporting additional direct assessment programs",
-      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24492/agency-information-collection-activities-comment-request-reporting-additional-direct-assessment-programs",
-      "sourceLabel": "Federal Register notice 2026-24492 (December 3, 2026)",
-      "whatChanged": "ED proposes to extend, without change, an approved information collection on reporting additional direct assessment programs (OMB 1845-0162). The notice says 34 CFR 600.21 requires an institution to report a second or later direct assessment program that needs no further ED approval, and to report a written arrangement where an ineligible institution or organization would provide more than 25 percent of a program. Comments are due February 1, 2027 under docket ED-2026-SCC-3433.",
-      "whatItMeans": "ED proposes no new reporting step and no changes to the collection. Offices that make these reports can comment through regulations.gov by the deadline.",
-      "whoItAffects": ["Aid office"],
-      "affectsCalculator": "no",
-      "calculatorNote": "This is a reporting notice. It does not change loan limits or the calculator.",
-      "tags": ["Eligibility"],
-      "unclear": [
-        "Whether ED will change the collection after public comment: not yet stated by ED."
+      "id": "cod-tech-ref-vol-3-november-2026",
+      "date": "2026-11-23",
+      "dateNote": "Date of the November 2026 update. The 2026-27 COD Technical Reference was first posted February 27, 2026.",
+      "sourceType": "COD technical update",
+      "title": "2026-27 COD Technical Reference: Volume 3 updated for EDExpress loan limit changes",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/technical-specifications-schemas/2026-02-27/2026-2027-cod-technical-reference-november-2026-update",
+      "sourceLabel": "FSA Partner Connect: 2026-2027 COD Technical Reference (November 2026 Update), updated November 23, 2026",
+      "whatChanged": "FSA updated Volume 3, the Combination System Supplement. The change log says the college grade level field is now 2 digits in the EDExpress Direct Loan external add and change files, which moves the positions of the fields after it in the add file. It also revises several Direct Loan edits to remove the Loan Limit Exception flag and deletes edit 2475.",
+      "whatItMeans": "Teams that build EDExpress Direct Loan import files should check their layouts against the new field positions. The revised edits apply only if you installed the October 2026 service release for EDExpress 2026-27.",
+      "whoItAffects": [
+        "COD processors",
+        "Aid office"
       ],
-      "relatedLinks": []
+      "affectsCalculator": "no",
+      "calculatorNote": "This changes EDExpress file layouts and edits. It does not change the reduction math.",
+      "tags": [
+        "COD",
+        "Loans"
+      ],
+      "unclear": [],
+      "relatedLinks": [
+        {
+          "label": "November 2026 change tracking log (PDF)",
+          "url": "https://fsapartners.ed.gov/sites/default/files/2026-11/2627CODTechRefVol3ChangeLog.pdf"
+        }
+      ]
     },
     {
       "id": "irs-fire-retirement-iris",
@@ -273,15 +445,50 @@
       "sourceLabel": "IRS: Filing Information Returns Electronically (FIRE), page updated November 20, 2026",
       "whatChanged": "The IRS page says it no longer accepts information returns through the FIRE system. Beginning January 1, 2027, filers must use IRIS to e-file information returns, including current-year returns, prior-year returns and corrections. The page also says a Transmitter Control Code (TCC) issued for FIRE cannot be used for IRIS, so filers must apply for an IRIS TCC.",
       "whatItMeans": "A school or vendor that e-files Form 1098-T needs an IRIS TCC and an IRIS filing route (Taxpayer Portal, Pub 5717, or A2A, Pub 5718). Form 1098-T is one of the forms Pub 5718 lists for IRIS A2A for tax year 2026. Corrections to returns first filed through FIRE also go through IRIS.",
-      "whoItAffects": ["Bursar"],
+      "whoItAffects": [
+        "Bursar"
+      ],
       "affectsCalculator": "no",
       "calculatorNote": "Tax reporting only. No effect on the calculator.",
-      "tags": ["1098-T"],
+      "tags": [
+        "1098-T"
+      ],
       "unclear": [
         "Whether your own vendor's software already supports IRIS: not stated by the IRS. Ask your vendor."
       ],
       "relatedLinks": [
-        { "label": "IRS Publication 5717, IRIS Taxpayer Portal User Guide", "url": "https://www.irs.gov/pub/irs-pdf/p5717.pdf" }
+        {
+          "label": "IRS Publication 5717, IRIS Taxpayer Portal User Guide",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5717.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fsa-handbook-2027-28-avg-ann-26-26",
+      "date": "2026-11-20",
+      "sourceType": "Dear Colleague Letter",
+      "title": "ANN-26-26: 2027-28 Application and Verification Guide is out",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-11-20/2027-28-federal-student-aid-handbook-application-and-verification-guide-now-available",
+      "sourceLabel": "FSA Partner Connect: Dear Colleague Letter ANN-26-26 (publication date November 20, 2026)",
+      "whatChanged": "FSA published the Application and Verification Guide of the 2027-28 FSA Handbook. FSA's list of changes includes a new section on real-time fraud detection and identity confirmation, more guidance on emancipation, and Trump Accounts and small amounts of cash as excluded assets. It also expands the section on refusing or reducing a loan to cover limits a school sets for a program.",
+      "whatItMeans": "Use this guide for 2027-28 FAFSA review and verification. It uses 2025 tax information. The 2026-27 guide still applies to 2026-27.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This guide covers the FAFSA and verification. It does not change the reduction math.",
+      "tags": [
+        "FAFSA/ISIR",
+        "Eligibility"
+      ],
+      "unclear": [
+        "What was edited in December: the guide's pages show a last modified date of December 14, 2026, with no list of those edits."
+      ],
+      "relatedLinks": [
+        {
+          "label": "2027-28 Application and Verification Guide",
+          "url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide"
+        }
       ]
     },
     {
@@ -294,13 +501,71 @@
       "sourceLabel": "IRS Publication 5718, IRIS A2A Specifications (Rev. 11-2026)",
       "whatChanged": "Pub 5718 Rev. 11-2026 covers IRIS A2A for tax year 2026 and processing year 2027. Its What's New section says IRIS is the only system for e-filing information returns beginning with tax year 2026, and it lists Form 1098-T among the returns IRIS A2A accepts. It also sets limits of 30,000 records per submission and 100 MB per transmission.",
       "whatItMeans": "Teams that build or support A2A XML files for 1098-T should use the tax year 2026 IRIS schemas and business rules. For a correction to a return that FIRE originally accepted, section 6.5 says to set OtherIntakeSystemInd to true and OtherIntakeSystemNm to FIRE.",
-      "whoItAffects": ["Bursar"],
+      "whoItAffects": [
+        "Bursar"
+      ],
       "affectsCalculator": "no",
       "calculatorNote": "Tax reporting only. No effect on the calculator.",
-      "tags": ["1098-T"],
+      "tags": [
+        "1098-T"
+      ],
       "unclear": [
         "This entry covers IRIS A2A (XML) only. It does not cover the IRIS Taxpayer Portal or vendor products.",
         "The yearly schemas and business rules are not in the publication, and we have not reviewed them."
+      ],
+      "relatedLinks": []
+    },
+    {
+      "id": "professional-degree-list-general-26-42",
+      "date": "2026-10-30",
+      "dateNote": "First posted June 29, 2026. This date is FSA's latest update.",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-42: Naturopathy added to the interim list of professional degrees",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-29/update-list-professional-degree-programs-due-court-order-updated-oct-30-2026",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-42 (posted June 29, 2026; updated October 23 and October 30, 2026)",
+      "whatChanged": "ED added Doctor of Naturopathy and Doctor of Naturopathic Medicine programs to its interim list of professional degrees, after a federal court in Oregon issued a preliminary injunction on October 16, 2026. The list already included programs added after a June 24, 2026 court order in Washington, D.C., such as the MSN and DNP in nursing. ED says the list may change as the lawsuits continue.",
+      "whatItMeans": "Students in listed programs can use the professional limit of $50,000 a year instead of the graduate limit of $20,500, unless they are under the interim exception or the school sets a lower limit. Schools report them to COD with student level code 10, 11, or 13. ED says schools may want to hold these programs to the graduate limit while the cases are open.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The math is unchanged. Whether you pick a graduate or professional level depends on this list, so check the program with the school first.",
+      "tags": [
+        "Loans",
+        "COD",
+        "Eligibility"
+      ],
+      "unclear": [
+        "How long the list will last: ED ties it to the two court orders."
+      ],
+      "relatedLinks": [
+        {
+          "label": "34 CFR 685.102, definition of professional student (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.102"
+        }
+      ]
+    },
+    {
+      "id": "fr-2026-22174-accreditation-final-rule",
+      "date": "2026-10-30",
+      "sourceType": "Federal Register / eCFR",
+      "title": "Final rule: new accreditation and transfer credit rules start July 1, 2027",
+      "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22174/accreditation-innovation-and-modernization-the-secretarys-recognition-of-accrediting-agencies",
+      "sourceLabel": "Federal Register, 91 FR 68626 (October 30, 2026), FR Doc. 2026-22174",
+      "whatChanged": "ED published its Accreditation, Innovation, and Modernization final rule, which changes 34 CFR parts 600, 602, and 668. It is effective July 1, 2027, and ED allows early implementation from January 1, 2027. Most of it governs accrediting agencies, but it also changes how a school switches accreditors and what it must tell students about transfer credit.",
+      "whatItMeans": "Under revised 34 CFR 668.43, a school that receives a transcript on time must tell the student which credits it will and will not accept. If it declines credit under its transfer policy, it must give a written reason for each course. A school that changes accreditors must post that on its website within 10 business days.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The rule does not change loan limits or the reduction.",
+      "tags": [
+        "Eligibility"
+      ],
+      "unclear": [
+        "Which accrediting agencies will adopt the rule early: not stated.",
+        "We reviewed the effective dates and the text of 34 CFR 600.11 and 668.43, not the whole rule."
       ],
       "relatedLinks": []
     },
@@ -313,14 +578,73 @@
       "sourceLabel": "FSA Partner Connect: GEN-26-06 (October 26, 2026)",
       "whatChanged": "FSA's letter summarizes 2027-28 verification and supplements the Federal Register notice of October 23, 2026 (91 FR 66836). It says federal tax information transferred directly from the IRS and used for Pell Grant eligibility or the Student Aid Index continues to count as verified. It also provides suggested verification text in Appendix A.",
       "whatItMeans": "Aid offices can use ED's suggested text or write their own verification documents. The letter lists four ways to verify identity, and says a notary statement or video call may be used only when the student cannot appear in person. Schools must keep verification documents for at least the Title IV record retention period in Volume 2 of the FSA Handbook. FSA says its real-time fraud detection tool runs separately and adds no verification documentation.",
-      "whoItAffects": ["Aid office"],
+      "whoItAffects": [
+        "Aid office"
+      ],
       "affectsCalculator": "no",
       "calculatorNote": "Verification procedures. No effect on loan limit math.",
-      "tags": ["FAFSA/ISIR", "Pell"],
+      "tags": [
+        "FAFSA/ISIR",
+        "Pell"
+      ],
       "unclear": [],
       "relatedLinks": [
-        { "label": "Federal Register notice 2026-21678 (October 23, 2026)", "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21678/free-application-for-federal-student-aid-fafsa-information-to-be-verified-for-the-2027-2028-award" }
+        {
+          "label": "Federal Register notice 2026-21678 (October 23, 2026)",
+          "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21678/free-application-for-federal-student-aid-fafsa-information-to-be-verified-for-the-2027-2028-award"
+        }
       ]
+    },
+    {
+      "id": "pep-reporting-workbook-general-26-65",
+      "date": "2026-10-20",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-65: Workbook for 2025-26 prison education program reporting, due December 31, 2026",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-10-20/availability-prison-education-program-reporting-tool-workbook",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-65 (posted October 20, 2026)",
+      "whatChanged": "FSA posted the 2025-26 Prison Education Program Reporting Tool Workbook. It explains how to find, fill out, and submit the student report in COD. A separate announcement, GENERAL-26-56, asks schools to finish both the COD report and a school survey for 2025-26 by December 31, 2026.",
+      "whatItMeans": "Schools with an approved prison education program should use the workbook to report each student who received a Pell Grant in the program. The school survey is separate, and ED contacts schools with instructions for it.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is Pell Grant reporting. It does not change loan limits.",
+      "tags": [
+        "Pell",
+        "COD"
+      ],
+      "unclear": [],
+      "relatedLinks": [
+        {
+          "label": "GENERAL-26-56: Prison education program reporting and approval documentation",
+          "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-09-21/prison-education-programs-reporting-and-approval-documentation"
+        }
+      ]
+    },
+    {
+      "id": "edexpress-loan-limit-release-edesuite-26-07",
+      "date": "2026-10-19",
+      "sourceType": "Electronic Announcement",
+      "title": "EDESUITE-26-07: EDExpress 2026-27 no longer uses the Loan Limit Exception flag to set the maximum loan",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-10-19/new-service-release-available-edexpress-windows-2026-27-update-direct-loan-award-calculations-and-resolve-software-issues",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement EDESUITE-26-07 (posted October 19, 2026)",
+      "whatChanged": "A new service release for EDExpress for Windows 2026-27 removes the Loan Limit Exception flag from the calculation of the maximum Loan Amount Approved. FSA says COD may have newer information, so the two systems could disagree. The SOR Annual Loan Limit field is still shown, but for reference only.",
+      "whatItMeans": "EDExpress users should install the release on every workstation they use. EDExpress may now accept an amount that the reference field shows as too high, so staff still need to check the student's reduced limit and interim exception.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This changes EDExpress, not the federal rule. The calculator's math is unchanged.",
+      "tags": [
+        "COD",
+        "Loans"
+      ],
+      "unclear": [
+        "Whether the SOR Annual Loan Limit field covers each type of academic calendar: the announcement does not say."
+      ],
+      "relatedLinks": []
     },
     {
       "id": "ea-general-26-64-workforce-pell-faqs",
@@ -331,15 +655,39 @@
       "sourceLabel": "FSA Partner Connect: GENERAL-26-64 (October 15, 2026)",
       "whatChanged": "ED published frequently asked questions on its Workforce Pell final regulations (91 FR 29254, published May 19, 2026). The announcement says the FAQs cover how students and institutions establish and maintain eligibility for new eligible workforce programs. ED says it will update the FAQs periodically.",
       "whatItMeans": "Offices working on Workforce Pell program eligibility should read the FAQs on ED's One Big Beautiful Bill Act Information Topics page. The announcement does not list individual answers, and we have not summarized them here.",
-      "whoItAffects": ["Aid office"],
+      "whoItAffects": [
+        "Aid office"
+      ],
       "affectsCalculator": "no",
       "calculatorNote": "The calculator models Direct Loan limits. This announcement is about Pell Grant program eligibility.",
-      "tags": ["Pell", "Eligibility"],
+      "tags": [
+        "Pell",
+        "Eligibility"
+      ],
       "unclear": [
         "Individual FAQ answers: not summarized here. Read them on ED's page."
       ],
       "relatedLinks": []
+    },
+    {
+      "id": "campus-hazing-gen-26-05",
+      "date": "2026-10-09",
+      "sourceType": "Dear Colleague Letter",
+      "title": "GEN-26-05: Campus security reports must now include hazing",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-10-09/changes-campus-security-requirements-related-stop-campus-hazing-act",
+      "sourceLabel": "FSA Partner Connect: Dear Colleague Letter GEN-26-05 (publication date October 9, 2026)",
+      "whatChanged": "ED reminded schools of their duties under the Stop Campus Hazing Act. Annual security reports must include hazing statistics and hazing policies. A school must also publish a Campus Hazing Transparency Report if it finds at least one hazing violation.",
+      "whatItMeans": "The 2026 annual security report should already include 2025 hazing statistics. ED will start collecting hazing statistics in the 2027 Campus Safety and Security Survey, and it plans to propose matching changes to 34 CFR 668.46.",
+      "whoItAffects": [
+        "Aid office"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "This is campus safety reporting. It does not change loan limits.",
+      "tags": [
+        "Eligibility"
+      ],
+      "unclear": [],
+      "relatedLinks": []
     }
   ]
 }
-

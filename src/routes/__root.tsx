@@ -103,7 +103,7 @@ export const Route = createRootRoute({
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&display=swap",
         },
       ],
     };
@@ -132,8 +132,8 @@ function RootComponent() {
   return (
     <TooltipProvider delayDuration={200} skipDelayDuration={100}>
       <div className={`theme-brand flex min-h-screen flex-col ${askEd ? "theme-ed" : ""}`}>
-        <SiteHeader showVersion={!askEd} />
-        <div className="flex-1">
+        <SiteHeader quickLinks={!askEd} />
+        <div id="content" tabIndex={-1} className="flex-1 outline-none">
           <Outlet />
         </div>
         <SiteFooter />
