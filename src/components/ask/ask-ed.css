@@ -74,7 +74,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  font-size: clamp(5.75rem, min(19vw, 37svh), 18.75rem);
+  font-size: clamp(5rem, min(15.5vw, 25svh), 15.5rem);
   line-height: 0.95 !important;
   white-space: nowrap;
 }
@@ -84,10 +84,10 @@
   flex: none;
 }
 .ed-lead {
-  max-width: 36rem;
-  margin-top: 1rem;
+  max-width: 44rem;
+  margin-top: 0.75rem;
   text-align: center;
-  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.0625rem, 1.42vw, 1.3rem);
   line-height: 1.4;
   text-wrap: balance;
 }
@@ -600,6 +600,12 @@ li:nth-child(5) > .ed-spine::before {
   outline-color: #fff;
 }
 
+@media (min-width: 1280px) {
+  .ed-lead {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 1023px) {
   .ed-story,
   .ed-readers > div {
@@ -719,5 +725,110 @@ li:nth-child(5) > .ed-spine::before {
 @media (prefers-reduced-motion: reduce) {
   .ed-spine::before {
     transition: none;
+  }
+}
+
+/* The whole first screen fits without scrolling. */
+.ed-hero:not([data-talking]) {
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+.ed-hero:not([data-talking]) .ed-desk {
+  max-width: 60rem;
+  margin-top: clamp(0.6rem, 2.2svh, 1.5rem);
+}
+.ed-hero:not([data-talking]) .ed-form textarea {
+  min-height: clamp(3.25rem, 11svh, 6.5rem);
+  font-size: 1.25rem;
+}
+.ed-hero:not([data-talking]) .ed-note {
+  margin-top: clamp(0.35rem, 1.2svh, 0.8rem);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Copy and share */
+.ed-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+  margin-top: 0.75rem;
+}
+.ed-sharing > span {
+  font-weight: 700;
+}
+.ed-sharing button {
+  min-height: 2.25rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ed-sharing button:hover {
+  text-decoration-thickness: 3px;
+}
+.ed-sharing-page {
+  justify-content: center;
+  margin-top: clamp(0.2rem, 1svh, 0.75rem);
+}
+.ed-rated strong {
+  margin: 0 0.6rem 0 0.2rem;
+}
+.ed-feedback .ed-rated button {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.ed-feedback .ed-rated button:hover:not(:disabled, [aria-pressed="true"]) {
+  background: none;
+}
+.ed-how-title {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.ed-how-title img {
+  border-radius: 50%;
+  width: clamp(5rem, 9vw, 8rem);
+  height: auto;
+}
+.ed-share .ed-sharing > span {
+  display: none;
+}
+.ed-share .ed-sharing button {
+  text-decoration: none;
+}
+@media (max-width: 767px) {
+  .ed-hero:not([data-talking]) h1 {
+    font-size: clamp(3.75rem, min(24vw, 13svh), 8rem);
+  }
+  .ed-hero:not([data-talking]) h1 .ed-slot {
+    width: min(12rem, 20svh);
+    margin-top: -0.2rem;
+  }
+  .ed-lead {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-top: 0.25rem;
+  }
+  .ed-hero:not([data-talking]) .ed-form textarea {
+    min-height: 3rem;
+    font-size: 1.0625rem;
+  }
+  .ed-hero:not([data-talking]) .ed-note {
+    font-size: 0.8125rem;
+  }
+}
+
+.ed-line {
+  display: block;
+}
+@media (max-width: 767px) and (max-height: 640px) {
+  .ed-hero:not([data-talking]) h1 .ed-slot {
+    width: 15svh;
   }
 }

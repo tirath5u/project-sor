@@ -13,6 +13,7 @@ export function Feedback({ answerRef }: { answerRef: string }) {
   const [comment, setComment] = useState("");
   const [note, setNote] = useState("");
   const [done, setDone] = useState(false);
+  const [locked, setLocked] = useState(false);
 
   async function save(next: Rating, text?: string) {
     try {
@@ -28,7 +29,9 @@ export function Feedback({ answerRef }: { answerRef: string }) {
   }
   async function rate(next: Rating) {
     setRating(next);
-    setNote((await save(next)) === "saved" ? "" : "Your rating was not saved. Try again.");
+    const saved = (await save(next)) === "saved";
+    setLocked(saved);
+    setNote(saved ? "" : "Your rating was not saved. Try again.");
   }
   async function send(event: FormEvent) {
     event.preventDefault();
@@ -46,20 +49,32 @@ export function Feedback({ answerRef }: { answerRef: string }) {
 
   return (
     <div className="ed-feedback">
-      <fieldset>
-        <legend>Did this answer your question?</legend>
-        {choices.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={rating === value}
-            onClick={() => rate(value)}
-          >
-            {label}
-          </button>
-        ))}
-      </fieldset>
-      {rating && !done && (
+      {locked ? (
+        <p className="ed-rated">
+          Did this answer your question?{" "}
+          <strong>{choices.find(([value]) => value === rating)?.[1]}</strong>
+          {!done && (
+            <button type="button" onClick={() => setLocked(false)}>
+              Change
+            </button>
+          )}
+        </p>
+      ) : (
+        <fieldset>
+          <legend>Did this answer your question?</legend>
+          {choices.map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={rating === value}
+              onClick={() => rate(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </fieldset>
+      )}
+      {locked && !done && (
         <form onSubmit={send}>
           <label>
             <span>

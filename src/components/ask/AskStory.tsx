@@ -1,14 +1,9 @@
-import { toast } from "sonner";
 import { EdSlot } from "./EdSlot";
-
-const link = "https://sor.myproduct.life/ask";
-const subject = "Ask Ed about the new federal student loan limits";
-const message =
-  "Confused by the new federal student loan limits for taking fewer credits? Ask Ed. It's free and independent of the U.S. Department of Education.";
+import { ShareRow } from "./ShareRow";
 
 const sources = [
   ["The law", "What Congress decided."],
-  ["The regulations", "The Department's binding rules."],
+  ["The eCFR", "The federal regulations, kept current."],
   ["The FSA Handbook", "How schools should apply them."],
   ["The ED FAQ", "The Department's answers to common questions."],
   ["The webinars", "Useful details, somewhere around minute 47."],
@@ -29,29 +24,23 @@ const readers = [
 ];
 
 export function AskStory() {
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(link);
-      toast.success("Link copied");
-    } catch {
-      toast.error("Could not copy the link");
-    }
-  }
   return (
     <>
       <section className="ed-story">
-        <h2>The rules changed. Keeping up is hard.</h2>
+        <h2>
+          The rules keep changing. <span className="ed-line">Keeping up is hard.</span>
+        </h2>
         <div>
           <p>
             The One Big Beautiful Bill Act changed federal student loans. For enrollment periods
             beginning on or after July 1, 2026, taking fewer credits than full time can lower how
-            much you may borrow for the year. It's called the reduced annual loan limit, or Schedule
-            of Reductions.
+            much a student may borrow for the year. That is the Reduced Annual Loan Limit,
+            previously called Schedule of Reductions (SOR).
           </p>
           <p>
-            Students saw smaller loans. Aid offices had to explain why. In December 2026, schools at
-            the federal aid training conference were still asking questions. If you're confused,
-            you're in good company.
+            Schools want to give students clear answers, train new staff, and move quickly. Students
+            want to know what changed for them. If you're confused, not sure, or catching up, this
+            is the place. Ed brings the reduced loan limit rules together, so you can just ask.
           </p>
         </div>
       </section>
@@ -82,15 +71,20 @@ export function AskStory() {
         </div>
         <blockquote>
           <p>
-            "I work from the published pages. Some questions are still open, even at the Department.
-            When I don't have a solid answer, I'll point you to your aid office."
+            "The rules live in five different places, so I gathered them. I dig into the published
+            sources, compare them, and point out where they disagree. Then I use AI to understand
+            your question, and I answer from what I've gathered. If I don't have a solid answer,
+            I'll tell you."
           </p>
           <cite>Ed</cite>
         </blockquote>
       </section>
 
       <section className="ed-how">
-        <h2>How Ed answers</h2>
+        <div className="ed-how-title">
+          <img src="/ed/ed-head.webp" alt="" width={256} height={256} loading="lazy" />
+          <h2>How Ed answers</h2>
+        </div>
         <ol>
           <li>
             <h3>AI reads your question.</h3>
@@ -106,9 +100,8 @@ export function AskStory() {
           </li>
         </ol>
         <p className="ed-limits">
-          <strong>What Ed won't do.</strong> Ed covers reduced annual loan limits. He doesn't cover
-          Pell, repayment, or forgiveness. He can't approve a loan or see your records. Your school
-          sets the final amount.
+          <strong>What Ed covers.</strong> Ed is focused on the Reduced Annual Loan Limit. Your
+          school sets the final amount.
         </p>
       </section>
 
@@ -124,23 +117,7 @@ export function AskStory() {
       <section className="ed-share">
         <h2>Know someone stuck on this?</h2>
         <p>Send Ed to a student, a parent, a coworker, or the boss.</p>
-        <div>
-          <button type="button" onClick={copy}>
-            Copy link
-          </button>
-          <a
-            href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\n${link}`)}`}
-          >
-            Email it
-          </a>
-          <a
-            href={`https://teams.microsoft.com/share?href=${encodeURIComponent(link)}&msgText=${encodeURIComponent(message)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Share in Teams
-          </a>
-        </div>
+        <ShareRow label="Share Ask Ed:" />
       </section>
     </>
   );
