@@ -65,7 +65,7 @@ describe("worked examples", () => {
 
   it("puts every page in the sitemap", () => {
     const xml = buildSitemapXml();
-    expect(xml).toContain("<loc>https://project-sor.lovable.app/examples</loc>");
+    expect(xml).toContain("<loc>https://sor.myproduct.life/examples</loc>");
     for (const e of WORKED_EXAMPLES) expect(xml).toContain(`/examples/${e.slug}</loc>`);
   });
 

@@ -28,7 +28,7 @@ describe("shared menu", () => {
 
 describe("the calculator has its own address", () => {
   it("lists both pages in the sitemap", () => {
-    for (const p of ["/", "/calculator", "/ask", "/bulk"]) expect(buildSitemapXml()).toContain(`<loc>https://project-sor.lovable.app${p}</loc>`);
+    for (const p of ["/", "/calculator", "/ask", "/bulk"]) expect(buildSitemapXml()).toContain(`<loc>https://sor.myproduct.life${p}</loc>`);
   });
   it("does not send new shares of the welcome page to the calculator", () => {
     expect(new URL(buildOfficeShareUrl(SOR, "/")).searchParams.get("utm_campaign")).toBe("office_share_home");
