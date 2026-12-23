@@ -59,14 +59,6 @@ export const Route = createRootRoute({
           name: "robots",
           content: isNotFound ? "noindex, follow" : "index, follow",
         },
-        {
-          name: "google-site-verification",
-          content: "oviwtu7Z9B8da0VF04ENUjzz6_rh6Gf49FJm3WO86h8",
-        },
-        {
-          name: "google-site-verification",
-          content: "opTE2zSCnofPyLCtrf6d5-wJMAZvJsWJLJw59hDizfM",
-        },
         { property: "og:title", content: "SOR Calculator - Schedule of Reductions" },
         {
           property: "og:description",
@@ -117,6 +109,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* Keep both owners' tags outside metadata deduplication by name. */}
+        <meta name="google-site-verification" content="oviwtu7Z9B8da0VF04ENUjzz6_rh6Gf49FJm3WO86h8" />
+        <meta name="google-site-verification" content="opTE2zSCnofPyLCtrf6d5-wJMAZvJsWJLJw59hDizfM" />
         <HeadContent />
       </head>
       <body>

@@ -11,8 +11,15 @@ describe("sitemap", () => {
     expect(XMLValidator.validate(xml)).toBe(true);
   });
 
+  it("lists every page on the published project origin", () => {
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) {
+      expect(new URL(url.loc).origin).toBe("https://project-sor.lovable.app");
+    }
+  });
+
   it("lists /updates once with a valid lastmod from the data file", () => {
-    const hits = urls.filter((u) => u.loc === "https://sor.myproduct.life/updates");
+    const hits = urls.filter((u) => u.loc === "https://project-sor.lovable.app/updates");
     expect(hits).toHaveLength(1);
     expect(hits[0].lastmod).toBe(UPDATES_LAST_CHECKED);
     expect(hits[0].lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
