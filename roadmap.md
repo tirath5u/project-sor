@@ -1,9 +1,9 @@
 # SEO fixes
 - [x] Verify the reported public-page headings in the running app.
 - [x] Correct the sitemap and crawler sitemap directive to the published project origin.
-- [ ] Verify both ownership tags render, then publish with approval.
-- [ ] Complete Google verification, property setup and sitemap submission.
-- [ ] Record completed SEO findings and verify checks.
+- [x] Verify both ownership tags render in preview and request publication.
+- [ ] Complete Google verification, property setup and sitemap submission once the requested deployment serves the corrected tag and sitemap. The live check still returned the previous version.
+- [x] Record the three addressed SEO findings; all 533 tests and the build pass.
 
 # Reconciliation review
 - [x] Fix and verify 390x844 layout and expanded passage wrapping.
