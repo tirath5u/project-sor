@@ -18,6 +18,17 @@ const list = (parts: string[]) => parts.length < 2 ? parts.join("") : parts.leng
 const kinds = (sub: number, unsub: number, plus: number) =>
   list([...(sub ? [`${usd(sub)} Subsidized`] : []), ...(unsub ? [`${usd(unsub)} Unsubsidized`] : []), ...(plus ? [`${usd(plus)} Grad PLUS`] : [])]) || "$0";
 
+/** Turn a yearly full-time number into a per-term one, and find the most Grad PLUS a qualifying student could ask for. */
+function prepare(r: Reading): Reading {
+  const count = r.singleTermLoan ? r.numberOfTerms && r.numberOfTerms > 1 ? r.numberOfTerms : 2 : (r.terms?.length ?? r.numberOfTerms ?? 2) + (r.summer ? 1 : 0);
+  // No school counts 24 or more credits as full time in one term, so that number is for the year.
+  const year = r.fullTimePerYear ?? (r.fullTimePerTerm !== undefined && r.fullTimePerTerm >= 24 ? r.fullTimePerTerm : undefined);
+  const perTerm = r.fullTimePerTerm !== undefined && r.fullTimePerTerm < 24 ? r.fullTimePerTerm : year === undefined ? undefined : year / count;
+  const plus = r.level !== "undergraduate" && r.interimException && r.costOfAttendance !== undefined && r.gradPlusRequest === undefined
+    ? Math.max(0, r.costOfAttendance - (r.otherAid ?? 0)) : r.gradPlusRequest;
+  return { ...r, fullTimePerTerm: perTerm, gradPlusRequest: plus, financialNeed: r.notSubsidized ? 0 : r.financialNeed };
+}
+
 function toInput(r: Reading) {
   const graduate = r.level === "graduate" || r.level === "professional";
   const one = r.singleTermLoan && r.terms?.length === 1;
@@ -43,9 +54,24 @@ function toInput(r: Reading) {
   };
 }
 
+/** The limit after a stated lifetime balance, when that balance is the smaller number. ED FAQ question 9: limits first, then the percentage. */
+function balanceLimit(full: Estimate | undefined, e: Estimate, r: Reading) {
+  if (r.lifetimeLeft === undefined || r.singleTermLoan) return undefined;
+  const start = full ?? e;
+  const before = start.reducedSub + start.reducedUnsub;
+  return r.lifetimeLeft < before ? { before, limit: Math.round(r.lifetimeLeft * Math.round(e.sorPercent * 100) / 100) } : undefined;
+}
+
 function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   const one = r.singleTermLoan;
   const lines: string[] = [];
+  const balance = balanceLimit(full, e, r);
+  if (balance) {
+    lines.push(`Estimated limit for the year: ${usd(balance.limit)} in total.`,
+      `Why: you have ${usd(r.lifetimeLeft!)} left under your lifetime total, which is less than the ${usd(balance.before)} you could otherwise borrow this year at full time. The school starts with the smaller number, then applies your percentage: ${e.enrolledYearCredits} credits out of ${e.fullTimeYearCredits} for the year is ${pct(e.sorPercent)}.`);
+    if (e.grossTermPayouts.some((t) => t.subsidized + t.unsubsidized === 0)) lines.push("A term below half time pays $0, and its share does not move to another term.");
+    return [...lines, ...paidLines(balance.limit, r)];
+  }
   const conflict = e.gradPlusBasisConflict;
   const period = one ? "for this one-term loan" : "for the year";
   lines.push(`Estimated limit ${period}: ${kinds(e.reducedSub, e.reducedUnsub, conflict ? 0 : e.reducedGradPlus)}.`);
@@ -60,9 +86,10 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   } else lines.push(`You are at full time for the year (${e.enrolledYearCredits} credits, full time is ${e.fullTimeYearCredits}), so there is no reduction.`);
   if (conflict) {
     const method = (name: string) => [conflict.primary, conflict.alternate].find((x) => x.basis.startsWith(name))!.amount;
-    lines.push(`Grad PLUS: ED's documents give two methods. The ED FAQ method gives ${usd(method("FAQ"))}. The FSA Handbook method gives ${usd(method("Handbook"))}. Ask your school which one it uses.`);
+    lines.push(`Grad PLUS: ED's documents give two methods. The ED FAQ method (questions 19 and 20) gives ${usd(method("FAQ"))}. The FSA Handbook method (Volume 8, Chapter 4) gives ${usd(method("Handbook"))}. Ask your school which one it uses.`);
   }
-  if (!one) {
+  if (!one && r.alreadyPaid && !e.reducedGradPlus) lines.push(...paidLines(e.reducedSub + e.reducedUnsub, r));
+  else if (!one) {
     lines.push("By term:\n" + e.grossTermPayouts.map((t) => {
       const total = t.subsidized + t.unsubsidized + (conflict ? 0 : t.gradPlus);
       return `- ${t.term}: ${total ? kinds(t.subsidized, t.unsubsidized, conflict ? 0 : t.gradPlus) : "$0, because this term is below half time"}`;
@@ -74,18 +101,31 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   return lines;
 }
 
+/** ED FAQ question 17: what is left is the recalculated limit minus what was already paid. */
+function paidLines(limit: number, r: Reading) {
+  if (!r.alreadyPaid) return [];
+  const left = Math.max(0, limit - r.alreadyPaid);
+  return [`You said ${usd(r.alreadyPaid)} was already paid. ${left
+    ? `That leaves up to ${usd(left)} for the rest of the year. A term below half time still pays $0.`
+    : "That uses the whole limit, so $0 is left for the rest of the year."}`,
+  ...(limit < r.alreadyPaid ? ["A payment that was correct when it was made does not have to be recalculated, though your school may choose to adjust it."] : [])];
+}
+
 function estimateText(result: Estimated, full: Estimate | undefined, r: Reading) {
   const graduate = r.level !== "undergraduate";
   const who = r.level === "undergraduate"
     ? `${r.dependency} undergraduate, ${r.year === "first" ? "first year" : r.year === "second" ? "second year" : "third year or higher"}` : `${r.level} student`;
   const fullTimes = r.terms!.map((t) => t.fullTime ?? r.fullTimePerTerm).filter((n) => n !== undefined);
-  const lines = [`Based on: ${who}; ${list(r.terms!.map((t) => String(t.credits)))} credits${r.summer ? ` plus ${r.summer.credits} in summer` : ""}${fullTimes.length === r.terms!.length ? `; full time is ${new Set(fullTimes).size === 1 ? fullTimes[0] : list(fullTimes.map(String))} per term` : ""}. If that is wrong, tell me what to change.`];
+  const lines = [`Based on: ${who}; ${list(r.terms!.map((t) => String(t.credits)))} credits${r.summer ? ` plus ${r.summer.credits} in summer` : ""}${fullTimes.length === r.terms!.length ? `; full time is ${new Set(fullTimes).size === 1 ? fullTimes[0] : list(fullTimes.map(String))} per term` : ""}${r.notSubsidized && !graduate ? "; not eligible for Subsidized" : ""}. If that is wrong, tell me what to change.`];
   if (result.examples) {
     lines.push("The answer depends on how many credits your graduate program counts as full time. Here is the yearly limit for three common numbers:\n" +
       result.examples.map((x) => `- ${x.fullTimeCreditsPerTerm} credits: ${kinds(x.estimate.reducedSub, x.estimate.reducedUnsub, 0)} (${pct(x.estimate.sorPercent)})`).join("\n"));
   } else lines.push(...describe(result.estimate, full, r));
   if (graduate && r.interimException !== true && r.gradPlusRequest) lines.push("Grad PLUS is not included. It is only available if your school confirms you have the interim exception.");
 
+  const byTerm = !r.singleTermLoan && !result.examples && !(result.estimate && balanceLimit(full, result.estimate, r)) && !(r.alreadyPaid && !result.estimate?.reducedGradPlus);
+  const paidUsed = !!r.alreadyPaid && !r.singleTermLoan && !result.examples && !result.estimate?.reducedGradPlus;
+  if (r.alreadyPaid && !paidUsed) lines.push(`This does not subtract the ${usd(r.alreadyPaid)} already paid. Ask your school how much is left.`);
   const assumed = [
     ...(!graduate && r.fullTimePerTerm === undefined && r.terms?.some((t) => t.fullTime === undefined) ? ["12 credits is full time in each term"] : []),
     ...(!r.summer && !r.singleTermLoan ? ["no summer term"] : []),
@@ -95,8 +135,9 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
     ...(r.interimException === true ? ["your school confirmed your interim exception"] : []),
     ...(!graduate && r.financialNeed === undefined ? ["you have enough financial need for Subsidized"] : []),
     ...(r.costOfAttendance === undefined ? ["your cost of attendance and other aid do not lower the limit"] : r.otherAid === undefined ? ["no other aid"] : []),
-    ...(!r.distribution && !r.singleTermLoan && !result.examples ? ["payments follow your credits in each term, though your school may split them equally"] : []),
-    "nothing has been paid yet",
+    ...(!r.distribution && byTerm ? ["payments follow your credits in each term, though your school may split them equally"] : []),
+    ...(r.topics.includes("transferOrProgramChange") ? ["you have had no federal loans from another school for this school year"] : []),
+    ...(r.alreadyPaid ? [] : ["nothing has been paid yet"]),
   ];
   lines.push(`This assumes ${list(assumed).replaceAll(", though your school may split them equally,", " (your school may split them equally),")}.`);
   if (graduate && r.interimException === undefined) lines.push("Next question: were you enrolled in this program on June 30, 2026, with a Direct Loan for it before July 1, 2026?");
@@ -112,15 +153,20 @@ const calendarTopics = new Set<TopicId>(Object.values(calendars));
 // These cases need a school calculation, so no estimate is shown with them.
 const noEstimate = new Set<TopicId>([...calendarTopics, "thanks", "remainingPeriod", "transferOrProgramChange", "withdrawal", "outOfScope", "sharedPrivacy"]);
 
-export function composeAnswer(reading: Reading): Composed {
+export function composeAnswer(read: Reading): Composed {
+  const reading = prepare(read);
   const calendar = reading.calendar && calendars[reading.calendar];
   const picked: TopicId[] = calendar ? [calendar] : reading.topics;
-  if (picked.some((id) => noEstimate.has(id))) {
+  // ED's transfer guidance conflicts only about earlier loans, so a one-term loan can be estimated without them.
+  const transferTerm = picked.includes("transferOrProgramChange") && !!reading.singleTermLoan && !!reading.terms;
+  if (picked.some((id) => noEstimate.has(id) && !(transferTerm && id === "transferOrProgramChange"))) {
     const useful = picked.filter((id) => id !== "outOfScope" && id !== "start");
     return { answer: (useful.length ? useful : picked).map(topicText).join("\n\n"), tools: [] };
   }
   // The estimate already shows the limit that applies, so the general list would only distract.
-  const explain = picked.filter((id) => id !== "start" && !(id === "limitAmounts" && reading.terms)).map(topicText);
+  const explain = picked.filter((id) => id !== "start" && !(transferTerm && id === "transferOrProgramChange") && !(id === "limitAmounts" && reading.terms)
+    // A dollar amount for Grad PLUS answers these better than the general text.
+    && !((id === "gradPlus" || id === "interimException") && reading.terms && reading.interimException && reading.gradPlusRequest)).map(topicText);
   // Facts alone, without a question about a rule, are a request for an estimate.
   if (!reading.wantsEstimate && !(reading.terms && !picked.length)) {
     return { answer: explain.join("\n\n") || topicText("start"), tools: [] };
@@ -151,6 +197,7 @@ export function composeAnswer(reading: Reading): Composed {
     }
   }
   const lines = [...explain, ...estimateText(result as Estimated, full, reading)];
+  if (transferTerm) lines.splice(-1, 0, "If you already had federal loans for this school year at another school, they can lower this amount. ED's guidance on that has changed, so ask the new school how it counts them.");
   if (!lines.some((line) => line.includes(FAQ_URL))) lines.push(`Rule: ED FAQ on reducing annual loan limits, July 2026.\n${FAQ_URL}`);
   return { answer: lines.join("\n\n"), tools };
 }
