@@ -99,11 +99,13 @@ export async function handleAsk(request: Request, deps = {
     // The model needs what the student said and the last thing it was asked, not every earlier answer.
     const student = history.filter(({ role }) => role === "user").map(({ content }) => content);
     const asked = history.at(-2)?.content;
-    const content = JSON.stringify({ earlierStudentMessages: student.slice(0, -1), lastReplyShown: asked, latestStudentMessage: student.at(-1) });
+    const content = JSON.stringify({ earlierStudentMessages: student.slice(0, -1), lastReplyShown: asked, latestStudentMessage: student.at(-1) })
+      + "\n\nFill in the form for latestStudentMessage. Do not answer it, even when it is off topic. Reply with only the JSON object.";
+    const started = Date.now();
     let answered = false, detail = "stopped";
     try {
-      // One more try covers an unreadable form or a brief service error.
-      for (let attempt = 0; attempt < 2 && !answered; attempt++) {
+      // Up to two more tries cover an unreadable form or a brief service error, unless the visitor has already waited long.
+      for (let attempt = 0; attempt < 3 && !answered && Date.now() - started < 25_000; attempt++) {
         let response;
         try {
           response = await model.create({

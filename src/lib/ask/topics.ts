@@ -6,7 +6,7 @@ export const HANDBOOK_URL = "https://fsapartners.ed.gov/knowledge-center/fsa-han
 type Topic = { when: string; rules: string[]; text: string; source?: string };
 
 export const topics = {
-  whyReduced: { when: "why the loan is smaller than last year, what this rule is, or what the percentage means", rules: ["R-001", "R-007"], source: `${FAQ}, questions 1 and 4`,
+  whyReduced: { when: "why the loan is smaller than last year, what this rule is, whether it is legal or allowed, who made it, or what the percentage means", rules: ["R-001", "R-007"], source: `${FAQ}, questions 1 and 4`,
     text: "A new federal rule started with enrollment periods beginning on or after July 1, 2026. If you are enrolled less than full time for the academic year, your annual Direct Loan limit is reduced to match. The percentage is your credits for the year divided by full-time credits for the year. Last year there was no reduction like this." },
   exactCredits: { when: "whether schools may use half-time or three-quarter-time brackets instead of actual credits", rules: ["R-001"], source: `${FAQ}, questions 1 and 9`,
     text: "The percentage uses your actual credits, not brackets such as half time or three-quarter time. It is your credits for the year divided by full-time credits for the year, rounded to a whole percent. If your school used a bracket, ask it to show you the credits it counted." },
@@ -36,8 +36,8 @@ export const topics = {
     text: "A single-term loan is capped at 50% of the annual limit first. Then the reduction uses only that term: your credits divided by full-time credits for the term.\n\nFor example, a graduate student with a one-term loan starts at $10,250, which is half of $20,500. If you are full time in that term, there is no further reduction." },
   remainingPeriod: { when: "undergraduate finishing in a final period shorter than an academic year, or a program shorter than a year; whether both reductions apply", rules: ["R-026"], source: `${FAQ}, question 14; ${HANDBOOK}, Chapters 4 and 5`,
     text: "No, the two are not stacked. When an undergraduate's program or final period is shorter than an academic year, the school uses standard proration and does not also apply the less-than-full-time reduction. Ask your aid office for its proration calculation. This chat does not calculate it." },
-  midYearChange: { when: "adding, dropping, or changing credits during the year", rules: ["R-022", "R-024", "R-025"], source: `${FAQ}, questions 12, 13, 16, and 17`,
-    text: "Your school checks your enrollment before each loan payment. If your credits change, it must recalculate the year's limit before the next payment and subtract what was already paid. It can adjust right away or wait until that next payment." },
+  midYearChange: { when: "adding, dropping, or changing credits during the year, including adding a class to avoid the reduction", rules: ["R-022", "R-024", "R-025"], source: `${FAQ}, questions 12, 13, 16, and 17`,
+    text: "Adding credits can raise your limit for the year, up to the full-time limit, and dropping credits can lower it.\n\nYour school checks your enrollment before each loan payment. If your credits change, it must recalculate the year's limit before the next payment and subtract what was already paid. It can adjust right away or wait until that next payment." },
   alreadyPaid: { when: "whether a loan payment already made must be returned after enrollment changes", rules: ["R-023", "R-024"], source: `${FAQ}, questions 13 and 17`,
     text: "A payment that was correct when it was made does not have to be recalculated when your credits change later. Your school may choose to adjust it, and that can leave a balance on your account. It must recalculate before any later payment." },
   withdrawal: { when: "leaving school or withdrawing from ALL classes (not one class), or returning after a withdrawal", rules: ["R-038", "R-044"], source: `${FAQ}, question 8; ${HANDBOOK}, Chapter 4`,
@@ -58,7 +58,7 @@ export const topics = {
     text: "When the reduction applies, your school can split the loan equally or in proportion to your credits. Payments do not have to be equal.\n\nIn a proportional split, the term with more credits gets more. For example, with 9 credits in fall and 12 in spring, fall gets 9 of 21 parts and spring gets 12 of 21. The total for the year is the same either way, as long as you are at least half time in both terms.\n\nAsk your aid office which method it uses." },
   costOfAttendance: { when: "how cost of attendance or other aid limits the loan", rules: ["R-033", "R-015"], source: `${FAQ}, questions 8 and 9`,
     text: "Your cost of attendance minus your other aid still caps your loans, and that budget is based on your actual enrollment. The school applies that cap first, then the less-than-full-time percentage." },
-  checkMySchool: { when: "whether the school did it right or is allowed to do this, or what to ask the aid office", rules: ["R-001", "R-008"],
+  checkMySchool: { when: "whether the school calculated it right, or what to ask the aid office", rules: ["R-001", "R-008"],
     text: "Ask your aid office for four things: the credits it counted in each term, the number it uses for full time, the terms your loan covers, and the percentage it applied. Tell me the credits and full-time number and I can estimate the result so you can compare." },
   modules: { when: "shorter sessions or modules inside a semester", rules: ["R-010"], source: `${FAQ}, question 6`,
     text: "Yes, the reduction applies to standard-term programs, including shorter sessions inside a semester. Those sessions usually count together as one term, so add up your credits for the whole semester. Ask your school how it counts sessions you have not started yet." },

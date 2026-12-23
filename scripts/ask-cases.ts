@@ -109,6 +109,26 @@ export const cases: Case[] = [
   {say:["Can I send you my transcript?"],has:[]},
   {say:["I have $120,000 in grad loans already, can I borrow more?"],has:["borrowing"]},
   {say:["how do they decide how much goes to each semester"],has:["proportion"]},
+  // Adapted from questions schools publish from their students, plus everyday wordings
+  {say:["Can I add a class just to avoid a loan reduction?"],has:["raise your limit"]},
+  {say:["What happens if I change my enrollment?"],has:["recalculate"]},
+  {say:["Will taking summer classes get me back up to full time?"],has:["summer","full-time credits"]},
+  {say:["Do online classes count the same?"],has:["Your school decides"]},
+  {say:["If I'm part time can I still get any federal loans at all?"],has:["half time"]},
+  {say:["Are private loans reduced too?"],has:["studentaid.gov"]},
+  {say:["Is my Pell Grant cut because of this too?"],has:["studentaid.gov"]},
+  {say:["are they allowed to do this to us"],has:["federal rule"]},
+  {say:["who came up with this"],has:["federal rule"]},
+  {say:["Can I get the full loan if I'm full time only in the fall?"],has:["academic year"]},
+  {say:["why is my spring loan smaller than fall"],has:["proportion"]},
+  {say:["Do classes I take at a second college count?"],has:["Your school decides"]},
+  {say:["Part time MSW student, 6 credits a semester, 12 is full time. How much can I get?"],has:["$10,250","50%"]},
+  {say:["part time MBA, 3 credits fall and 3 credits spring, 9 is full time"],has:["$0","below half time"]},
+  {say:["BSN student, independent junior, 8 credits fall and 8 spring, 12 full time"],has:["67%","$3,685","$4,690"]},
+  {say:["PhD student, 1 dissertation credit each semester and my school says 1 is full time"],has:["$20,500","no reduction"]},
+  {say:["3L law student, 10 credits fall and 14 spring, 12 is full time"],has:["$50,000","no reduction"]},
+  {say:["first year law student in the evening program, 9 credits each semester, 12 is full time"],has:["$37,500","75%"]},
+  {say:["I'm a dependent sophomore with 12 in fall and 9 in spring"],has:["88%"]},
 ];
 
 export function check(answer: string, { has, not = [] }: Case) {
