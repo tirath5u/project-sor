@@ -62,7 +62,7 @@ function GuidePage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Guide"
+        width="reading"
         title="Schedule of Reductions calculator for 2026-27 Direct Loans"
         summary="The Schedule of Reductions lowers the annual Direct Loan amount for a student who is enrolled less than full time during the academic year. It applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation. Use the calculator to see the reduced annual limits and every step behind them."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Schedule of Reductions" }]}

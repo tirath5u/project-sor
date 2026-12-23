@@ -58,7 +58,7 @@ function LoanLimitsGuide() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Guide"
+        width="reading"
         title={LL_TITLE}
         summary={LL_INTRO.join(" ")}
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Federal loan limits 2026-27" }]}

@@ -36,7 +36,6 @@ function WorkIndexPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Proof of work"
         title="Product work: case studies in federal student aid"
         summary={POSITIONING}
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Work" }]}

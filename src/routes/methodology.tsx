@@ -75,7 +75,7 @@ function MethodologyPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="How it works"
+        width="page"
         title="Methodology and sources for the Schedule of Reductions calculator"
         summary="A plain-language walkthrough of the calculation engine. The authoritative rules live in 34 CFR 685.203 and the annual Federal Student Aid COD Technical Reference; this page does not replace them."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Methodology" }]}

@@ -21,7 +21,7 @@ function PrivacyPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Project SOR"
+        width="text"
         title="Privacy"
         summary="Project SOR needs scenario facts to calculate an estimate. It does not need a student's identity."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Privacy" }]}

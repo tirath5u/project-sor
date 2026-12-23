@@ -66,7 +66,7 @@ function CaseStudyPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow={`${study.period} · ${study.role}`}
+        width="page"
         title={study.title}
         summary={study.tagline}
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Work", to: "/work" }, { label: study.slug }]}

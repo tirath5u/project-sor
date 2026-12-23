@@ -120,7 +120,7 @@ function ExamplePage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow={`Example: ${example.audience.toLowerCase()} student, 2026-27`}
+        width="reading"
         title={example.question}
         crumbs={[
           { label: "Calculators", to: "/" },

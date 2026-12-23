@@ -219,7 +219,6 @@ function ReconciliationLab() {
   return (
     <main className="mx-auto w-full min-w-0 max-w-[1100px] [overflow-wrap:anywhere] px-4 pb-16 sm:px-6">
       <PageHeader
-        eyebrow="Learning lab"
         title="Reconciliation learning lab: from mismatch to next step"
         summary="A working demonstration of how a reviewer moves from a discrepancy between two systems to a defensible next step. All records and all procedures here are fictional and built in. Nothing on this page is a federal rule, and nothing can be uploaded."
         crumbs={[{ label: "Product work", to: "/work" }, { label: "Reconciliation lab" }]}

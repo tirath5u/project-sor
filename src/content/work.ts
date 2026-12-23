@@ -14,7 +14,7 @@ export type CaseStudy = {
 };
 
 export const POSITIONING =
-  "Product manager working at the seam of federal student aid policy and software. I turn ambiguous regulation into shipped, testable, publicly verifiable tools.";
+  "I'm a product manager with more than 14 years in education technology and federal student aid. I build tools that turn new rules into answers people can check.";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {

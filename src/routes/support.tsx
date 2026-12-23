@@ -22,7 +22,7 @@ function SupportPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Project SOR"
+        width="text"
         title="Support"
         summary="Questions about a result, source, or connection can be sent directly to the project publisher."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Support" }]}

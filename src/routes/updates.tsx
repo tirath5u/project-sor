@@ -38,7 +38,12 @@ export const Route = createFileRoute("/updates")({
     ],
     links: [
       { rel: "canonical", href: URL },
-      { rel: "alternate", type: "application/rss+xml", title: "Aid Rule Watch", href: "/updates.xml" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "Aid Rule Watch",
+        href: "/updates.xml",
+      },
     ],
     scripts: [
       ldScript(
@@ -59,7 +64,12 @@ export const Route = createFileRoute("/updates")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Calculators", item: "https://sor.myproduct.life/" },
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Calculators",
+              item: "https://sor.myproduct.life/",
+            },
             { "@type": "ListItem", position: 2, name: "Aid Rule Watch", item: URL },
           ],
         },
@@ -82,7 +92,7 @@ function formatDate(iso: string): string {
 const linkClass = "text-primary underline-offset-2 hover:underline";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const blockHeading = "text-xs font-semibold uppercase tracking-wide text-muted-foreground";
+const blockHeading = "text-sm font-semibold text-muted-foreground";
 
 const AFFECTS: Record<UpdateEntry["affectsCalculator"], { label: string; cls: string }> = {
   yes: { label: "Yes", cls: "border-primary/30 bg-primary/10 text-primary" },
@@ -93,7 +103,15 @@ const AFFECTS: Record<UpdateEntry["affectsCalculator"], { label: string; cls: st
   },
 };
 
-function Ext({ href, children, label }: { href: string; children: React.ReactNode; label: string }) {
+function Ext({
+  href,
+  children,
+  label,
+}: {
+  href: string;
+  children: React.ReactNode;
+  label: string;
+}) {
   return (
     <a
       href={href}
@@ -108,7 +126,15 @@ function Ext({ href, children, label }: { href: string; children: React.ReactNod
   );
 }
 
-function TagChip({ tag, count, active }: { tag: UpdateTag | null; count?: number; active: boolean }) {
+function TagChip({
+  tag,
+  count,
+  active,
+}: {
+  tag: UpdateTag | null;
+  count?: number;
+  active: boolean;
+}) {
   return (
     <Link
       to="/updates"
@@ -142,7 +168,7 @@ function UpdatesPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Aid Rule Watch"
+        width="page"
         title="Aid Rule Watch"
         summary="New federal student aid items, explained in plain English. Each entry links to the official document and says what changed, what it means for schools, who it affects, and whether it changes this calculator."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Aid Rule Watch" }]}
@@ -177,7 +203,11 @@ function UpdatesPage() {
             </li>
             {UPDATE_TAGS.map((t) => (
               <li key={t}>
-                <TagChip tag={t} count={filterUpdatesByTag(UPDATES, t).length} active={active === t} />
+                <TagChip
+                  tag={t}
+                  count={filterUpdatesByTag(UPDATES, t).length}
+                  active={active === t}
+                />
               </li>
             ))}
           </ul>
@@ -201,7 +231,8 @@ function UpdatesPage() {
                   {"What's new"}
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  The latest items, newest first. Items move to Earlier updates as newer ones arrive.
+                  The latest items, newest first. Items move to Earlier updates as newer ones
+                  arrive.
                 </p>
                 <div className="mt-4 space-y-5">
                   {whatsNew.map((e) => (
@@ -211,7 +242,11 @@ function UpdatesPage() {
               </section>
             ) : null}
             {earlier.length > 0 ? (
-              <section id="earlier-updates" aria-labelledby="earlier-updates-title" className="scroll-mt-24">
+              <section
+                id="earlier-updates"
+                aria-labelledby="earlier-updates-title"
+                className="scroll-mt-24"
+              >
                 <h2 id="earlier-updates-title" className="font-display text-2xl font-semibold">
                   Earlier updates
                 </h2>
@@ -262,7 +297,9 @@ function UpdateCard({ entry: e }: { entry: UpdateEntry }) {
           {formatDate(e.date)}
         </time>
       </div>
-      {e.dateNote ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{e.dateNote}</p> : null}
+      {e.dateNote ? (
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">{e.dateNote}</p>
+      ) : null}
 
       <h3 id={`${e.id}-title`} className="mt-3 font-display text-lg font-semibold break-words">
         <Ext href={e.url} label="opens official document">
@@ -277,66 +314,75 @@ function UpdateCard({ entry: e }: { entry: UpdateEntry }) {
         </a>
       </h3>
 
-      <dl className="mt-4 space-y-4 text-sm leading-6">
-        <div>
-          <dt className={blockHeading}>What changed</dt>
-          <dd className="mt-1">{e.whatChanged}</dd>
-        </div>
-        <div>
-          <dt className={blockHeading}>What it means for schools</dt>
-          <dd className="mt-1">{e.whatItMeans}</dd>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+      <p className="mt-2 max-w-[75ch] text-base leading-7">{e.whatChanged}</p>
+      <details className="mt-3">
+        <summary
+          className={`${focusRing} cursor-pointer rounded-sm py-1 font-semibold text-primary underline underline-offset-4`}
+        >
+          What it means for schools
+          <span className="sr-only">: {e.title}</span>
+        </summary>
+        <dl className="mt-3 space-y-4 text-base leading-7">
           <div>
-            <dt className={blockHeading}>Who it affects</dt>
-            <dd className="mt-1">{e.whoItAffects.join(", ")}</dd>
+            <dt className="sr-only">What it means for schools</dt>
+            <dd className="max-w-[75ch]">{e.whatItMeans}</dd>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <dt className={blockHeading}>Who it affects</dt>
+              <dd className="mt-1">{e.whoItAffects.join(", ")}</dd>
+            </div>
+            <div>
+              <dt className={blockHeading}>Affects the SOR calculator</dt>
+              <dd className="mt-1 flex flex-wrap items-baseline gap-2">
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${affects.cls}`}
+                >
+                  {affects.label}
+                </span>
+                {e.calculatorNote ? (
+                  <span className="text-muted-foreground">{e.calculatorNote}</span>
+                ) : null}
+              </dd>
+            </div>
           </div>
           <div>
-            <dt className={blockHeading}>Affects the SOR calculator</dt>
-            <dd className="mt-1 flex flex-wrap items-baseline gap-2">
-              <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${affects.cls}`}>
-                {affects.label}
-              </span>
-              {e.calculatorNote ? <span className="text-muted-foreground">{e.calculatorNote}</span> : null}
+            <dt className={blockHeading}>Tags</dt>
+            <dd className="mt-1.5">
+              <ul className="flex flex-wrap gap-1.5">
+                {e.tags.map((t) => (
+                  <li key={t}>
+                    <Link
+                      to="/updates"
+                      search={{ tag: t }}
+                      resetScroll={false}
+                      className={`${focusRing} inline-flex rounded-full border border-border px-2.5 py-0.5 text-xs font-medium hover:bg-muted`}
+                    >
+                      {t}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </dd>
           </div>
-        </div>
-        <div>
-          <dt className={blockHeading}>Tags</dt>
-          <dd className="mt-1.5">
-            <ul className="flex flex-wrap gap-1.5">
-              {e.tags.map((t) => (
-                <li key={t}>
-                  <Link
-                    to="/updates"
-                    search={{ tag: t }}
-                    resetScroll={false}
-                    className={`${focusRing} inline-flex rounded-full border border-border px-2.5 py-0.5 text-xs font-medium hover:bg-muted`}
-                  >
-                    {t}
-                  </Link>
-                </li>
+        </dl>
+
+        {e.unclear.length > 0 ? (
+          <section
+            aria-label="Unclear or not yet stated"
+            className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-6"
+          >
+            <h4 className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+              Unclear or not yet stated
+            </h4>
+            <ul className="mt-1.5 list-disc space-y-1 pl-5">
+              {e.unclear.map((u) => (
+                <li key={u}>{u}</li>
               ))}
             </ul>
-          </dd>
-        </div>
-      </dl>
-
-      {e.unclear.length > 0 ? (
-        <section
-          aria-label="Unclear or not yet stated"
-          className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-6"
-        >
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
-            Unclear or not yet stated
-          </h4>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5">
-            {e.unclear.map((u) => (
-              <li key={u}>{u}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+          </section>
+        ) : null}
+      </details>
 
       <div className="mt-4 space-y-1 border-t border-border pt-3 text-sm break-words">
         <p>

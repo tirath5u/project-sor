@@ -37,7 +37,7 @@ function ExamplesIndex() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Worked examples"
+        width="reading"
         title="Find a question like yours"
         summary="Each page answers one question about taking fewer credits and your 2026-27 Direct Loan, with the math shown and questions to ask your school."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Worked examples" }]}

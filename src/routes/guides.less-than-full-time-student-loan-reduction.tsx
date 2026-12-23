@@ -63,7 +63,7 @@ function LtftGuide() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Guide"
+        width="reading"
         title={LTFT_TITLE}
         summary={LTFT_INTRO.join(" ")}
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Less than full-time reduction" }]}

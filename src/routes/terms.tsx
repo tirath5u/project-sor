@@ -21,7 +21,7 @@ function TermsPage() {
   return (
     <main id="main">
       <PageHeader
-        eyebrow="Project SOR"
+        width="text"
         title="Terms of use"
         summary="Project SOR provides calculation support, not a final financial aid determination."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Terms" }]}
