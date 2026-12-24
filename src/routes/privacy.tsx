@@ -27,7 +27,7 @@ function PrivacyPage() {
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Privacy" }]}
       />
       <div className="mx-auto max-w-3xl space-y-9 px-4 py-10 text-sm leading-7 sm:px-6">
-        <p className="text-muted-foreground">Effective December 23, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>
+        <p className="text-muted-foreground">Effective December 24, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>
         <section>
           <h2 className="text-lg font-semibold text-foreground">What you provide</h2>
           <p className="mt-3 text-muted-foreground">
@@ -80,6 +80,8 @@ function PrivacyPage() {
             expires after 30 minutes of inactivity. Cloudflare hosts and protects the site, Lovable manages
             publishing, and Supabase supports the separate lab quota. If you use the MCP server through
             ChatGPT or another AI client, that client also processes the scenario under its own privacy terms.
+            Some worked examples include a video. Nothing loads from YouTube until you select play. After that, YouTube
+            receives your connection details under its own privacy terms.
           </p>
         </section>
         <section>
