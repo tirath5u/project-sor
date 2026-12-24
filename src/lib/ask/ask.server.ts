@@ -4,7 +4,7 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
 import { topicText } from "./topics";
 import { exceptionAnswer, keepStatedFacts, parseReading, readerPrompt } from "./read-question";
-import { privateInput } from "./private-input";
+import { privateInput, scrub } from "./private-input";
 import { saveQuestion } from "./question-log.server";
 import { visitorOf } from "./visitor";
 
@@ -101,7 +101,7 @@ export async function handleAsk(request: Request, deps = {
     const usage = { input: 0, output: 0, write: 0, read: 0 };
     const cost = () => (Object.keys(usage) as (keyof typeof usage)[]).reduce((total, k) => total + usage[k] * rates[k], 0) / 1e6;
     // The model needs what the student said and the last thing it was asked, not every earlier answer.
-    const student = history.filter(({ role }) => role === "user").map(({ content }) => content);
+    const student = history.filter(({ role }) => role === "user").map(({ content }) => scrub(content));
     const asked = history.at(-2)?.content;
     const content = JSON.stringify({ earlierStudentMessages: student.slice(0, -1), lastReplyShown: asked, latestStudentMessage: student.at(-1) })
       + "\n\nFill in the form for latestStudentMessage. Do not answer it, even when it is off topic. Reply with only the JSON object.";

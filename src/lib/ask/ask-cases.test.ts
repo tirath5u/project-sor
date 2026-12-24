@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { scrub } from "./private-input";
 import { cases, check } from "../../../scripts/ask-cases";
 import { composeAnswer } from "./compose";
 import { exceptionAnswer, keepStatedFacts, Reading } from "./read-question";
@@ -196,4 +197,24 @@ it("answers a program change without the full exception text, and calls summer S
   expect(change).toContain("generally ends it");
   expect(change).not.toContain("needs both of these");
   expect(answerTo({ ...freshman, terms: terms(6, 6), summer: { credits: 6 } })).toContain("- Summer: ");
+});
+
+it.each([
+  "my number is 123 45 6789", "number A1234567", "id 12345678", "call 555-010-1234", "(555) 010-1234", "555 010 1234", "card 4111 1111 1111 1111",
+  "I live at 12 Example Street", "born 01/02/2003", "my birthday is March 4, 2003", "I'm Test Person, a grad student", "I go to Example University", "University of Example", "Example State", "see https://example.com/me",
+])("takes personal details out before the AI service sees them: %s", (text) => {
+  expect(scrub(text)).toMatch(/\[(?:removed|school)\]/);
+  expect(scrub(text)).not.toMatch(/6789|1234567|12345678|1234|1111|Example|2003|Test Person/);
+});
+
+it("keeps every loan fact in every test question", () => {
+  for (const { say } of cases) for (const text of say) expect(scrub(text)).toBe(text);
+  for (const text of ["9-9-12 credits", "$1,250 paid 8/25", "COA $120,000, enrolled June 30, 2026", "I'm Independent, 6 and 6"]) expect(scrub(text)).toBe(text);
+});
+
+it("does not subtract loans from earlier years", () => {
+  expect(kept({ alreadyPaid: 120000 }, "I have $120,000 in grad loans already, can I borrow more?").alreadyPaid).toBeUndefined();
+  expect(kept({ alreadyPaid: 13000 }, "i got 13k last yr n this yr only 9k why??").alreadyPaid).toBeUndefined();
+  expect(kept({ alreadyPaid: 2000 }, "I already got $2,000 in loans in fall").alreadyPaid).toBe(2000);
+  expect(kept({ alreadyPaid: 2750 }, "they already paid $2,750 of my loan this year").alreadyPaid).toBe(2750);
 });
