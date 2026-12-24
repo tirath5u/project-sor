@@ -109,7 +109,7 @@ function WelcomePage() {
 
       <section className="bg-[#8fd0f5] text-[#14235a]">
         <div className="mx-auto flex max-w-[1120px] items-end gap-6 px-5 sm:gap-10 sm:px-8">
-          <img src="/ed/ed.webp" alt="" width={190} height={235} className="h-40 w-auto shrink-0 pt-5 sm:h-60" />
+          <img src="/ed/ed.webp" alt="Ed, the Ask Ed hedgehog in a navy suit" width={190} height={235} className="h-40 w-auto shrink-0 pt-5 sm:h-60" />
           <div className="self-center py-8">
             <h2 className={h2}>Not sure? Ask Ed.</h2>
             <p className="mt-2 max-w-[48ch]">Ed answers questions about reduced yearly loan limits in plain words, and shows the source.</p>

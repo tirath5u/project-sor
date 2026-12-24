@@ -10,7 +10,7 @@ export function EdSlot({
     <span data-ed-anchor={name} aria-hidden="true" className={`ed-slot ${className}`}>
       <img
         src="/ed/ed.webp"
-        alt=""
+        alt="Ed, the Ask Ed hedgehog in a navy suit"
         width={720}
         height={900}
         loading={name === "hero" ? "eager" : "lazy"}

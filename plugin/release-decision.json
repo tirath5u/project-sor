@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "9e46cec6c13dbf3ce51ca3ec5a83a8a8bdeeab54565aa092d484b6d559f7894e",
+  "reviewedSourceFingerprint": "bd3c202f4b6aff5243387d54dfcdd550646b97c03a294deec05d6f87082ab802",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-24",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "SEO only: page titles and meta descriptions, short worked-example titles, /migration noindex, and an IndexNow submit script. The engine, tool schemas, plugin package, skill and video are unchanged."
+  "reason": "Image alt text for Ed on the home and Ask Ed pages (Bing Site Scan warning). The engine, tool schemas, plugin package, skill and video are unchanged."
 }
