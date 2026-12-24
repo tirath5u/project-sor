@@ -62,15 +62,22 @@ function balanceLimit(full: Estimate | undefined, e: Estimate, r: Reading) {
   return r.lifetimeLeft < before ? { before, limit: Math.round(r.lifetimeLeft * Math.round(e.sorPercent * 100) / 100) } : undefined;
 }
 
+/** For each term, in payment order, whether its credits are under half of full time. */
+const belowHalf = (r: Reading, fullTime = r.fullTimePerTerm ?? 12) =>
+  [...r.terms!, ...(r.summer ? [r.summer] : [])].map((t) => t.credits * 2 < (t.fullTime ?? fullTime));
+
 function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   const one = r.singleTermLoan;
   const lines: string[] = [];
+  const below = belowHalf(r), nothing = below.every(Boolean);
+  if (nothing) lines.push(`Your loan payment would be $0, because ${below.length === 1 ? "this term is" : below.length === 2 ? "both terms are" : "every term is"} below half time.`);
+  else if (r.costOfAttendance !== undefined && r.costOfAttendance <= (r.otherAid ?? 0)) lines.push("Your other aid already covers your cost of attendance, so there is no room for a loan.");
   const balance = balanceLimit(full, e, r);
   if (balance) {
     lines.push(`Estimated limit for the year: ${usd(balance.limit)} in total.`,
       `Why: you have ${usd(r.lifetimeLeft!)} left under your lifetime total, which is less than the ${usd(balance.before)} you could otherwise borrow this year at full time. The school starts with the smaller number, then applies your percentage: ${e.enrolledYearCredits} credits out of ${e.fullTimeYearCredits} for the year is ${pct(e.sorPercent)}.`);
     if (e.grossTermPayouts.some((t) => t.subsidized + t.unsubsidized === 0)) lines.push("A term below half time pays $0, and its share does not move to another term.");
-    return [...lines, ...paidLines(balance.limit, r)];
+    return [...lines, ...(nothing ? [] : paidLines(balance.limit, r))];
   }
   const conflict = e.gradPlusBasisConflict;
   const period = one ? "for this one-term loan" : "for the year";
@@ -88,14 +95,15 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
     const method = (name: string) => [conflict.primary, conflict.alternate].find((x) => x.basis.startsWith(name))!.amount;
     lines.push(`Grad PLUS: ED's documents give two methods. The ED FAQ method (questions 19 and 20) gives ${usd(method("FAQ"))}. The FSA Handbook method (Volume 8, Chapter 4) gives ${usd(method("Handbook"))}. Ask your school which one it uses.`);
   }
-  if (!one && r.alreadyPaid && !e.reducedGradPlus) lines.push(...paidLines(e.reducedSub + e.reducedUnsub, r));
+  if (nothing && r.alreadyPaid && !one) lines.push(`You said ${usd(r.alreadyPaid)} was already paid. A payment that was correct when it was made does not have to be recalculated, though your school may choose to adjust it.`);
+  if (!one && r.alreadyPaid && !e.reducedGradPlus && !nothing) lines.push(...paidLines(e.reducedSub + e.reducedUnsub, r));
   else if (!one) {
-    lines.push("By term:\n" + e.grossTermPayouts.map((t) => {
+    lines.push("By term:\n" + e.grossTermPayouts.map((t, i) => {
       const total = t.subsidized + t.unsubsidized + (conflict ? 0 : t.gradPlus);
-      return `- ${t.term}: ${total ? kinds(t.subsidized, t.unsubsidized, conflict ? 0 : t.gradPlus) : "$0, because this term is below half time"}`;
+      return `- ${t.term}: ${total ? kinds(t.subsidized, t.unsubsidized, conflict ? 0 : t.gradPlus) : below[i] ? "$0, because this term is below half time" : "$0"}`;
     }).join("\n"));
     const lost = kinds(e.unavailableSub, e.unavailableUnsub, e.unavailableGradPlus);
-    if (lost !== "$0") lines.push(`The below-half-time term's share, ${lost}, is not paid and does not move to another term.`);
+    if (lost !== "$0") lines.push(nothing ? "The yearly limit is not paid out, and it does not move to another term." : `The below-half-time term's share, ${lost}, is not paid and does not move to another term.`);
     if (e.termSplitOptions?.length) lines.push("Your school may place the odd dollar in either term.");
   }
   return lines;
@@ -111,6 +119,9 @@ function paidLines(limit: number, r: Reading) {
   ...(limit < r.alreadyPaid ? ["A payment that was correct when it was made does not have to be recalculated, though your school may choose to adjust it."] : [])];
 }
 
+const halfTimeNote = (below: boolean[]) => below.every(Boolean) ? ", but it pays $0 because you would be below half time"
+  : below.some(Boolean) ? ", but a term below half time pays $0" : "";
+
 function estimateText(result: Estimated, full: Estimate | undefined, r: Reading) {
   const graduate = r.level !== "undergraduate";
   const who = r.level === "undergraduate"
@@ -119,7 +130,7 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
   const lines = [`Based on: ${who}; ${list(r.terms!.map((t) => String(t.credits)))} credits${r.summer ? ` plus ${r.summer.credits} in summer` : ""}${fullTimes.length === r.terms!.length ? `; full time is ${new Set(fullTimes).size === 1 ? fullTimes[0] : list(fullTimes.map(String))} per term` : ""}${r.notSubsidized && !graduate ? "; not eligible for Subsidized" : ""}. If that is wrong, tell me what to change.`];
   if (result.examples) {
     lines.push("The answer depends on how many credits your graduate program counts as full time. Here is the yearly limit for three common numbers:\n" +
-      result.examples.map((x) => `- ${x.fullTimeCreditsPerTerm} credits: ${kinds(x.estimate.reducedSub, x.estimate.reducedUnsub, 0)} (${pct(x.estimate.sorPercent)})`).join("\n"));
+      result.examples.map((x) => `- ${x.fullTimeCreditsPerTerm} credits: ${kinds(x.estimate.reducedSub, x.estimate.reducedUnsub, 0)} (${pct(x.estimate.sorPercent)})${halfTimeNote(belowHalf(r, x.fullTimeCreditsPerTerm))}`).join("\n"));
   } else lines.push(...describe(result.estimate, full, r));
   if (graduate && r.interimException !== true && r.gradPlusRequest) lines.push("Grad PLUS is not included. It is only available if your school confirms you have the interim exception.");
 
