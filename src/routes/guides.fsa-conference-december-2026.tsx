@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const TITLE = "What ED Clarified at the December 2026 FSA Training Conference";
+const TITLE = "FSA Conference Dec. 2026: Reduced Loan Limit Answers";
 const DESCRIPTION =
-  "Every clarification on reduced annual Direct Loan limits for less-than-full-time enrollment from the December 2026 FSA Training Conference, and whether each one is in written guidance yet.";
+  "What ED clarified on reduced Direct Loan limits for less-than-full-time students at the December 2026 FSA Training Conference, and what is in writing yet.";
 const PATH = "/guides/fsa-conference-december-2026";
 const URL = "https://sor.myproduct.life" + PATH;
 const rows = [

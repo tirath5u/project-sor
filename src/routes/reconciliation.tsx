@@ -17,13 +17,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/reconciliation")({
   head: () => ({
     meta: [
-      { title: "From mismatch to next step | Reconciliation learning lab" },
+      { title: "Aid Reconciliation Learning Lab: Mismatch to Next Step" },
       {
         name: "description",
         content:
-          "A public learning lab on reconciliation: deterministic comparison in code, labelled keyword retrieval over fictional procedures, and an inspectable AI explanation with cited sources.",
+          "A public lab on financial aid reconciliation: code compares records, retrieval finds fictional procedures, and AI explains the next step with sources.",
       },
-      { property: "og:title", content: "From mismatch to next step | Reconciliation learning lab" },
+      { property: "og:title", content: "Aid Reconciliation Learning Lab: Mismatch to Next Step" },
       {
         property: "og:description",
         content:
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/reconciliation")({
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://sor.myproduct.life/reconciliation" },
-      { name: "twitter:title", content: "From mismatch to next step | Reconciliation learning lab" },
+      { name: "twitter:title", content: "Aid Reconciliation Learning Lab: Mismatch to Next Step" },
       {
         name: "twitter:description",
         content:

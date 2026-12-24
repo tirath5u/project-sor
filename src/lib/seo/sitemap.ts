@@ -37,7 +37,6 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/api-docs", lastmod: "2026-10-03", changefreq: "weekly", priority: "0.8" },
   { path: "/mcp-guide", lastmod: "2026-10-27", changefreq: "weekly", priority: "0.8" },
   { path: "/compare", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.6" },
-  { path: "/migration", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.6" },
   { path: "/releases", lastmod: "2026-10-26", changefreq: "monthly", priority: "0.6" },
   { path: "/updates", lastmod: UPDATES_LAST_CHECKED, changefreq: "weekly", priority: "0.7" },
   { path: "/changes", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.7" },

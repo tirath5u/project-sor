@@ -8,17 +8,17 @@ const CHATGPT_LISTING =
 export const Route = createFileRoute("/mcp-guide")({
   head: () => ({
     meta: [
-      { title: "Use SOR in ChatGPT or an MCP client - Project SOR" },
+      { title: "Use the SOR Calculator in ChatGPT or an MCP Client" },
       {
         name: "description",
         content:
-          "Use the Schedule of Reductions calculator in ChatGPT, or connect another MCP client to the public calculation engine.",
+          "Ask ChatGPT or any MCP client to run a Schedule of Reductions (SOR) calculation with the public engine, so answers use real math not a guess. Setup steps.",
       },
-      { property: "og:title", content: "Use SOR in ChatGPT or an MCP client - Project SOR" },
-      { property: "og:description", content: "Use the Schedule of Reductions calculator in ChatGPT, or connect another MCP client to the public calculation engine." },
+      { property: "og:title", content: "Use the SOR Calculator in ChatGPT or an MCP Client" },
+      { property: "og:description", content: "Ask ChatGPT or any MCP client to run a Schedule of Reductions (SOR) calculation with the public engine, so answers use real math not a guess. Setup steps." },
       { property: "og:url", content: "https://sor.myproduct.life/mcp-guide" },
-      { name: "twitter:title", content: "Use SOR in ChatGPT or an MCP client - Project SOR" },
-      { name: "twitter:description", content: "Use the Schedule of Reductions calculator in ChatGPT, or connect another MCP client to the public calculation engine." },
+      { name: "twitter:title", content: "Use the SOR Calculator in ChatGPT or an MCP Client" },
+      { name: "twitter:description", content: "Ask ChatGPT or any MCP client to run a Schedule of Reductions (SOR) calculation with the public engine, so answers use real math not a guess. Setup steps." },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/mcp-guide" }],
   }),

@@ -15,13 +15,13 @@ import {
 export const Route = createFileRoute("/student/loan-limit-exception")({
   head: () => ({
     meta: [
-      { title: "Loan Limit Exception Check 2026-27 | SOR Calculator" },
-      { name: "description", content: "Some enrolled students keep the older loan limits for a while. This check explains what your school and the COD System still need to confirm." },
-      { property: "og:title", content: "Loan Limit Exception Check 2026-27 | SOR Calculator" },
-      { property: "og:description", content: "Some enrolled students keep the older loan limits for a while. This check explains what your school and the COD System still need to confirm." },
+      { title: "Do Old Loan Limits Still Apply to Me? 2026-27 Check" },
+      { name: "description", content: "Borrowed for your program before July 1, 2026? This free check explains the loan limit exception, who may keep older limits, and what your school confirms." },
+      { property: "og:title", content: "Do Old Loan Limits Still Apply to Me? 2026-27 Check" },
+      { property: "og:description", content: "Borrowed for your program before July 1, 2026? This free check explains the loan limit exception, who may keep older limits, and what your school confirms." },
       { property: "og:url", content: "https://sor.myproduct.life/student/loan-limit-exception" },
-      { name: "twitter:title", content: "Loan Limit Exception Check 2026-27 | SOR Calculator" },
-      { name: "twitter:description", content: "Some enrolled students keep the older loan limits for a while. This check explains what your school and the COD System still need to confirm." },
+      { name: "twitter:title", content: "Do Old Loan Limits Still Apply to Me? 2026-27 Check" },
+      { name: "twitter:description", content: "Borrowed for your program before July 1, 2026? This free check explains the loan limit exception, who may keep older limits, and what your school confirms." },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/student/loan-limit-exception" }],
   }),

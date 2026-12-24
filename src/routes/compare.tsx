@@ -13,9 +13,9 @@ import {
 } from "@/components/ui/select";
 import { defaultInputs, type SORInputs } from "@/lib/sor";
 
-const COMPARE_TITLE = "Compare Two SOR Scenarios | SOR Calculator";
+const COMPARE_TITLE = "Compare Two SOR Calculations Side by Side";
 const COMPARE_DESCRIPTION =
-  "Enter two Schedule of Reductions scenarios and compare the results side by side, output by output, using the shared SOR engine.";
+  "Enter two Schedule of Reductions (SOR) scenarios and compare reduced Direct Loan limits output by output. Useful for what-if credit changes and second checks.";
 const COMPARE_URL = "https://sor.myproduct.life/compare";
 
 export const Route = createFileRoute("/compare")({

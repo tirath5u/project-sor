@@ -14,7 +14,7 @@ import {
 import { GRADE_LABELS } from "@/lib/loanLimits";
 
 const DESCRIPTION =
-  "Calculate reduced annual Direct Loan amounts for a whole list of students. Upload a CSV or Excel file and it stays in your browser.";
+  "Run the Schedule of Reductions (SOR) calculation for a whole list of students at once. Upload a CSV or Excel file; student data never leaves your browser.";
 
 export const Route = createFileRoute("/bulk")({
   headers: () => ({
@@ -23,9 +23,9 @@ export const Route = createFileRoute("/bulk")({
   }),
   head: () => ({
     meta: [
-      { title: "Bulk SOR calculator | Schedule of Reductions" },
+      { title: "Bulk SOR Calculator: Schedule of Reductions by CSV" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Bulk SOR calculator | Schedule of Reductions" },
+      { property: "og:title", content: "Bulk SOR Calculator: Schedule of Reductions by CSV" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: "https://sor.myproduct.life/bulk" },
     ],

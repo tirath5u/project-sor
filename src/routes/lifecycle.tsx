@@ -22,10 +22,10 @@ import {
 export const Route = createFileRoute("/lifecycle")({
   head: () => ({
     meta: [
-      { title: "SOR Lifecycle Tracker - Undergraduate Borrowing by Year" },
+      { title: "Undergraduate Aggregate Loan Limit Tracker" },
       {
         name: "description",
-        content: "Track undergraduate Title IV Sub/Unsub disbursements against aggregate caps.",
+        content: "Track an undergraduate's Subsidized and Unsubsidized Direct Loans year by year against the aggregate limits, so you can see room left before the cap is hit.",
       },
       { property: "og:title", content: "Aid Lifecycle Tracker - SOR" },
       {

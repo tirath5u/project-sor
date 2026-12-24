@@ -7,11 +7,11 @@ export const Route = createFileRoute("/work/")({
   component: WorkIndexPage,
   head: () => ({
     meta: [
-      { title: "Product Work - Case Studies in Federal Student Aid" },
+      { title: "Product Work: Federal Student Aid Case Studies" },
       {
         name: "description",
         content:
-          "Case studies from shipped student-aid products: the SOR calculator, COD annual updates, and an agent-callable policy engine. Problem, constraints, what shipped, evidence.",
+          "Case studies from student aid tools: the SOR calculator, a yearly federal data update, and a policy engine AI agents can call. Problem, constraints, results.",
       },
       { property: "og:title", content: "Work - Product case studies in federal student aid" },
       {

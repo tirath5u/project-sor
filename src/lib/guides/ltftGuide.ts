@@ -7,9 +7,9 @@ export const LTFT_GUIDE_URL = `https://sor.myproduct.life${LTFT_GUIDE_PATH}`;
 export const LTFT_LAST_REVIEWED = "December 8, 2026";
 
 export const LTFT_TITLE =
-  "Taking Fewer Credits? How Less Than Full-Time Enrollment Reduces a Federal Student Loan";
+  "Taking Fewer Credits? Why Your Student Loan Is Smaller";
 export const LTFT_DESCRIPTION =
-  "What 34 CFR 685.203(m) says about reducing a Direct Loan when a student is enrolled less than full time, with a link to a free calculator.";
+  "Less than full time, half time, or one class? Learn why taking fewer credits lowers your 2026-27 federal Direct Loan limit, with examples and a free estimate.";
 
 export const ECFR_685_203 =
   "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.203";

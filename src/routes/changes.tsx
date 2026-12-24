@@ -4,9 +4,9 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { CHANGES, LAST_CHECKED, type ChangeEntry } from "@/data/changes";
 
 const URL = "https://sor.myproduct.life/changes";
-const TITLE = "What changed: rules and calculator updates";
+const TITLE = "SOR Rule Changes 2026-27 and Calculator Updates";
 const DESC =
-  "Federal rule and guidance changes that touch the 2026-27 Schedule of Reductions, and what the SOR Calculator does about each one, with sources.";
+  "Every federal rule or guidance change that touches the 2026-27 Schedule of Reductions, and what the SOR calculator does about each one, with sources linked.";
 
 export const Route = createFileRoute("/changes")({
   component: ChangesPage,

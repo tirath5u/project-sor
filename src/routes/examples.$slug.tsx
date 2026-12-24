@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink, Play } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
+import { searchDescription } from "@/lib/seo/description";
 import {
   CALENDAR_NOTES,
   EXAMPLES_DISCLAIMER,
@@ -40,8 +41,8 @@ export const Route = createFileRoute("/examples/$slug")({
     };
     return {
       meta: [
-        { title: `${example.question} | Worked example` },
-        { name: "description", content: answer },
+        { title: example.seoTitle ?? `${example.question} | Worked example` },
+        { name: "description", content: searchDescription(answer) },
         { property: "og:title", content: example.question },
         { property: "og:description", content: answer },
         { property: "og:type", content: "article" },

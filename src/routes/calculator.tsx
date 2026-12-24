@@ -65,11 +65,11 @@ import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const CALCULATOR_URL = "https://sor.myproduct.life/calculator";
-const HOME_TITLE = "Staff Schedule of Reductions Calculator 2026-27 | SOR Calculator";
+const HOME_TITLE = "SOR Calculator 2026-27 for Financial Aid Offices";
 const HOME_DESC =
   "Free calculator for the 2026-27 Direct Loan Schedule of Reductions. Enter enrollment and grade level to see reduced annual limits, with sources and steps.";
 const HOME_META_DESC =
-  "Free 2026-27 Schedule of Reductions (SOR) calculator for financial aid offices. Enter enrollment and grade level to get reduced Direct Loan annual limits, with the 34 CFR 685.203 source and steps.";
+  "Free Schedule of Reductions (SOR) calculator for aid offices: enter credits and grade level to get the reduced Direct Loan limit, steps, and the CFR source.";
 
 export const Route = createFileRoute("/calculator")({
   component: SORCalculatorPage,
