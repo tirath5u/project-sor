@@ -43,7 +43,7 @@ wantsEstimate: true when the student gives enrollment facts for their own case, 
 level: "undergraduate", "graduate", or "professional" (law, medicine, dentistry, and similar). Freshman, sophomore, junior, and senior mean undergraduate.
 year: "first", "second", or "thirdOrHigher" (junior and senior are thirdOrHigher). Undergraduates only.
 dependency: "dependent" or "independent", only if stated.
-terms: array in order, one object for each regular term: {"credits": number, "fullTime": number if given for that term}. A term described as full time has the full-time number of credits. "6 credits each term" for two terms is two objects, and so is "2 classes a semester (6 credits)". If the number of terms is not stated, use two. Do not put summer here. For a loan covering one term, give only that term. When credits changed, use the credits after the change, and still list every term.
+terms: array in order, one object for each regular term: {"credits": number, "fullTime": number if given for that term}. A term described as full time has the full-time number of credits. "6 credits each term" for two terms is two objects, and so is "2 classes a semester (6 credits)". "10 credits this fall and 12 next spring" is two terms of the same year. Credits given only for a whole year, such as "12 credits a year", are not term credits, so leave terms out. If the number of terms is not stated, use two. Do not put summer here. For a loan covering one term, give only that term. When credits changed, use the credits after the change, and still list every term.
 fullTimePerTerm: credits that count as full time in one term, if stated.
 fullTimePerYear: credits that count as full time for the whole academic year, if stated, such as "24 credits is full time for the year" or "36 credits full-time BBAY". Never put a yearly number in fullTimePerTerm.
 fullTimeUnknown: true only if the student says they do not know the full-time number.
@@ -53,10 +53,10 @@ singleTermLoan: true only if the loan itself covers one term.
 interimException: true if the student says their school confirmed the interim exception or that they are grandfathered or legacy. false if they say they do not have it, or answered no to that question.
 costOfAttendance, otherAid, financialNeed, gradPlusRequest: dollars, if stated. "No other aid" is 0.
 alreadyPaid: total federal loan dollars already paid out this school year, if stated.
-lifetimeLeft: dollars left under the aggregate or lifetime loan limit, if stated.
+lifetimeLeft: dollars left under the aggregate or lifetime loan limit, if stated. Loans already borrowed are not dollars left.
 notSubsidized: true only if the student says they do not qualify for Subsidized or have no Subsidized eligibility left.
 distribution: "equal" or "proportional", only if the student says which one the school uses. Asking how it is split is not stating it.
-calendar: only if stated. "standardTerms" for semesters, quarters, or trimesters. "clockHour". "nonterm". "unequalTerms" for nonstandard terms that are unequal or shorter than 9 weeks. "equalNineWeekTerms" for nonstandard terms that are substantially equal and at least 9 weeks. "subscription". "unclear" for a nonstandard calendar without those details. Sessions inside a semester are "standardTerms".`,
+calendar: only if stated. "standardTerms" for semesters, quarters, or trimesters. "clockHour". "nonterm". "unequalTerms" for nonstandard terms that are unequal or shorter than 9 weeks. "equalNineWeekTerms" for nonstandard terms that are substantially equal and at least 9 weeks. "subscription". "unclear" for a nonstandard calendar without those details. Sessions or late-start classes inside a semester are "standardTerms".`,
   "Topic IDs:\n" + topicIds.map((id) => `${id}: ${topics[id].when}`).join("\n"),
   `Example. Student: "Grad student, 6 in fall and 3 in spring, 9 is full time. Why is spring zero?"
 {"asks":"why spring pays zero, and the amount","topics":["belowHalfTime"],"wantsEstimate":true,"level":"graduate","terms":[{"credits":6},{"credits":3}],"fullTimePerTerm":9}`,
@@ -111,10 +111,40 @@ function everyTerm(text: string, credits: number) {
     && !/full[ -]?time|\b(?:fall|winter|spring|summer|loan)\b/i.test(part));
 }
 
+/** True when the student gave these credits for the whole year, such as "12 credits a year". */
+const forTheYear = (text: string, credits: number) =>
+  new RegExp(`(?<![\\d.])${credits}\\s*(?:credits?|hours?|units?)?\\s*(?:a|per|each|every|for the|in the|this|total for the)\\s+(?:academic |school |whole |full )?year\\b`, "i").test(text) && !everyTerm(text, credits);
+
+/** Read "10 credits this fall and 12 next spring" when the form missed it. Each season must appear once, with one clear number. */
+function fallAndSpring(text: string) {
+  if (/\b(?:drop\w*|chang\w*|add\w*|instead|winter)\b/i.test(text)) return undefined;
+  const credits = ["fall", "spring"].map((season) => {
+    if ([...text.matchAll(new RegExp(`\\b${season}\\b`, "gi"))].length !== 1) return undefined;
+    const found = new RegExp(`(?<![\\d$.,])(\\d{1,2})\\s*(?:credits?|hours?|units?)?\\s*(?:(?:in|for|during|this|next|the)\\s+)*${season}\\b`, "i").exec(text);
+    return !found || /full[ -]?time[^.,;]{0,15}$/i.test(text.slice(0, found.index)) ? undefined : Number(found[1]);
+  });
+  return credits.every((n) => n !== undefined) ? credits.map((n) => ({ credits: n!, fullTime: undefined })) : undefined;
+}
+
+/** True when the student said this amount is what they have left to borrow, not what they already owe. */
+const isLeft = (text: string, dollars: number) => text.split(/[;!?\n]|\.(?!\d)/).some((part) => numbersIn(part).has(dollars) && /\b(?:left|remain\w*|available|until|under|still)\b/i.test(part));
+
+const askedException = "June 30, 2026, with a Direct Loan";
+/** The student's plain yes or no to the exception question, from any point in the chat, so Ed does not ask it again. */
+export function exceptionAnswer(turns: { role: string; content: string }[]) {
+  let answer: boolean | undefined;
+  turns.forEach(({ role, content }, i) => {
+    if (role !== "user" || !turns[i - 1]?.content.includes(askedException)) return;
+    if (/^\s*(?:no|nope|nah|neither|(?:no,? )?i (?:was not|wasn'?t|did not|didn'?t))[\s.!]*$/i.test(content)) answer = false;
+    if (/^\s*(?:yes|yeah|yep|(?:yes,? )?i (?:was|did))[\s.!]*$/i.test(content)) answer = true;
+  });
+  return answer;
+}
+
 /** Remove any fact the student did not state, so the estimator asks instead of using a guess. */
-export function keepStatedFacts(reading: Reading, studentText: string, lastReply = ""): Reading {
+export function keepStatedFacts(reading: Reading, studentText: string, lastReply = "", exception?: boolean): Reading {
   const latest = studentText.slice(studentText.lastIndexOf("\n") + 1);
-  const saidYes = lastReply.includes("June 30, 2026, with a Direct Loan") && /\b(?:yes|yeah|yep|i was|i did|both|correct)\b/i.test(latest);
+  const saidYes = lastReply.includes(askedException) && /\b(?:yes|yeah|yep|i was|i did|both|correct)\b/i.test(latest);
   const seen = numbersIn(studentText);
   const says = (pattern: RegExp) => pattern.test(studentText);
   const fullTimeWords = says(/full[ -]?time/i);
@@ -134,6 +164,9 @@ export function keepStatedFacts(reading: Reading, studentText: string, lastReply
   }
   // One term on its own is a one-term loan or a missed term. Ask rather than treat it as the whole year.
   if (terms?.length === 1 && !reading.singleTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
+  // Credits for the whole year do not say how many are in each term.
+  if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
+  if (!terms?.length && !reading.singleTermLoan) terms = fallAndSpring(studentText);
   const money = (n: number | undefined, none: RegExp) => stated(n) || (n === 0 && says(none)) ? n : undefined;
   return {
     ...reading,
@@ -145,11 +178,12 @@ export function keepStatedFacts(reading: Reading, studentText: string, lastReply
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
     distribution: says(/\b(?:equal\w*|even(?:ly)?|same amount|proportion\w*|by credits)\b/i) ? reading.distribution : undefined,
     alreadyPaid: money(reading.alreadyPaid, /\b(?:nothing|not|no loans?|haven'?t)\b[^.]*\b(?:paid|received|gotten|yet)\b/i),
-    lifetimeLeft: money(reading.lifetimeLeft, /$^/),
+    lifetimeLeft: reading.lifetimeLeft !== undefined && isLeft(studentText, reading.lifetimeLeft) ? reading.lifetimeLeft : undefined,
+    calendar: (reading.calendar === "unequalTerms" || reading.calendar === "equalNineWeekTerms") && !says(/\b(?:non-?\s?standard|unequal|uneven|equal|weeks?|short\w*|different lengths?)\b/i) ? undefined : reading.calendar,
     notSubsidized: says(/\bsub(?:sidized)?\b/i) ? reading.notSubsidized : undefined,
     terms: terms?.length && terms.every((t) => t !== undefined) ? terms : undefined,
     summer: reading.summer && says(/summer/i) ? checkTerm(reading.summer) : undefined,
-    interimException: reading.interimException === true && !saidYes && !says(/exception|grandfather|legacy|old(?:er)? limits|prior limits/i) ? undefined : reading.interimException,
+    interimException: reading.interimException === true && !saidYes && !says(/exception|grandfather|legacy|old(?:er)? limits|prior limits/i) ? exception : reading.interimException ?? exception,
     costOfAttendance: money(reading.costOfAttendance, /$^/),
     otherAid: money(reading.otherAid, /\b(?:no|without|zero)\b[^.]*\b(?:aid|scholarships?|grants?)\b/i),
     financialNeed: money(reading.financialNeed, /\bno (?:financial )?need\b/i),

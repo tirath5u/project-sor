@@ -101,7 +101,7 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
     lines.push("By term:\n" + e.grossTermPayouts.map((t, i) => {
       const total = t.subsidized + t.unsubsidized + (conflict ? 0 : t.gradPlus);
       // With three or more terms, the second is often winter, so number them instead of saying Fall and Spring.
-      const name = r.terms!.length > 2 && i < r.terms!.length ? `Term ${i + 1}` : t.term;
+      const name = r.terms!.length > 2 && i < r.terms!.length ? `Term ${i + 1}` : t.term.replace("Summer 1", "Summer");
       return `- ${name}: ${total ? kinds(t.subsidized, t.unsubsidized, conflict ? 0 : t.gradPlus) : below[i] ? "$0, because this term is below half time" : "$0"}`;
     }).join("\n"));
     const lost = kinds(e.unavailableSub, e.unavailableUnsub, e.unavailableGradPlus);
@@ -169,7 +169,8 @@ const noEstimate = new Set<TopicId>([...calendarTopics, "thanks", "remainingPeri
 export function composeAnswer(read: Reading): Composed {
   const reading = prepare(read);
   const calendar = reading.calendar && calendars[reading.calendar];
-  const picked: TopicId[] = calendar ? [calendar] : reading.topics;
+  // The transfer answer already says what ends the exception, so the full exception text would bury it.
+  const picked: TopicId[] = calendar ? [calendar] : reading.topics.filter((id) => id !== "interimException" || !reading.topics.includes("transferOrProgramChange"));
   // ED's transfer guidance conflicts only about earlier loans, so a one-term loan can be estimated without them.
   const transferTerm = picked.includes("transferOrProgramChange") && !!reading.singleTermLoan && !!reading.terms;
   if (picked.some((id) => noEstimate.has(id) && !(transferTerm && id === "transferOrProgramChange"))) {
