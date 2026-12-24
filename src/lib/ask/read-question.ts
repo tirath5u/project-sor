@@ -52,7 +52,7 @@ summer: {"credits": number, "fullTime": number if given}, only if summer is incl
 singleTermLoan: true only if the loan itself covers one term.
 interimException: true if the student says their school confirmed the interim exception or that they are grandfathered or legacy. false if they say they do not have it, or answered no to that question.
 costOfAttendance, otherAid, financialNeed, gradPlusRequest: dollars, if stated. "No other aid" is 0.
-alreadyPaid: total federal loan dollars already paid out this school year, if stated.
+alreadyPaid: total federal loan dollars already paid out this school year, if stated. Loans from last year or earlier, or a total already borrowed, do not count.
 lifetimeLeft: dollars left under the aggregate or lifetime loan limit, if stated. Loans already borrowed are not dollars left.
 notSubsidized: true only if the student says they do not qualify for Subsidized or have no Subsidized eligibility left.
 distribution: "equal" or "proportional", only if the student says which one the school uses. Asking how it is split is not stating it.
@@ -129,6 +129,11 @@ function fallAndSpring(text: string) {
 /** True when the student said this amount is what they have left to borrow, not what they already owe. */
 const isLeft = (text: string, dollars: number) => text.split(/[;!?\n]|\.(?!\d)/).some((part) => numbersIn(part).has(dollars) && /\b(?:left|remain\w*|available|until|under|still)\b/i.test(part));
 
+/** True when the amount is from an earlier year or a running total, so it must not be subtracted from this year. */
+const isOldDebt = (text: string, dollars: number) => text.split(/[;!?\n]|\.(?!\d)|\b(?:n|and|but)\b/i).some((part) => numbersIn(part).has(dollars)
+  && (/\blast y(?:ea)?r\b|\b(?:previous|prior|earlier) years?\b/i.test(part)
+    || (/\b(?:loans?|debt|borrowed|owe)\b/i.test(part) && /\b(?:already|so far|total|owe|debt)\b/i.test(part) && !/\b(?:this|fall|spring|winter|summer|paid|disburse\w*|received|got|gotten)\b/i.test(part))));
+
 const askedException = "June 30, 2026, with a Direct Loan";
 /** The student's plain yes or no to the exception question, from any point in the chat, so Ed does not ask it again. */
 export function exceptionAnswer(turns: { role: string; content: string }[]) {
@@ -177,7 +182,7 @@ export function keepStatedFacts(reading: Reading, studentText: string, lastReply
     fullTimePerTerm,
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
     distribution: says(/\b(?:equal\w*|even(?:ly)?|same amount|proportion\w*|by credits)\b/i) ? reading.distribution : undefined,
-    alreadyPaid: money(reading.alreadyPaid, /\b(?:nothing|not|no loans?|haven'?t)\b[^.]*\b(?:paid|received|gotten|yet)\b/i),
+    alreadyPaid: reading.alreadyPaid && isOldDebt(studentText, reading.alreadyPaid) ? undefined : money(reading.alreadyPaid, /\b(?:nothing|not|no loans?|haven'?t)\b[^.]*\b(?:paid|received|gotten|yet)\b/i),
     lifetimeLeft: reading.lifetimeLeft !== undefined && isLeft(studentText, reading.lifetimeLeft) ? reading.lifetimeLeft : undefined,
     calendar: (reading.calendar === "unequalTerms" || reading.calendar === "equalNineWeekTerms") && !says(/\b(?:non-?\s?standard|unequal|uneven|equal|weeks?|short\w*|different lengths?)\b/i) ? undefined : reading.calendar,
     notSubsidized: says(/\bsub(?:sidized)?\b/i) ? reading.notSubsidized : undefined,
