@@ -82,7 +82,7 @@ export function AskStory() {
 
       <section className="ed-how">
         <div className="ed-how-title">
-          <img src="/ed/ed-head.webp" alt="" width={256} height={256} loading="lazy" />
+          <img src="/ed/ed-head.webp" alt="Ed the hedgehog" width={256} height={256} loading="lazy" />
           <h2>How Ed answers</h2>
         </div>
         <ol>
