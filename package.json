@@ -13,7 +13,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "contract:openapi": "node scripts/openapi-contract-check.mjs",
-    "postman:run": "bunx newman@6.2.1 run postman/project-sor.postman_collection.json -e postman/project-sor.postman_environment.json"
+    "postman:run": "bunx newman@6.2.1 run postman/project-sor.postman_collection.json -e postman/project-sor.postman_environment.json",
+    "indexnow": "node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
