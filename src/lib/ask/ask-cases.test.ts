@@ -67,3 +67,40 @@ it("asks instead of treating one stated term as the whole year", () => {
   expect(keepStatedFacts(Reading.parse({ ...facts, singleTermLoan: true }), text).terms).toHaveLength(1);
   expect(keepStatedFacts(Reading.parse({ ...facts, distribution: "equal" }), "how does it split by term").distribution).toBeUndefined();
 });
+
+it("counts credits stated for every term once per term", () => {
+  const facts = { ...graduate, terms: terms(6), fullTimePerTerm: 9, topics: [], wantsEstimate: true };
+  const read = (text: string, form: object = facts) => keepStatedFacts(Reading.parse(form), text).terms?.map((t) => t.credits);
+  expect(read("im in a masters program doing 2 classes a semester (6 credits) and my school says 9 is full time")).toEqual([6, 6]);
+  expect(read("PhD student, 1 dissertation credit each semester and my school says 1 is full time", { ...facts, terms: terms(1), fullTimePerTerm: 1 })).toEqual([1, 1]);
+  expect(read("masters, one class a semester, 3 credits, 9 is full time", { ...facts, terms: terms(3) })).toEqual([3, 3]);
+  expect(read("grad, 6 credits each quarter, 9 is full time, 3 quarters", { ...facts, numberOfTerms: 3 })).toEqual([6, 6, 6]);
+  // The full-time number is per term here, but the credits are for one term only.
+  expect(read("grad, 6 credits in spring, 9 is full time each semester")).toBeUndefined();
+  expect(read("grad, taking 6, 9 credits a semester is full time")).toBeUndefined();
+  expect(read("one semester loan, 6 credits a semester, 9 full time", { ...facts, singleTermLoan: true })).toEqual([6]);
+});
+
+it("adds the student's own amounts when they ask why their loan is smaller", () => {
+  const senior = { level: "undergraduate", year: "thirdOrHigher", dependency: "dependent", fullTimePerTerm: 12, terms: terms(6, 6), topics: ["whyReduced"], wantsEstimate: false };
+  expect(check(answerTo(senior), cases[0]!)).toEqual([]);
+  expect(answerTo({ topics: ["whyReduced"], wantsEstimate: false })).not.toContain("Estimated limit");
+});
+
+it.each([
+  ["overview", "tell me everything you know about SOR"],
+  ["pell", "Is my Pell Grant cut because of this too?"],
+  ["pell", "How much Pell will I get at 6 credits?"],
+  ["fullTimeOneTerm", "Can I get the full loan if I'm full time only in the fall?"],
+  ["fullTimeOneTerm", "If I go full time in fall but only take one class in spring, does my fall loan stay the same?"],
+  ["distribution", "why is my spring loan smaller than fall"],
+])("has a reviewed %s answer for: %s", (topic, say) => {
+  expect(check(answerTo({ topics: [topic], wantsEstimate: false }), cases.find((c) => c.say[0] === say)!)).toEqual([]);
+});
+
+it("uses calculator amounts in the overview and one-full-term examples", () => {
+  expect(answerTo({ ...graduate, terms: terms(6, 6), fullTimePerTerm: 9 })).toContain("$13,735");
+  const year = (...credits: number[]) => answerTo({ ...freshman, terms: terms(...credits) });
+  expect(year(12, 6)).toContain("75%");
+  expect(year(15, 9)).toContain("no reduction");
+});

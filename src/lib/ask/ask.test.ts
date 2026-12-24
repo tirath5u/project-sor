@@ -86,6 +86,16 @@ it("still blocks private information anywhere in history, but accepts a correcte
   expect(model).toHaveBeenCalledOnce();
 });
 
+it("says no when asked whether an SSN is needed, and still blocks a real one", async () => {
+  const model = vi.fn();
+  const ask = async (content: string) => (await handleAsk(request([{ role: "user", content }]), deps(model))).json();
+  expect(await ask("Do you need my SSN?")).toMatchObject({ status: "privacy", answer: topicText("sharedPrivacy") });
+  for (const real of ["Do you need my SSN? It is 123-45-6789", "my SSN is on file"]) {
+    expect((await ask(real)).answer).toContain("Remove it and try again");
+  }
+  expect(model).not.toHaveBeenCalled();
+});
+
 it("allows a follow-up after Ed's privacy answer", async () => {
   const model = vi.fn()
     .mockResolvedValueOnce(response(JSON.stringify({ topics: ["sharedPrivacy"], wantsEstimate: false })))

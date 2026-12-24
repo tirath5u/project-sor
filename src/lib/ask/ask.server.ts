@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
+import { topicText } from "./topics";
 import { keepStatedFacts, parseReading, readerPrompt } from "./read-question";
 import { privateInput } from "./private-input";
 import { saveQuestion } from "./question-log.server";
@@ -87,9 +88,12 @@ export async function handleAsk(request: Request, deps = {
       if (isTest) return;
       await deps.save({ question: history.at(-1)!.content, outcome, followUp: history.length > 1, usedCalculator, ref, answer, visitor: visitorOf(request, parsed.data.cameFrom) });
     };
-    if (parsed.data.messages.some(({ role, content }) => role === "user" && privateInput.test(content))) {
+    const flagged = history.filter(({ role, content }) => role === "user" && privateInput.test(content));
+    if (flagged.length) {
       if (deps.reserve(request, deps.key)) await save("private_info_blocked");
-      return reply({ status: "privacy", answer: "I do not need names, school names, or identifying information. Remove it and try again.", tools: [], cost: 0 });
+      // Asking whether an SSN is needed gets a plain no. It is still never sent on.
+      const asking = flagged.every(({ content }) => !/\d/.test(content) && /\b(?:do|does|will|would|should|must|why|have to)\b.*\b(?:need|want|ask|give|share|send|enter|provide|tell)\b/i.test(content));
+      return reply({ status: "privacy", answer: asking ? topicText("sharedPrivacy") : "I do not need names, school names, or identifying information. Remove it and try again.", tools: [], cost: 0 });
     }
     if (!genuineHistory(deps.key, parsed.data.messages)) return fallback("invalid_input");
     if (!deps.reserve(request, deps.key)) return fallback("visitor_limit");

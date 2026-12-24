@@ -1,6 +1,6 @@
 // Only links to the official Education Department site become clickable.
 function withLinks(text: string) {
-  return text.split(/(https:\/\/fsapartners\.ed\.gov\/\S+)/).map((part, i) =>
+  return text.split(/(https:\/\/(?:fsapartners\.ed\.gov|myproduct\.life)\/\S+)/).map((part, i) =>
     i % 2 ? (
       <a key={i} href={part} target="_blank" rel="noreferrer">
         {part.endsWith(".pdf") ? "Open the ED FAQ" : "Open the FSA Handbook chapter"}
