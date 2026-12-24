@@ -129,3 +129,14 @@ it("does not blame half time when other aid covers the cost of attendance", () =
   expect(answer).toContain("Your other aid already covers your cost of attendance");
   expect(answer).not.toContain("half time");
 });
+
+it("three terms are numbered, so a winter quarter is never called Spring", () => {
+  const facts = { topics: [], wantsEstimate: true, level: "graduate" as const, fullTimePerTerm: 6, interimException: false };
+  const three = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }, { credits: 3 }] }).answer;
+  expect(three).toContain("- Term 1: $3,417 Unsubsidized\n- Term 2: $3,417 Unsubsidized\n- Term 3: $3,416 Unsubsidized");
+  expect(three).not.toMatch(/Fall|Spring/);
+  const withSummer = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }, { credits: 3 }], summer: { credits: 3 } }).answer;
+  expect(withSummer).toMatch(/- Term 3: .*\n- Summer/);
+  const two = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }] }).answer;
+  expect(two).toMatch(/- Fall: .*\n- Spring: /);
+});

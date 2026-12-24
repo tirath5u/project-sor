@@ -100,7 +100,9 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   else if (!one) {
     lines.push("By term:\n" + e.grossTermPayouts.map((t, i) => {
       const total = t.subsidized + t.unsubsidized + (conflict ? 0 : t.gradPlus);
-      return `- ${t.term}: ${total ? kinds(t.subsidized, t.unsubsidized, conflict ? 0 : t.gradPlus) : below[i] ? "$0, because this term is below half time" : "$0"}`;
+      // With three or more terms, the second is often winter, so number them instead of saying Fall and Spring.
+      const name = r.terms!.length > 2 && i < r.terms!.length ? `Term ${i + 1}` : t.term;
+      return `- ${name}: ${total ? kinds(t.subsidized, t.unsubsidized, conflict ? 0 : t.gradPlus) : below[i] ? "$0, because this term is below half time" : "$0"}`;
     }).join("\n"));
     const lost = kinds(e.unavailableSub, e.unavailableUnsub, e.unavailableGradPlus);
     if (lost !== "$0") lines.push(nothing ? "The yearly limit is not paid out, and it does not move to another term." : `The below-half-time term's share, ${lost}, is not paid and does not move to another term.`);
