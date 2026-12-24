@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "9703a40b1b623f3f740aa2e2578e52cf563e00875565c56f60f4094e3f78eda1",
+  "reviewedSourceFingerprint": "9e46cec6c13dbf3ce51ca3ec5a83a8a8bdeeab54565aa092d484b6d559f7894e",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -12,7 +12,7 @@
   "pluginPackageVersion": "0.1.5",
   "publishedPluginPackageVersion": "0.1.5",
   "outcome": "compatible_backend_only",
-  "reviewedAt": "2026-12-22",
+  "reviewedAt": "2026-12-24",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "Ask SOR renamed Ask Ed and its answers built from the calculator and reviewed text only; the engine, tool schemas, plugin package, skill and video are unchanged. The live fingerprint was observed on 2026-12-23 on engine 1.6.0 and matched the reviewed commit."
+  "reason": "SEO only: page titles and meta descriptions, short worked-example titles, /migration noindex, and an IndexNow submit script. The engine, tool schemas, plugin package, skill and video are unchanged."
 }
