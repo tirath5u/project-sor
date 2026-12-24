@@ -186,6 +186,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     student:
       "New graduate student. Full time is 9 credits a term. The school splits the limit by credits.",
     input: graduate([9, 4], { split: "proportional" }),
+    video: { youtubeId: "vSZumvIzx1A", uploadDate: "2026-12-24" },
     answer: (f) =>
       `Spring is below half time, so it can't have a loan payment. Its credits still count toward the year, which sets a limit of ${usd(f.limit)}. In this example, Fall is ${usd(f.terms[0].total)} and Spring is ${usd(f.terms[1].total)}.`,
     why: (f) => [
