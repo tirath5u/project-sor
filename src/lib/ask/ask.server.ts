@@ -3,7 +3,7 @@ import { z } from "zod";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
 import { topicText } from "./topics";
-import { keepStatedFacts, parseReading, readerPrompt } from "./read-question";
+import { exceptionAnswer, keepStatedFacts, parseReading, readerPrompt } from "./read-question";
 import { privateInput } from "./private-input";
 import { saveQuestion } from "./question-log.server";
 import { visitorOf } from "./visitor";
@@ -130,7 +130,7 @@ export async function handleAsk(request: Request, deps = {
         if (response.stop_reason === "refusal") { detail = "refusal"; break; }
         const reading = parseReading(response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n"));
         if (!reading) { detail = "unreadable"; continue; }
-        const facts = keepStatedFacts(reading, student.map((text) => text.replaceAll("\n", " ")).join("\n"), asked);
+        const facts = keepStatedFacts(reading, student.map((text) => text.replaceAll("\n", " ")).join("\n"), asked, exceptionAnswer(history));
         const { answer, tools } = composeAnswer(facts);
         answered = true;
         await save("answered", tools.length > 0, answer);

@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { cases, check } from "../../../scripts/ask-cases";
 import { composeAnswer } from "./compose";
-import { keepStatedFacts, Reading } from "./read-question";
+import { exceptionAnswer, keepStatedFacts, Reading } from "./read-question";
 
 const terms = (...credits: number[]) => credits.map((c) => ({ credits: c }));
 const graduate = { level: "graduate" }, professional = { level: "professional" };
@@ -103,4 +103,97 @@ it("uses calculator amounts in the overview and one-full-term examples", () => {
   const year = (...credits: number[]) => answerTo({ ...freshman, terms: terms(...credits) });
   expect(year(12, 6)).toContain("75%");
   expect(year(15, 9)).toContain("no reduction");
+});
+
+it("says first that nothing is paid when every term is below half time", () => {
+  const senior = { level: "undergraduate", year: "thirdOrHigher", dependency: "independent", fullTimePerTerm: 12 };
+  const both = answerTo({ ...senior, terms: terms(3, 3) });
+  expect(both).toContain("Your loan payment would be $0, because both terms are below half time.");
+  expect(both.indexOf("would be $0")).toBeLessThan(both.indexOf("Estimated limit"));
+  expect(answerTo({ ...senior, terms: terms(3), singleTermLoan: true })).toContain("because this term is below half time");
+  expect(answerTo({ ...senior, terms: terms(3, 3), alreadyPaid: 500 })).not.toContain("That leaves up to");
+  expect(answerTo({ ...senior, terms: terms(3, 3), alreadyPaid: 500 })).toContain("You said $500 was already paid.");
+  expect(answerTo({ ...senior, terms: terms(6, 3) })).not.toContain("Your loan payment would be $0");
+});
+
+it("notes half time when the full-time number is unknown", () => {
+  const three = answerTo({ ...graduate, terms: terms(3, 3), fullTimeUnknown: true });
+  expect(three).toContain("6 credits: $10,250 Unsubsidized (50%)\n");
+  expect(three).toContain("9 credits: $6,765 Unsubsidized (33%), but it pays $0 because you would be below half time");
+  expect(answerTo({ ...graduate, terms: terms(9, 3), fullTimeUnknown: true })).toContain("(67%), but a term below half time pays $0");
+  expect(answerTo({ ...graduate, terms: terms(6, 6), fullTimeUnknown: true })).not.toContain("half time");
+});
+
+it("does not blame half time when other aid covers the cost of attendance", () => {
+  const answer = answerTo({ ...graduate, terms: terms(6, 6), fullTimePerTerm: 9, costOfAttendance: 10000, otherAid: 10000 });
+  expect(answer).toContain("Your other aid already covers your cost of attendance");
+  expect(answer).not.toContain("half time");
+});
+
+it("three terms are numbered, so a winter quarter is never called Spring", () => {
+  const facts = { topics: [], wantsEstimate: true, level: "graduate" as const, fullTimePerTerm: 6, interimException: false };
+  const three = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }, { credits: 3 }] }).answer;
+  expect(three).toContain("- Term 1: $3,417 Unsubsidized\n- Term 2: $3,417 Unsubsidized\n- Term 3: $3,416 Unsubsidized");
+  expect(three).not.toMatch(/Fall|Spring/);
+  const withSummer = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }, { credits: 3 }], summer: { credits: 3 } }).answer;
+  expect(withSummer).toMatch(/- Term 3: .*\n- Summer/);
+  const two = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }] }).answer;
+  expect(two).toMatch(/- Fall: .*\n- Spring: /);
+});
+
+it("a question about a 2025-26 summer gets the start date first", () => {
+  const answer = composeAnswer(Reading.parse({ topics: ["startDate"], wantsEstimate: false })).answer;
+  expect(answer).toContain("2025-26 loan period that began before that date are not reduced");
+  expect(answer).toContain("A summer term can belong to either year");
+});
+
+const kept = (form: object, text: string, exception?: boolean) => keepStatedFacts(Reading.parse({ topics: [], wantsEstimate: true, ...form }), text, "", exception);
+
+it("never treats credits for the whole year as credits for each term", () => {
+  const text = "I have 12 credits a year in grad school, full time is 18 a year";
+  const facts = kept({ level: "graduate", terms: terms(12, 12), fullTimePerYear: 18 }, text);
+  expect(facts.terms).toBeUndefined();
+  expect(check(composeAnswer(facts).answer, cases.find((c) => c.say[0] === text)!)).toEqual([]);
+  // Once the student gives each term, the year is right.
+  const next = composeAnswer(kept({ level: "graduate", terms: terms(6, 6), fullTimePerYear: 18 }, text + "\n6 and 6")).answer;
+  expect(next).toContain("$13,735");
+  expect(kept({ level: "graduate", terms: terms(9, 9), fullTimePerTerm: 9 }, "grad, 9 credits each semester, 18 credits a year is full time").terms).toHaveLength(2);
+});
+
+it("reads fall and spring credits the form missed, and only when they are clear", () => {
+  const say = "I am a dependent sophomore taking 10 credits this fall and 12 next spring";
+  const facts = kept({ level: "undergraduate", year: "second", dependency: "dependent" }, say);
+  expect(check(composeAnswer(facts).answer, cases.find((c) => c.say[0] === say)!)).toEqual([]);
+  for (const text of ["full time is 12 credits in fall and 12 in spring", "I got $2,000 in fall and 3 in spring", "12 in fall, dropped to 6, 9 in spring", "6 in spring", "9 in fall, 12 in fall, 6 in spring"]) {
+    expect(kept({ level: "graduate" }, text).terms, text).toBeUndefined();
+  }
+});
+
+it("does not turn a late-start class into a nonstandard calendar", () => {
+  const say = "If I add a late start class in October will my loan go up?";
+  const facts = kept({ topics: ["midYearChange"], calendar: "unequalTerms" }, say);
+  expect(check(composeAnswer(facts).answer, cases.find((c) => c.say[0] === say)!)).toEqual([]);
+  expect(kept({ calendar: "unequalTerms" }, "Our nonstandard terms are 6 weeks long. Reduced?").calendar).toBe("unequalTerms");
+});
+
+it("remembers the answer to the exception question later in the chat", () => {
+  const question = "Next question: were you enrolled in this program on June 30, 2026, with a Direct Loan for it before July 1, 2026?";
+  const chat = (reply: string) => [{ role: "user", content: "Grad" }, { role: "assistant", content: question }, { role: "user", content: reply }, { role: "assistant", content: "ok" }, { role: "user", content: "my cost of attendance is $18,000" }];
+  expect(exceptionAnswer(chat("no"))).toBe(false);
+  expect(exceptionAnswer(chat("Yes."))).toBe(true);
+  expect(exceptionAnswer(chat("no, I meant 9 credits"))).toBeUndefined();
+  const answer = composeAnswer(kept({ level: "graduate", terms: terms(6, 6), fullTimePerTerm: 9 }, "Grad 6 credits each semester, 9 is full time", false)).answer;
+  expect(answer).not.toContain("Next question");
+});
+
+it("does not read loans already borrowed as money left to borrow", () => {
+  expect(kept({ lifetimeLeft: 10000 }, "I have $10,000 in loans already, can I borrow more?").lifetimeLeft).toBeUndefined();
+  expect(kept({ lifetimeLeft: 4000 }, "I only have $4,000 left under my lifetime limit").lifetimeLeft).toBe(4000);
+});
+
+it("answers a program change without the full exception text, and calls summer Summer", () => {
+  const change = answerTo({ topics: ["interimException", "transferOrProgramChange"], wantsEstimate: false });
+  expect(change).toContain("generally ends it");
+  expect(change).not.toContain("needs both of these");
+  expect(answerTo({ ...freshman, terms: terms(6, 6), summer: { credits: 6 } })).toContain("- Summer: ");
 });
