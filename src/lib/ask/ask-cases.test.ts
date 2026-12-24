@@ -140,3 +140,9 @@ it("three terms are numbered, so a winter quarter is never called Spring", () =>
   const two = composeAnswer({ ...facts, terms: [{ credits: 3 }, { credits: 3 }] }).answer;
   expect(two).toMatch(/- Fall: .*\n- Spring: /);
 });
+
+it("a question about a 2025-26 summer gets the start date first", () => {
+  const answer = composeAnswer(Reading.parse({ topics: ["startDate"], wantsEstimate: false })).answer;
+  expect(answer).toContain("2025-26 loan period that began before that date are not reduced");
+  expect(answer).toContain("A summer term can belong to either year");
+});
