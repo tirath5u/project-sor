@@ -1,20 +1,21 @@
-0 findings remain failing in this review. All four requested findings are marked fixed pending scanner verification. The corrected deployment is live, Google ownership verification succeeded for both addresses, and the sitemap is submitted to the canonical property https://sor.myproduct.life/ on 2026-12-23 at 06:35 UTC.
+5 findings are listed as failing. The foundations scan is current; the content, detailed metadata and Search Console checks are stale and need verification before changes.
 
 | Finding | Level | State |
 | --- | --- | --- |
+| Some public pages lack a clear page heading | mid | failing |
+| Some previews use the homepage address | low | failing |
+| Google Search Console isn't fully set up | low | failing |
+| Crawler rules need attention | mid | failing |
+| Sitemap needs attention | mid | failing |
 | No additional search-content action is supported | low | passing |
 | Page titles and descriptions are specific | low | passing |
-| Structured data matches the pages | low | passing |
+| Structured data matches the visible content | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
 | Search engines see your fully-rendered pages | low | passing |
 | Page basics are set | low | passing |
-| Some public tools lack a clear page heading | mid | fixed |
-| Crawler rules need attention | mid | fixed |
-| Sitemap needs attention | mid | fixed |
-| Some page previews use the wrong page details | mid | fixed |
-| Google Search Console isn't fully set up | mid | fixed |
+| Site icon is set up for search | low | passing |
+| Home page search metadata is set | low | passing |
+| Social preview basics are set | low | passing |
 
-Cause of the earlier sitemap processing error: the sitemap listed https://project-sor.lovable.app URLs while every page declared https://sor.myproduct.life as its canonical address, so the listed addresses contradicted the pages. The owner chose https://sor.myproduct.life as the main address. The sitemap and crawler rules now point there, that address is verified in Search Console as siteOwner, and its sitemap was resubmitted on 2026-12-23 at 06:35 UTC with zero errors and zero warnings, still pending, 42 web URLs submitted. The earlier submission on the https://project-sor.lovable.app property is still listed there. Successful submission does not establish indexing or completed sitemap processing.
-
-Verified all five reported static page headings and all three case-study headings in the running app. Corrected the sitemap host and robots directive to https://sor.myproduct.life. Preserved both Google ownership tags in server-rendered HTML without metadata deduplication. All 533 tests pass and the build is OK. The separate plugin release check reports a stale reviewed source fingerprint; its release decision was left unchanged.
+Your chosen main address remains https://sor.myproduct.life. The crawler and sitemap findings recommend the other hostname; I will verify that conflict rather than reverse your choice. Search Console setup and page headings will also be checked against current evidence before any correction.
