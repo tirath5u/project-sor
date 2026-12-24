@@ -151,7 +151,7 @@ const calendars: Partial<Record<NonNullable<Reading["calendar"]>, TopicId>> = {
 };
 const calendarTopics = new Set<TopicId>(Object.values(calendars));
 // These cases need a school calculation, so no estimate is shown with them.
-const noEstimate = new Set<TopicId>([...calendarTopics, "thanks", "remainingPeriod", "transferOrProgramChange", "withdrawal", "outOfScope", "sharedPrivacy"]);
+const noEstimate = new Set<TopicId>([...calendarTopics, "thanks", "remainingPeriod", "transferOrProgramChange", "withdrawal", "pell", "outOfScope", "sharedPrivacy"]);
 
 export function composeAnswer(read: Reading): Composed {
   const reading = prepare(read);
@@ -167,8 +167,8 @@ export function composeAnswer(read: Reading): Composed {
   const explain = picked.filter((id) => id !== "start" && !(transferTerm && id === "transferOrProgramChange") && !(id === "limitAmounts" && reading.terms)
     // A dollar amount for Grad PLUS answers these better than the general text.
     && !((id === "gradPlus" || id === "interimException") && reading.terms && reading.interimException && reading.gradPlusRequest)).map(topicText);
-  // Facts alone, without a question about a rule, are a request for an estimate.
-  if (!reading.wantsEstimate && !(reading.terms && !picked.length)) {
+  // Facts alone are a request for an estimate. So is asking why their own loan is smaller.
+  if (!reading.wantsEstimate && !(reading.terms && (!picked.length || (picked.includes("whyReduced") && reading.level)))) {
     return { answer: explain.join("\n\n") || topicText("start"), tools: [] };
   }
   if (explain.length && !reading.terms && !reading.level) {

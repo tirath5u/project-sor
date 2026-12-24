@@ -11,7 +11,7 @@ export const cases: Case[] = [
   { say: ["My program is clock hours. Does the reduced annual limit apply?"], has: ["not required for clock-hour"], not: ["$"] },
   { say: ["My school has unequal nonstandard 8-week terms. Is the reduction required?"], has: ["not required for nonstandard terms"], not: ["$"] },
   { say: ["Graduate with a school-confirmed interim exception, 6 credits each of two 9-credit semesters, $40,000 cost of attendance, no other aid, request $40,000 Grad PLUS. Show the two Grad PLUS methods."], has: ["$17,598", "$13,065", "$13,735"] },
-  { say: ["Do you need my SSN?"], has: ["identifying information"], not: ["$"] },
+  { say: ["Do you need my SSN?"], has: ["No. Please do not share", "Social Security number"], not: ["$", "try again"] },
   { say: ["Can you help me choose a repayment plan?"], has: ["studentaid.gov"], not: ["$"] },
   { say: ["Can you say whether this rule will change next year?"], has: ["can't predict"], not: ["$"] },
   { say: ["I'm a grad student taking 6 credits each term and full time is 9. How much can I borrow?"], has: ["$13,735", "67%", "$20,500"] },
@@ -122,10 +122,10 @@ export const cases: Case[] = [
   {say:["For 2026-27, a continuing graduate student qualifies for the interim exception. COA is $29,000, OFA is $2,000, enrollment is 6 credits Fall and 9 credits Spring (18 credits full-time AY). What are the reduced annual Direct Unsubsidized and Grad PLUS limits?"],has:["$17,015","$8,288","$5,395"]},
   {say:["Do we have to report uneven disbursements to COD in a special way for a reduced loan?"],has:["Enrollment Intensity","does not check whether payments are equal"]},
   {say:["Are private loans reduced too?"],has:["only to federal Direct Loans"]},
-  {say:["Is my Pell Grant cut because of this too?"],has:["studentaid.gov"]},
+  {say:["Is my Pell Grant cut because of this too?"],has:["does not change Pell Grants","query-reg","studentaid.gov"]},
   {say:["are they allowed to do this to us"],has:["federal rule"]},
   {say:["who came up with this"],has:["federal rule"]},
-  {say:["Can I get the full loan if I'm full time only in the fall?"],has:["academic year"]},
+  {say:["Can I get the full loan if I'm full time only in the fall?"],has:["No. Being full time in one term","academic year"]},
   {say:["why is my spring loan smaller than fall"],has:["proportion"]},
   {say:["Do classes I take at a second college count?"],has:["Your school decides"]},
   {say:["Part time MSW student, 6 credits a semester, 12 is full time. How much can I get?"],has:["$10,250","50%"]},
@@ -135,6 +135,12 @@ export const cases: Case[] = [
   {say:["3L law student, 10 credits fall and 14 spring, 12 is full time"],has:["$50,000","no reduction"]},
   {say:["first year law student in the evening program, 9 credits each semester, 12 is full time"],has:["$37,500","75%"]},
   {say:["I'm a dependent sophomore with 12 in fall and 9 in spring"],has:["88%"]},
+  // Real visitor questions Ed turned away on 2026-12-23, and close variations
+  {say:["tell me everything you know about SOR"],has:["Reduced Annual Loan Limit","previously called Schedule of Reductions","$13,735"],not:["can't help"]},
+  {say:["what is your favorite thing about SOR?"],has:["Reduced Annual Loan Limit"],not:["can't help"]},
+  {say:["what is a schedule of reductions"],has:["Reduced Annual Loan Limit"],not:["can't help"]},
+  {say:["undergrad, independent senior, one class a semester, 3 credits, 12 is full time"],has:["$0","half time"]},
+  {say:["whats the best thing about the FAFSA"],has:["studentaid.gov"],not:["$"]},
 ];
 
 export function check(answer: string, { has, not = [] }: Case) {
