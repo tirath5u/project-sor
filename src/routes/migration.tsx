@@ -10,15 +10,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const MIGRATION_TITLE = "Migration Review: Compare V55 and V56 Results | SOR Calculator";
+const MIGRATION_TITLE = "SOR Engine Migration Review: V55 vs. V56 Results";
 const MIGRATION_DESCRIPTION =
-  "Compare a stored, approved V55 baseline with V56 (version 1.3.1) for a known fixture. The current engine is version 1.6.0. A migration aid, not a general historical calculator.";
+  "Compare a stored, approved V55 result with V56 for a known test case. A migration aid for prior users of the SOR engine, not a general historical calculator.";
 const MIGRATION_URL = "https://sor.myproduct.life/migration";
 
 export const Route = createFileRoute("/migration")({
   head: () => ({
     meta: [
       { title: MIGRATION_TITLE },
+      { name: "robots", content: "noindex, follow" },
       { name: "description", content: MIGRATION_DESCRIPTION },
       { property: "og:title", content: MIGRATION_TITLE },
       { property: "og:description", content: MIGRATION_DESCRIPTION },

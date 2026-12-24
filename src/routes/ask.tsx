@@ -26,9 +26,9 @@ function cameFrom() {
   }
 }
 
-const title = "Ask Ed | Federal student loan limit answers";
+const title = "Ask Ed: Student Loan Limit Questions, Answered Free";
 const description =
-  "Ask how taking fewer credits changes your federal student loan limit. Free, plain answers with planning estimates. Independent of the U.S. Department of Education.";
+  "Ask how taking fewer credits, half time, or a dropped class changes your federal student loan limit. Free, plain answers. Not official guidance.";
 const thinking = [
   "Finding the right page.",
   "Counting credits. My favorite part, sadly.",

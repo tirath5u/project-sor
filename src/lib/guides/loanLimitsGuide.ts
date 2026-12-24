@@ -6,9 +6,9 @@ export const LL_GUIDE_PATH = "/guides/federal-student-loan-limits-2026-27";
 export const LL_GUIDE_URL = `https://sor.myproduct.life${LL_GUIDE_PATH}`;
 export const LL_LAST_REVIEWED = "December 23, 2026";
 
-export const LL_TITLE = "Federal Student Loan Limits for 2026-27: What Changed on July 1, 2026";
+export const LL_TITLE = "New Federal Student Loan Limits 2026-27, Explained";
 export const LL_DESCRIPTION =
-  "2026-27 federal Direct Loan limits for undergraduate, graduate and parent borrowers, what changed on July 1, 2026, and how less than full-time enrollment reduces them, quoted from 34 CFR 685.200 and 685.203.";
+  "New 2026-27 federal student loan limits for undergraduate, graduate, professional, and parent borrowers, what changed July 1, 2026, and what fewer credits do.";
 
 export const ECFR_685_200 =
   "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.200";

@@ -11,23 +11,23 @@ export const Route = createFileRoute("/methodology")({
   component: MethodologyPage,
   head: () => ({
     meta: [
-      { title: "Methodology and sources - SOR engine" },
+      { title: "SOR Calculation Method: Rules, Rounding, Sources" },
       {
         name: "description",
         content:
-          "How the Schedule of Reductions engine applies 34 CFR 685.203: inputs, the SOR percentage, rounding, disbursement distribution, caveats, and cited sources.",
+          "How the Schedule of Reductions (SOR) calculation works: inputs, the SOR percentage, rounding to a whole percent, term split, caveats, and each cited source.",
       },
-      { property: "og:title", content: "Methodology and sources - SOR engine" },
+      { property: "og:title", content: "SOR Calculation Method: Rules, Rounding, Sources" },
       {
         property: "og:description",
         content:
-          "How the Schedule of Reductions engine applies 34 CFR 685.203: inputs, the SOR percentage, rounding, disbursement distribution, caveats, and cited sources.",
+          "How the Schedule of Reductions (SOR) calculation works: inputs, the SOR percentage, rounding to a whole percent, term split, caveats, and each cited source.",
       },
-      { name: "twitter:title", content: "Methodology and sources - SOR engine" },
+      { name: "twitter:title", content: "SOR Calculation Method: Rules, Rounding, Sources" },
       {
         name: "twitter:description",
         content:
-          "How the Schedule of Reductions engine applies 34 CFR 685.203: inputs, the SOR percentage, rounding, disbursement distribution, caveats, and cited sources.",
+          "How the Schedule of Reductions (SOR) calculation works: inputs, the SOR percentage, rounding to a whole percent, term split, caveats, and each cited source.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://sor.myproduct.life/methodology" },

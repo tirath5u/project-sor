@@ -10,9 +10,9 @@ import {
   usd,
 } from "@/lib/examples/examples";
 
-const TITLE = "Reduced Student Loan Limit Examples for 2026-27";
+const TITLE = "Student Loan Examples: Fewer Credits, Smaller Loan";
 const DESCRIPTION =
-  "Real questions about reduced federal student loan limits, answered with the math shown. 2026-27 Direct Loan limits.";
+  "Sixteen real student questions about smaller federal loans for 2026-27: half time, one class in spring, dropped classes, grad school, and the math for each.";
 
 export const Route = createFileRoute("/examples/")({
   component: ExamplesIndex,

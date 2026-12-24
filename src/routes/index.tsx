@@ -7,9 +7,9 @@ import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 import { HUB } from "@/components/site/nav";
 
 const URL_ = "https://sor.myproduct.life/";
-const TITLE = "Schedule of Reductions Calculator 2026-27 | Reduced Loan Limits";
+const TITLE = "SOR Calculator 2026-27: Reduced Federal Loan Limits";
 const DESC =
-  "Taking fewer credits can lower your yearly federal Direct Loan limit. Free 2026-27 Schedule of Reductions (SOR) calculators for students and financial aid offices.";
+  "Free 2026-27 SOR calculator: see how taking fewer credits lowers a federal Direct Loan limit. Tools for students and aid offices, with every source shown.";
 
 export const Route = createFileRoute("/")({
   // Links shared from the old home page meant the staff calculator, so they still open it.

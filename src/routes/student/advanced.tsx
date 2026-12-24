@@ -14,9 +14,9 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { defaultInputs, type SORInputs } from "@/lib/sor";
 
-const ADVANCED_TITLE = "Advanced Student Estimate: Use Your School's Numbers | SOR Calculator";
+const ADVANCED_TITLE = "Student Loan Estimate With Your School's Numbers";
 const ADVANCED_DESCRIPTION =
-  "If your school gave you a cost of attendance and an aid offer, enter them for a closer estimate of your reduced Direct Loan limit. An estimate, not an award.";
+  "Have a cost of attendance and an aid offer? Enter them for a closer estimate of your reduced 2026-27 Direct Loan limit, with the math shown. Not an award.";
 const ADVANCED_URL = "https://sor.myproduct.life/student/advanced";
 
 export const Route = createFileRoute("/student/advanced")({

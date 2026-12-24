@@ -70,6 +70,8 @@ export interface ExampleVideo {
 
 export interface WorkedExample {
   slug: string;
+  /** Short search title, 60 characters or fewer. The page H1 stays the student question. */
+  seoTitle?: string;
   audience: "Undergraduate" | "Graduate";
   question: string;
   /** Who the example student is. Facts only. */
@@ -181,6 +183,7 @@ function afterFallPaid(actualFallCredits: number): SORInputs {
 export const WORKED_EXAMPLES: WorkedExample[] = [
   {
     slug: "spring-loan-zero-below-half-time",
+    seoTitle: "Why Is My Spring Student Loan $0? Below Half Time",
     audience: "Graduate",
     question: "Why does my Spring loan show $0 when I'm taking 9 credits in Fall and 4 in Spring?",
     student:
@@ -203,6 +206,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "graduate-6-credits-each-term",
+    seoTitle: "Grad School Loans at 6 Credits a Term: How Much?",
     audience: "Graduate",
     question: "I'm a graduate student taking 6 credits a term. How much can I borrow?",
     student:
@@ -219,6 +223,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "graduate-7-credits-not-half",
+    seoTitle: "Fewer Credits = Half Your Loan? Not at 7 of 9",
     audience: "Graduate",
     question: "Does taking fewer credits mean I only get half my loan?",
     student:
@@ -240,6 +245,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "does-my-percentage-round-up",
+    seoTitle: "Does the Loan Percentage Round Up? 12 of 18 Credits",
     audience: "Graduate",
     question:
       "I'm taking 6 credits each term and full time is 9. Does my percentage round up or down?",
@@ -262,6 +268,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "full-time-is-6-taking-3-credits",
+    seoTitle: "Online Master's at 3 Credits: Can I Get a Loan?",
     audience: "Graduate",
     question:
       "My online master's says full time is 6 credits. If I take 3 each term, can I still get a loan?",
@@ -286,6 +293,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "first-year-9-credits-each-term",
+    seoTitle: "Freshman at 9 Credits: What Is My Loan Limit?",
     audience: "Undergraduate",
     question: "I'm a freshman taking 9 credits a term. What's my loan limit?",
     student:
@@ -306,6 +314,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "half-time-fall-full-time-spring",
+    seoTitle: "Half Time Fall, Full Time Spring: Same Loan?",
     audience: "Undergraduate",
     question:
       "I'm half time in Fall and full time in Spring. Why is my loan about the same both terms?",
@@ -324,6 +333,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "senior-half-time",
+    seoTitle: "Senior at Half Time: How Much Can I Borrow?",
     audience: "Undergraduate",
     question: "I'm a senior taking 6 credits a term. How does half time change my loan?",
     student:
@@ -345,6 +355,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "one-class-in-spring",
+    seoTitle: "One Class in Spring: What Happens to My Loan?",
     audience: "Undergraduate",
     question: "I'm full time in Fall but taking one class in Spring. What happens to my loan?",
     student:
@@ -366,6 +377,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "independent-9-credits-each-term",
+    seoTitle: "Independent Junior at 9 Credits: Loan Limit",
     audience: "Undergraduate",
     question: "I'm an independent junior taking 9 credits a term. What's my limit?",
     student:
@@ -382,6 +394,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "light-fall-heavier-spring",
+    seoTitle: "Light Fall, Heavy Spring: Is My Loan Reduced?",
     audience: "Undergraduate",
     question: "Can a heavier Spring make up for a light Fall?",
     student:
@@ -402,6 +415,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "credits-changed-after-fall-loan-paid",
+    seoTitle: "Dropped a Class After My Loan Paid: What Now?",
     audience: "Undergraduate",
     question: "Can dropping a Fall class after my loan was paid change what I can borrow?",
     student:
@@ -425,6 +439,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "loan-limit-exception-part-time",
+    seoTitle: "Loan Limit Exception: Do Fewer Credits Still Count?",
     audience: "Graduate",
     question: "I have the loan limit exception. Does taking fewer credits still lower my loans?",
     student:
@@ -449,6 +464,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "grad-plus-smaller-request",
+    seoTitle: "Grad PLUS: Is a $10,000 Request Reduced Too?",
     audience: "Graduate",
     question: "I only asked for $10,000 in Grad PLUS. Is my request reduced too?",
     student:
@@ -469,6 +485,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "low-financial-need-subsidized",
+    seoTitle: "Why Is My Subsidized Loan Smaller Than Expected?",
     audience: "Undergraduate",
     question: "Why is my Subsidized Loan smaller than the percentage of the limit?",
     student:
@@ -489,6 +506,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
   },
   {
     slug: "quarter-school-three-terms",
+    seoTitle: "Quarter School: How Is My Student Loan Reduced?",
     audience: "Undergraduate",
     question: "My school is on quarters. How is my loan limit reduced?",
     student:

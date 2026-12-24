@@ -19,24 +19,24 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/api-docs")({
   head: () => ({
     meta: [
-      { title: "Public SOR API - Endpoints, Schemas & OpenAPI 3.1" },
+      { title: "SOR Calculator API: Schedule of Reductions Endpoints" },
       {
         name: "description",
         content:
-          "REST API reference for the SOR calculator: health, scenarios, calculate, and OpenAPI spec for integrating SOR into your systems.",
+          "REST API for the Schedule of Reductions (SOR) calculator: health, scenarios, and calculate endpoints with an OpenAPI 3.1 spec to build SOR into your systems.",
       },
       { property: "og:title", content: "SOR Public API Docs - Endpoints & OpenAPI" },
       {
         property: "og:description",
         content:
-          "REST API reference for the SOR calculator: health, scenarios, calculate, and OpenAPI spec for integrating SOR into your systems.",
+          "REST API for the Schedule of Reductions (SOR) calculator: health, scenarios, and calculate endpoints with an OpenAPI 3.1 spec to build SOR into your systems.",
       },
       { property: "og:url", content: "https://sor.myproduct.life/api-docs" },
       { name: "twitter:title", content: "SOR Public API Docs - Endpoints & OpenAPI" },
       {
         name: "twitter:description",
         content:
-          "REST API reference for the SOR calculator: health, scenarios, calculate, and OpenAPI spec for integrating SOR into your systems.",
+          "REST API for the Schedule of Reductions (SOR) calculator: health, scenarios, and calculate endpoints with an OpenAPI 3.1 spec to build SOR into your systems.",
       },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/api-docs" }],

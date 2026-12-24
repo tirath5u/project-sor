@@ -4,16 +4,16 @@ import { ArrowLeft, CalendarDays, ExternalLink } from "lucide-react";
 export const Route = createFileRoute("/releases")({
   head: () => ({
     meta: [
-      { title: "Project SOR Release History" },
+      { title: "SOR Calculator Release History and Version Notes" },
       {
         name: "description",
-        content: "Version history for the Project SOR engine, web calculator, API, and MCP.",
+        content: "Version history for the Project SOR engine, web calculator, API, and MCP server: what changed in each release, why, and which published source drove it.",
       },
-      { property: "og:title", content: "Project SOR Release History" },
-      { property: "og:description", content: "Version history for the Project SOR engine, web calculator, API, and MCP." },
+      { property: "og:title", content: "SOR Calculator Release History and Version Notes" },
+      { property: "og:description", content: "Version history for the Project SOR engine, web calculator, API, and MCP server: what changed in each release, why, and which published source drove it." },
       { property: "og:url", content: "https://sor.myproduct.life/releases" },
-      { name: "twitter:title", content: "Project SOR Release History" },
-      { name: "twitter:description", content: "Version history for the Project SOR engine, web calculator, API, and MCP." },
+      { name: "twitter:title", content: "SOR Calculator Release History and Version Notes" },
+      { name: "twitter:description", content: "Version history for the Project SOR engine, web calculator, API, and MCP server: what changed in each release, why, and which published source drove it." },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/releases" }],
   }),

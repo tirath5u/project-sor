@@ -12,9 +12,9 @@ import {
 } from "@/lib/updates/updates";
 
 const URL = "https://sor.myproduct.life/updates";
-const TITLE = "Aid Rule Watch: federal student aid updates in plain English";
+const TITLE = "Aid Rule Watch: Federal Student Aid News, Plain English";
 const DESC =
-  "Plain-English summaries of new federal student aid, COD and 1098-T items, each linked to the official document. Public sources, not legal advice.";
+  "Plain-English summaries of new federal student aid, COD, and 1098-T items, each linked to the official document. Public sources only, not legal advice.";
 const DISCLAIMER =
   "These are public-source summaries, not legal advice. This site is not affiliated with or endorsed by the U.S. Department of Education or the IRS. Read the linked official document before you act.";
 

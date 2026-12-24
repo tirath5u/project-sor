@@ -29,7 +29,9 @@ async function sitemapUrls() {
 const keyCheck = await fetch(`${ORIGIN}/${key}.txt`);
 const keyBody = (await keyCheck.text()).trim();
 if (!keyCheck.ok || keyBody !== key) {
-  console.error(`Key file not live yet (${keyCheck.status}). Publish in Lovable first, then rerun.`);
+  console.error(
+    `Key file not live yet (${keyCheck.status}). Publish in Lovable first, then rerun.`,
+  );
   process.exit(1);
 }
 

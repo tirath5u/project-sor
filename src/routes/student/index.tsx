@@ -13,9 +13,9 @@ import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
 import { lookupLimits, type Dependency, type GradeLevel } from "@/lib/loanLimits";
 
 const STUDENT_URL = "https://sor.myproduct.life/student";
-const STUDENT_TITLE = "Schedule of Reductions: Less Than Full-Time Loan Estimate 2026-27";
+const STUDENT_TITLE = "Student Loan Estimate When Taking Fewer Credits 2026-27";
 const STUDENT_DESC =
-  "Taking fewer than full-time credits? Estimate your reduced federal Direct Loan limit for 2026-27 and see the steps. An estimate, not an award.";
+  "Taking fewer credits or going half time? Estimate your 2026-27 federal Direct Loan limit in a minute and see each step of the math. An estimate, not an award.";
 
 export const Route = createFileRoute("/student/")({
   component: StudentEstimatePage,
