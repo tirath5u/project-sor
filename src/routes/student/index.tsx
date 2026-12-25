@@ -6,6 +6,7 @@ import { EstimateForm } from "@/components/student/EstimateForm";
 import { EstimateResult } from "@/components/student/EstimateResult";
 import { HowItWorks } from "@/components/student/HowItWorks";
 import { ShareWithOffice } from "@/components/site/ShareWithOffice";
+import { QuickAnswers } from "@/components/student/QuickAnswers";
 import { StudentFaq } from "@/components/student/StudentFaq";
 import { ScopeNotes } from "@/components/student/ScopeNotes";
 import { num, type StudentForm, type StudentResult } from "@/components/student/shared";
@@ -160,6 +161,7 @@ function StudentEstimatePage() {
             <HowItWorks form={form} estimate={estimate} normalTotal={normal.sub + normal.unsub} />
           ) : null}
 
+          <QuickAnswers />
           <StudentFaq />
           <ScopeNotes />
 
