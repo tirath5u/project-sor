@@ -70,6 +70,30 @@ function LoanLimitsGuide() {
         {LL_SECTIONS.map((s) => (
           <section key={s.id} id={s.id} className="min-w-0">
             <h2 className="font-display text-xl font-semibold">{s.heading}</h2>
+            {s.table ? (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-sm">
+                  <caption className="mb-2 text-left text-xs text-muted-foreground">{s.table.caption}</caption>
+                  <thead>
+                    <tr className="border-b-2 border-border text-left">
+                      {s.table.head.map((h) => (
+                        <th key={h} scope="col" className="py-2 pr-4 font-semibold">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((r) => (
+                      <tr key={r[0]} className="border-b border-border">
+                        <th scope="row" className="py-2 pr-4 text-left font-medium">{r[0]}</th>
+                        {r.slice(1).map((c, i) => (
+                          <td key={i} className="py-2 pr-4">{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {s.quotes.map((q) => (
               <figure key={q.cite} className="mt-4">
                 <blockquote

@@ -60,9 +60,9 @@ const gradLimit = lookupLimits("g8", "independent", false, false).unsub;
 
 export const HALF_TIME_GUIDE: QuestionGuide = {
   slug: "what-is-half-time-enrollment",
-  title: "What Is Half-Time Enrollment for Student Loans?",
+  title: "Less Than Half Time Student Loans: What Half Time Means",
   description:
-    "How many credits is half time, who decides, and why a term below half time gets no federal Direct Loan payment, with examples for 2026-27.",
+    "Less than half time? How many credits half time is, who decides, and why a term below half time gets no federal Direct Loan payment, with 2026-27 examples.",
   question: "What is half-time enrollment?",
   crumb: "Half-time enrollment",
   answer:
