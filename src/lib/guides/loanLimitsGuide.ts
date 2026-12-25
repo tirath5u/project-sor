@@ -1,14 +1,17 @@
 /**
  * Copy for /guides/federal-student-loan-limits-2026-27.
  * HARD RULE: only text supplied by the owner. No numbers, limits, dates or rules from memory.
+ * Table amounts come from the calculator (lookupLimits); every other amount is a verbatim quote.
  */
+import { lookupLimits, type Dependency, type GradeLevel } from "@/lib/loanLimits";
+
 export const LL_GUIDE_PATH = "/guides/federal-student-loan-limits-2026-27";
 export const LL_GUIDE_URL = `https://sor.myproduct.life${LL_GUIDE_PATH}`;
-export const LL_LAST_REVIEWED = "December 23, 2026";
+export const LL_LAST_REVIEWED = "December 26, 2026";
 
-export const LL_TITLE = "New Federal Student Loan Limits 2026-27, Explained";
+export const LL_TITLE = "New Federal Student Loan Limits 2026-27, With a Full Table";
 export const LL_DESCRIPTION =
-  "New 2026-27 federal student loan limits for undergraduate, graduate, professional, and parent borrowers, what changed July 1, 2026, and what fewer credits do.";
+  "2026-27 federal student loan limits in one table: undergraduate, graduate, and professional, plus lifetime limits, Parent PLUS, Grad PLUS, and fewer credits.";
 
 export const ECFR_685_200 =
   "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.200";
@@ -22,20 +25,91 @@ const HANDBOOK_V8C4 =
   "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits";
 
 export type Quote = { cite: string; text: string };
+export type Table = { caption: string; head: string[]; rows: string[][] };
 export type Section = {
   id: string;
   heading: string;
   paragraphs: string[];
   quotes: Quote[];
+  table?: Table;
   source?: { label: string; url?: string };
 };
 
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const cell = (g: GradeLevel, d: Dependency) => {
+  const l = lookupLimits(g, d, false, false);
+  return l.sub > 0 ? `${usd(l.sub + l.unsub)} (up to ${usd(l.sub)} subsidized)` : `${usd(l.unsub)} unsubsidized`;
+};
+const ANNUAL_ROWS: [string, GradeLevel][] = [
+  ["Undergraduate, first year", "g1"],
+  ["Undergraduate, second year", "g2"],
+  ["Undergraduate, third year and beyond", "g3"],
+];
+export const LL_ANNUAL_TABLE: Table = {
+  caption: "Yearly Direct Loan limits for full-time students, 2026-27",
+  head: ["Student", "Dependent", "Independent"],
+  rows: [
+    ...ANNUAL_ROWS.map(([label, g]) => [label, cell(g, "dependent"), cell(g, "independent")]),
+    ["Graduate", cell("g8", "independent"), cell("g8", "independent")],
+    ["Professional", cell("g10", "independent"), cell("g10", "independent")],
+  ],
+};
+
 export const LL_INTRO = [
+  "Undergraduate limits did not change for 2026-27. Graduate and professional students have new yearly and lifetime limits, most can no longer get Grad PLUS, and Parent PLUS now has a yearly and total limit.",
   "Federal student loan rules changed for periods starting on or after July 1, 2026. This page quotes the regulation text and links to the official sources.",
   "It is general information, not advice, and the school's financial aid office makes the final determination.",
 ];
 
 export const LL_SECTIONS: Section[] = [
+  {
+    id: "at-a-glance",
+    heading: "2026-27 federal student loan limits at a glance",
+    paragraphs: [
+      "These are the most a full-time student can borrow in Direct Subsidized and Unsubsidized Loans for one academic year. A dependent undergraduate whose parent is denied a PLUS Loan can get the independent amount.",
+      "If you take fewer credits than full time, your yearly limit goes down with your credits. The student estimate shows your amount.",
+      "If you have the loan limit exception, the earlier limits still apply. Your school must confirm it. Parent PLUS limits are in their own section below.",
+    ],
+    quotes: [],
+    table: LL_ANNUAL_TABLE,
+    source: {
+      label: "Amounts from the staff calculator, which follows the 2026-27 FSA Handbook, Volume 8, Chapter 4",
+      url: HANDBOOK_V8C4,
+    },
+  },
+  {
+    id: "lifetime-limits",
+    heading: "Total and lifetime limits",
+    paragraphs: [
+      "Undergraduate totals did not change. Graduate and professional totals are new for periods starting on or after July 1, 2026, unless the student has the loan limit exception.",
+    ],
+    quotes: [
+      {
+        cite: "34 CFR 685.203(e)(1)",
+        text: "For a dependent undergraduate student, $31,000 minus any Direct Subsidized Loan and Subsidized Federal Stafford Loan amounts, unless the student qualifies under paragraph (c) of this section for additional eligibility or qualified for that additional eligibility under the Federal SLS Program.",
+      },
+      {
+        cite: "34 CFR 685.203(e)(2)",
+        text: "For an independent undergraduate or a dependent undergraduate who qualifies for additional eligibility under paragraph (c) of this section or qualified for this additional eligibility under the Federal SLS Program, $57,500 minus any Direct Subsidized Loan and Subsidized Federal Stafford Loan amounts.",
+      },
+      {
+        cite: "2026-27 FSA Handbook, Volume 8, Chapter 4 (graduate)",
+        text: "Graduate students who have never been professional students may borrow up to $100,000.",
+      },
+      {
+        cite: "2026-27 FSA Handbook, Volume 8, Chapter 4 (professional)",
+        text: "Professional students may borrow up to $200,000 for periods of enrollment beginning on or after July 1, 2026.",
+      },
+      {
+        cite: "34 CFR 685.203(j)(2)",
+        text: "Effective July 1, 2026, the lifetime maximum aggregate amount of loans made, insured, or guaranteed under the Act that a student may borrow, shall be $257,500, excluding Federal Direct PLUS or Federal PLUS loans made to that student as a parent on behalf of another dependent undergraduate student.",
+      },
+    ],
+    source: {
+      label: "34 CFR 685.203 (eCFR, December 1, 2026) and the 2026-27 FSA Handbook, Volume 8, Chapter 4 (read December 26, 2026)",
+      url: HANDBOOK_V8C4,
+    },
+  },
   {
     id: "graduate-professional-limits",
     heading: "Graduate and professional yearly limits",
@@ -105,7 +179,7 @@ export const LL_SECTIONS: Section[] = [
 ];
 
 export const LL_NOT_COVERED = [
-  "The other Direct Loan annual and aggregate limits. They are not listed here because they are not quoted above; check eCFR section 685.203 and your school.",
+  "Limits for teacher certification and preparatory coursework.",
   "Loan fees.",
   "Interest rates.",
   "Repayment plans.",
