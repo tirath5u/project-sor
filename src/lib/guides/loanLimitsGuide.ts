@@ -145,6 +145,7 @@ export const LL_SECTIONS: Section[] = [
     heading: "Parent PLUS Loans for dependent undergraduates",
     paragraphs: [
       "Under 34 CFR 685.203(f)(1), for periods of enrollment beginning before July 1, 2026, the PLUS annual limit was the cost of attendance minus other financial assistance.",
+      "From July 1, 2026, there is also a total limit for each student. It counts what all parents borrowed for that student, and paying a loan back does not free up room. If the student qualifies for the loan limit exception, the earlier limits still apply during the student's expected time to credential.",
     ],
     quotes: [
       {
@@ -155,8 +156,12 @@ export const LL_SECTIONS: Section[] = [
         cite: "34 CFR 685.203(f)(2)(ii)",
         text: "The limitation for annual loan limits described in paragraph (f)(2)(i) of this section shall not be applicable to parent borrowers, who borrow a loan on behalf of a dependent student, during the period of the student's expected time to credential, if- (A) the student is enrolled in a program of study at an institution as of June 30, 2026; and (B) a Direct Loan was made to the parent borrower for such program of study on behalf of the dependent student, or a Direct Loan was made to the dependent student for such program of study.",
       },
+      {
+        cite: "34 CFR 685.203(g)(2)",
+        text: "For periods of enrollment beginning on or after July 1, 2026, the total amount of all Direct PLUS Loans that all parents may borrow on behalf of each dependent student may not exceed $65,000, without regard to any amounts repaid, forgiven, canceled, or otherwise discharged on any such loan.",
+      },
     ],
-    source: { label: "34 CFR 685.203(f), eCFR, point-in-time 2026-11-16", url: ECFR_685_203 },
+    source: { label: "34 CFR 685.203(f) (eCFR, point-in-time 2026-11-16) and (g) (eCFR, December 8, 2026 issue)", url: ECFR_685_203 },
   },
   {
     id: "cod",
