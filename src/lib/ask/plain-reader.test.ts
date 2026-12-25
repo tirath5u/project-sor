@@ -3,6 +3,8 @@ import { cases, check } from "../../../scripts/ask-cases";
 import { handleAsk } from "./ask.server";
 import { composeAnswer } from "./compose";
 import { privateInput } from "./private-input";
+import { couldNotRead, pickTopic } from "./plain-topics";
+import { topicText } from "./topics";
 import { readPlainly } from "./plain-reader";
 import { exceptionAnswer, keepStatedFacts } from "./read-question";
 
@@ -73,9 +75,24 @@ it("answers an amount question even when the service gives nothing usable", asyn
     }
     // A question the rules cannot read still gets all three tries, and never a guess.
     const model = vi.fn().mockResolvedValue(cut);
-    expect(await ask(model, "grad student 6 or 9 credits in fall and 9 spring, full time 9. how much")).toMatchObject({ status: "fallback", tries: [{ exact: false }, { exact: true }, { exact: true }] });
+    expect(await ask(model, "grad student 6 or 9 credits in fall and 9 spring, full time 9. how much")).toMatchObject({ status: "answered", readBy: "none", answer: couldNotRead, tools: [], tries: [{ exact: false }, { exact: true }, { exact: true }] });
     expect(model).toHaveBeenCalledTimes(3);
   } finally { log.mockRestore(); info.mockRestore(); }
+});
+
+it("picks a reviewed answer by plain words, and never a wrong one for a known question", () => {
+  let picked = 0;
+  for (const c of cases) {
+    if (readPlainly(c.say)) continue;
+    const id = pickTopic(c.say.at(-1)!);
+    if (!id) continue;
+    picked++;
+    for (const has of c.has) expect(topicText(id), `${id}: ${c.say.join(" | ")}`).toContain(has);
+    for (const not of c.not ?? []) expect(topicText(id), `${id}: ${c.say.join(" | ")}`).not.toContain(not);
+  }
+  expect(picked).toBeGreaterThanOrEqual(45);
+  expect(pickTopic("whats this reduced annual loan limit thing, and does it hit me if im not full time?")).toBe("overview");
+  expect(pickTopic("why did my roommate move out")).toBeNull();
 });
 
 it("does not take a full-time number for a school name", () => {

@@ -25,7 +25,7 @@ it("saves each question once with its outcome", async () => {
   expect(good.save).toHaveBeenCalledOnce();
   expect(good.save).toHaveBeenCalledWith(expect.objectContaining({ question: "How many credits do I need?", outcome: "answered", followUp: false, usedCalculator: false }));
   const down = await ask("How many credits do I need?", null);
-  expect(down.status).toBe("fallback");
+  expect(down.status).toBe("answered");
   expect(down.save).toHaveBeenCalledOnce();
   expect(down.save).toHaveBeenCalledWith(expect.objectContaining({ outcome: "no_answer" }));
   expect((await ask("How many credits?", '{"topics":["start"]}', { "x-ask-test": "1" })).save).not.toHaveBeenCalled();

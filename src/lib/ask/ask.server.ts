@@ -4,6 +4,7 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
 import { topicText } from "./topics";
 import { readPlainly } from "./plain-reader";
+import { couldNotRead, pickTopic } from "./plain-topics";
 import { exceptionAnswer, keepStatedFacts, parseReading, readerPrompt, readingFormat, readingFormatNote, type Reading } from "./read-question";
 import { privateInput, scrub } from "./private-input";
 import { saveQuestion } from "./question-log.server";
@@ -160,7 +161,14 @@ export async function handleAsk(request: Request, deps = {
         return await result.send();
       }
       if (plain) return await (await finish(plain, "rules")).send();
-      return isTest ? reply({ status: "fallback", reason: "unavailable", detail, tries }) : fallback("unavailable");
+      // Never leave the visitor with nothing: give the reviewed answer the words point to, or say how to ask.
+      const topic = pickTopic(student.at(-1)!);
+      const answer = topic ? topicText(topic) : couldNotRead;
+      if (topic) { answered = true; await save("answered", false, answer); }
+      return reply({
+        status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: [], cost: cost(),
+        ...(topic ? { ref } : {}), ...(isTest ? { readBy: topic ? "words" : "none", detail, tries } : {}),
+      });
     } finally {
       if (!answered) await save("no_answer");
       if (Object.values(usage).some(Boolean)) console.info("Ask SOR usage", { ...usage, cost: cost() });

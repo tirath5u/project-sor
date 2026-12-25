@@ -4,6 +4,7 @@ import { handleAsk, signReply } from "./ask.server";
 import { composeAnswer } from "./compose";
 import { unsupportedNumbers } from "./evidence";
 import { Reading, keepStatedFacts, parseReading, readingFormat } from "./read-question";
+import { couldNotRead } from "./plain-topics";
 import rules from "./rules.json";
 import { topicIds, topicText, topics } from "./topics";
 
@@ -31,16 +32,16 @@ it("answers from the calculator, never shows the model's words, and logs no text
   } finally { log.mockRestore(); }
 });
 
-it("fails closed on a missing key, quota, refusal, or an unreadable form", async () => {
+it("fails closed on a missing key or quota, and says how to ask after a refusal or an unreadable form", async () => {
   const model = vi.fn().mockResolvedValue(response("Try $42."));
   for (const dep of [{ ...deps(model), key: undefined }, { ...deps(model), reserve: () => false }]) {
     expect((await (await handleAsk(request(), dep)).json()).status).toBe("fallback");
   }
   expect(model).not.toHaveBeenCalled();
-  expect(await (await handleAsk(request(), deps(model))).json()).toEqual({ status: "fallback", reason: "unavailable" });
+  expect(await (await handleAsk(request(), deps(model))).json()).toMatchObject({ status: "answered", answer: couldNotRead, tools: [] });
   expect(model).toHaveBeenCalledTimes(3);
   model.mockResolvedValue({ stop_reason: "refusal", usage, content: [] });
-  expect((await (await handleAsk(request(), deps(model))).json()).status).toBe("fallback");
+  expect((await (await handleAsk(request(), deps(model))).json()).answer).toBe(couldNotRead);
   expect(model).toHaveBeenCalledTimes(4);
 });
 
@@ -51,7 +52,7 @@ it("tries again after an unreadable form or a brief service error, but not after
     expect((await (await handleAsk(request(), deps(vi.fn().mockResolvedValueOnce(response("oops")).mockResolvedValueOnce(response("I can help with that.")).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
     expect((await (await handleAsk(request(), deps(vi.fn().mockRejectedValueOnce(error(529)).mockResolvedValueOnce(response(form))))).json()).status).toBe("answered");
     const empty = vi.fn().mockRejectedValue(error(402));
-    expect((await (await handleAsk(request(), deps(empty))).json()).status).toBe("fallback");
+    expect((await (await handleAsk(request(), deps(empty))).json()).answer).toBe(couldNotRead);
     expect(empty).toHaveBeenCalledOnce();
   } finally { log.mockRestore(); }
 });
@@ -196,7 +197,7 @@ it("logs why Anthropic refused a request without its message, the question or th
   try {
     const refused = Anthropic.APIError.generate(401, { type: "error", error: { type: "authentication_error", message: "Graduate mock-key" } }, "Graduate mock-key", new Headers({ "request-id": "req_1" }));
     const body = await (await handleAsk(request(), deps(vi.fn().mockRejectedValue(refused)))).json();
-    expect(body).toEqual({ status: "fallback", reason: "unavailable" });
+    expect(body.answer).toBe(couldNotRead);
     expect(log).toHaveBeenCalledWith("Ask SOR failure", { status: 401, type: "authentication_error", requestId: "req_1" });
     expect(JSON.stringify(log.mock.calls)).not.toMatch(/Graduate|mock-key/);
   } finally { log.mockRestore(); }
@@ -208,7 +209,7 @@ it("gives test runs the reason and the form, and keeps both from visitors", asyn
     req.headers.set("x-ask-test", "1");
     return handleAsk(req, deps(model)).then((res) => res.json());
   };
-  expect(await test(vi.fn().mockResolvedValue(response("nothing")))).toEqual({ status: "fallback", reason: "unavailable", detail: "unreadable", tries: Array.from({ length: 3 }, (_, i) => ({ exact: i > 0, ended: "end_turn", tokens: 20, ms: expect.any(Number) })) });
+  expect(await test(vi.fn().mockResolvedValue(response("nothing")))).toMatchObject({ status: "answered", readBy: "none", detail: "unreadable", tries: Array.from({ length: 3 }, (_, i) => ({ exact: i > 0, ended: "end_turn", tokens: 20, ms: expect.any(Number) })) });
   expect((await test(vi.fn().mockResolvedValue(response(form)))).reading).toMatchObject({ level: "graduate" });
 });
 
