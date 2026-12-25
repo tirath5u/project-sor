@@ -6,7 +6,7 @@ const swaps: [RegExp, string][] = [
   [/primer(?:o)?(?= a[nñ]o)/gi, "first"], [/segundo(?= a[nñ]o)/gi, "second"], [/tercer(?:o)?(?= a[nñ]o)/gi, "third"], [/cuarto(?= a[nñ]o)/gi, "fourth"],
   [/(first|second|third|fourth) a[nñ]o/gi, "$1 year"],
   [/\bindependiente\b/gi, "independent"], [/\bdependiente\b/gi, "dependent"],
-  [/\bcr[eé]ditos?\b/gi, "credits"],
+  [/\bcr[eé]ditos?\b/gi, "credits"], [/ (?:en el|en la|en) /gi, " in "], [/ y /gi, " and "], [/ (?:es|son) /gi, " is "],
   [/\bcada (?:semestre|trimestre)\b/gi, "each semester"], [/\bpor semestre\b/gi, "per semester"], [/\bsemestres?\b/gi, "semester"],
   [/\boto[nñ]o\b/gi, "fall"], [/\bprimavera\b/gi, "spring"], [/\bverano\b/gi, "summer"],
   [/\b(?:estudiante de )?(?:posgrado|maestr[ií]a)\b/gi, "graduate student"],

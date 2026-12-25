@@ -32,6 +32,8 @@ export function readPlainly(written: string[]): Reading | null {
     graduate: has(/\b(?:grad|graduate) (?:student|school|program)\b|(?:^|[\s,.:])(?:grad|graduate)[\s,.]|\bmaster'?s?\b|\bph\.?d\b|\bdoctoral\b|\bdoctorate\b|\bmba\b|\bmsw\b/) || /^\s*graduate (?:taking|with|enrolled)\b/.test(all),
     undergraduate: has(/\bunder-?grad(?:uate)?\b|\bfresh(?:man|men)\b|\bsophomore\b|\bjunior\b|\bsenior\b/),
   };
+  // Only undergraduates are "dependent" for loan limits, so "first year, dependent" gives the level.
+  if (!level.professional && !level.graduate && has(/\bdepend[ae]nt\b/) && has(/\b(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th)[- ]year\b/)) level.undergraduate = true;
   const levels = (Object.keys(level) as (keyof typeof level)[]).filter((k) => level[k]);
   if (levels.length !== 1) return null;
   const years = [
