@@ -76,10 +76,11 @@ calendar: only if stated. "standardTerms" for semesters, quarters, or trimesters
 
 const unstated = "notStated";
 const choice = (...values: string[]) => ({ type: "string", enum: [...values, unstated] });
-const yesNo = choice("true", "false"), figure = { type: "string" };
+const yesNo = choice("true", "false"), figure = { type: "number" };
 const object = (properties: Record<string, unknown>) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
 const termForm = object({ credits: figure, fullTime: figure });
-/** The same form as an exact shape. Every field is required and none has two types, because the service limits both. */
+/** The same form as an exact shape. Every field is required and none has two types, because the service limits both.
+ *  Numbers are numbers, not text, so the reader has nowhere to write its working-out and run out of room. */
 export const readingFormat = {
   type: "json_schema" as const,
   schema: object({
@@ -98,13 +99,13 @@ export const readingFormat = {
     calendar: choice("standardTerms", "clockHour", "nonterm", "unequalTerms", "equalNineWeekTerms", "subscription", "unclear"),
   }),
 };
-export const readingFormatNote = `This time the form lists every field. Write numbers as digits only. Write "${unstated}" for each field the student did not state, and [] when no term credits are stated.`;
+export const readingFormatNote = `This time the form lists every field. Write -1 for each number the student did not state and "${unstated}" for each other field the student did not state, and [] when no term credits are stated.`;
 
 /** Turn the exact-shape form back into the usual one, where a field that was not stated is left out. */
 function dropUnstated(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(dropUnstated);
   if (value && typeof value === "object") {
-    const kept = Object.entries(value).filter(([, v]) => !(typeof v === "string" && (!v.trim() || v.trim().toLowerCase() === unstated.toLowerCase()))).map(([k, v]) => [k, dropUnstated(v)] as const);
+    const kept = Object.entries(value).filter(([, v]) => v !== -1 && !(typeof v === "string" && (!v.trim() || v.trim().toLowerCase() === unstated.toLowerCase()))).map(([k, v]) => [k, dropUnstated(v)] as const);
     return Object.fromEntries(kept.filter(([, v]) => !(v && typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length)));
   }
   if (typeof value !== "string") return value;

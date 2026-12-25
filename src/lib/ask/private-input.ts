@@ -1,5 +1,5 @@
 /** Names, school names, and identifiers that should not be sent or saved. */
-export const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is\b(?!\s+(?:on|a|an|not|using|doing|saying|telling|making|cutting|reducing|clock|nonterm|non-term|term|standard|semester|quarter)\b))\b)/i;
+export const privateInput = /\b(?:\d{3}-\d{2}-\d{4}|\d{9}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:student\s*id|ssn|social security number|date of birth|dob)\b|(?:my name is|i attend\b(?!\s+(?:(?:part|half|full)[ -]time|less[ -]than[ -]full[ -]time)\b(?!\s+at\b))|i study at|my school is\b(?!\s+(?:\d{1,2}(?!\d)|on|a|an|not|using|doing|saying|telling|making|cutting|reducing|clock|nonterm|non-term|term|standard|semester|quarter)\b))\b)/i;
 
 const month = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*";
 const school = "(?:University|College|Institute|Polytechnic|Academy)";
