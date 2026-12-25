@@ -134,6 +134,10 @@ function LtftGuide() {
             Related:{" "}
             <Link to="/guides/federal-student-loan-limits-2026-27" className={linkClass}>
               federal student loan limits for 2026-27
+            </Link>{" "}
+            and{" "}
+            <Link to="/guides/what-is-half-time-enrollment" className={linkClass}>
+              what half-time enrollment means
             </Link>
             .
           </p>

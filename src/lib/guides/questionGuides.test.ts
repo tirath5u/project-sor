@@ -1,0 +1,36 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildSitemapXml } from "@/lib/seo/sitemap";
+import { FORMULA_GUIDE, HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, QUESTION_GUIDES, guideUrl } from "./questionGuides";
+
+const words = (g: (typeof QUESTION_GUIDES)[number]) => JSON.stringify([g.answer, g.sections]);
+
+describe("question guides", () => {
+  it.each(QUESTION_GUIDES)("$slug fits search results, is in the sitemap, and uses plain wording", (g) => {
+    expect(g.title.length).toBeLessThanOrEqual(60);
+    expect(g.description.length).toBeLessThanOrEqual(160);
+    expect(buildSitemapXml()).toContain(`<loc>${guideUrl(g)}</loc>`);
+    expect(words(g)).not.toMatch(/[\u2013\u2014]|part-time/i);
+  });
+  it("has a page for every guide", () => {
+    for (const g of QUESTION_GUIDES) {
+      const page = readFileSync(path.resolve(__dirname, `../../routes/guides.${g.slug}.tsx`), "utf8");
+      expect(page).toContain(`"/guides/${g.slug}"`);
+    }
+  });
+  it("shows the reviewed formula rows", () => {
+    const table = FORMULA_GUIDE.sections.find((s) => s.table)!.table!;
+    expect(table.rows).toEqual([
+      ["First-year dependent", "18 of 24", "75%", "$5,500", "$4,125"],
+      ["Graduate", "12 of 18", "67%", "$20,500", "$13,735"],
+      ["Professional", "18 of 24", "75%", "$50,000", "$37,500"],
+      ["Graduate, spring below half time", "13 of 18", "72%", "$20,500", "$14,760"],
+    ]);
+    expect(words(FORMULA_GUIDE)).toContain("$10,250");
+  });
+  it("pays nothing below half time and keeps the Parent PLUS limits", () => {
+    expect(words(HALF_TIME_GUIDE)).toContain("so it pays $0");
+    expect(words(PARENT_PLUS_GUIDE)).toMatch(/\$20,000 a year.*\$65,000 in total/);
+  });
+});

@@ -115,6 +115,10 @@ function LoanLimitsGuide() {
             <Link to="/guides/graduate-student-loans-2026-27" className={linkClass}>
               graduate and professional loans
             </Link>
+            . For parents, see{" "}
+            <Link to="/guides/parent-plus-loan-limits-2026-27" className={linkClass}>
+              Parent PLUS limits
+            </Link>
             .
           </p>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">

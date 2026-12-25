@@ -196,6 +196,8 @@ function GuidePage() {
             <Link to="/guides/federal-student-loan-limits-2026-27" className={linkClass}>federal student loan limits guide</Link>.
             For the rule text on its own, see the{" "}
             <Link to="/guides/less-than-full-time-student-loan-reduction" className={linkClass}>less than full-time reduction guide</Link>.
+            For the steps and worked rows, see the{" "}
+            <Link to="/guides/sor-calculation-formula" className={linkClass}>SOR calculation formula</Link>.
           </p>
         </section>
 
