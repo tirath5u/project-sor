@@ -19,6 +19,10 @@ describe("question guides", () => {
       expect(page).toContain(`"/guides/${g.slug}"`);
     }
   });
+  it("links every guide from the home page", () => {
+    const home = readFileSync(path.resolve(__dirname, "../../routes/index.tsx"), "utf8");
+    for (const g of QUESTION_GUIDES) expect(home).toContain(`slug: "${g.slug}"`);
+  });
   it("shows the reviewed formula rows", () => {
     const table = FORMULA_GUIDE.sections.find((s) => s.table)!.table!;
     expect(table.rows).toEqual([

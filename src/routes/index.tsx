@@ -37,6 +37,15 @@ export const Route = createFileRoute("/")({
 
 const QUESTIONS = ["graduate-6-credits-each-term", "one-class-in-spring", "senior-half-time", "credits-changed-after-fall-loan-paid"];
 
+const GUIDES = [
+  { slug: "graduate-student-loans-2026-27", title: "Graduate and professional limits", line: "What you can borrow at each credit load" },
+  { slug: "what-is-half-time-enrollment", title: "What counts as half time", line: "And why a lighter term can pay $0" },
+  { slug: "parent-plus-loan-limits-2026-27", title: "Parent PLUS limits", line: "The yearly and total limits for parents" },
+  { slug: "nursing-professional-degree-loan-limits", title: "Nursing programs", line: "Which degrees get the professional limit" },
+  { slug: "before-a-private-student-loan", title: "Before a private loan", line: "Three things to check with your school" },
+  { slug: "sor-calculation-formula", title: "SOR formula for aid offices", line: "The steps, with worked examples" },
+];
+
 const focus = "outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary";
 const primary = `inline-flex min-h-12 items-center gap-2 rounded-md bg-primary px-5 text-[17px] font-bold text-primary-foreground hover:bg-[#7a272f] ${focus}`;
 const secondary = `inline-flex min-h-12 items-center gap-2 rounded-md border-2 border-primary px-5 text-[17px] font-bold text-primary hover:bg-[#faf4f4] ${focus}`;
@@ -135,6 +144,13 @@ function WelcomePage() {
             <Row to="/compare" title="Compare two scenarios" line="See what changes between two cases" />
           </ul>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[1120px] px-5 pt-12 sm:px-8 sm:pt-20">
+        <h2 className={h2}>Short guides</h2>
+        <ul className="mt-5 grid border-t border-border md:grid-cols-3 md:gap-x-10">
+          {GUIDES.map((g) => <Row key={g.slug} to={`/guides/${g.slug}`} title={g.title} line={g.line} />)}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-5 pt-12 sm:px-8 sm:pt-20">
