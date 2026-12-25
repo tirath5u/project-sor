@@ -13,6 +13,7 @@ import {
   HeartHandshake,
   ShieldCheck,
 } from "lucide-react";
+import { GRADE_LEVEL_GUIDE } from "@/lib/grade-guide";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -334,6 +335,45 @@ function ApiDocsPage() {
               </table>
             </div>
           </div>
+        </section>
+
+        <section id="grade-levels" className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+          <h2 className="text-xl font-semibold tracking-normal">Grade Levels And Limits</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
+            <code>gradeLevel</code> sets the yearly limit. For a new professional student, send <code>g10</code>. For
+            a new graduate student, send <code>g8</code>. Send <code>programLevel</code> as <code>graduate</code> with
+            g6 through g13.
+          </p>
+          <div className="mt-5 overflow-x-auto rounded-lg border border-border bg-background">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <caption className="sr-only">Grade level codes and full-time yearly limits before any reduction</caption>
+              <thead className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Code</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Student</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Award year</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Full-time yearly limit</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">With the loan limit exception</th>
+                </tr>
+              </thead>
+              <tbody>
+                {GRADE_LEVEL_GUIDE.map((row) => (
+                  <tr key={row.code} className="border-b border-border/60 last:border-0">
+                    <th scope="row" className="px-4 py-3 font-mono text-xs font-semibold text-primary">{row.code}</th>
+                    <td className="px-4 py-3">{row.meaning}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{row.years}</td>
+                    <td className="px-4 py-3">{row.limit}</td>
+                    <td className="px-4 py-3">{row.exceptionLimit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
+            <code>subStatutory</code> and <code>unsubStatutory</code> are used only when <code>overrideLimits</code> is
+            true. If you send a different amount without it, version 2 returns a <code>TYPED_LIMIT_NOT_USED</code> warning in{" "}
+            <code>contract.warnings</code>. Version 1 doesn't warn.
+          </p>
         </section>
 
         <section className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-2">

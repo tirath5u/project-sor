@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { constrainedBases, hasHistoricalActivity, type SORInputs, type LoanConstraints } from "./sor";
+import { constrainedBases, hasHistoricalActivity, resolveCaps, type SORInputs, type LoanConstraints } from "./sor";
 import { CalculateInputSchema, type CalculateInput } from "./sor.schema";
 import {
   LoanLimitExceptionEvidenceSchema,
@@ -409,6 +409,23 @@ export function normalizeV2Input(input: CalculateV2Input): V2Normalization {
   };
 }
 
+/**
+ * Typed limits are used only with overrideLimits. Say so when they differ from the limit used,
+ * so a caller never mistakes the grade-level limit for its own. Zero reads as "not typed".
+ */
+export function ignoredLimitWarnings(input: CalculateV2Input, engineInput: V2Normalization["engineInput"]): string[] {
+  if (input.overrideLimits) return [];
+  const used = resolveCaps(engineInput as unknown as SORInputs);
+  const ignored = [
+    input.subStatutory > 0 && input.subStatutory !== used.sub ? `subStatutory ${input.subStatutory}` : "",
+    input.unsubStatutory > 0 && input.unsubStatutory !== used.unsub ? `unsubStatutory ${input.unsubStatutory}` : "",
+  ].filter(Boolean);
+  if (!ignored.length) return [];
+  return [
+    `${ignored.join(" and ")} ${ignored.length > 1 ? "were" : "was"} not used. The limits come from gradeLevel ${input.gradeLevel}: Subsidized ${used.sub}, Unsubsidized ${used.unsub}. Check gradeLevel first. Set overrideLimits to true only for limits your school confirmed.`,
+  ];
+}
+
 export function awardReviewDecision(reasons: string[]) {
   return {
     status: "review_required" as const,
@@ -433,6 +450,7 @@ function warningId(message: string): string {
     : message.includes("Less-than-half-time") ? "LTHT_TERM_REVIEW"
     : message.includes("Single-term") || message.includes("single-term") ? "SINGLE_TERM_SCOPE_REVIEW"
     : message.includes("gross Direct Loan") ? "GROSS_NET_DISPLAY_INFO"
+    : message.includes("Set overrideLimits to true") ? "TYPED_LIMIT_NOT_USED"
     : message.toLowerCase().includes("fee") ? "LOAN_FEE_INFO"
     : "SOR_REVIEW";
   let hash = 2166136261;

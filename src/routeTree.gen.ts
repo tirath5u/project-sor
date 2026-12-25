@@ -43,6 +43,7 @@ import { Route as ExamplesIndexRouteImport } from './routes/examples.index'
 import { Route as ExamplesSlugRouteImport } from './routes/examples.$slug'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
 import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
+import { Route as GuidesGraduateStudentLoans202627RouteImport } from './routes/guides.graduate-student-loans-2026-27'
 import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
 import { Route as GuidesScheduleOfReductionsCalculator202627RouteImport } from './routes/guides.schedule-of-reductions-calculator-2026-27'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
@@ -242,6 +243,12 @@ const GuidesFsaConferenceDecember2026Route =
     path: '/guides/fsa-conference-december-2026',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesGraduateStudentLoans202627Route =
+  GuidesGraduateStudentLoans202627RouteImport.update({
+    id: '/guides/graduate-student-loans-2026-27',
+    path: '/guides/graduate-student-loans-2026-27',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesLessThanFullTimeStudentLoanReductionRoute =
   GuidesLessThanFullTimeStudentLoanReductionRouteImport.update({
     id: '/guides/less-than-full-time-student-loan-reduction',
@@ -402,6 +409,7 @@ export interface FileRoutesByFullPath {
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
+  '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
@@ -460,6 +468,7 @@ export interface FileRoutesByTo {
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
+  '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
@@ -520,6 +529,7 @@ export interface FileRoutesById {
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
+  '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/student/advanced': typeof StudentAdvancedRoute
@@ -581,6 +591,7 @@ export interface FileRouteTypes {
     | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
+    | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
@@ -639,6 +650,7 @@ export interface FileRouteTypes {
     | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
+    | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
@@ -698,6 +710,7 @@ export interface FileRouteTypes {
     | '/examples/$slug'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
+    | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/student/advanced'
@@ -758,6 +771,7 @@ export interface RootRouteChildren {
   ExamplesSlugRoute: typeof ExamplesSlugRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
+  GuidesGraduateStudentLoans202627Route: typeof GuidesGraduateStudentLoans202627Route
   GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
   GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
   WorkSlugRoute: typeof WorkSlugRoute
@@ -1021,6 +1035,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesFsaConferenceDecember2026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/graduate-student-loans-2026-27': {
+      id: '/guides/graduate-student-loans-2026-27'
+      path: '/guides/graduate-student-loans-2026-27'
+      fullPath: '/guides/graduate-student-loans-2026-27'
+      preLoaderRoute: typeof GuidesGraduateStudentLoans202627RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/less-than-full-time-student-loan-reduction': {
       id: '/guides/less-than-full-time-student-loan-reduction'
       path: '/guides/less-than-full-time-student-loan-reduction'
@@ -1237,6 +1258,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
   GuidesFsaConferenceDecember2026Route: GuidesFsaConferenceDecember2026Route,
+  GuidesGraduateStudentLoans202627Route: GuidesGraduateStudentLoans202627Route,
   GuidesLessThanFullTimeStudentLoanReductionRoute:
     GuidesLessThanFullTimeStudentLoanReductionRoute,
   GuidesScheduleOfReductionsCalculator202627Route:

@@ -1,5 +1,6 @@
 import { calculateSORWithChildTerms, type SORInputs, type SORResults } from "@/lib/sor";
 import {
+  ignoredLimitWarnings,
   normalizeV2Input,
   toV2Warnings,
   v2PolicyDecision,
@@ -28,7 +29,7 @@ export function runCanonicalV2(input: CalculateV2Input): CanonicalV2Run {
       ? "calculated_with_external_checks"
       : "calculated";
   const warnings = toV2Warnings(
-    [...data.warnings, ...normalized.warnings],
+    [...data.warnings, ...normalized.warnings, ...ignoredLimitWarnings(input, normalized.engineInput)],
     normalized.externalChecks,
   );
 

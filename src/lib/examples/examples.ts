@@ -11,7 +11,7 @@ import {
   type SORInputs,
   type SORResults,
 } from "@/lib/sor";
-import type { GradeLevel } from "@/lib/loanLimits";
+import { isGradOrProf, lookupLimits, type GradeLevel } from "@/lib/loanLimits";
 
 export const EXAMPLES_PATH = "/examples";
 export const EXAMPLES_URL = `https://sor.myproduct.life${EXAMPLES_PATH}`;
@@ -84,6 +84,8 @@ export interface WorkedExample {
   ask: string[];
   /** False when only the year's limit is shown. */
   showTerms?: boolean;
+  /** Set when this page was reviewed after EXAMPLES_LAST_REVIEWED. */
+  reviewed?: string;
   video?: ExampleVideo;
 }
 
@@ -110,7 +112,7 @@ function studentCase({
   Object.assign(input, {
     gradeLevel: grade,
     dependency,
-    programLevel: grade === "g8" ? "graduate" : "undergraduate",
+    programLevel: isGradOrProf(grade) ? "graduate" : "undergraduate",
     distributionModel: split,
     numStandardTerms: credits.length,
     ayFtCredits: fullTime * credits.length,
@@ -220,6 +222,32 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       `Split equally, that's ${usd(f.terms[0].total)} for Fall and ${usd(f.terms[1].total)} for Spring. The school picks which term gets the extra dollar.`,
     ],
     ask: [ASK_FULL_TIME, ASK_SPLIT, ASK_RECALC],
+  },
+  {
+    slug: "professional-9-credits-each-term",
+    seoTitle: "Professional Degree at 9 Credits: What's My Loan Limit?",
+    audience: "Graduate",
+    reviewed: "2026-12-25",
+    question: "I'm in a professional degree program taking 9 credits a term. What's my loan limit?",
+    student:
+      "New student whose school confirmed the program counts as professional. Full time is 12 credits a term. The school splits the limit by credits. Cost of attendance is $80,000, with no other aid.",
+    input: studentCase({
+      grade: "g10",
+      dependency: "independent",
+      credits: [9, 9],
+      split: "proportional",
+      patch: { coa: 80000 },
+    }),
+    answer: (f) =>
+      `The year's limit is ${usd(f.limit)} instead of ${usd(f.fullLimit)}, because 9 of 12 credits each term is ${f.share} of full time.`,
+    why: (f) => [
+      `The full-time limit for a professional program is ${usd(f.fullLimit)} a year. For other graduate programs, it's ${usd(lookupLimits("g8", "independent").unsub)}.`,
+      yearShare(f),
+      yearLimit(f),
+      `Both terms have the same credits, so Fall is ${usd(f.terms[0].total)} and Spring is ${usd(f.terms[1].total)}.`,
+      `If you have the loan limit exception, the earlier ${usd(lookupLimits("g10", "independent", false, true).unsub)} limit applies instead. Some health programs allow more.`,
+    ],
+    ask: ["Does my program count as professional for federal loans?", ASK_FULL_TIME, ASK_SPLIT],
   },
   {
     slug: "graduate-7-credits-not-half",
@@ -435,6 +463,31 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       "Will you leave my Fall loan as it is, or adjust it?",
       "What is my new Spring amount?",
       "Does dropping this class affect my other aid?",
+    ],
+  },
+  {
+    slug: "grad-plus-full-time",
+    seoTitle: "Can I Still Get Grad PLUS? Full-Time Example",
+    audience: "Graduate",
+    reviewed: "2026-12-25",
+    question: "I'm a full-time graduate student with the loan limit exception. How much can I borrow?",
+    student:
+      "Graduate student whose school confirmed the loan limit exception. Takes 9 credits a term, and full time is 9. Cost of attendance is $48,000, with no other aid and Grad PLUS requested up to the limit.",
+    input: graduate([9, 9], {
+      patch: { loanLimitException: true, coa: 48000, requestedGradPlus: 48000 },
+    }),
+    answer: (f) =>
+      `Up to ${usd(f.unsub + f.gradPlus)} in this example: ${usd(f.unsub)} in Direct Unsubsidized Loans and ${usd(f.gradPlus)} in Grad PLUS. Full time means no reduction.`,
+    why: (f) => [
+      `${f.credits} of ${f.fullTimeCredits} credits is ${f.share}, so there's no reduction.`,
+      `The Unsubsidized limit is ${usd(f.unsub)}.`,
+      `Grad PLUS can cover the rest of the cost of attendance: $48,000 minus ${usd(f.unsub)} is ${usd(f.gradPlus)}. Other aid would lower it.`,
+      "Grad PLUS is open only to students with the exception. A new graduate student without it can't borrow Grad PLUS.",
+    ],
+    ask: [
+      "Do I have the loan limit exception, and when does it end?",
+      "What cost of attendance and other aid did you use?",
+      "What happens to my loans if I drop below full time?",
     ],
   },
   {

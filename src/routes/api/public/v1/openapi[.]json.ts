@@ -9,6 +9,7 @@ import {
   RELEASE_ID,
   SUPPORTED_AWARD_YEARS,
 } from "@/lib/sor.version";
+import { GRADE_LEVEL_DESCRIPTION, OVERRIDE_LIMITS_DESCRIPTION } from "@/lib/grade-guide";
 import { corsPreflightResponse, jsonResponse } from "@/lib/api-errors";
 import { PARITY_FIXTURES } from "@/lib/sor.fixtures";
 import { calculateSORWithChildTerms } from "@/lib/sor";
@@ -433,6 +434,10 @@ export const Route = createFileRoute("/api/public/v1/openapi.json")({
                   "The example below is the first published scenario from /api/public/v1/scenarios.",
                 properties: {
                   childTerms: { $ref: "#/components/schemas/ChildTermsInput" },
+                  gradeLevel: { type: "string", enum: ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12", "g13"], description: GRADE_LEVEL_DESCRIPTION },
+                  overrideLimits: { type: "boolean", description: OVERRIDE_LIMITS_DESCRIPTION },
+                  subStatutory: { type: "number", minimum: 0, description: "Used only when overrideLimits is true. V1 doesn't warn when it is ignored; V2 does." },
+                  unsubStatutory: { type: "number", minimum: 0, description: "Used only when overrideLimits is true. V1 doesn't warn when it is ignored; V2 does." },
                   calType: { type: "integer", enum: [1, 2, 3, 4] },
                   calendarCategory: { type: "string", enum: ["standardTerm", "nonstandardEqualNineWeeks", "nonstandardNonSE9W", "nonstandardNeedsReview", "nontermCreditHour", "clockHour", "subscription"] },
                   ayType: { type: "string", enum: ["SAY", "BBAY1", "BBAY2", "BBAY3"] },
