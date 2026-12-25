@@ -1,9 +1,13 @@
-// Only links to the official Education Department site become clickable.
+// Education Department and MyProduct links become clickable with destination-specific labels.
 function withLinks(text: string) {
   return text.split(/(https:\/\/(?:fsapartners\.ed\.gov|myproduct\.life)\/\S+)/).map((part, i) =>
     i % 2 ? (
       <a key={i} href={part} target="_blank" rel="noreferrer">
-        {part.endsWith(".pdf") ? "Open the ED FAQ" : "Open the FSA Handbook chapter"}
+        {part === "https://myproduct.life/query-reg"
+          ? "Open Query Reg"
+          : part.startsWith("https://myproduct.life/")
+            ? part
+            : part.endsWith(".pdf") ? "Open the ED FAQ" : "Open the FSA Handbook chapter"}
       </a>
     ) : (
       part

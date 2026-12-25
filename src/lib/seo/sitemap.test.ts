@@ -11,6 +11,10 @@ describe("sitemap", () => {
     expect(XMLValidator.validate(xml)).toBe(true);
   });
 
+  it("lists the public migration review once on the canonical site", () => {
+    expect(urls.filter((u) => u.loc === "https://sor.myproduct.life/migration")).toHaveLength(1);
+  });
+
   it("lists every page on the canonical site origin", () => {
     expect(urls.length).toBeGreaterThan(0);
     for (const url of urls) {

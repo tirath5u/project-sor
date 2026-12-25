@@ -1,3 +1,7 @@
+# Project monitoring fixes
+- [x] Correct and verify the Query Reg label in Ask Ed's reviewed Pell answer.
+- [x] Restore and verify /migration indexing, sitemap inclusion, and version description.
+
 # SEO fixes
 - [x] Verify the 2026-12-24 SEO review: all 46 preview headings and page-specific preview URLs pass; main-address Search Console sitemap is processed with zero errors and warnings. Resolve three stale findings.
 - [ ] Two current HTTP findings still demand the other hostname. Leave them failing rather than reverse the owner's chosen main address; waits on scanner recognition of sor.myproduct.life.
