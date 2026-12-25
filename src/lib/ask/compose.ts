@@ -136,6 +136,8 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
   } else lines.push(...describe(result.estimate, full, r));
   if (graduate && r.interimException !== true && r.gradPlusRequest) lines.push("Grad PLUS is not included. It is only available if your school confirms you have the interim exception.");
 
+  if (graduate && r.interimException === true && r.gradPlusRequest === undefined) lines.push("This does not include Grad PLUS, which is reduced for your enrollment too. To estimate it, tell me your cost of attendance and your other aid for the year.");
+
   const byTerm = !r.singleTermLoan && !result.examples && !(result.estimate && balanceLimit(full, result.estimate, r)) && !(r.alreadyPaid && !result.estimate?.reducedGradPlus);
   const paidUsed = !!r.alreadyPaid && !r.singleTermLoan && !result.examples && !result.estimate?.reducedGradPlus;
   if (r.alreadyPaid && !paidUsed) lines.push(`This does not subtract the ${usd(r.alreadyPaid)} already paid. Ask your school how much is left.`);

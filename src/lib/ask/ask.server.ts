@@ -3,7 +3,7 @@ import { z } from "zod";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
 import { topicText } from "./topics";
-import { exceptionAnswer, keepStatedFacts, parseReading, readerPrompt } from "./read-question";
+import { exceptionAnswer, keepStatedFacts, parseReading, readerPrompt, readingFormat, readingFormatNote } from "./read-question";
 import { privateInput, scrub } from "./private-input";
 import { saveQuestion } from "./question-log.server";
 import { visitorOf } from "./visitor";
@@ -106,20 +106,22 @@ export async function handleAsk(request: Request, deps = {
     const content = JSON.stringify({ earlierStudentMessages: student.slice(0, -1), lastReplyShown: asked, latestStudentMessage: student.at(-1) })
       + "\n\nFill in the form for latestStudentMessage. Do not answer it, even when it is off topic. Reply with only the JSON object.";
     const started = Date.now();
-    let answered = false, detail = "stopped";
+    let answered = false, detail = "stopped", exact = false, exactRefused = false;
     try {
       // Up to two more tries cover an unreadable form or a brief service error, unless the visitor has already waited long.
       for (let attempt = 0; attempt < 3 && !answered && Date.now() - started < 25_000; attempt++) {
         let response;
         try {
           response = await model.create({
-            model: MODEL, max_tokens: 1000, thinking: { type: "disabled" }, output_config: { effort: "low" },
+            model: MODEL, max_tokens: 1000, thinking: { type: "disabled" }, output_config: { effort: "low", ...(exact ? { format: readingFormat } : {}) },
             system: [{ type: "text", text: readerPrompt, cache_control: { type: "ephemeral" } }],
-            messages: [{ role: "user", content }],
+            messages: [{ role: "user", content: exact ? `${content} ${readingFormatNote}` : content }],
           });
         } catch (error) {
           logFailure(error);
           detail = error instanceof Anthropic.APIError ? `service_${error.status ?? "unreachable"}` : "error";
+          // If the service will not take the exact shape, go back to the plain request.
+          if (exact && error instanceof Anthropic.APIError && error.status === 400) { exact = false; exactRefused = true; continue; }
           if (error instanceof Anthropic.APIError && (error.status === undefined || error.status === 429 || error.status >= 500)) continue;
           break;
         }
@@ -129,9 +131,12 @@ export async function handleAsk(request: Request, deps = {
         usage.read += response.usage.cache_read_input_tokens ?? 0;
         if (response.stop_reason === "refusal") { detail = "refusal"; break; }
         const reading = parseReading(response.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n"));
-        if (!reading) { detail = "unreadable"; continue; }
+        // A reply can run long and get cut off before the form. The next try makes the service return only the form.
+        if (!reading) { detail = response.stop_reason === "max_tokens" ? "cut_off" : "unreadable"; exact = !exactRefused; continue; }
         const facts = keepStatedFacts(reading, student.map((text) => text.replaceAll("\n", " ")).join("\n"), asked, exceptionAnswer(history));
         const { answer, tools } = composeAnswer(facts);
+        // The general opening is wrong for someone who already gave credits, so read the message once more.
+        if (attempt === 0 && answer === topicText("start") && /\d\s*(?:credits?|hours?|units?)\b/i.test(student.at(-1)!)) { detail = "missed_facts"; exact = true; continue; }
         answered = true;
         await save("answered", tools.length > 0, answer);
         return reply({

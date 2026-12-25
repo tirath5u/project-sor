@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import { handleAsk, signReply } from "./ask.server";
 import { composeAnswer } from "./compose";
 import { unsupportedNumbers } from "./evidence";
-import { Reading, keepStatedFacts, parseReading } from "./read-question";
+import { Reading, keepStatedFacts, parseReading, readingFormat } from "./read-question";
 import rules from "./rules.json";
 import { topicIds, topicText, topics } from "./topics";
 
@@ -54,6 +54,68 @@ it("tries again after an unreadable form or a brief service error, but not after
     expect((await (await handleAsk(request(), deps(empty))).json()).status).toBe("fallback");
     expect(empty).toHaveBeenCalledOnce();
   } finally { log.mockRestore(); }
+});
+
+const exactForm = (stated: object) => JSON.stringify({ topics: [], wantsEstimate: true, level: "notStated", year: "notStated", dependency: "notStated", terms: [], fullTimePerTerm: "notStated", fullTimePerYear: "notStated", fullTimeUnknown: "notStated", numberOfTerms: "notStated", summer: { credits: "notStated", fullTime: "notStated" }, singleTermLoan: "notStated", interimException: "notStated", costOfAttendance: "notStated", otherAid: "notStated", financialNeed: "notStated", gradPlusRequest: "notStated", alreadyPaid: "notStated", lifetimeLeft: "notStated", notSubsidized: "notStated", distribution: "notStated", calendar: "notStated", ...stated });
+
+it("asks for the exact form after a cut-off reply, and goes back to the plain request if the service refuses it", async () => {
+  const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const cut = { ...response("Let me work through this. The student has"), stop_reason: "max_tokens" };
+    const exact = exactForm({ level: "graduate", terms: [{ credits: "6", fullTime: "notStated" }, { credits: "6", fullTime: "notStated" }], fullTimePerTerm: "9", interimException: "false" });
+    const model = vi.fn().mockResolvedValueOnce(cut).mockResolvedValueOnce(response(exact));
+    const body = await (await handleAsk(request(), deps(model))).json();
+    expect(body.answer).toContain("$13,735");
+    expect(model.mock.calls[0]![0].output_config.format).toBeUndefined();
+    expect(model.mock.calls[1]![0].output_config.format.type).toBe("json_schema");
+
+    const refused = vi.fn().mockResolvedValueOnce(cut).mockRejectedValueOnce(Anthropic.APIError.generate(400, undefined, "no", new Headers())).mockResolvedValueOnce(response(form));
+    expect((await (await handleAsk(request(), deps(refused))).json()).answer).toContain("$13,735");
+    expect(refused.mock.calls[2]![0].output_config.format).toBeUndefined();
+  } finally { log.mockRestore(); }
+});
+
+it("keeps every field of the exact form required, with one type each", () => {
+  const walk = (s: any): void => {
+    expect(s.anyOf).toBeUndefined();
+    expect(Array.isArray(s.type)).toBe(false);
+    if (s.type === "object") { expect(s.required).toEqual(Object.keys(s.properties)); expect(s.additionalProperties).toBe(false); Object.values(s.properties).forEach(walk); }
+    if (s.items) walk(s.items);
+  };
+  walk(readingFormat.schema);
+  expect(Object.keys(readingFormat.schema.properties).sort()).toEqual(Object.keys(Reading.shape).sort());
+  const empty = parseReading(exactForm({}))!;
+  expect(Object.entries(empty).filter(([, v]) => v !== undefined)).toEqual([["topics", []], ["wantsEstimate", true], ["terms", []]]);
+  expect(parseReading(exactForm({ costOfAttendance: "$29,000", summer: { credits: "6", fullTime: "notStated" }, notSubsidized: "True" }))).toMatchObject({ costOfAttendance: 29000, summer: { credits: 6 }, notSubsidized: true });
+});
+
+it("reads the message again when the student gave credits but the form came back empty", async () => {
+  const model = vi.fn().mockResolvedValueOnce(response(greeting)).mockResolvedValueOnce(response(form));
+  expect((await (await handleAsk(request(), deps(model))).json()).answer).toContain("$13,735");
+  const twice = vi.fn().mockResolvedValue(response(greeting));
+  expect((await (await handleAsk(request(), deps(twice))).json()).status).toBe("answered");
+  expect(twice).toHaveBeenCalledTimes(2);
+});
+
+it("says what it needs to estimate Grad PLUS for a student with the interim exception", () => {
+  const read = (extra: object) => composeAnswer(Reading.parse({ topics: [], wantsEstimate: true, level: "graduate", terms: [{ credits: 6 }, { credits: 9 }], fullTimePerTerm: 9, interimException: true, ...extra })).answer;
+  expect(read({})).toContain("$17,015");
+  expect(read({})).toContain("tell me your cost of attendance");
+  expect(read({ costOfAttendance: 29000, otherAid: 2000 })).not.toContain("tell me your cost of attendance");
+  expect(read({ interimException: false })).not.toContain("tell me your cost of attendance");
+});
+
+it("subtracts half of a stated limit and accepts a common misspelling", () => {
+  const read = (extra: object) => Reading.parse({ topics: [], wantsEstimate: true, level: "undergraduate", year: "first", dependency: "dependent", terms: [{ credits: 12 }, { credits: 6 }], fullTimePerTerm: 12, ...extra });
+  const half = "Dependent first-year, full time is 12. We disbursed half the $5,500 annual limit in fall at 12 credits. The student drops spring to 6.";
+  for (const extra of [{}, { alreadyPaid: 5500 }, { alreadyPaid: 2750 }]) {
+    const facts = keepStatedFacts(read(extra), half);
+    expect(facts.alreadyPaid).toBe(2750);
+    expect(composeAnswer(facts).answer).toContain("$1,375");
+  }
+  for (const text of ["We have not disbursed half the $5,500 yet.", "If I got half of the $5,500, what then?", "Will they pay half in fall?"]) expect(keepStatedFacts(read({}), text).alreadyPaid).toBeUndefined();
+  expect(keepStatedFacts(read({ dependency: "independent" }), "junior, independant").dependency).toBe("independent");
+  expect(keepStatedFacts(read({ dependency: "dependent" }), "junior, independant").dependency).toBeUndefined();
 });
 
 it("rejects identifier text and more than 12 turns before sending to Anthropic", async () => {

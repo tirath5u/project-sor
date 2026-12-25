@@ -74,6 +74,43 @@ calendar: only if stated. "standardTerms" for semesters, quarters, or trimesters
 {"asks":"answers no to the exception question","topics":[],"wantsEstimate":true,"level":"graduate","terms":[{"credits":5},{"credits":5}],"fullTimePerTerm":10,"interimException":false}`,
 ].join("\n\n");
 
+const unstated = "notStated";
+const choice = (...values: string[]) => ({ type: "string", enum: [...values, unstated] });
+const yesNo = choice("true", "false"), figure = { type: "string" };
+const object = (properties: Record<string, unknown>) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
+const termForm = object({ credits: figure, fullTime: figure });
+/** The same form as an exact shape. Every field is required and none has two types, because the service limits both. */
+export const readingFormat = {
+  type: "json_schema" as const,
+  schema: object({
+    topics: { type: "array", items: { type: "string", enum: [...topicIds] } },
+    wantsEstimate: { type: "boolean" },
+    level: choice("undergraduate", "graduate", "professional"),
+    year: choice("first", "second", "thirdOrHigher"),
+    dependency: choice("dependent", "independent"),
+    terms: { type: "array", items: termForm },
+    fullTimePerTerm: figure, fullTimePerYear: figure, fullTimeUnknown: yesNo, numberOfTerms: figure,
+    summer: termForm,
+    singleTermLoan: yesNo, interimException: yesNo,
+    costOfAttendance: figure, otherAid: figure, financialNeed: figure, gradPlusRequest: figure, alreadyPaid: figure, lifetimeLeft: figure,
+    notSubsidized: yesNo,
+    distribution: choice("equal", "proportional"),
+    calendar: choice("standardTerms", "clockHour", "nonterm", "unequalTerms", "equalNineWeekTerms", "subscription", "unclear"),
+  }),
+};
+export const readingFormatNote = `This time the form lists every field. Write numbers as digits only. Write "${unstated}" for each field the student did not state, and [] when no term credits are stated.`;
+
+/** Turn the exact-shape form back into the usual one, where a field that was not stated is left out. */
+function dropUnstated(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(dropUnstated);
+  if (value && typeof value === "object") {
+    const kept = Object.entries(value).filter(([, v]) => !(typeof v === "string" && (!v.trim() || v.trim().toLowerCase() === unstated.toLowerCase()))).map(([k, v]) => [k, dropUnstated(v)] as const);
+    return Object.fromEntries(kept.filter(([, v]) => !(v && typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length)));
+  }
+  if (typeof value !== "string") return value;
+  return /^(?:true|false)$/i.test(value) ? value.toLowerCase() === "true" : /^\$?[\d,]+(?:\.\d+)?$/.test(value) ? value.replace(/[$,]/g, "") : value;
+}
+
 function dropNulls(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(dropNulls);
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== null).map(([k, v]) => [k, dropNulls(v)]));
@@ -85,7 +122,7 @@ export function parseReading(text: string): Reading | null {
   const end = text.lastIndexOf("}");
   for (let start = text.indexOf("{"); start >= 0 && start < end; start = text.indexOf("{", start + 1)) {
     try {
-      const data = dropNulls(JSON.parse(text.slice(start, end + 1))) as Record<string, unknown>;
+      const data = dropUnstated(dropNulls(JSON.parse(text.slice(start, end + 1)))) as Record<string, unknown>;
       if (!("topics" in data) && !("wantsEstimate" in data)) continue;
       return Reading.parse(data);
     } catch { /* try the next opening brace */ }
@@ -134,6 +171,13 @@ const isOldDebt = (text: string, dollars: number) => text.split(/[;!?\n]|\.(?!\d
   && (/\blast y(?:ea)?r\b|\b(?:previous|prior|earlier) years?\b/i.test(part)
     || (/\b(?:loans?|debt|borrowed|owe)\b/i.test(part) && /\b(?:already|so far|total|owe|debt)\b/i.test(part) && !/\b(?:this|fall|spring|winter|summer|paid|disburse\w*|received|got|gotten)\b/i.test(part))));
 
+/** Read "disbursed half the $5,500 annual limit in fall", which states a payment without giving its amount. */
+function halfPaid(text: string) {
+  const found = /\b(?:disbursed|paid(?: out)?|received|got)\s+(?:out\s+)?(?:half|50%)\s+(?:of\s+)?(?:(?:the|my|our|their|a)\s+)?(?:(?:full|annual|yearly|total)\s+)*\$\s?(\d[\d,]*)/i.exec(text);
+  if (!found || /\b(?:not|never|if|when|will|would|should|last year)\b|n't\b/i.test(text.slice(0, found.index).split(/[.;!?\n]/).at(-1)!)) return undefined;
+  return Math.round(Number(found[1]!.replaceAll(",", "")) / 2);
+}
+
 const askedException = "June 30, 2026, with a Direct Loan";
 /** The student's plain yes or no to the exception question, from any point in the chat, so Ed does not ask it again. */
 export function exceptionAnswer(turns: { role: string; content: string }[]) {
@@ -177,12 +221,12 @@ export function keepStatedFacts(reading: Reading, studentText: string, lastReply
     ...reading,
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
-    dependency: reading.dependency && says(new RegExp(`\\b${reading.dependency}\\b`, "i")) ? reading.dependency : undefined,
+    dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : undefined,
     year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year : undefined,
     fullTimePerTerm,
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
     distribution: says(/\b(?:equal\w*|even(?:ly)?|same amount|proportion\w*|by credits)\b/i) ? reading.distribution : undefined,
-    alreadyPaid: reading.alreadyPaid && isOldDebt(studentText, reading.alreadyPaid) ? undefined : money(reading.alreadyPaid, /\b(?:nothing|not|no loans?|haven'?t)\b[^.]*\b(?:paid|received|gotten|yet)\b/i),
+    alreadyPaid: halfPaid(studentText) ?? (reading.alreadyPaid && isOldDebt(studentText, reading.alreadyPaid) ? undefined : money(reading.alreadyPaid, /\b(?:nothing|not|no loans?|haven'?t)\b[^.]*\b(?:paid|received|gotten|yet)\b/i)),
     lifetimeLeft: reading.lifetimeLeft !== undefined && isLeft(studentText, reading.lifetimeLeft) ? reading.lifetimeLeft : undefined,
     calendar: (reading.calendar === "unequalTerms" || reading.calendar === "equalNineWeekTerms") && !says(/\b(?:non-?\s?standard|unequal|uneven|equal|weeks?|short\w*|different lengths?)\b/i) ? undefined : reading.calendar,
     notSubsidized: says(/\bsub(?:sidized)?\b/i) ? reading.notSubsidized : undefined,
