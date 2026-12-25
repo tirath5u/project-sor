@@ -1010,7 +1010,7 @@ export function mountEd(canvas: HTMLCanvasElement, options: EdOptions = {}): EdH
         back.push({ p, d, len: 0.3 * (0.85 + rand() * 0.3), r: 0.066 });
       }
     }
-    plant(torso, back, rand);
+    // No back spikes, so the suit stays clean. The random draws above stay, so his head spikes don't change.
   }
 
   /* ---- shirt, trousers, jacket */

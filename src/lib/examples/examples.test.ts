@@ -10,6 +10,7 @@ const REVIEWED: Record<string, [string, number, number[]]> = {
   "graduate-6-credits-each-term": ["67%", 13735, [6867, 6868]],
   "does-my-percentage-round-up": ["67%", 13735, [6868, 6867]],
   "full-time-is-6-taking-3-credits": ["50%", 10250, [5125, 5125]],
+  "professional-9-credits-each-term": ["75%", 37500, [18750, 18750]],
   "graduate-7-credits-not-half": ["78%", 15990, [7995, 7995]],
   "first-year-9-credits-each-term": ["75%", 4125, [2062, 2063]],
   "half-time-fall-full-time-spring": ["75%", 4875, [2437, 2438]],
@@ -18,6 +19,7 @@ const REVIEWED: Record<string, [string, number, number[]]> = {
   "independent-9-credits-each-term": ["75%", 9375, [4687, 4688]],
   "light-fall-heavier-spring": ["100%", 5500, [2750, 2750]],
   "credits-changed-after-fall-loan-paid": ["75%", 4125, []],
+  "grad-plus-full-time": ["100%", 20500, [10250, 10250]],
   "loan-limit-exception-part-time": ["83%", 17015, [10209, 6806]],
   "grad-plus-smaller-request": ["67%", 13735, [6867, 6868]],
   "low-financial-need-subsidized": ["50%", 2750, [1375, 1375]],
@@ -57,6 +59,12 @@ describe("worked examples", () => {
     expect(conflict.why.join(" ")).toContain("$22,825");
     expect(conflict.why.join(" ")).toContain("$25,718");
     expect(exampleContent(findExample("grad-plus-smaller-request")!).figures.gradPlus).toBe(10000);
+  });
+
+  it("shows full-time Grad PLUS as cost of attendance minus Unsubsidized", () => {
+    const { figures, answer } = exampleContent(findExample("grad-plus-full-time")!);
+    expect([figures.unsub, figures.gradPlus, figures.gradPlusHandbook]).toEqual([20500, 27500, undefined]);
+    expect(answer).toContain("$48,000");
   });
 
   it("names quarters as quarters", () => {

@@ -14,6 +14,18 @@ export type ChangeEntry = {
 
 export const CHANGES: ChangeEntry[] = [
   {
+    id: "grade-level-guide",
+    date: "2026-12-25",
+    title: "Clearer student level codes, and an API warning when a typed limit isn't used",
+    summary:
+      "The API guide now says what each student level code means and which yearly limit it sets. Version 2 of the API warns when you send a limit that the calculator didn't use. We also corrected the names of codes 6, 7, 9, and 10 in the staff calculator; no amounts changed.",
+    affectsCalculator: "no",
+    status: "live",
+    sources: [
+      { label: "FSA Handbook, Vol. 8 Ch. 4", url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits", asOf: "2026-12-10" },
+    ],
+  },
+  {
     id: "grad-plus-method",
     date: "2026-12-22",
     title: "Choose the FAQ or Handbook method for a reduced Grad PLUS loan",

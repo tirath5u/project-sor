@@ -12,7 +12,7 @@ import {
 
 const TITLE = "Student Loan Examples: Fewer Credits, Smaller Loan";
 const DESCRIPTION =
-  "Sixteen real student questions about smaller federal loans for 2026-27: half time, one class in spring, dropped classes, grad school, and the math for each.";
+  "Eighteen real student questions about smaller federal loans for 2026-27: half time, one class in spring, dropped classes, grad school, and the math for each.";
 
 export const Route = createFileRoute("/examples/")({
   component: ExamplesIndex,
@@ -46,6 +46,15 @@ function ExamplesIndex() {
         {(["Undergraduate", "Graduate"] as const).map((audience) => (
           <section key={audience} className="min-w-0">
             <h2 className="font-display text-xl font-semibold">{audience} students</h2>
+            {audience === "Graduate" ? (
+              <p className="mt-2">
+                New here? Start with{" "}
+                <Link to="/guides/graduate-student-loans-2026-27" className="text-primary underline-offset-2 hover:underline">
+                  graduate and professional loan limits
+                </Link>
+                .
+              </p>
+            ) : null}
             <ul className="mt-4 divide-y divide-border border-y border-border">
               {WORKED_EXAMPLES.filter((e) => e.audience === audience).map((example) => {
                 const { figures } = exampleContent(example);

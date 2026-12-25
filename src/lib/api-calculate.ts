@@ -2,6 +2,7 @@ import { CalculateInputSchema } from "@/lib/sor.schema";
 import { z } from "zod";
 import {
   CalculateV2InputSchema,
+  ignoredLimitWarnings,
   normalizeV2Input,
   awardReviewDecision,
   toV2Warnings,
@@ -214,6 +215,10 @@ export async function handleCalculateRequest(request: Request, contractVersion: 
       [
         ...(Array.isArray(resultData.warnings) ? (resultData.warnings as string[]) : []),
         ...normalized.warnings,
+        ...ignoredLimitWarnings(
+          parsed.data as unknown as z.infer<typeof CalculateV2InputSchema>,
+          normalized.engineInput as Parameters<typeof ignoredLimitWarnings>[1],
+        ),
       ],
       normalized.externalChecks,
     );

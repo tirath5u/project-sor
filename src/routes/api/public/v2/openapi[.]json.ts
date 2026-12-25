@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
 import { calendarDecisionSchema, distributionFields, unavailableFields } from "@/lib/sor.schema";
+import { GRADE_LEVEL_DESCRIPTION, OVERRIDE_LIMITS_DESCRIPTION, TYPED_LIMIT_DESCRIPTION } from "@/lib/grade-guide";
 import { corsPreflightResponse, jsonResponse } from "@/lib/api-errors";
 import {
   ENGINE_VERSION,
@@ -395,7 +396,7 @@ export const spec = {
           viewMode: { type: "string", enum: ["plan", "disbursement"] },
           awardYear: { type: "string", enum: AWARD_YEARS },
           programLevel: { type: "string", enum: ["undergraduate", "graduate"] },
-          gradeLevel: { type: "string", enum: ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12", "g13"] },
+          gradeLevel: { type: "string", enum: ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12", "g13"], description: GRADE_LEVEL_DESCRIPTION },
           dependency: { type: "string", enum: ["dependent", "independent"] },
           summerPosition: { type: "string", enum: ["none", "trailer", "header"] },
           parentPlusDenied: {
@@ -420,7 +421,7 @@ export const spec = {
           loanLimitException: { type: "boolean" },
           loanLimitExceptionEvidence: { type: "object", additionalProperties: true, description: "Self-reported student facts for review only; not an authoritative exception flag." },
           programContinuity: { type: "object", additionalProperties: true, description: "Self-reported program continuity facts for review only." },
-          professionalClassification: { type: "object", additionalProperties: true, description: "Self-reported professional classification facts for review only." },
+          professionalClassification: { type: "object", additionalProperties: true, description: "Self-reported professional classification facts for review only. Never changes the limit; use gradeLevel for that." },
           studentDisclosureAcknowledged: { type: "boolean" },
           loanPeriodScope: { type: "string", enum: ["annualMultiTerm", "singleTerm"] },
           singleTermPaymentPeriod: { type: "string", enum: ["term1", "term2", "term3", "term4", "summer1", "summer2", "winter1", "winter2"], description: "Required for a single-term loan; the academic-year term count remains unchanged." },
@@ -434,7 +435,7 @@ export const spec = {
           includeWinter1: { type: "boolean" },
           includeWinter2: { type: "boolean" },
           ayFtCredits: { type: "number", exclusiveMinimum: 0 },
-          overrideLimits: { type: "boolean" },
+          overrideLimits: { type: "boolean", description: OVERRIDE_LIMITS_DESCRIPTION },
           ayDenominatorOverride: {
             type: ["number", "null"],
             minimum: 0,
@@ -449,8 +450,8 @@ export const spec = {
           },
           annualNeed: { type: "number", minimum: 0 },
           loanPeriodNeed: { type: ["number", "null"], minimum: 0, description: "Verified need for a single-term loan. If omitted, single-term need defaults to half of annualNeed." },
-          subStatutory: { type: "number", minimum: 0 },
-          unsubStatutory: { type: "number", minimum: 0 },
+          subStatutory: { type: "number", minimum: 0, description: TYPED_LIMIT_DESCRIPTION },
+          unsubStatutory: { type: "number", minimum: 0, description: TYPED_LIMIT_DESCRIPTION },
           applySubUnsubShift: { type: "boolean" },
           applyDoubleReduction: { type: "boolean", const: false, description: "SOR is applied once." },
           countLthtInAyPct: { type: "boolean", const: true, description: "Title IV-countable LTHT credits remain in the annual numerator." },

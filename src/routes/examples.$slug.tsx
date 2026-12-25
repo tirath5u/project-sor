@@ -152,7 +152,7 @@ function ExamplePage() {
           </ol>
           {example.showTerms === false ? null : (
             <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[420px] text-sm">
+              <table className={graduate ? "w-full text-sm" : "w-full min-w-[420px] text-sm"}>
                 <caption className="sr-only">Loan amounts by term in this example</caption>
                 <thead>
                   <tr className="border-b border-border text-left text-muted-foreground">
@@ -235,6 +235,13 @@ function ExamplePage() {
                 </Link>
               </li>
             ))}
+            {graduate ? (
+              <li>
+                <Link to="/guides/graduate-student-loans-2026-27" className={linkClass}>
+                  All graduate and professional limits for 2026-27
+                </Link>
+              </li>
+            ) : null}
           </ul>
         </section>
 
@@ -254,7 +261,7 @@ function ExamplePage() {
 
         <footer className="border-t border-border pt-6 text-sm text-muted-foreground">
           <p>{EXAMPLES_DISCLAIMER}</p>
-          <p className="mt-1">Last reviewed {EXAMPLES_LAST_REVIEWED}</p>
+          <p className="mt-1">Last reviewed {example.reviewed ?? EXAMPLES_LAST_REVIEWED}</p>
         </footer>
       </div>
     </main>
