@@ -45,6 +45,9 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/guides/federal-student-loan-limits-2026-27", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/less-than-full-time-student-loan-reduction", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/graduate-student-loans-2026-27", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
+  { path: "/guides/what-is-half-time-enrollment", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
+  { path: "/guides/parent-plus-loan-limits-2026-27", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
+  { path: "/guides/sor-calculation-formula", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
   { path: "/examples", lastmod: "2026-12-25", changefreq: "weekly", priority: "0.9" },
   ...WORKED_EXAMPLES.map((e): SitemapEntry => ({
     path: `/examples/${e.slug}`,

@@ -45,7 +45,10 @@ import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './rout
 import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
 import { Route as GuidesGraduateStudentLoans202627RouteImport } from './routes/guides.graduate-student-loans-2026-27'
 import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
+import { Route as GuidesParentPlusLoanLimits202627RouteImport } from './routes/guides.parent-plus-loan-limits-2026-27'
 import { Route as GuidesScheduleOfReductionsCalculator202627RouteImport } from './routes/guides.schedule-of-reductions-calculator-2026-27'
+import { Route as GuidesSorCalculationFormulaRouteImport } from './routes/guides.sor-calculation-formula'
+import { Route as GuidesWhatIsHalfTimeEnrollmentRouteImport } from './routes/guides.what-is-half-time-enrollment'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
 import { Route as StudentAdvancedRouteImport } from './routes/student/advanced'
 import { Route as StudentLoanLimitExceptionRouteImport } from './routes/student/loan-limit-exception'
@@ -255,10 +258,28 @@ const GuidesLessThanFullTimeStudentLoanReductionRoute =
     path: '/guides/less-than-full-time-student-loan-reduction',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesParentPlusLoanLimits202627Route =
+  GuidesParentPlusLoanLimits202627RouteImport.update({
+    id: '/guides/parent-plus-loan-limits-2026-27',
+    path: '/guides/parent-plus-loan-limits-2026-27',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesScheduleOfReductionsCalculator202627Route =
   GuidesScheduleOfReductionsCalculator202627RouteImport.update({
     id: '/guides/schedule-of-reductions-calculator-2026-27',
     path: '/guides/schedule-of-reductions-calculator-2026-27',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesSorCalculationFormulaRoute =
+  GuidesSorCalculationFormulaRouteImport.update({
+    id: '/guides/sor-calculation-formula',
+    path: '/guides/sor-calculation-formula',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesWhatIsHalfTimeEnrollmentRoute =
+  GuidesWhatIsHalfTimeEnrollmentRouteImport.update({
+    id: '/guides/what-is-half-time-enrollment',
+    path: '/guides/what-is-half-time-enrollment',
     getParentRoute: () => rootRouteImport,
   } as any)
 const StudentIndexRoute = StudentIndexRouteImport.update({
@@ -411,7 +432,10 @@ export interface FileRoutesByFullPath {
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  '/guides/parent-plus-loan-limits-2026-27': typeof GuidesParentPlusLoanLimits202627Route
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
+  '/guides/sor-calculation-formula': typeof GuidesSorCalculationFormulaRoute
+  '/guides/what-is-half-time-enrollment': typeof GuidesWhatIsHalfTimeEnrollmentRoute
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -470,7 +494,10 @@ export interface FileRoutesByTo {
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  '/guides/parent-plus-loan-limits-2026-27': typeof GuidesParentPlusLoanLimits202627Route
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
+  '/guides/sor-calculation-formula': typeof GuidesSorCalculationFormulaRoute
+  '/guides/what-is-half-time-enrollment': typeof GuidesWhatIsHalfTimeEnrollmentRoute
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -531,7 +558,10 @@ export interface FileRoutesById {
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  '/guides/parent-plus-loan-limits-2026-27': typeof GuidesParentPlusLoanLimits202627Route
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
+  '/guides/sor-calculation-formula': typeof GuidesSorCalculationFormulaRoute
+  '/guides/what-is-half-time-enrollment': typeof GuidesWhatIsHalfTimeEnrollmentRoute
   '/student/advanced': typeof StudentAdvancedRoute
   '/student/loan-limit-exception': typeof StudentLoanLimitExceptionRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -593,7 +623,10 @@ export interface FileRouteTypes {
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
+    | '/guides/parent-plus-loan-limits-2026-27'
     | '/guides/schedule-of-reductions-calculator-2026-27'
+    | '/guides/sor-calculation-formula'
+    | '/guides/what-is-half-time-enrollment'
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
@@ -652,7 +685,10 @@ export interface FileRouteTypes {
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
+    | '/guides/parent-plus-loan-limits-2026-27'
     | '/guides/schedule-of-reductions-calculator-2026-27'
+    | '/guides/sor-calculation-formula'
+    | '/guides/what-is-half-time-enrollment'
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
@@ -712,7 +748,10 @@ export interface FileRouteTypes {
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
+    | '/guides/parent-plus-loan-limits-2026-27'
     | '/guides/schedule-of-reductions-calculator-2026-27'
+    | '/guides/sor-calculation-formula'
+    | '/guides/what-is-half-time-enrollment'
     | '/student/advanced'
     | '/student/loan-limit-exception'
     | '/work/$slug'
@@ -773,7 +812,10 @@ export interface RootRouteChildren {
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
   GuidesGraduateStudentLoans202627Route: typeof GuidesGraduateStudentLoans202627Route
   GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  GuidesParentPlusLoanLimits202627Route: typeof GuidesParentPlusLoanLimits202627Route
   GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
+  GuidesSorCalculationFormulaRoute: typeof GuidesSorCalculationFormulaRoute
+  GuidesWhatIsHalfTimeEnrollmentRoute: typeof GuidesWhatIsHalfTimeEnrollmentRoute
   WorkSlugRoute: typeof WorkSlugRoute
   ExamplesIndexRoute: typeof ExamplesIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
@@ -1049,11 +1091,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/parent-plus-loan-limits-2026-27': {
+      id: '/guides/parent-plus-loan-limits-2026-27'
+      path: '/guides/parent-plus-loan-limits-2026-27'
+      fullPath: '/guides/parent-plus-loan-limits-2026-27'
+      preLoaderRoute: typeof GuidesParentPlusLoanLimits202627RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/schedule-of-reductions-calculator-2026-27': {
       id: '/guides/schedule-of-reductions-calculator-2026-27'
       path: '/guides/schedule-of-reductions-calculator-2026-27'
       fullPath: '/guides/schedule-of-reductions-calculator-2026-27'
       preLoaderRoute: typeof GuidesScheduleOfReductionsCalculator202627RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/sor-calculation-formula': {
+      id: '/guides/sor-calculation-formula'
+      path: '/guides/sor-calculation-formula'
+      fullPath: '/guides/sor-calculation-formula'
+      preLoaderRoute: typeof GuidesSorCalculationFormulaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/what-is-half-time-enrollment': {
+      id: '/guides/what-is-half-time-enrollment'
+      path: '/guides/what-is-half-time-enrollment'
+      fullPath: '/guides/what-is-half-time-enrollment'
+      preLoaderRoute: typeof GuidesWhatIsHalfTimeEnrollmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/student/': {
@@ -1261,8 +1324,11 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesGraduateStudentLoans202627Route: GuidesGraduateStudentLoans202627Route,
   GuidesLessThanFullTimeStudentLoanReductionRoute:
     GuidesLessThanFullTimeStudentLoanReductionRoute,
+  GuidesParentPlusLoanLimits202627Route: GuidesParentPlusLoanLimits202627Route,
   GuidesScheduleOfReductionsCalculator202627Route:
     GuidesScheduleOfReductionsCalculator202627Route,
+  GuidesSorCalculationFormulaRoute: GuidesSorCalculationFormulaRoute,
+  GuidesWhatIsHalfTimeEnrollmentRoute: GuidesWhatIsHalfTimeEnrollmentRoute,
   WorkSlugRoute: WorkSlugRoute,
   ExamplesIndexRoute: ExamplesIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
