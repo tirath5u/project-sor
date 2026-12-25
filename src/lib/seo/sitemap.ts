@@ -16,7 +16,7 @@ export interface SitemapEntry {
 }
 
 export const SITEMAP_ENTRIES: SitemapEntry[] = [
-  { path: "/", lastmod: "2026-12-23", changefreq: "weekly", priority: "1.0" },
+  { path: "/", lastmod: "2026-12-25", changefreq: "weekly", priority: "1.0" },
   { path: "/ask", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
   { path: "/calculator", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
   { path: "/bulk", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
