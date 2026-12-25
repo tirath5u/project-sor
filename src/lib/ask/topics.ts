@@ -24,6 +24,8 @@ export const topics = {
     text: "Your school decides which of your courses count toward your enrollment for federal aid. Ask the aid office which credits it counted for each term and which it left out." },
   rounding: { when: "rounding of the percentage or dollars", rules: ["R-016", "R-017"], source: `${FAQ}, question 11`,
     text: "The percentage rounds to the nearest whole percent, so 66.67% becomes 67%. Dollar results round to the nearest whole dollar." },
+  whichLoans: { when: "which loan types are reduced, such as whether it changes the Subsidized loan, the Unsubsidized loan, or both", rules: ["R-001", "R-003"], source: `${FAQ}, question 3`,
+    text: "Both. If you are enrolled less than full time for the academic year, the annual limits for your Direct Subsidized and Direct Unsubsidized Loans are each reduced by the same percentage. Graduate PLUS Loans are reduced too, for students who can still get them under the interim exception. Parent PLUS Loans are not reduced." },
   parentPlus: { when: "Parent PLUS only: whether it is reduced", rules: ["R-003"], source: `${FAQ}, questions 2 and 3; ${HANDBOOK}, Chapter 4`,
     text: "No. Parent PLUS Loans are not reduced for less-than-full-time enrollment.\n\nOther limits still apply. From July 1, 2026, parents can borrow up to $20,000 a year for each student, and $65,000 in total for that student, and never more than cost of attendance minus other aid. If the student qualifies for the interim exception, the earlier limit still applies: cost of attendance minus other aid." },
   parentPlusDenied: { when: "a parent was denied a PLUS loan and the student wants more", rules: ["R-064"], source: `${HANDBOOK}, Chapter 4`,

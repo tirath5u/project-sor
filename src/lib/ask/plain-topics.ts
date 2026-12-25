@@ -6,6 +6,7 @@ const matches: [TopicId, RegExp, RegExp?][] = [
   ["sharedPrivacy", /\b(?:need|send|share|give|upload)\b.*\b(?:ssn|social security|transcript|student id)\b/],
   ["parentPlusDenied", /\b(?:denied|turned down|rejected)\b.*\bplus\b|\bplus\b.*\b(?:denied|turned down|rejected)\b/],
   ["parentPlus", /\bparent plus\b/],
+  ["whichLoans", /\b(?:which|what (?:types?|kinds?) of) loans?\b.*\b(?:reduc\w*|cut|affected|lower\w*)\b|\bsubsidized\b.*\b(?:or|and)\b.*\bunsubsidized\b|\bunsubsidized\b.*\b(?:or|and)\b.*\bsubsidized\b/, /\bhow much\b|\bdifference\b|\bamounts?\b/],
   ["privateLoans", /\b(?:private|state) (?:student )?loans?\b/],
   ["pell", /\bpell\b/],
   ["outOfScope", /\b(?:interest rate|repay\w*|forgive\w*|pslf|default(?:ed)?|consolidat\w*|weather|pizza|fafsa|work[- ]study|scholarships?)\b/],
