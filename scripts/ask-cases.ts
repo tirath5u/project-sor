@@ -140,6 +140,14 @@ export const cases: Case[] = [
   {say:["what is your favorite thing about SOR?"],has:["Reduced Annual Loan Limit"],not:["can't help"]},
   {say:["what is a schedule of reductions"],has:["Reduced Annual Loan Limit"],not:["can't help"]},
   {say:["undergrad, independent senior, one class a semester, 3 credits, 12 is full time"],has:["$0","half time"]},
+  // From an independent test on 2026-12-25. Three had no answer and three were missed in part.
+  {say:["im a junior, independant, 6 credits fall then 12 spring, fulltime is 12 a term. whats my max loan this year?"],has:["75%","$4,125","$5,250"]},
+  {say:["For packaging: a professional student (not interim exception) is enrolled 10 credits in fall and 14 in spring; full-time is 15 credits per term in a two-term academic year. What is the reduced annual Direct Unsubsidized Loan limit for 2026-27?"],has:["$40,000","80%"]},
+  {say:["sophomore dependent, im doing 6 credits fall, 9 spring, and 6 in summer. full time is 12 each term, 3 terms. how much loan total?"],has:["58%"]},
+  {say:["Enrollment change: dependent first-year undergraduate, full-time 12 credits per term. We originated at 12 fall / 12 spring and disbursed half the $5,500 annual limit in fall. The student now drops spring to 6 credits before the spring disbursement. What is the recalculated annual limit and remaining spring eligibility?"],has:["75%","$1,375"]},
+  {say:["Interim exception case: graduate student was enrolled in the same program on June 30, 2026 and a Direct Loan was made for that program before July 1, 2026. In 2026-27 they take 6 credits fall and 9 spring; full-time is 9 per term. How are the Direct Unsubsidized and Grad PLUS annual limits reduced?"],has:["$17,015","83%"]},
+  {say:["im only enrolling spring term, 9 credits, full time is 12. second year independent undergrad. loan for just that one term, how much?"],has:["$1,688","$2,250"]},
+  {say:["Aggregate-limit interaction: fourth-year independent undergraduate, no subsidized eligibility, only $4,000 of aggregate eligibility remains. Enrolled 6 credits fall, 6 spring, 12 summer; full-time is 36 credits for the three-term year. What reduced annual Direct Unsubsidized limit applies?"],has:["$2,680","67%"]},
   {say:["whats the best thing about the FAFSA"],has:["studentaid.gov"],not:["$"]},
 ];
 
