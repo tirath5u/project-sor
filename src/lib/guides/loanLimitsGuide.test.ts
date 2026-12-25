@@ -40,7 +40,7 @@ describe("federal loan limits guide", () => {
 
   it("quotes every lifetime limit and keeps plain wording", () => {
     const quotes = copy.LL_SECTIONS.flatMap((s) => s.quotes.map((q) => q.text)).join(" ");
-    for (const n of ["$31,000", "$57,500", "$100,000", "$200,000", "$257,500"]) expect(quotes).toContain(n);
+    for (const n of ["$31,000", "$57,500", "$100,000", "$200,000", "$257,500", "$65,000"]) expect(quotes).toContain(n);
     const all = JSON.stringify([copy.LL_TITLE, copy.LL_DESCRIPTION, copy.LL_INTRO, copy.LL_SECTIONS]);
     expect(all).not.toMatch(/part-time/i);
   });
