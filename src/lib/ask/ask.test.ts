@@ -9,7 +9,7 @@ import { topicIds, topicText, topics } from "./topics";
 
 const form = JSON.stringify({ topics: [], wantsEstimate: true, level: "graduate", terms: [{ credits: 6 }, { credits: 6 }], fullTimePerTerm: 9 });
 const greeting = JSON.stringify({ topics: ["start"], wantsEstimate: false });
-const request = (messages: object[] = [{ role: "user", content: "Graduate, 6 credits each term, 9 full time." }]) =>
+const request = (messages: object[] = [{ role: "user", content: "Graduate, 6 credits each term or so, 9 full time." }]) =>
   new Request("https://example.test/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages }) });
 const usage = { input_tokens: 500, output_tokens: 20 };
 const response = (text: string) => ({ stop_reason: "end_turn", usage, content: [{ type: "text", text }] });
@@ -56,13 +56,13 @@ it("tries again after an unreadable form or a brief service error, but not after
   } finally { log.mockRestore(); }
 });
 
-const exactForm = (stated: object) => JSON.stringify({ topics: [], wantsEstimate: true, level: "notStated", year: "notStated", dependency: "notStated", terms: [], fullTimePerTerm: "notStated", fullTimePerYear: "notStated", fullTimeUnknown: "notStated", numberOfTerms: "notStated", summer: { credits: "notStated", fullTime: "notStated" }, singleTermLoan: "notStated", interimException: "notStated", costOfAttendance: "notStated", otherAid: "notStated", financialNeed: "notStated", gradPlusRequest: "notStated", alreadyPaid: "notStated", lifetimeLeft: "notStated", notSubsidized: "notStated", distribution: "notStated", calendar: "notStated", ...stated });
+const exactForm = (stated: object) => JSON.stringify({ topics: [], wantsEstimate: true, level: "notStated", year: "notStated", dependency: "notStated", terms: [], fullTimePerTerm: -1, fullTimePerYear: -1, fullTimeUnknown: "notStated", numberOfTerms: -1, summer: { credits: -1, fullTime: -1 }, singleTermLoan: "notStated", interimException: "notStated", costOfAttendance: -1, otherAid: -1, financialNeed: -1, gradPlusRequest: -1, alreadyPaid: -1, lifetimeLeft: -1, notSubsidized: "notStated", distribution: "notStated", calendar: "notStated", ...stated });
 
 it("asks for the exact form after a cut-off reply, and goes back to the plain request if the service refuses it", async () => {
   const log = vi.spyOn(console, "warn").mockImplementation(() => {});
   try {
     const cut = { ...response("Let me work through this. The student has"), stop_reason: "max_tokens" };
-    const exact = exactForm({ level: "graduate", terms: [{ credits: "6", fullTime: "notStated" }, { credits: "6", fullTime: "notStated" }], fullTimePerTerm: "9", interimException: "false" });
+    const exact = exactForm({ level: "graduate", terms: [{ credits: 6, fullTime: -1 }, { credits: 6, fullTime: -1 }], fullTimePerTerm: 9, interimException: "false" });
     const model = vi.fn().mockResolvedValueOnce(cut).mockResolvedValueOnce(response(exact));
     const body = await (await handleAsk(request(), deps(model))).json();
     expect(body.answer).toContain("$13,735");
@@ -208,7 +208,7 @@ it("gives test runs the reason and the form, and keeps both from visitors", asyn
     req.headers.set("x-ask-test", "1");
     return handleAsk(req, deps(model)).then((res) => res.json());
   };
-  expect(await test(vi.fn().mockResolvedValue(response("nothing")))).toEqual({ status: "fallback", reason: "unavailable", detail: "unreadable" });
+  expect(await test(vi.fn().mockResolvedValue(response("nothing")))).toEqual({ status: "fallback", reason: "unavailable", detail: "unreadable", tries: Array.from({ length: 3 }, (_, i) => ({ exact: i > 0, ended: "end_turn", tokens: 20, ms: expect.any(Number) })) });
   expect((await test(vi.fn().mockResolvedValue(response(form)))).reading).toMatchObject({ level: "graduate" });
 });
 
