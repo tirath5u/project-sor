@@ -72,11 +72,14 @@ it("answers an amount question even when the service gives nothing usable", asyn
       expect(body).toMatchObject({ status: "answered", readBy: "rules" });
       expect(body.answer).toContain("$13,735");
       expect(model).toHaveBeenCalledOnce();
+      expect(model.mock.calls[0][0].max_tokens).toBe(1500);
     }
     // A question the rules cannot read still gets all three tries, and never a guess.
     const model = vi.fn().mockResolvedValue(cut);
     expect(await ask(model, "grad student 6 or 9 credits in fall and 9 spring, full time 9. how much")).toMatchObject({ status: "answered", readBy: "none", answer: couldNotRead, tools: [], tries: [{ exact: false }, { exact: true }, { exact: true }] });
     expect(model).toHaveBeenCalledTimes(3);
+    // With nothing to fall back on, the service gets twice the room.
+    expect(model.mock.calls[0][0].max_tokens).toBe(3000);
   } finally { log.mockRestore(); info.mockRestore(); }
 });
 
