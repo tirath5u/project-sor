@@ -127,13 +127,13 @@ export async function handleAsk(request: Request, deps = {
     const plain = readPlainly(student);
     try {
       // Up to two more tries cover an unreadable form or a brief service error, unless the visitor has already waited long
-      // or the fixed rules can read the question.
+      // or the fixed rules can read the question. With no fixed rules to fall back on, the service gets twice the room.
       for (let attempt = 0; attempt < (plain ? 1 : 3) && Date.now() - started < 25_000; attempt++) {
         let response;
         const began = Date.now();
         try {
           response = await model.create({
-            model: MODEL, max_tokens: exact ? 3000 : 1500, thinking: { type: "adaptive" }, output_config: { effort: "medium", ...(exact ? { format: readingFormat } : {}) },
+            model: MODEL, max_tokens: plain ? 1500 : 3000, thinking: { type: "adaptive" }, output_config: { effort: "medium", ...(exact ? { format: readingFormat } : {}) },
             system: [{ type: "text", text: readerPrompt, cache_control: { type: "ephemeral" } }],
             messages: [{ role: "user", content: exact ? `${content} ${readingFormatNote}` : content }],
           }, { timeout: plain ? 12_000 : 20_000 });
