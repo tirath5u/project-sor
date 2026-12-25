@@ -82,7 +82,8 @@ function GradGuide() {
           </dl>
           <p className="mt-3 leading-7">
             Ask your school whether your program counts as professional. The Department of Education's list may change
-            because of court cases, and a school can set lower limits for some programs.
+            because of court cases, and a school can set lower limits for some programs. In a nursing program? See{" "}
+            <Link to="/guides/nursing-professional-degree-loan-limits" className={linkClass}>nursing loan limits</Link>.
           </p>
         </section>
 

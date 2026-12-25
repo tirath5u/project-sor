@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import { EXAMPLES_DISCLAIMER } from "@/lib/examples/examples";
 import { QUESTION_GUIDES_REVIEWED, guideUrl, type QuestionGuide } from "@/lib/guides/questionGuides";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 
@@ -127,7 +126,7 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
         </section>
 
         <footer className="border-t border-border pt-6 text-sm text-muted-foreground">
-          <p>{EXAMPLES_DISCLAIMER}</p>
+          <p>Not official guidance. Built from the federal sources above. Your school makes the final decision.</p>
           <p className="mt-1">Last reviewed {QUESTION_GUIDES_REVIEWED}</p>
         </footer>
       </div>

@@ -41,10 +41,12 @@ import { Route as ApiAskExportRouteImport } from './routes/api/ask-export'
 import { Route as ApiAskFeedbackRouteImport } from './routes/api/ask-feedback'
 import { Route as ExamplesIndexRouteImport } from './routes/examples.index'
 import { Route as ExamplesSlugRouteImport } from './routes/examples.$slug'
+import { Route as GuidesBeforeAPrivateStudentLoanRouteImport } from './routes/guides.before-a-private-student-loan'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
 import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
 import { Route as GuidesGraduateStudentLoans202627RouteImport } from './routes/guides.graduate-student-loans-2026-27'
 import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
+import { Route as GuidesNursingProfessionalDegreeLoanLimitsRouteImport } from './routes/guides.nursing-professional-degree-loan-limits'
 import { Route as GuidesParentPlusLoanLimits202627RouteImport } from './routes/guides.parent-plus-loan-limits-2026-27'
 import { Route as GuidesScheduleOfReductionsCalculator202627RouteImport } from './routes/guides.schedule-of-reductions-calculator-2026-27'
 import { Route as GuidesSorCalculationFormulaRouteImport } from './routes/guides.sor-calculation-formula'
@@ -234,6 +236,12 @@ const ExamplesSlugRoute = ExamplesSlugRouteImport.update({
   path: '/examples/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesBeforeAPrivateStudentLoanRoute =
+  GuidesBeforeAPrivateStudentLoanRouteImport.update({
+    id: '/guides/before-a-private-student-loan',
+    path: '/guides/before-a-private-student-loan',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesFederalStudentLoanLimits202627Route =
   GuidesFederalStudentLoanLimits202627RouteImport.update({
     id: '/guides/federal-student-loan-limits-2026-27',
@@ -256,6 +264,12 @@ const GuidesLessThanFullTimeStudentLoanReductionRoute =
   GuidesLessThanFullTimeStudentLoanReductionRouteImport.update({
     id: '/guides/less-than-full-time-student-loan-reduction',
     path: '/guides/less-than-full-time-student-loan-reduction',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesNursingProfessionalDegreeLoanLimitsRoute =
+  GuidesNursingProfessionalDegreeLoanLimitsRouteImport.update({
+    id: '/guides/nursing-professional-degree-loan-limits',
+    path: '/guides/nursing-professional-degree-loan-limits',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesParentPlusLoanLimits202627Route =
@@ -428,10 +442,12 @@ export interface FileRoutesByFullPath {
   '/api/ask-export': typeof ApiAskExportRoute
   '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
+  '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  '/guides/nursing-professional-degree-loan-limits': typeof GuidesNursingProfessionalDegreeLoanLimitsRoute
   '/guides/parent-plus-loan-limits-2026-27': typeof GuidesParentPlusLoanLimits202627Route
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/guides/sor-calculation-formula': typeof GuidesSorCalculationFormulaRoute
@@ -490,10 +506,12 @@ export interface FileRoutesByTo {
   '/api/ask-export': typeof ApiAskExportRoute
   '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
+  '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  '/guides/nursing-professional-degree-loan-limits': typeof GuidesNursingProfessionalDegreeLoanLimitsRoute
   '/guides/parent-plus-loan-limits-2026-27': typeof GuidesParentPlusLoanLimits202627Route
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/guides/sor-calculation-formula': typeof GuidesSorCalculationFormulaRoute
@@ -554,10 +572,12 @@ export interface FileRoutesById {
   '/api/ask-export': typeof ApiAskExportRoute
   '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
+  '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  '/guides/nursing-professional-degree-loan-limits': typeof GuidesNursingProfessionalDegreeLoanLimitsRoute
   '/guides/parent-plus-loan-limits-2026-27': typeof GuidesParentPlusLoanLimits202627Route
   '/guides/schedule-of-reductions-calculator-2026-27': typeof GuidesScheduleOfReductionsCalculator202627Route
   '/guides/sor-calculation-formula': typeof GuidesSorCalculationFormulaRoute
@@ -619,10 +639,12 @@ export interface FileRouteTypes {
     | '/api/ask-export'
     | '/api/ask-feedback'
     | '/examples/$slug'
+    | '/guides/before-a-private-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
+    | '/guides/nursing-professional-degree-loan-limits'
     | '/guides/parent-plus-loan-limits-2026-27'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/guides/sor-calculation-formula'
@@ -681,10 +703,12 @@ export interface FileRouteTypes {
     | '/api/ask-export'
     | '/api/ask-feedback'
     | '/examples/$slug'
+    | '/guides/before-a-private-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
+    | '/guides/nursing-professional-degree-loan-limits'
     | '/guides/parent-plus-loan-limits-2026-27'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/guides/sor-calculation-formula'
@@ -744,10 +768,12 @@ export interface FileRouteTypes {
     | '/api/ask-export'
     | '/api/ask-feedback'
     | '/examples/$slug'
+    | '/guides/before-a-private-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
+    | '/guides/nursing-professional-degree-loan-limits'
     | '/guides/parent-plus-loan-limits-2026-27'
     | '/guides/schedule-of-reductions-calculator-2026-27'
     | '/guides/sor-calculation-formula'
@@ -808,10 +834,12 @@ export interface RootRouteChildren {
   ApiAskExportRoute: typeof ApiAskExportRoute
   ApiAskFeedbackRoute: typeof ApiAskFeedbackRoute
   ExamplesSlugRoute: typeof ExamplesSlugRoute
+  GuidesBeforeAPrivateStudentLoanRoute: typeof GuidesBeforeAPrivateStudentLoanRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
   GuidesGraduateStudentLoans202627Route: typeof GuidesGraduateStudentLoans202627Route
   GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
+  GuidesNursingProfessionalDegreeLoanLimitsRoute: typeof GuidesNursingProfessionalDegreeLoanLimitsRoute
   GuidesParentPlusLoanLimits202627Route: typeof GuidesParentPlusLoanLimits202627Route
   GuidesScheduleOfReductionsCalculator202627Route: typeof GuidesScheduleOfReductionsCalculator202627Route
   GuidesSorCalculationFormulaRoute: typeof GuidesSorCalculationFormulaRoute
@@ -1063,6 +1091,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamplesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/before-a-private-student-loan': {
+      id: '/guides/before-a-private-student-loan'
+      path: '/guides/before-a-private-student-loan'
+      fullPath: '/guides/before-a-private-student-loan'
+      preLoaderRoute: typeof GuidesBeforeAPrivateStudentLoanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/federal-student-loan-limits-2026-27': {
       id: '/guides/federal-student-loan-limits-2026-27'
       path: '/guides/federal-student-loan-limits-2026-27'
@@ -1089,6 +1124,13 @@ declare module '@tanstack/react-router' {
       path: '/guides/less-than-full-time-student-loan-reduction'
       fullPath: '/guides/less-than-full-time-student-loan-reduction'
       preLoaderRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/nursing-professional-degree-loan-limits': {
+      id: '/guides/nursing-professional-degree-loan-limits'
+      path: '/guides/nursing-professional-degree-loan-limits'
+      fullPath: '/guides/nursing-professional-degree-loan-limits'
+      preLoaderRoute: typeof GuidesNursingProfessionalDegreeLoanLimitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/parent-plus-loan-limits-2026-27': {
@@ -1318,12 +1360,15 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAskExportRoute: ApiAskExportRoute,
   ApiAskFeedbackRoute: ApiAskFeedbackRoute,
   ExamplesSlugRoute: ExamplesSlugRoute,
+  GuidesBeforeAPrivateStudentLoanRoute: GuidesBeforeAPrivateStudentLoanRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
   GuidesFsaConferenceDecember2026Route: GuidesFsaConferenceDecember2026Route,
   GuidesGraduateStudentLoans202627Route: GuidesGraduateStudentLoans202627Route,
   GuidesLessThanFullTimeStudentLoanReductionRoute:
     GuidesLessThanFullTimeStudentLoanReductionRoute,
+  GuidesNursingProfessionalDegreeLoanLimitsRoute:
+    GuidesNursingProfessionalDegreeLoanLimitsRoute,
   GuidesParentPlusLoanLimits202627Route: GuidesParentPlusLoanLimits202627Route,
   GuidesScheduleOfReductionsCalculator202627Route:
     GuidesScheduleOfReductionsCalculator202627Route,

@@ -21,7 +21,7 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/calculator", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
   { path: "/bulk", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.9" },
   { path: "/student/loan-limit-exception", lastmod: "2026-12-12", changefreq: "monthly", priority: "0.7" },
-  { path: "/student", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.9" },
+  { path: "/student", lastmod: "2026-12-25", changefreq: "weekly", priority: "0.9" },
   { path: "/student/advanced", lastmod: "2026-12-08", changefreq: "weekly", priority: "0.8" },
   { path: "/work", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.8" },
   { path: "/reconciliation", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
@@ -48,6 +48,8 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/guides/what-is-half-time-enrollment", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/parent-plus-loan-limits-2026-27", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/sor-calculation-formula", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
+  { path: "/guides/before-a-private-student-loan", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
+  { path: "/guides/nursing-professional-degree-loan-limits", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
   { path: "/examples", lastmod: "2026-12-25", changefreq: "weekly", priority: "0.9" },
   ...WORKED_EXAMPLES.map((e): SitemapEntry => ({
     path: `/examples/${e.slug}`,

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildSitemapXml } from "@/lib/seo/sitemap";
-import { FORMULA_GUIDE, HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, QUESTION_GUIDES, guideUrl } from "./questionGuides";
+import { FORMULA_GUIDE, HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, NURSING_GUIDE, PRIVATE_LOAN_GUIDE, QUESTION_GUIDES, guideUrl } from "./questionGuides";
 
 const words = (g: (typeof QUESTION_GUIDES)[number]) => JSON.stringify([g.answer, g.sections]);
 
@@ -28,6 +28,13 @@ describe("question guides", () => {
       ["Graduate, spring below half time", "13 of 18", "72%", "$20,500", "$14,760"],
     ]);
     expect(words(FORMULA_GUIDE)).toContain("$10,250");
+  });
+  it("shows how the full-time number changes the share", () => {
+    expect(words(PRIVATE_LOAN_GUIDE)).toContain("Taking 3 credits is 50% of full time when full time is 6");
+  });
+  it("keeps the nursing answer tied to the interim list", () => {
+    expect(NURSING_GUIDE.answer).toMatch(/^For now.*interim list.*\$50,000 a year instead of \$20,500.*could change/);
+    expect(words(NURSING_GUIDE)).toContain("$37,500");
   });
   it("pays nothing below half time and keeps the Parent PLUS limits", () => {
     expect(words(HALF_TIME_GUIDE)).toContain("so it pays $0");

@@ -139,6 +139,10 @@ function LtftGuide() {
             <Link to="/guides/what-is-half-time-enrollment" className={linkClass}>
               what half-time enrollment means
             </Link>
+            . Before you borrow privately, see{" "}
+            <Link to="/guides/before-a-private-student-loan" className={linkClass}>
+              what to check first
+            </Link>
             .
           </p>
           <p className="mt-2 text-sm text-muted-foreground">

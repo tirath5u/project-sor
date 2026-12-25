@@ -200,5 +200,133 @@ export const FORMULA_GUIDE: QuestionGuide = {
   audience: "staff",
 };
 
-export const QUESTION_GUIDES = [HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, FORMULA_GUIDE];
+const online = figures("full-time-is-6-taking-3-credits");
+
+export const PRIVATE_LOAN_GUIDE: QuestionGuide = {
+  slug: "before-a-private-student-loan",
+  title: "Before a Private Student Loan: 3 Things to Check First",
+  description:
+    "Federal loan smaller than you expected? Check three things with your school first, then see how private student loans differ and what rights you have.",
+  question: "What should I check before I take a private student loan?",
+  crumb: "Before a private loan",
+  answer:
+    "First, find out if you can still get more federal loan money. Taking fewer credits lowers your federal limit, but a wrong credit count or full-time number can lower it too.",
+  sections: [
+    {
+      heading: "Three things to check with your school",
+      steps: [
+        "Have you been offered your full federal limit? Estimate it with your own credits, then compare it with your aid offer.",
+        "Are you at least half time each term? A term below half time gets no Direct Loan payment. Adding a class could change that.",
+        `Did your school use the right numbers? Ask which credits it counted and how many it uses for full time. Taking 3 credits is ${online.share} of full time when full time is 6, but only 25% when full time is 12.`,
+      ],
+    },
+    {
+      heading: "How private loans are different",
+      bullets: [
+        "Interest: federal loans have a fixed rate. Many private loans have a rate that can go up.",
+        "Credit: Direct Subsidized and Unsubsidized Loans don't need a credit check or a cosigner. Private lenders usually check credit, and many students need a cosigner.",
+        "Trouble paying: federal loans have ways to lower or pause payments. With a private loan, it depends on the lender.",
+        "Limits: the federal reduction for taking fewer credits doesn't apply to private loans on any school calendar. The lender sets its own rules.",
+      ],
+      paragraphs: [
+        "The Consumer Financial Protection Bureau says it's generally best to use grants, scholarships, and federal student loans before private loans.",
+      ],
+    },
+    {
+      heading: "Your rights with a private student loan",
+      bullets: [
+        "You must sign a self-certification form before the loan is final. Your school can help you with the numbers on it.",
+        "After you're approved, you have 30 days to accept. The lender generally can't change the rate or terms during that time, except for changes the law allows.",
+        "After you get the final loan disclosure, you have three business days to cancel. The lender can't send the money until that time is over.",
+      ],
+    },
+    {
+      heading: "What to ask your aid office",
+      bullets: [
+        "Is there any grant, scholarship, or work-study I haven't used?",
+        "Have I reached my federal limit for this year?",
+        "If I add credits, will you calculate my federal loan again?",
+      ],
+    },
+  ],
+  examples: ["full-time-is-6-taking-3-credits", "spring-loan-zero-below-half-time", "one-class-in-spring"].map(example),
+  sources: [
+    EXAMPLE_SOURCES.faq,
+    {
+      label: "Consumer Financial Protection Bureau: federal and private student loans",
+      url: "https://www.consumerfinance.gov/ask-cfpb/what-are-the-main-differences-between-federal-student-loans-and-private-student-loans-en-545/",
+    },
+    {
+      label: "Consumer Financial Protection Bureau: choose a student loan",
+      url: "https://www.consumerfinance.gov/paying-for-college/choose-a-student-loan/",
+    },
+    {
+      label: "12 CFR 1026.48 on eCFR (private student loan rights)",
+      url: "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-F/section-1026.48",
+    },
+  ],
+  audience: "student",
+};
+
+const professional = figures("professional-9-credits-each-term");
+const profLimit = lookupLimits("g10", "independent", false, false).unsub;
+
+export const NURSING_GUIDE: QuestionGuide = {
+  slug: "nursing-professional-degree-loan-limits",
+  title: "Is Nursing a Professional Degree for Student Loans?",
+  description:
+    "MSN, DNP, and DNAP nursing programs are on ED's interim professional degree list for 2026-27. See the loan limits and why the list could still change.",
+  question: "Is nursing a professional degree for student loans?",
+  crumb: "Nursing loan limits",
+  answer: `For now, yes for programs that award an MSN, DNP, or DNAP. They're on the Department of Education's interim list, so the full-time limit is ${usd(profLimit)} a year instead of ${usd(gradLimit)}. The list could change because of a court case.`,
+  sections: [
+    {
+      heading: "Which nursing programs are on the list?",
+      table: {
+        caption: "Department of Education interim list, last updated October 30, 2026",
+        head: ["Degree", "Program", "Code"],
+        rows: [
+          ["MSN", "Registered Nursing", "51.3801"],
+          ["DNP", "Nursing Practice", "51.3818"],
+          ["DNAP", "Nurse Anesthetist", "51.3804"],
+        ],
+      },
+      paragraphs: [
+        "The MSN and DNP entries also cover other programs that award the same degree and share the first four digits of the code, 51.38.",
+        "The list doesn't name nurse practitioner programs, nursing PhDs, post-master's certificates, or bachelor's degrees. A nurse practitioner program that awards an MSN or DNP under a 51.38 code appears to be covered. Ask your school for your program's code and how it's treated.",
+      ],
+    },
+    {
+      heading: "Why could this change?",
+      paragraphs: [
+        "On June 24, 2026, a federal court paused part of the rule that defines a professional degree while a lawsuit continues. The Department then made this interim list, and says it may change as the cases proceed.",
+        "The Department also says schools may want to consider using the lower graduate limits during the lawsuit. Your school may offer less than the professional limit.",
+      ],
+    },
+    {
+      heading: "What if I take fewer credits?",
+      paragraphs: [
+        `The limit goes down with your credits. For example, at 9 credits a term when full time is 12, the professional limit becomes ${usd(professional.limit)} for the year.`,
+        "If you have the loan limit exception, the earlier limits apply instead. Your school must confirm it.",
+      ],
+    },
+    { heading: "Does this apply to my school's calendar?", bullets: CALENDAR_NOTES },
+  ],
+  examples: ["professional-9-credits-each-term", "graduate-6-credits-each-term"].map(example),
+  sources: [
+    {
+      label: "Department of Education interim list of professional degrees (updated October 30, 2026)",
+      url: "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-29/update-list-professional-degree-programs-due-court-order-updated-oct-30-2026",
+    },
+    {
+      label: "Court opinion, June 24, 2026: American Association of Nurse Practitioners v. McMahon (copy hosted by Reuters)",
+      url: "https://fingfx.thomsonreuters.com/gfx/legaldocs/egpbwybjyvq/06242026studentloan.pdf",
+    },
+    EXAMPLE_SOURCES.regulation,
+    EXAMPLE_SOURCES.faq,
+  ],
+  audience: "student",
+};
+
+export const QUESTION_GUIDES = [HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, FORMULA_GUIDE, PRIVATE_LOAN_GUIDE, NURSING_GUIDE];
 export const guideUrl = (g: QuestionGuide) => `https://sor.myproduct.life/guides/${g.slug}`;
