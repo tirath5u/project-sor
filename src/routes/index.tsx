@@ -40,6 +40,7 @@ const QUESTIONS = ["graduate-6-credits-each-term", "one-class-in-spring", "senio
 const GUIDES = [
   { slug: "graduate-student-loans-2026-27", title: "Graduate and professional limits", line: "What you can borrow at each credit load" },
   { slug: "what-is-half-time-enrollment", title: "What counts as half time", line: "And why a lighter term can pay $0" },
+  { slug: "failed-class-student-loan", title: "Failed a class", line: "Why an F doesn't shrink your loan by itself" },
   { slug: "parent-plus-loan-limits-2026-27", title: "Parent PLUS limits", line: "The yearly and total limits for parents" },
   { slug: "nursing-professional-degree-loan-limits", title: "Nursing programs", line: "Which degrees get the professional limit" },
   { slug: "before-a-private-student-loan", title: "Before a private loan", line: "Three things to check with your school" },

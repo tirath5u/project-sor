@@ -328,5 +328,70 @@ export const NURSING_GUIDE: QuestionGuide = {
   audience: "student",
 };
 
-export const QUESTION_GUIDES = [HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, FORMULA_GUIDE, PRIVATE_LOAN_GUIDE, NURSING_GUIDE];
+export const FAILED_CLASS_GUIDE: QuestionGuide = {
+  slug: "failed-class-student-loan",
+  title: "I Failed a Class. Does That Shrink My Student Loan?",
+  description:
+    "An F or incomplete doesn't lower your federal loan limit by itself. See what counts, when an F is treated differently, and what to ask your aid office.",
+  question: "I failed a class. Does that shrink my loan?",
+  crumb: "Failed a class",
+  answer:
+    "Not by itself. Your federal loan limit follows the credits you were enrolled in, not the credits you passed. If you kept attending and earned an F, an incomplete, or no credit, that class can still count.",
+  sections: [
+    {
+      heading: "What the Department of Education says",
+      paragraphs: [
+        "The Department's FAQ asks if a school must cut a student's spring payment because the student failed a fall class. It says the school \"may not need to reduce the Spring disbursement solely because the student received an earned 'F', incomplete, or no-credit grade in the prior semester.\"",
+        "It also says an F or incomplete \"generally does not mean that the student was not enrolled in the course.\"",
+      ],
+    },
+    {
+      heading: "How the credits are counted",
+      paragraphs: [
+        "Say full time is 12 credits a term. You take 12 in fall, keep attending, and fail one 3-credit class. Fall generally still counts as 12, not 9.",
+        "If you also take 12 in spring, you have 24 of 24 credits and there's no reduction. If you take only 9 in spring, you have 21 of 24, or 88%. That drop comes from the lighter spring, not from the F.",
+      ],
+    },
+    {
+      heading: "When an F is different",
+      bullets: [
+        "You stopped attending. An F for not attending isn't the same as an F you earned. If you stopped going to all your classes, your school may decide you withdrew, and some aid may have to be returned.",
+        "You never started the class. Ask your school if it still counts those credits.",
+        "You dropped the class. Dropping lowers your credits, so your school may have to calculate your limit again before your next loan payment.",
+      ],
+    },
+    {
+      heading: "Your grades can still affect your aid",
+      paragraphs: [
+        "Schools also check satisfactory academic progress, which looks at your grades and, in most programs, how many of your credits you complete. An F can hurt both. If you don't meet your school's standard, you could lose aid, and that's separate from the loan reduction.",
+        "You can usually get federal aid to retake a class you failed. Ask if the repeated credits will count in your enrollment.",
+      ],
+    },
+    {
+      heading: "What to ask your aid office",
+      bullets: [
+        "How many fall credits did you count for me?",
+        "Is my F recorded as earned, or as not attending?",
+        "Am I still meeting satisfactory academic progress?",
+        "Will my spring loan change? If so, what percentage did you use?",
+      ],
+    },
+    { heading: "Does this apply to my school's calendar?", bullets: CALENDAR_NOTES },
+  ],
+  examples: ["credits-changed-after-fall-loan-paid", "one-class-in-spring", "first-year-9-credits-each-term"].map(example),
+  sources: [
+    { ...EXAMPLE_SOURCES.faq, label: `${EXAMPLE_SOURCES.faq.label}, question 18` },
+    {
+      label: "2026-27 FSA Handbook, Volume 5, Chapter 2 (failing grades and withdrawal)",
+      url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol5/ch2-steps-return-title-iv-aid-calculation-part-1",
+    },
+    {
+      label: "2026-27 FSA Handbook, Volume 1, Chapter 1 (academic progress and retaking classes)",
+      url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch1-school-determined-requirements",
+    },
+  ],
+  audience: "student",
+};
+
+export const QUESTION_GUIDES = [HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, FORMULA_GUIDE, PRIVATE_LOAN_GUIDE, NURSING_GUIDE, FAILED_CLASS_GUIDE];
 export const guideUrl = (g: QuestionGuide) => `https://sor.myproduct.life/guides/${g.slug}`;

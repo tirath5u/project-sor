@@ -147,6 +147,10 @@ function LtftGuide() {
             <Link to="/guides/before-a-private-student-loan" className={linkClass}>
               what to check first
             </Link>
+            . If you got an F or an incomplete, see{" "}
+            <Link to="/guides/failed-class-student-loan" className={linkClass}>
+              if a failed class shrinks your loan
+            </Link>
             .
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
