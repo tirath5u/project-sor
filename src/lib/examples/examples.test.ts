@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildSitemapXml } from "@/lib/seo/sitemap";
-import { WORKED_EXAMPLES, exampleContent, findExample, termName } from "./examples";
+import { WORKED_EXAMPLES, exampleContent, findExample, termName, visibleVideo } from "./examples";
 
 /** Reviewed amounts: [percent, year limit, term totals]. An engine change that moves one must be reviewed here. */
 const REVIEWED: Record<string, [string, number, number[]]> = {
@@ -88,5 +88,20 @@ describe("worked examples", () => {
       .join("\n");
     expect(all).not.toMatch(/[\u2013\u2014]/);
     expect(all).not.toMatch(/\b(lost|maximize|unlock|loophole)\b/i);
+  });
+});
+
+describe("scheduled videos", () => {
+  it("shows a video only from its YouTube release time", () => {
+    const e = findExample("does-my-percentage-round-up")!;
+    expect(e.video?.publicAt).toBe("2026-12-26T17:00:00Z");
+    expect(visibleVideo(e, Date.parse("2026-12-26T16:59:00Z"))).toBeUndefined();
+    expect(visibleVideo(e, Date.parse("2026-12-26T17:00:00Z"))?.youtubeId).toBe("LuaMK1E85Rg");
+  });
+  it("keeps already public videos visible and gives every video its own example", () => {
+    expect(visibleVideo(findExample("spring-loan-zero-below-half-time")!, 0)?.youtubeId).toBe("vSZumvIzx1A");
+    const ids = WORKED_EXAMPLES.flatMap((e) => (e.video ? [e.video.youtubeId] : []));
+    expect(ids).toHaveLength(9);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

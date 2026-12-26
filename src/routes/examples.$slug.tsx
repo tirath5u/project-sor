@@ -17,20 +17,22 @@ import {
   termName,
   usd,
   type ExampleVideo,
+  visibleVideo,
 } from "@/lib/examples/examples";
 
 export const Route = createFileRoute("/examples/$slug")({
   loader: ({ params }) => {
-    if (!findExample(params.slug)) throw notFound();
-    return { slug: params.slug };
+    const example = findExample(params.slug);
+    if (!example) throw notFound();
+    return { slug: params.slug, showVideo: Boolean(visibleVideo(example)) };
   },
-  head: ({ params }) => {
+  head: ({ params, loaderData }) => {
     const example = findExample(params.slug);
     if (!example)
       return { meta: [{ title: "Example not found" }, { name: "robots", content: "noindex" }] };
     const url = `${EXAMPLES_URL}/${example.slug}`;
     const { answer } = exampleContent(example);
-    const video = example.video && {
+    const video = loaderData?.showVideo && example.video && {
       "@context": "https://schema.org",
       "@type": "VideoObject",
       name: example.question,
@@ -110,7 +112,7 @@ function VideoPlayer({ video, title }: { video: ExampleVideo; title: string }) {
 }
 
 function ExamplePage() {
-  const { slug } = Route.useLoaderData();
+  const { slug, showVideo } = Route.useLoaderData();
   const example = findExample(slug)!;
   const { figures, answer, why } = exampleContent(example);
   const graduate = example.audience === "Graduate";
@@ -139,7 +141,7 @@ function ExamplePage() {
           </p>
         </section>
 
-        {example.video ? (
+        {showVideo && example.video ? (
           <VideoPlayer key={slug} video={example.video} title={example.question} />
         ) : null}
 

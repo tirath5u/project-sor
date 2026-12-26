@@ -62,11 +62,26 @@ export interface ExampleFigures {
   gradPlusHandbook?: number;
 }
 
-/** Added once a video is public. Nothing loads from YouTube until the visitor presses play. */
+/**
+ * A video for a worked example. Nothing loads from YouTube until the visitor presses play.
+ * publicAt is the scheduled YouTube release time (UTC, from the channel's own schedule):
+ * the page shows the video only from then on, so a scheduled video can be added ahead of time.
+ */
 export interface ExampleVideo {
   youtubeId: string;
   uploadDate: string;
+  publicAt?: string;
 }
+
+/** The example's video if it is public at `now`, otherwise undefined. */
+export const visibleVideo = (e: { video?: ExampleVideo }, now: number = Date.now()): ExampleVideo | undefined =>
+  e.video && (!e.video.publicAt || Date.parse(e.video.publicAt) <= now) ? e.video : undefined;
+
+const scheduled = (youtubeId: string, publicAt: string): ExampleVideo => ({
+  youtubeId,
+  uploadDate: publicAt.slice(0, 10),
+  publicAt,
+});
 
 export interface WorkedExample {
   slug: string;
@@ -238,6 +253,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       split: "proportional",
       patch: { coa: 80000 },
     }),
+    video: scheduled("wkXsvTJLyEo", "2027-01-11T17:00:00Z"),
     answer: (f) =>
       `The year's limit is ${usd(f.limit)} instead of ${usd(f.fullLimit)}, because 9 of 12 credits each term is ${f.share} of full time.`,
     why: (f) => [
@@ -257,6 +273,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     student:
       "New graduate student taking 7 credits a term. Full time is 9 credits a term. The school splits the limit equally.",
     input: graduate([7, 7]),
+    video: scheduled("TD3-7sdqWe8", "2027-01-05T17:00:00Z"),
     answer: (f) =>
       `No. The limit follows your actual share of full time. At 7 of 9 credits each term, that's ${f.share}, or ${usd(f.limit)} for the year.`,
     why: (f) => [
@@ -280,6 +297,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     student:
       "New graduate student. Full time is 9 credits a term. The school splits the limit by credits.",
     input: graduate([6, 6], { split: "proportional" }),
+    video: scheduled("LuaMK1E85Rg", "2026-12-26T17:00:00Z"),
     answer: (f) =>
       `It rounds to the nearest whole percent, so ${f.rawShare} becomes ${f.share}. That makes the year's limit ${usd(f.limit)}.`,
     why: (f) => [
@@ -309,6 +327,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       credits: [3, 3],
       patch: { coa: 30000 },
     }),
+    video: scheduled("QFuB268-Dfg", "2027-01-01T17:00:00Z"),
     answer: (f) =>
       `Yes. Three credits is exactly half time here, and half time is enough for a loan payment. The year's limit is ${usd(f.limit)}.`,
     why: (f) => [
@@ -327,6 +346,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     student:
       "Dependent first-year undergraduate with enough financial need for the full Subsidized amount. Full time is 12 credits a term.",
     input: studentCase({ grade: "g1", credits: [9, 9] }),
+    video: scheduled("RXPxGSYWGWc", "2027-01-09T17:00:00Z"),
     answer: (f) =>
       `The year's limit is ${usd(f.limit)}: ${usd(f.sub)} Subsidized and ${usd(f.unsub)} Unsubsidized. The full-time limit is ${usd(f.fullLimit)}.`,
     why: (f) => [
@@ -349,6 +369,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     student:
       "Dependent second-year undergraduate taking 6 credits in Fall and 12 in Spring. Full time is 12 credits a term. The school splits the limit equally.",
     input: studentCase({ grade: "g2", credits: [6, 12] }),
+    video: scheduled("OoiDgOK-PrY", "2026-12-28T17:00:00Z"),
     answer: (f) =>
       `The limit is set for the whole year, not for each term. This school splits ${usd(f.limit)} equally, so Fall is ${usd(f.terms[0].total)} and Spring is ${usd(f.terms[1].total)}.`,
     why: (f) => [
@@ -411,6 +432,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     student:
       "Independent third-year undergraduate with enough financial need for the full Subsidized amount. Full time is 12 credits a term.",
     input: studentCase({ grade: "g3", dependency: "independent", credits: [9, 9] }),
+    video: scheduled("Lmzp89zPCEY", "2027-01-03T17:00:00Z"),
     answer: (f) =>
       `The year's limit is ${usd(f.limit)}: ${usd(f.sub)} Subsidized and ${usd(f.unsub)} Unsubsidized.`,
     why: (f) => [
@@ -501,6 +523,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       split: "proportional",
       patch: { loanLimitException: true, coa: 48000, requestedGradPlus: 48000 },
     }),
+    video: scheduled("oIlkBZV43XA", "2027-01-13T17:00:00Z"),
     answer: (f) =>
       `Yes. The exception keeps the earlier loan limits, including Grad PLUS, but taking fewer credits than full time still reduces them. The Unsubsidized limit here is ${usd(f.unsub)} instead of ${usd(f.fullLimit)}.`,
     why: (f) => [
