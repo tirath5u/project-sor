@@ -57,6 +57,24 @@ it("tries again after an unreadable form or a brief service error, but not after
   } finally { log.mockRestore(); }
 });
 
+it("asks once more without the optional settings when the service answers 400, but not when it says the balance is used up", async () => {
+  const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const error = (message: string) => Anthropic.APIError.generate(400, undefined, message, new Headers());
+    const model = vi.fn().mockRejectedValueOnce(error("no")).mockResolvedValueOnce(response(form));
+    expect((await (await handleAsk(request(), deps(model))).json()).answer).toContain("$13,735");
+    expect(model.mock.calls[0]![0].thinking).toBeDefined();
+    expect(model.mock.calls[1]![0].thinking).toBeUndefined();
+    expect(model.mock.calls[1]![0].output_config).toBeUndefined();
+    const always = vi.fn().mockRejectedValue(error("no"));
+    expect((await (await handleAsk(request(), deps(always))).json()).answer).toBe(couldNotRead);
+    expect(always).toHaveBeenCalledTimes(2);
+    const empty = vi.fn().mockRejectedValue(error("Your credit balance is too low"));
+    expect((await (await handleAsk(request(), deps(empty))).json()).answer).toBe(couldNotRead);
+    expect(empty).toHaveBeenCalledOnce();
+  } finally { log.mockRestore(); }
+});
+
 const exactForm = (stated: object) => JSON.stringify({ topics: [], wantsEstimate: true, level: "notStated", year: "notStated", dependency: "notStated", terms: [], fullTimePerTerm: -1, fullTimePerYear: -1, fullTimeUnknown: "notStated", numberOfTerms: -1, summer: { credits: -1, fullTime: -1 }, singleTermLoan: "notStated", interimException: "notStated", costOfAttendance: -1, otherAid: -1, financialNeed: -1, gradPlusRequest: -1, alreadyPaid: -1, lifetimeLeft: -1, notSubsidized: "notStated", distribution: "notStated", calendar: "notStated", ...stated });
 
 it("asks for the exact form after a cut-off reply, and goes back to the plain request if the service refuses it", async () => {
