@@ -31,8 +31,12 @@ const matches: [TopicId, RegExp, RegExp?][] = [
   ["creditsThatCount", /\b(?:repeat\w*|retak\w*|audit\w*|co-?ops?|internships?|electives?|remedial)\b.*\b(?:count|credits?|full[- ]?time)\b|\bdo\b.*\b(?:audited|repeated|elective)\b.*\bcount\b/],
   ["midYearChange", /\b(?:go (?:back )?up|increase|get more)\b.*\b(?:more|add\w*|extra) (?:class(?:es)?|courses?|credits?)\b/],
   ["checkMySchool", /\bwho (?:do|should|can) i (?:call|ask|talk to|contact|email)\b/],
+  ["futureChange", /\b(?:permanent|temporary|go away|going away|forever|every year|next year too)\b/],
+  ["belowHalfTime", /\b(?:least|minimum|fewest|lowest|how many)\b.*\b(?:credits?|class(?:es)?|units?)\b.*\bloans?\b/, /\bfull\b/],
+  ["midYearChange", /\bhow (?:do|can) i (?:get|keep) (?:the |my )?(?:full|whole|max\w*)\b/, /\bexception\b/],
   ["rounding", /\bround(?:s|ed|ing)?\b/],
   ["exactCredits", /\bbrackets?\b|\bthree[- ]quarter/],
+  ["fullTimeDefinition", /\bhow many (?:credits?|hours|units|classes)\b.*\bfull[- ]?time\b/, /\bhow much\b|\bif\b/],
   ["fullTimeDefinition", /\b(?:who|what)\b.*\b(?:counts? as|decides?|sets?|considered|is)\b.*\bfull[- ]?time\b/, /\bhow much\b|\bif\b/],
   ["codReporting", /\bcod\b|\bcommon origination\b/],
   ["costOfAttendance", /\bcost of attendance\b|\bcoa\b/],
@@ -49,6 +53,11 @@ const matches: [TopicId, RegExp, RegExp?][] = [
 
 export function pickTopic(latest: string): TopicId | null {
   const t = latest.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
+  // These carry numbers but ask how a rule works, not for an amount.
+  if (!/\bhow much\b|\bborrow\b|\$/.test(t) && t.length <= 300) {
+    if (/\b(?:first|second|last) (?:\d{1,2}|seven|eight|five)[- ]weeks?\b|\b(?:\d{1,2}|seven|eight|five)[- ]week (?:class(?:es)?|courses?|sessions?)\b|\bmini-?mesters?\b/.test(t)) return "modules";
+    if (/\b(?:still|be|am i|considered|counted? as) (?:be |considered )?full[- ]?time\b/.test(t) && /\?|\bright\b|\bcan i\b|\bam i\b/.test(t) && !/\bloan (?:amount|limit)\b|\b(?:fall|spring)\b/.test(t)) return "fullTimeDefinition";
+  }
   // Someone who gave credits or dollars asked about their own case, which a general answer could miss.
   if (/\d\s*(?:credits?|hours?|units?)\b|\$\s?\d|(?<![\d-])\d{1,2}(?![\d-])\D+(?<![\d-])\d{1,2}(?![\d-])/.test(t) || t.length > 300) return null;
   if (/^(?:hi|hello|hey)(?: there| ed)?[\s.!]*$/.test(t)) return "start";

@@ -58,6 +58,9 @@ function logFailure(error: unknown) {
   console.warn("Ask SOR failure", { status: error.status ?? null, type: body?.error?.type ?? null, requestId: error.requestID ?? null });
 }
 
+/** A one-word cause for test runs, never the message itself. */
+const refusedFor = (error: { message: string }) => /balance|insufficient|quota|billing|spend|usage limit|credits? (?:is|are|has|have|exhausted)/i.test(error.message) ? "_balance" : "";
+
 export async function handleAsk(request: Request, deps = {
   key: apiKey(),
   reserve,
@@ -108,7 +111,7 @@ export async function handleAsk(request: Request, deps = {
     const content = JSON.stringify({ earlierStudentMessages: student.slice(0, -1), lastReplyShown: asked, latestStudentMessage: student.at(-1) })
       + "\n\nFill in the form for latestStudentMessage. Do not answer it, even when it is off topic. Reply with only the JSON object.";
     const started = Date.now();
-    let answered = false, detail = "stopped", exact = false, exactRefused = false;
+    let answered = false, detail = "stopped", exact = false, exactRefused = false, simple = false;
     // For test runs only: how each try ended, without any of its text.
     const tries: { exact: boolean; ended: string; tokens?: number; ms: number }[] = [];
     const finish = async (reading: Reading, readBy: "service" | "rules") => {
@@ -128,21 +131,25 @@ export async function handleAsk(request: Request, deps = {
     try {
       // Up to two more tries cover an unreadable form or a brief service error, unless the visitor has already waited long
       // or the fixed rules can read the question. With no fixed rules to fall back on, the service gets twice the room.
-      for (let attempt = 0; attempt < (plain ? 1 : 3) && Date.now() - started < 25_000; attempt++) {
+      let attempts = plain ? 1 : 3;
+      for (let attempt = 0; attempt < attempts && Date.now() - started < 25_000; attempt++) {
         let response;
         const began = Date.now();
         try {
           response = await model.create({
-            model: MODEL, max_tokens: plain ? 1500 : 3000, thinking: { type: "adaptive" }, output_config: { effort: "medium", ...(exact ? { format: readingFormat } : {}) },
+            model: MODEL, max_tokens: plain ? 1500 : 3000,
+            ...(simple ? {} : { thinking: { type: "adaptive" as const }, output_config: { effort: "medium" as const, ...(exact ? { format: readingFormat } : {}) } }),
             system: [{ type: "text", text: readerPrompt, cache_control: { type: "ephemeral" } }],
             messages: [{ role: "user", content: exact ? `${content} ${readingFormatNote}` : content }],
           }, { timeout: plain ? 12_000 : 20_000 });
         } catch (error) {
           logFailure(error);
-          detail = error instanceof Anthropic.APIError ? `service_${error.status ?? "unreachable"}` : "error";
+          detail = error instanceof Anthropic.APIError ? `service_${error.status ?? "unreachable"}${refusedFor(error)}` : "error";
           tries.push({ exact, ended: detail, ms: Date.now() - began });
           // If the service will not take the exact shape, go back to the plain request.
           if (exact && error instanceof Anthropic.APIError && error.status === 400) { exact = false; exactRefused = true; continue; }
+          // The service may have stopped taking one of the optional settings, so ask once more without them.
+          if (!simple && error instanceof Anthropic.APIError && error.status === 400 && !refusedFor(error)) { simple = true; exactRefused = true; attempts++; continue; }
           if (error instanceof Anthropic.APIError && (error.status === undefined || error.status === 429 || error.status >= 500)) continue;
           break;
         }

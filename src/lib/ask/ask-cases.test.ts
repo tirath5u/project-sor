@@ -287,3 +287,13 @@ it("live round 7: a loan total given without a verb is still checked", () => {
   for (const text of ["dependent junior with a 7500 loan limit, 9 credits each term, 12 is full time", "dependent junior with family income of 60000, 9 credits each term, 12 is full time, can i get loans", "dependent junior, 9 credits each term, 12 is full time, with tuition of 30000 how much in loans"])
     expect([text, say(text).includes("Check this")]).toEqual([text, false]);
 });
+
+it("service outage 12/26: the backup covers the questions it could not place", async () => {
+  const { pickTopic } = await import("./plain-topics");
+  for (const [q, topic] of [
+    ["is this reduction permanent?", "futureChange"], ["how do i get the full 20500", "midYearChange"], ["what's the least credits i can take and still get a loan", "belowHalfTime"],
+    ["i take 6 credits in the first 8 weeks and 6 in the second 8 weeks, am i full time?", "modules"],
+    ["my advisor says i can take 9 credits and still be full time because im in my last semester, is that right for loans?", "fullTimeDefinition"],
+    ["grad student, 6 credits fall and 9 spring, how much can i borrow and am i full time?", null], ["how many credits is full time for a loan", "fullTimeDefinition"],
+  ] as const) expect([q, pickTopic(q)]).toEqual([q, topic]);
+});
