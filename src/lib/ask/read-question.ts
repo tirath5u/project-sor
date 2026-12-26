@@ -164,6 +164,22 @@ const forTheYear = (text: string, credits: number) =>
   new RegExp(`(?<![\\d.])${credits}\\s*(?:credits?|hours?|units?)?\\s*(?:a|per|each|every|for the|in the|this|total for the)\\s+(?:academic |school |whole |full )?year\\b`, "i").test(text) && !everyTerm(text, credits);
 
 /** Read "10 credits this fall and 12 next spring" when the form missed it. Each season must appear once, with one clear number. */
+/** "6 credits both terms", for when the form left the credits out. */
+function sameEachTerm(text: string, count: number) {
+  if (/\b(?:drop\w*|chang\w*|add\w*|instead|winter|summer|if)\b/i.test(text)) return undefined;
+  const found = [...text.matchAll(/(?<![\d$.,])(\d{1,2})\s*(?:credits?|hours?|units?)\s*(?:in |for )?(?:each|every|per|a|both)\s+(?:semester|term|quarter|trimester)s?\b/gi)].map((m) => Number(m[1])).filter((n) => everyTerm(text, n));
+  return found.length === 1 ? Array.from({ length: count }, () => ({ credits: found[0], fullTime: undefined })) : undefined;
+}
+
+/** The one year or dependency the student wrote, for when the form left it out. */
+const onlyOne = <T extends string>(text: string, options: [T, RegExp][]) => {
+  const found = options.filter(([, pattern]) => pattern.test(text));
+  return found.length === 1 ? found[0][0] : undefined;
+};
+const writtenYear = (text: string) => onlyOne(text, [["first", /\b(?:first|1st)[- ]year\b|\bfresh(?:man|men)\b/i], ["second", /\b(?:second|2nd)[- ]year\b|\bsophomore\b/i], ["thirdOrHigher", /\b(?:third|3rd|fourth|4th)[- ]year\b|\bjunior\b|\bsenior\b/i]]);
+const writtenDependency = (text: string) => /\b(?:not|or|if)\b[^.,;]{0,15}\b(?:in)?depend[ae]nt\b/i.test(text) ? undefined
+  : onlyOne(text, [["dependent", /\bdepend[ae]nt\b/i], ["independent", /\bindepend[ae]nt\b/i]]);
+
 function fallAndSpring(text: string) {
   if (/\b(?:drop\w*|chang\w*|add\w*|instead|winter)\b/i.test(text)) return undefined;
   const credits = ["fall", "spring"].map((season) => {
@@ -189,12 +205,22 @@ function halfPaid(text: string) {
   return Math.round(Number(found[1]!.replaceAll(",", "")) / 2);
 }
 
-/** Loans the student says they already have from before, such as "i already owe 90000 in grad loans". The largest one, if several. */
-/** The student says a loan for this year was already paid, with or without the amount. "Paid off" is repayment. */
-export const loanWasPaid = (text: string) => text.toLowerCase().split(/[.?!;\n]+/).some((s) =>
-  /\b(?:loans?|aid|money|disbursement)\s+(?:(?:had|has|have|was|were|is|got|already|been|just)\s+){0,4}(?:paid|disbursed|released)\b(?! off)/.test(s)
-  && !/\b(?:before|until|unless|if|when will|will be|not|never|yet|\w+n't)\b/.test(s) && !/\blast year\b/.test(s));
+/** Ways a student says this year's loan already arrived. "Paid off" is repayment, and "got my loan offer" is not a payment. */
+const arrived = [
+  /\b(?:loans?|aid|money|refund|disbursement)\s+(?:(?:had|has|have|was|were|is|got|already|been|just)\s+){0,4}(?:paid|disbursed|released|came in|come in|arrived|went through)\b(?! off)/g,
+  /\b(?:got|gotten|received)\s+(?:my|the)\s+(?:(?:fall|first|spring|student|federal|direct|whole|full|semester|term)(?:'s)?\s+){0,3}(?:loans?|refund|disbursement)\b(?!\s+(?:money\s+)?(?:offers?|awards?|letters?|limits?|amounts?|estimates?|approv\w+|denied|cut|reduced|lowered|cancel\w+|packages?|emails?|notices?))/g,
+];
+/** The last of these words before the payment decides: "drop after my loan was paid" was paid, "if my loan was paid" may not be. */
+const paymentCue = /\b(?:after|since|because|and|but|then|so|before|until|unless|if|when|once|whether|not|never|is|was|will|would|does|do|did|has|\w+n't)\b|,/g;
 
+/** The student says a loan for this year was already paid, with or without the amount. */
+export const loanWasPaid = (text: string) => text.toLowerCase().replaceAll("\u2019", "'").split(/[.?!;\n]+/).some((s) =>
+  !/\blast year\b/.test(s) && arrived.some((way) => [...s.matchAll(way)].some((found) => {
+    const cue = s.slice(0, found.index).match(paymentCue)?.at(-1);
+    return cue === undefined || /^(?:after|since|because|and|but|then|so|,)$/.test(cue);
+  })));
+
+/** Loans the student says they already have from before, such as "i already owe 90000 in grad loans". The largest one, if several. */
 function owedBefore(text: string) {
   // "with 25000 in loans" has no verb.
   const found = text.split(/[;!?\n]|\.(?!\d)|,(?!\d)|\bbut\b/i).filter((part) => /\b(?:owe|owed|debt|borrowed|have|took(?: out)?|taken(?: out)?|with|already|total)\b/i.test(part) && /\b(?:owe|owed|debt|in (?:\w+ ){0,3}loans?|loans?|borrowed)\b/i.test(part)
@@ -253,7 +279,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   if (terms?.length === 1 && !oneTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
   // Credits for the whole year do not say how many are in each term.
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
-  if (!terms?.length && !oneTermLoan) terms = fallAndSpring(studentText);
+  if (!terms?.length && !oneTermLoan) terms = fallAndSpring(studentText) ?? (reading.topics.includes("whoIsCovered") ? sameEachTerm(studentText, reading.numberOfTerms ?? (/\bquarters?\b/i.test(studentText) ? 3 : 2)) : undefined);
   const money = (n: number | undefined, none: RegExp) => stated(n) || (n === 0 && says(none)) ? n : undefined;
   // "Why is it 83% and not half?" is about their own credits. The estimate shows that division; the general rounding text does not.
   const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
@@ -271,8 +297,8 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
-    dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : undefined,
-    year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year : undefined,
+    dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : reading.level === "undergraduate" && !reading.dependency ? writtenDependency(studentText) : undefined,
+    year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year ?? (reading.level === "undergraduate" ? writtenYear(studentText) : undefined) : undefined,
     owedBefore: owedBefore(studentText),
     loanWasPaid: loanWasPaid(studentText) || undefined,
     fullTimePerTerm,
