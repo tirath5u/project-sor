@@ -1,21 +1,21 @@
-2 findings remain failing after verification on 2026-12-24.
+2 findings are failing in the refreshed SEO foundations review.
 
 | Finding | Level | State |
 | --- | --- | --- |
 | Crawler rules need attention | mid | failing |
 | Sitemap needs attention | mid | failing |
-| Some public pages lack a clear page heading | mid | fixed |
-| Some previews use the homepage address | low | fixed |
-| Google Search Console isn't fully set up | low | fixed |
+| Home page is reachable | low | passing |
+| AI assistants can see your site as markdown | low | passing |
+| Search engines see your fully-rendered pages | low | passing |
+| Page basics are set | low | passing |
+| Site icon is set up for search | low | passing |
+| Home page search metadata is set | low | passing |
+| Social preview basics are set | low | passing |
 
-## Verified outcomes
+## Important hostname conflict
 
-- Browser checks of all 46 sitemap pages in preview confirmed exactly one visible main heading and one page-specific Open Graph URL matching the canonical URL.
-- Tirath's Google Search Console lists https://sor.myproduct.life/ as siteOwner. Its sitemap was downloaded on 2026-12-23 at 06:36 UTC and is processed, with 46 submitted URLs, zero errors and zero warnings. This does not establish indexing for all pages.
-- The three stale findings above were marked fixed based on current evidence. No application source changes were necessary.
+Both failing findings recommend replacing sor.myproduct.life with project-sor.lovable.app. Your chosen main address is sor.myproduct.life, and the current crawler rules and sitemap already use it. Applying that recommendation would conflict with your choice. Any approved investigation will preserve sor.myproduct.life rather than change the address just to satisfy the scanner.
 
-## Remaining scanner conflicts
+The foundations checks are current as of 2026-12-26. The separate content, advanced metadata and Search Console scanners are stale and are not presented as current findings. This review does not establish Google indexing status.
 
-Both current HTTP findings demand project-sor.lovable.app rather than the owner's chosen main address, sor.myproduct.life. The live robots.txt points to https://sor.myproduct.life/sitemap.xml, and the sitemap uses that address. Changing these to the other hostname would reverse the owner's decision and recreate the canonical mismatch. They remain failing because no corrective change was warranted; neither was ignored or marked fixed.
-
-A separate attempt to inspect every published page with Python's HTTP client received HTTP 403, so full live-page metadata verification was not completed. All 46 preview checks passed. Nothing was published.
+No application changes have been made and nothing has been published.
