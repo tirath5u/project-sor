@@ -4,7 +4,7 @@
 
 # SEO fixes
 - [x] Verify the 2026-12-24 SEO review: all 46 preview headings and page-specific preview URLs pass; main-address Search Console sitemap is processed with zero errors and warnings. Resolve three stale findings.
-- [ ] Two current HTTP findings still demand the other hostname. Leave them failing rather than reverse the owner's chosen main address; waits on scanner recognition of sor.myproduct.life.
+- [ ] Two HTTP findings still demand the other hostname. Verified live robots and all 56 unique sitemap URLs on 2026-12-26; five sitemap tests pass. No site correction warranted. Waits on scanner recognition of the owner's chosen sor.myproduct.life address.
 - [x] Verify the reported public-page headings in the running app.
 - [x] Correct the sitemap and crawler sitemap directive to the published project origin.
 - [x] Verify both ownership tags render in preview and request publication.
