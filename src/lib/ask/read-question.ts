@@ -164,6 +164,22 @@ const forTheYear = (text: string, credits: number) =>
   new RegExp(`(?<![\\d.])${credits}\\s*(?:credits?|hours?|units?)?\\s*(?:a|per|each|every|for the|in the|this|total for the)\\s+(?:academic |school |whole |full )?year\\b`, "i").test(text) && !everyTerm(text, credits);
 
 /** Read "10 credits this fall and 12 next spring" when the form missed it. Each season must appear once, with one clear number. */
+/** "6 credits both terms", for when the form left the credits out. */
+function sameEachTerm(text: string, count: number) {
+  if (/\b(?:drop\w*|chang\w*|add\w*|instead|winter|summer|if)\b/i.test(text)) return undefined;
+  const found = [...text.matchAll(/(?<![\d$.,])(\d{1,2})\s*(?:credits?|hours?|units?)\s*(?:in |for )?(?:each|every|per|a|both)\s+(?:semester|term|quarter|trimester)s?\b/gi)].map((m) => Number(m[1])).filter((n) => everyTerm(text, n));
+  return found.length === 1 ? Array.from({ length: count }, () => ({ credits: found[0], fullTime: undefined })) : undefined;
+}
+
+/** The one year or dependency the student wrote, for when the form left it out. */
+const onlyOne = <T extends string>(text: string, options: [T, RegExp][]) => {
+  const found = options.filter(([, pattern]) => pattern.test(text));
+  return found.length === 1 ? found[0][0] : undefined;
+};
+const writtenYear = (text: string) => onlyOne(text, [["first", /\b(?:first|1st)[- ]year\b|\bfresh(?:man|men)\b/i], ["second", /\b(?:second|2nd)[- ]year\b|\bsophomore\b/i], ["thirdOrHigher", /\b(?:third|3rd|fourth|4th)[- ]year\b|\bjunior\b|\bsenior\b/i]]);
+const writtenDependency = (text: string) => /\b(?:not|or|if)\b[^.,;]{0,15}\b(?:in)?depend[ae]nt\b/i.test(text) ? undefined
+  : onlyOne(text, [["dependent", /\bdepend[ae]nt\b/i], ["independent", /\bindepend[ae]nt\b/i]]);
+
 function fallAndSpring(text: string) {
   if (/\b(?:drop\w*|chang\w*|add\w*|instead|winter)\b/i.test(text)) return undefined;
   const credits = ["fall", "spring"].map((season) => {
@@ -248,7 +264,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   if (terms?.length === 1 && !oneTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
   // Credits for the whole year do not say how many are in each term.
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
-  if (!terms?.length && !oneTermLoan) terms = fallAndSpring(studentText);
+  if (!terms?.length && !oneTermLoan) terms = fallAndSpring(studentText) ?? (reading.topics.includes("whoIsCovered") ? sameEachTerm(studentText, reading.numberOfTerms ?? (/\bquarters?\b/i.test(studentText) ? 3 : 2)) : undefined);
   const money = (n: number | undefined, none: RegExp) => stated(n) || (n === 0 && says(none)) ? n : undefined;
   // "Why is it 83% and not half?" is about their own credits. The estimate shows that division; the general rounding text does not.
   const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
@@ -266,8 +282,8 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
-    dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : undefined,
-    year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year : undefined,
+    dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : reading.level === "undergraduate" && !reading.dependency ? writtenDependency(studentText) : undefined,
+    year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year ?? (reading.level === "undergraduate" ? writtenYear(studentText) : undefined) : undefined,
     owedBefore: owedBefore(studentText),
     fullTimePerTerm,
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
