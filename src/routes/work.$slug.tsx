@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
-import { findCaseStudy, type CaseStudy } from "@/content/work";
+import { CASE_STUDIES, findCaseStudy, type CaseStudy } from "@/content/work";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -120,6 +120,24 @@ function CaseStudyPage() {
             )}
           </section>
         ) : null}
+
+        <section className="pt-2">
+          <h2 className="font-display text-lg font-semibold">More of my work</h2>
+          <ul className="mt-3 space-y-2 text-sm leading-6">
+            {CASE_STUDIES.filter((c) => c.slug !== study.slug).map((c) => (
+              <li key={c.slug}>
+                <Link to="/work/$slug" params={{ slug: c.slug }} className="text-primary underline-offset-2 hover:underline">
+                  {c.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/reconciliation" className="text-primary underline-offset-2 hover:underline">
+                Aid reconciliation learning lab
+              </Link>
+            </li>
+          </ul>
+        </section>
 
         <p className="pt-2 text-sm">
           <Link to="/work" className="text-primary underline-offset-2 hover:underline">

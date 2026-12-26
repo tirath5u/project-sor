@@ -11,9 +11,9 @@ import {
   EXAMPLES_LAST_REVIEWED,
   EXAMPLES_URL,
   EXAMPLE_SOURCES,
-  WORKED_EXAMPLES,
   exampleContent,
   findExample,
+  moreExamples,
   termName,
   usd,
   visibleVideo,
@@ -87,9 +87,7 @@ function ExamplePage() {
   const example = findExample(slug)!;
   const { figures, answer, why } = exampleContent(example);
   const graduate = example.audience === "Graduate";
-  const others = WORKED_EXAMPLES.filter(
-    (e) => e.audience === example.audience && e.slug !== slug,
-  ).slice(0, 4);
+  const others = moreExamples(example);
 
   return (
     <main id="main">

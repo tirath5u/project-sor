@@ -643,6 +643,13 @@ export function findExample(slug: string): WorkedExample | undefined {
   return WORKED_EXAMPLES.find((e) => e.slug === slug);
 }
 
+/** The next few examples for the same audience, wrapping around, so every example gets links from others. */
+export function moreExamples(example: WorkedExample, count = 4): WorkedExample[] {
+  const same = WORKED_EXAMPLES.filter((e) => e.audience === example.audience);
+  const at = same.findIndex((e) => e.slug === example.slug);
+  return [...same.slice(at + 1), ...same.slice(0, at)].slice(0, count);
+}
+
 export function exampleContent(example: WorkedExample) {
   const figures = exampleFigures(example.input);
   const before = example.before ? exampleFigures(example.before) : undefined;

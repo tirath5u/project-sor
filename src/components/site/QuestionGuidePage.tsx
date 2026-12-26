@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import { QUESTION_GUIDES_REVIEWED, guideUrl, type QuestionGuide } from "@/lib/guides/questionGuides";
+import { QUESTION_GUIDES, QUESTION_GUIDES_REVIEWED, guideUrl, type QuestionGuide } from "@/lib/guides/questionGuides";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 
 const h2 = "font-display text-xl font-semibold";
@@ -110,6 +110,17 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
             <Link to={staff ? "/methodology" : "/ask"}>{staff ? "Method and sources" : "Ask Ed"}</Link>
           </Button>
         </div>
+
+        <section className="min-w-0">
+          <h2 className={h2}>More guides</h2>
+          <ul className="mt-3 space-y-2 leading-7">
+            {QUESTION_GUIDES.filter((g) => g.slug !== guide.slug).map((g) => (
+              <li key={g.slug}>
+                <Link to={`/guides/${g.slug}` as "/guides/what-is-half-time-enrollment"} className={linkClass}>{g.question}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="min-w-0">
           <h2 className={h2}>Sources</h2>

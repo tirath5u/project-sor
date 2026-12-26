@@ -186,6 +186,12 @@ function McpGuidePage() {
             Connect to <code>https://sor.myproduct.life/mcp</code>. Availability and connection
             steps depend on the client and account.
           </p>
+          <p className="text-sm leading-6 text-muted-foreground">
+            How it was built:{" "}
+            <Link to="/work/$slug" params={{ slug: "sor-agent-contract" }} className="text-primary underline-offset-2 hover:underline">
+              Making a policy engine agent-callable
+            </Link>
+          </p>
         </section>
         <section className="grid gap-4 md:grid-cols-3">
           {["Connect the endpoint", "Describe the scenario", "Review the result"].map(
