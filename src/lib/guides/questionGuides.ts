@@ -348,7 +348,7 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
     {
       heading: "How the credits are counted",
       paragraphs: [
-        "Say full time is 12 credits a term. You take 12 in fall and fail one 3-credit class. Fall still counts as 12, not 9.",
+        "Say full time is 12 credits a term. You take 12 in fall, keep attending, and fail one 3-credit class. Fall generally still counts as 12, not 9.",
         "If you also take 12 in spring, you have 24 of 24 credits and there's no reduction. If you take only 9 in spring, you have 21 of 24, or 88%. That drop comes from the lighter spring, not from the F.",
       ],
     },
