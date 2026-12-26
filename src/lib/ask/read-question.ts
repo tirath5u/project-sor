@@ -31,7 +31,8 @@ export const Reading = z.object({
   distribution: z.enum(["equal", "proportional"]).optional().catch(undefined),
   calendar: z.enum(["standardTerms", "clockHour", "nonterm", "unequalTerms", "equalNineWeekTerms", "subscription", "unclear"]).optional().catch(undefined),
 });
-export type Reading = z.infer<typeof Reading>;
+/** owedBefore is set from the student's own words. It is not in the reader's form. */
+export type Reading = z.infer<typeof Reading> & { owedBefore?: number | undefined };
 
 export const readerPrompt = [
   "You read questions about reduced annual federal Direct Loan limits and fill in a form. You do not answer the question. Reply with one JSON object and nothing else.",
@@ -180,6 +181,14 @@ function halfPaid(text: string) {
   return Math.round(Number(found[1]!.replaceAll(",", "")) / 2);
 }
 
+/** Loans the student says they already have from before, such as "i already owe 90000 in grad loans". The largest one, if several. */
+function owedBefore(text: string) {
+  const found = text.split(/[;!?\n]|\.(?!\d)|,(?!\d)|\bbut\b/i).filter((part) => /\b(?:owe|owed|debt|borrowed|have|took(?: out)?|taken(?: out)?)\b/i.test(part) && /\b(?:owe|owed|debt|loans?|borrowed)\b/i.test(part)
+    && !/\b(?:left|remain\w*|available|can i|could i|paid|disburse\w*|received|this (?:year|fall|spring)|cost|tuition|limit)\b/i.test(part))
+    .flatMap((part) => [...numbersIn(part)]).filter((n) => n >= 5000);
+  return found.length ? Math.max(...found) : undefined;
+}
+
 const askedException = "June 30, 2026, with a Direct Loan";
 /** The student's plain yes or no to the exception question, from any point in the chat, so Ed does not ask it again. */
 export function exceptionAnswer(turns: { role: string; content: string }[]) {
@@ -224,11 +233,12 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
   return {
     ...reading,
-    ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits"), wantsEstimate: true } : {}),
+    ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
     dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : undefined,
     year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year : undefined,
+    owedBefore: owedBefore(studentText),
     fullTimePerTerm,
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
     distribution: says(/\b(?:equal\w*|even(?:ly)?|same amount|proportion\w*|by credits)\b/i) ? reading.distribution : undefined,
