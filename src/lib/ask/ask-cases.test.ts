@@ -253,3 +253,28 @@ it("backup: more wordings reach a reviewed answer, and a dependent first year is
   expect(amount("soy estudiante de primer año, dependiente, tomo 9 creditos en otoño y 9 en primavera, tiempo completo es 12. cuanto puedo pedir prestado?")).toContain("$2,625 Subsidized and $1,500 Unsubsidized");
   expect(readPlainly(["first year independent, 6 credits fall and 6 credits spring, full time is 12"])).toBeNull();
 });
+
+it("live round 5: earlier loans are flagged, and more rule questions have their own answer", async () => {
+  const grad = { topics: [], wantsEstimate: true, level: "graduate", terms: terms(4, 4), fullTimePerTerm: 8 };
+  const say = (facts: object, text: string) => composeAnswer(keepStatedFacts(Reading.parse(facts), text)).answer;
+  const owes = say(grad, "masters student taking 4 credits each term, 8 is full time, i already owe 90000 in grad loans");
+  expect(owes).toContain("you already have $90,000 in loans. The total limit for graduate students is $100,000");
+  expect(owes.indexOf("Check this first")).toBeLessThan(owes.indexOf("Estimated limit"));
+  // Plenty of room, money left, this year's payments, and cost are not earlier debt.
+  for (const text of ["i already owe 20000 in grad loans", "i have 90000 left under my lifetime loan limit", "my cost of attendance is 90000", "i have not borrowed anything"])
+    expect(say(grad, `masters student taking 4 credits each term, 8 is full time, ${text}`)).not.toContain("Check this");
+  expect(say({ ...grad, interimException: true }, "masters, 4 credits each term, 8 is full time, i borrowed 90000 in loans already, i have the exception")).toContain("A total borrowing limit applies as well");
+  const senior = { topics: [], wantsEstimate: true, level: "undergraduate", year: "thirdOrHigher", dependency: "dependent", terms: terms(9, 9), fullTimePerTerm: 12 };
+  expect(say(senior, "dependent senior, 9 and 9, 12 is full time, i have 27,000 in loans")).toContain("The total limit for dependent undergraduates is $31,000");
+
+  const { pickTopic } = await import("./plain-topics");
+  for (const [q, topic] of [
+    ["is there a way around this reduction?", "noWaiver"], ["can i appeal the reduction with my school?", "noWaiver"],
+    ["what happens to the part of the loan i didnt get, can i have it next year?", "unusedAmount"], ["do i lose the money i didn't get this year", "unusedAmount"],
+    ["do i have to tell the school my credits or do they figure it out", "schoolChecks"],
+    ["do online students get reduced too", "whoIsCovered"], ["does this apply to grad students", "whoIsCovered"], ["is it the same for law school", "whoIsCovered"],
+    ["is grad plus reduced", "gradPlus"], ["do online classes count the same?", "creditsThatCount"],
+  ] as const) expect([q, pickTopic(q)]).toEqual([q, topic]);
+  const { topicText } = await import("./topics");
+  expect(topicText("unusedAmount")).toContain("vol8/ch6-monitoring-annual-loan-limit-progression");
+});

@@ -62,6 +62,18 @@ function balanceLimit(full: Estimate | undefined, e: Estimate, r: Reading) {
   return r.lifetimeLeft < before ? { before, limit: Math.round(r.lifetimeLeft * Math.round(e.sorPercent * 100) / 100) } : undefined;
 }
 
+/** What they already owe can leave less than the yearly limit. Loans can include interest, PLUS, or undergraduate loans, so Ed warns and does not subtract. */
+function owedLine(full: Estimate | undefined, e: Estimate, r: Reading) {
+  if (r.owedBefore === undefined || r.lifetimeLeft !== undefined) return [];
+  const tell = "Ask your aid office how much you have left under it. If you tell me that number, I can redo this estimate.";
+  if (r.interimException) return [`Check this too: you said you already have ${usd(r.owedBefore)} in loans. A total borrowing limit applies as well, and it can leave you less than the amount below. ${tell}`];
+  const start = full ?? e;
+  const total = r.level === "graduate" ? 100_000 : r.level === "professional" ? 200_000 : r.dependency === "dependent" ? 31_000 : 57_500;
+  if (total - r.owedBefore >= start.reducedSub + start.reducedUnsub) return [];
+  const kind = r.level === "undergraduate" ? `${r.dependency} undergraduates` : `${r.level} students`;
+  return [`Check this first: you said you already have ${usd(r.owedBefore)} in loans. The total limit for ${kind} is ${usd(total)}${r.level === "undergraduate" ? "" : ", not counting undergraduate loans"}, so you may be able to borrow less than the amount below, or nothing. ${tell}`];
+}
+
 /** For each term, in payment order, whether its credits are under half of full time. */
 const belowHalf = (r: Reading, fullTime = r.fullTimePerTerm ?? 12) =>
   [...r.terms!, ...(r.summer ? [r.summer] : [])].map((t) => t.credits * 2 < (t.fullTime ?? fullTime));
@@ -133,7 +145,7 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
   if (result.examples) {
     lines.push("The answer depends on how many credits your graduate program counts as full time. Here is the yearly limit for three common numbers:\n" +
       result.examples.map((x) => `- ${x.fullTimeCreditsPerTerm} credits: ${kinds(x.estimate.reducedSub, x.estimate.reducedUnsub, 0)} (${pct(x.estimate.sorPercent)})${halfTimeNote(belowHalf(r, x.fullTimeCreditsPerTerm))}`).join("\n"));
-  } else lines.push(...describe(result.estimate, full, r));
+  } else lines.push(...owedLine(full, result.estimate, r), ...describe(result.estimate, full, r));
   if (graduate && r.interimException !== true && r.gradPlusRequest) lines.push("Grad PLUS is not included. It is only available if your school confirms you have the interim exception.");
 
   if (graduate && r.interimException === true && r.gradPlusRequest === undefined) lines.push("This does not include Grad PLUS, which is reduced for your enrollment too. To estimate it, tell me your cost of attendance and your other aid for the year.");
