@@ -34,6 +34,28 @@ export function QuickAnswers() {
             <Link to="/guides/what-is-half-time-enrollment" className={linkClass}>See what counts as half time</Link>
           </dd>
         </div>
+        <div className="py-4">
+          <dt className="font-medium">What are the federal student loan limits for 2026-27?</dt>
+          <dd className="mt-1 max-w-[75ch] leading-7">
+            At full time, a dependent first-year student can borrow up to {usd(first.fullLimit)} for the year, and a graduate
+            student up to {usd(grad.fullLimit)}. Undergraduate limits did not change.{" "}
+            <Link to="/guides/federal-student-loan-limits-2026-27" className={linkClass}>See every 2026-27 limit</Link>
+          </dd>
+        </div>
+        <div className="py-4">
+          <dt className="font-medium">How much can my parents borrow?</dt>
+          <dd className="mt-1 max-w-[75ch] leading-7">
+            Parent PLUS Loans now have a yearly and a total limit for each student. The reduction for taking fewer credits does not apply to Parent PLUS.{" "}
+            <Link to="/guides/parent-plus-loan-limits-2026-27" className={linkClass}>See the Parent PLUS limits</Link>
+          </dd>
+        </div>
+        <div className="py-4">
+          <dt className="font-medium">Should I take a private student loan?</dt>
+          <dd className="mt-1 max-w-[75ch] leading-7">
+            Check with your school first that you have your full federal amount.{" "}
+            <Link to="/guides/before-a-private-student-loan" className={linkClass}>See the three things to check</Link>
+          </dd>
+        </div>
       </dl>
       <p className="mt-3 text-sm text-muted-foreground">
         Source: 34 CFR 685.203(m) and the Department of Education's July 2026 FAQ. Your school confirms the final amount.

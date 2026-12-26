@@ -139,6 +139,10 @@ function LtftGuide() {
             <Link to="/guides/what-is-half-time-enrollment" className={linkClass}>
               what half-time enrollment means
             </Link>
+            . For the steps in order, see the{" "}
+            <Link to="/guides/sor-calculation-formula" className={linkClass}>
+              SOR calculation formula with worked examples
+            </Link>
             . Before you borrow privately, see{" "}
             <Link to="/guides/before-a-private-student-loan" className={linkClass}>
               what to check first

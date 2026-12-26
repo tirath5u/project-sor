@@ -1521,6 +1521,13 @@ function StartHereStripInner() {
             Our method and sources
           </Link>
           <Link
+            to="/guides/sor-calculation-formula"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3 transition hover:bg-accent/10"
+          >
+            <BookOpen className="h-4 w-4 text-primary" />
+            SOR calculation formula
+          </Link>
+          <Link
             to="/student"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3 transition hover:bg-accent/10"
           >
