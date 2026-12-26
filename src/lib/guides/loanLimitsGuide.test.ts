@@ -45,6 +45,11 @@ describe("federal loan limits guide", () => {
     expect(all).not.toMatch(/part-time/i);
   });
 
+  it("answers the FAFSA question right after the table", () => {
+    const ids = copy.LL_SECTIONS.map((s) => s.id);
+    expect(ids.slice(0, 2)).toEqual(["at-a-glance", "fafsa"]);
+  });
+
   it("is listed in the sitemap", () => {
     const sitemap = readFileSync(path.join(SRC, "lib/seo/sitemap.ts"), "utf8");
     expect(sitemap).toContain(`path: "${copy.LL_GUIDE_PATH}"`);

@@ -78,6 +78,16 @@ export const LL_SECTIONS: Section[] = [
     },
   },
   {
+    id: "fafsa",
+    heading: "Does the FAFSA change my loan limit?",
+    paragraphs: [
+      "No. You fill out the FAFSA to get federal student loans, but the limits are set by law. Your year in school, whether you are dependent or independent, and your credits decide your limit.",
+      "Your FAFSA answers do decide whether you are dependent or independent. For undergraduates, that changes the yearly limit, as the table above shows.",
+      "Your school can offer less than the limit, for example when your cost of attendance minus other aid is lower. Ask your financial aid office how it set your amount.",
+    ],
+    quotes: [],
+  },
+  {
     id: "lifetime-limits",
     heading: "Total and lifetime limits",
     paragraphs: [
