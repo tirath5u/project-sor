@@ -233,7 +233,10 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     return stated(t.credits) || (t.credits === 0 && nothing) || (fullTimeWords && t.credits === full)
       ? { credits: t.credits, fullTime } : undefined;
   };
-  let terms = reading.terms?.map(checkTerm);
+  // "Only summer" is a loan for one term. The form puts it beside a fall and spring that do not exist.
+  const summerOnly = !!reading.summer && !reading.terms?.some((t) => t.credits > 0)
+    && says(/\b(?:summer (?:only|alone)|(?:only|just)\b[^.,;?\n]{0,20}\bsummer)\b/i);
+  let terms = (summerOnly ? [reading.summer!] : reading.terms)?.map(checkTerm);
   const lastTerm = lastTermOnly(studentText);
   if (lastTerm && terms?.length === 2 && terms[0] && terms[0].credits === terms[1]?.credits) terms = [terms[0]];
   const only = !lastTerm && terms?.length === 1 ? terms[0] : undefined;
@@ -241,7 +244,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     terms = Array.from({ length: reading.numberOfTerms ?? 2 }, () => ({ ...only }));
   }
   // One term on its own is a one-term loan or a missed term. Ask rather than treat it as the whole year.
-  const oneTermLoan = reading.singleTermLoan || (lastTerm && terms?.length === 1) || undefined;
+  const oneTermLoan = reading.singleTermLoan || ((lastTerm || summerOnly) && terms?.length === 1) || undefined;
   if (terms?.length === 1 && !oneTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
   // Credits for the whole year do not say how many are in each term.
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
@@ -254,6 +257,10 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   return {
     ...reading,
     singleTermLoan: oneTermLoan,
+    ...(summerOnly && terms?.[0] ? { wantsEstimate: true } : {}),
+    // Proration for a short final period is an undergraduate rule.
+    ...((reading.level === "graduate" || reading.level === "professional") && reading.topics.includes("remainingPeriod")
+      ? { topics: reading.topics.filter((id) => id !== "remainingPeriod"), wantsEstimate: true } : {}),
     ...(lastTerm && reading.level === "undergraduate" && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
     ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
@@ -270,7 +277,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     calendar: (reading.calendar === "unequalTerms" || reading.calendar === "equalNineWeekTerms") && !says(/\b(?:non-?\s?standard|unequal|uneven|equal|weeks?|short\w*|different lengths?)\b/i) ? undefined : reading.calendar,
     notSubsidized: says(/\bsub(?:sidized)?\b/i) ? reading.notSubsidized : undefined,
     terms: terms?.length && terms.every((t) => t !== undefined) ? terms : undefined,
-    summer: reading.summer && says(/summer/i) ? checkTerm(reading.summer) : undefined,
+    summer: reading.summer && !summerOnly && says(/summer/i) ? checkTerm(reading.summer) : undefined,
     interimException: reading.interimException === true && !saidYes && !says(/exception|grandfather|legacy|old(?:er)? limits|prior limits/i) ? exception : reading.interimException ?? exception,
     costOfAttendance: money(reading.costOfAttendance, /$^/),
     otherAid: money(reading.otherAid, /\b(?:no|without|zero)\b[^.]*\b(?:aid|scholarships?|grants?)\b/i),

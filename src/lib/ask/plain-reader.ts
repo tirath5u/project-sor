@@ -140,7 +140,7 @@ export function readPlainly(written: string[]): Reading | null {
   if (/\d/.test(t) || terms.some((term) => term.credits > 30)) return null;
 
   return Reading.parse({
-    topics: one ? ["singleTerm"] : changed.size || facts.alreadyPaid || has(/\bdropp?(?:ed|ing|s)?\b/) ? ["midYearChange"] : [],
+    topics: one ? ["singleTerm"] : changed.size || facts.alreadyPaid || has(/\bdropp?(?:ed|ing|s)?\b/) ? ["midYearChange"] : has(/\bhow many more (?:credits?|class(?:es)?|units?|hours?)\b/) ? ["fullAmount"] : [],
     wantsEstimate: true, level: levels[0], terms, ...facts,
     ...(levels[0] === "undergraduate" ? { year: years[0] || undefined, dependency: dependent ? "dependent" : independent ? "independent" : undefined } : {}),
     ...(exceptionYes ? { interimException: true } : exceptionNo ? { interimException: false } : {}),
