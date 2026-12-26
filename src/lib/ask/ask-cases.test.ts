@@ -244,7 +244,7 @@ it("backup: more wordings reach a reviewed answer, and a dependent first year is
   const { readPlainly } = await import("./plain-reader");
   for (const [q, topic] of [
     ["when did this start", "startDate"], ["does this affect loans i already have", "startDate"],
-    ["does repeating a class count toward my credits", "repeatedClass"], ["do audited classes count", "auditedClass"], ["im repeating a class i failed, do the credits count", "repeatedClass"],
+    ["does repeating a class count toward my credits", "repeatedClass"], ["do audited classes count", "auditedClass"], ["does winter session count", "winterSession"], ["both me and my wife are in grad school do we get separate limits", "separatePeople"], ["im repeating a class i failed, do the credits count", "repeatedClass"],
     ["i got all Fs because i stopped going, do i have to give loan money back", "stoppedGoing"], ["i stopped going to one class and failed it", "failedClass"], ["does a co-op or internship count as full time", "creditsThatCount"],
     ["will my loan go back up if i take more classes later", "midYearChange"], ["who do i call about this", "checkMySchool"],
     ["can i take summer classes to get my full loan", "summer"], ["what counts as full time", "fullTimeDefinition"],
@@ -327,6 +327,12 @@ it("does not add a second term for a student in their last one", () => {
     for (const t of [terms(6), terms(6, 6)]) expect([text, composeAnswer(read(text, { ...senior, terms: t })).answer.includes("$3,125")]).toEqual([text, true]);
   const grad = read("grad student graduating in december, 6 credits, 9 is full time", { ...graduate, terms: terms(6, 6), fullTimePerTerm: 9 });
   expect(composeAnswer(grad).answer).toContain("one-term loan");
+  const wrongTopic = read("grad student graduating in december, 6 credits, full time is 9, how much", { ...graduate, terms: terms(6), fullTimePerTerm: 9, topics: ["remainingPeriod"], wantsEstimate: false });
+  expect(composeAnswer(wrongTopic).answer).toContain("$6,868");
+  const summer = read("can i borrow for summer only, 3 credits, grad, summer full time is 6", { ...graduate, summer: { credits: 3, fullTime: 6 }, topics: ["singleTerm"], wantsEstimate: false });
+  expect(composeAnswer(summer).answer).toContain("$5,125");
+  const all = read("grad, 6 in fall, 6 in spring, 3 in summer, 9 is full time", { ...graduate, terms: terms(6, 6), summer: { credits: 3 }, fullTimePerTerm: 9 });
+  expect(all.summer).toBeTruthy();
   for (const text of ["independent senior graduating in may, 6 credits each term", "graduate student this fall, 6 credits each term, senior independent", "independent senior, my last semester i failed a class, 6 credits each term", "independent senior, 6 in fall and 6 in spring, graduating after spring semester"])
     expect([text, read(text, { ...senior, terms: terms(6, 6) }).topics]).toEqual([text, []]);
 });
