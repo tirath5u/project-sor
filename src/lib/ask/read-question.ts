@@ -31,8 +31,8 @@ export const Reading = z.object({
   distribution: z.enum(["equal", "proportional"]).optional().catch(undefined),
   calendar: z.enum(["standardTerms", "clockHour", "nonterm", "unequalTerms", "equalNineWeekTerms", "subscription", "unclear"]).optional().catch(undefined),
 });
-/** owedBefore is set from the student's own words. It is not in the reader's form. */
-export type Reading = z.infer<typeof Reading> & { owedBefore?: number | undefined };
+/** owedBefore and loanWasPaid are set from the student's own words. They are not in the reader's form. */
+export type Reading = z.infer<typeof Reading> & { owedBefore?: number | undefined; loanWasPaid?: boolean | undefined };
 
 export const readerPrompt = [
   "You read questions about reduced annual federal Direct Loan limits and fill in a form. You do not answer the question. Reply with one JSON object and nothing else.",
@@ -190,6 +190,11 @@ function halfPaid(text: string) {
 }
 
 /** Loans the student says they already have from before, such as "i already owe 90000 in grad loans". The largest one, if several. */
+/** The student says a loan for this year was already paid, with or without the amount. "Paid off" is repayment. */
+export const loanWasPaid = (text: string) => text.toLowerCase().split(/[.?!;\n]+/).some((s) =>
+  /\b(?:loans?|aid|money|disbursement)\s+(?:(?:had|has|have|was|were|is|got|already|been|just)\s+){0,4}(?:paid|disbursed|released)\b(?! off)/.test(s)
+  && !/\b(?:before|until|unless|if|when will|will be|not|never|yet|\w+n't)\b/.test(s) && !/\blast year\b/.test(s));
+
 function owedBefore(text: string) {
   // "with 25000 in loans" has no verb.
   const found = text.split(/[;!?\n]|\.(?!\d)|,(?!\d)|\bbut\b/i).filter((part) => /\b(?:owe|owed|debt|borrowed|have|took(?: out)?|taken(?: out)?|with|already|total)\b/i.test(part) && /\b(?:owe|owed|debt|in (?:\w+ ){0,3}loans?|loans?|borrowed)\b/i.test(part)
@@ -269,6 +274,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : undefined,
     year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year : undefined,
     owedBefore: owedBefore(studentText),
+    loanWasPaid: loanWasPaid(studentText) || undefined,
     fullTimePerTerm,
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
     distribution: says(/\b(?:equal\w*|even(?:ly)?|same amount|proportion\w*|by credits)\b/i) ? reading.distribution : undefined,

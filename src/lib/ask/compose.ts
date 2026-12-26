@@ -78,6 +78,9 @@ function owedLine(full: Estimate | undefined, e: Estimate, r: Reading) {
 const belowHalf = (r: Reading, fullTime = r.fullTimePerTerm ?? 12) =>
   [...r.terms!, ...(r.summer ? [r.summer] : [])].map((t) => t.credits * 2 < (t.fullTime ?? fullTime));
 
+/** A payment was made, but the student did not say how much, so amounts by term would be wrong. */
+const paidUnknown = (r: Reading) => !!r.loanWasPaid && r.alreadyPaid === undefined;
+
 function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   const one = r.singleTermLoan;
   const lines: string[] = [];
@@ -109,6 +112,7 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   }
   if (nothing && r.alreadyPaid && !one) lines.push(`You said ${usd(r.alreadyPaid)} was already paid. A payment that was correct when it was made does not have to be recalculated, though your school may choose to adjust it.`);
   if (!one && r.alreadyPaid && !e.reducedGradPlus && !nothing) lines.push(...paidLines(e.reducedSub + e.reducedUnsub, r));
+  else if (!one && paidUnknown(r) && !e.reducedGradPlus && !nothing) lines.push("You said a loan was already paid. Your school subtracts that payment from the year's limit above. What is left is the most you can still get this year, and it can be $0. A term below half time still pays $0. Tell me how much was paid, and I can work out what is left.");
   else if (!one) {
     lines.push("By term:\n" + e.grossTermPayouts.map((t, i) => {
       const total = t.subsidized + t.unsubsidized + (conflict ? 0 : t.gradPlus);
@@ -157,9 +161,10 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
 
   if (graduate && r.interimException === true && r.gradPlusRequest === undefined) lines.push("This does not include Grad PLUS, which is reduced for your enrollment too. To estimate it, tell me your cost of attendance and your other aid for the year.");
 
-  const byTerm = !r.singleTermLoan && !result.examples && !(result.estimate && balanceLimit(full, result.estimate, r)) && !(r.alreadyPaid && !result.estimate?.reducedGradPlus);
+  const byTerm = !r.singleTermLoan && !result.examples && !(result.estimate && balanceLimit(full, result.estimate, r)) && !((r.alreadyPaid || paidUnknown(r)) && !result.estimate?.reducedGradPlus);
   const paidUsed = !!r.alreadyPaid && !r.singleTermLoan && !result.examples && !result.estimate?.reducedGradPlus;
   if (r.alreadyPaid && !paidUsed) lines.push(`This does not subtract the ${usd(r.alreadyPaid)} already paid. Ask your school how much is left.`);
+  if (paidUnknown(r) && result.estimate?.reducedGradPlus) lines.push("This does not subtract the payment you already received. Ask your school how much is left.");
   const assumed = [
     ...(!graduate && r.fullTimePerTerm === undefined && r.terms?.some((t) => t.fullTime === undefined) ? ["12 credits is full time in each term"] : []),
     ...(!r.summer && !r.singleTermLoan ? ["no summer term"] : []),
@@ -171,7 +176,7 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
     ...(r.costOfAttendance === undefined ? ["your cost of attendance and other aid do not lower the limit"] : r.otherAid === undefined ? ["no other aid"] : []),
     ...(!r.distribution && byTerm ? ["payments follow your credits in each term, though your school may split them equally"] : []),
     ...(r.topics.includes("transferOrProgramChange") ? ["you have had no federal loans from another school for this school year"] : []),
-    ...(r.alreadyPaid ? [] : ["nothing has been paid yet"]),
+    ...(r.alreadyPaid || paidUnknown(r) ? [] : ["nothing has been paid yet"]),
   ];
   lines.push(`This assumes ${list(assumed).replaceAll(", though your school may split them equally,", " (your school may split them equally),")}.`);
   if (graduate && r.interimException === undefined) lines.push("Next question: were you enrolled in this program on June 30, 2026, with a Direct Loan for it before July 1, 2026?");
