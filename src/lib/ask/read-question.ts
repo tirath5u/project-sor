@@ -145,6 +145,14 @@ function numbersIn(text: string) {
 }
 
 /** True when the student said these credits are for every term, such as "6 credits each semester". */
+/** One last term, such as "graduating in December". There is no second term to add, and undergraduates get proration instead of this reduction. */
+export function lastTermOnly(text: string) {
+  if (/\bnot graduating\b/i.test(text) || (/\bfall\b/i.test(text) && /\bspring\b/i.test(text))) return false;
+  return /\b(?:graduating|(?:i|i'll|will|should|can) graduate)\b(?! (?:school|program|student))[^.?!\n]{0,25}\b(?:december|dec|this (?:fall|semester|term|quarter)|(?:after|in|end of) (?:the |this )?(?:fall|semester|term|quarter))\b/i.test(text)
+    || /\b(?:only |just )?(?:one|1) (?:more |last |final )?(?:semester|term|quarter) (?:left|to go|remaining|before i graduate|until i graduate)\b/i.test(text)
+    || /\b(?:is|it's|its|in|for) my (?:last|final) (?:semester|term|quarter)\b|\bfinal (?:semester|term|quarter) before\b/i.test(text);
+}
+
 function everyTerm(text: string, credits: number) {
   return text.split(/[.;!?\n]|,|\b(?:and|but)\b/i).some((part) => (numbersIn(part).has(credits) || !/\b(?:fall|winter|spring|summer)\b/i.test(text))
     && /\b(?:each|every|per|a|both)\s+(?:semester|term|quarter|trimester)s?\b/i.test(part)
@@ -226,15 +234,18 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
       ? { credits: t.credits, fullTime } : undefined;
   };
   let terms = reading.terms?.map(checkTerm);
-  const only = terms?.length === 1 ? terms[0] : undefined;
+  const lastTerm = lastTermOnly(studentText);
+  if (lastTerm && terms?.length === 2 && terms[0] && terms[0].credits === terms[1]?.credits) terms = [terms[0]];
+  const only = !lastTerm && terms?.length === 1 ? terms[0] : undefined;
   if (only && !reading.singleTermLoan && reading.numberOfTerms !== 1 && everyTerm(studentText, only.credits)) {
     terms = Array.from({ length: reading.numberOfTerms ?? 2 }, () => ({ ...only }));
   }
   // One term on its own is a one-term loan or a missed term. Ask rather than treat it as the whole year.
-  if (terms?.length === 1 && !reading.singleTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
+  const oneTermLoan = reading.singleTermLoan || (lastTerm && terms?.length === 1) || undefined;
+  if (terms?.length === 1 && !oneTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
   // Credits for the whole year do not say how many are in each term.
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
-  if (!terms?.length && !reading.singleTermLoan) terms = fallAndSpring(studentText);
+  if (!terms?.length && !oneTermLoan) terms = fallAndSpring(studentText);
   const money = (n: number | undefined, none: RegExp) => stated(n) || (n === 0 && says(none)) ? n : undefined;
   // "Why is it 83% and not half?" is about their own credits. The estimate shows that division; the general rounding text does not.
   const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
@@ -242,6 +253,8 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   const statedFullTime = !!terms?.length && !!reading.level && !/\?|\b(?:what|who|how|why|is|does|do|can)\b.*\bfull[- ]?time\b.*\?|\b(?:what|who|how many|why)\b/i.test(latest);
   return {
     ...reading,
+    singleTermLoan: oneTermLoan,
+    ...(lastTerm && reading.level === "undergraduate" && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
     ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
