@@ -218,3 +218,38 @@ it("does not subtract loans from earlier years", () => {
   expect(kept({ alreadyPaid: 2000 }, "I already got $2,000 in loans in fall").alreadyPaid).toBe(2000);
   expect(kept({ alreadyPaid: 2750 }, "they already paid $2,750 of my loan this year").alreadyPaid).toBe(2750);
 });
+
+it("live round 4: the student's own percentage, facts in Spanish, and which loans are reduced", async () => {
+  const chat = "grad student, 6 credits fall and 6 spring, 9 is full time. how much can i borrow\nwhat if I take 9 in spring instead?\nwhy is it 83% and not half?";
+  const own = composeAnswer(keepStatedFacts(Reading.parse({ topics: ["rounding"], wantsEstimate: false, level: "graduate", terms: terms(6, 9), fullTimePerTerm: 9 }), chat)).answer;
+  expect(own).toContain("15 credits for the year and full time is 18. That is 83%");
+  expect(own).not.toContain("66.67%");
+  // Without their credits, the general answer stays.
+  expect(keepStatedFacts(Reading.parse({ topics: ["rounding"], wantsEstimate: false }), "why is it 67% and not 66%?").topics).toEqual(["rounding"]);
+
+  const es = "soy estudiante de primer año, dependiente, tomo 9 creditos en otoño y 9 en primavera, tiempo completo es 12. cuanto puedo pedir prestado?";
+  const answer = composeAnswer(keepStatedFacts(Reading.parse({ topics: [], wantsEstimate: true, level: "undergraduate", year: "first", dependency: "dependent", terms: terms(9, 9), fullTimePerTerm: 12 }), es)).answer;
+  expect(answer).toContain("$2,625 Subsidized and $1,500 Unsubsidized");
+  const ind = "estudiante de segundo año, independiente, 6 créditos cada semestre";
+  expect(keepStatedFacts(Reading.parse({ topics: [], wantsEstimate: true, year: "second", dependency: "independent" }), ind)).toMatchObject({ year: "second", dependency: "independent" });
+  expect(keepStatedFacts(Reading.parse({ topics: [], wantsEstimate: true, dependency: "dependent" }), ind).dependency).toBeUndefined();
+
+  const { pickTopic } = await import("./plain-topics");
+  expect(pickTopic("does taking fewer classes change my subsidized loan or just the unsubsidized one")).toBe("whichLoans");
+  expect(pickTopic("is parent plus reduced")).toBe("parentPlus");
+});
+
+it("backup: more wordings reach a reviewed answer, and a dependent first year is an undergraduate", async () => {
+  const { pickTopic } = await import("./plain-topics");
+  const { readPlainly } = await import("./plain-reader");
+  for (const [q, topic] of [
+    ["when did this start", "startDate"], ["does this affect loans i already have", "startDate"],
+    ["does repeating a class count toward my credits", "creditsThatCount"], ["do audited classes count", "creditsThatCount"], ["does a co-op or internship count as full time", "creditsThatCount"],
+    ["will my loan go back up if i take more classes later", "midYearChange"], ["who do i call about this", "checkMySchool"],
+    ["can i take summer classes to get my full loan", "summer"], ["what counts as full time", "fullTimeDefinition"],
+  ] as const) expect([q, pickTopic(q)]).toEqual([q, topic]);
+  const amount = (q: string) => { const r = readPlainly([q]); return r && composeAnswer(keepStatedFacts(r, q)).answer; };
+  expect(amount("first year dependent, 6 credits fall and 6 credits spring, full time is 12")).toContain("dependent undergraduate, first year");
+  expect(amount("soy estudiante de primer año, dependiente, tomo 9 creditos en otoño y 9 en primavera, tiempo completo es 12. cuanto puedo pedir prestado?")).toContain("$2,625 Subsidized and $1,500 Unsubsidized");
+  expect(readPlainly(["first year independent, 6 credits fall and 6 credits spring, full time is 12"])).toBeNull();
+});

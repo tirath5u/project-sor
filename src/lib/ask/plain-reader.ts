@@ -1,4 +1,5 @@
 import { Reading } from "./read-question";
+import { factsInEnglish } from "./spanish";
 
 // Reads an ordinary "how much can I borrow" question without the AI service, for when that service gives no usable form.
 // It must account for every number the student wrote. If any number or detail is unclear, it returns null and Ed does not guess.
@@ -12,7 +13,8 @@ const dollars = (text: string) => Number(text.replace(/[$,\s]/g, ""));
 /** Cases the calculator does not cover, or wording that could change what a number means. */
 const unclear = /\b(?:clock[- ]?hours?|non-?\s?terms?|non-?\s?standard|subscription|modules?|weeks?|last (?:year|yr)|previous|prior year|transfer\w*|withdr\w+|graduat(?:e|ing) in|remaining period|pell|parent plus|private loans?|if|instead|or|percent|unless|except for|not sure|don'?t know|a year)\b|[%?].*\bwhat about\b/i;
 
-export function readPlainly(messages: string[]): Reading | null {
+export function readPlainly(written: string[]): Reading | null {
+  const messages = written.map(factsInEnglish);
   // A follow-up such as "thanks" or "is that right" is not asking for the amount again.
   if (messages.length > 1 && !/\d|\bdepend[ae]nt\b|\bindepend[ae]nt\b|^\s*(?:yes|yeah|yep|no|nope)\b[\s.!]*$|\b(?:freshman|sophomore|junior|senior|grad\w*|undergrad\w*)\b/i.test(messages.at(-1)!)) return null;
   let t = ` ${messages.join(" . ").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ")} `;
@@ -30,6 +32,8 @@ export function readPlainly(messages: string[]): Reading | null {
     graduate: has(/\b(?:grad|graduate) (?:student|school|program)\b|(?:^|[\s,.:])(?:grad|graduate)[\s,.]|\bmaster'?s?\b|\bph\.?d\b|\bdoctoral\b|\bdoctorate\b|\bmba\b|\bmsw\b/) || /^\s*graduate (?:taking|with|enrolled)\b/.test(all),
     undergraduate: has(/\bunder-?grad(?:uate)?\b|\bfresh(?:man|men)\b|\bsophomore\b|\bjunior\b|\bsenior\b/),
   };
+  // Only undergraduates are "dependent" for loan limits, so "first year, dependent" gives the level.
+  if (!level.professional && !level.graduate && has(/\bdepend[ae]nt\b/) && has(/\b(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th)[- ]year\b/)) level.undergraduate = true;
   const levels = (Object.keys(level) as (keyof typeof level)[]).filter((k) => level[k]);
   if (levels.length !== 1) return null;
   const years = [

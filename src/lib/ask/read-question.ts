@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { factsInEnglish } from "./spanish";
 import { topicIds, topics } from "./topics";
 
 const amount = z.coerce.number().finite().min(0).max(10_000_000).optional().catch(undefined);
@@ -192,7 +193,8 @@ export function exceptionAnswer(turns: { role: string; content: string }[]) {
 }
 
 /** Remove any fact the student did not state, so the estimator asks instead of using a guess. */
-export function keepStatedFacts(reading: Reading, studentText: string, lastReply = "", exception?: boolean): Reading {
+export function keepStatedFacts(reading: Reading, studentWords: string, lastReply = "", exception?: boolean): Reading {
+  const studentText = factsInEnglish(studentWords);
   const latest = studentText.slice(studentText.lastIndexOf("\n") + 1);
   const saidYes = lastReply.includes(askedException) && /\b(?:yes|yeah|yep|i was|i did|both|correct)\b/i.test(latest);
   const seen = numbersIn(studentText);
@@ -218,8 +220,11 @@ export function keepStatedFacts(reading: Reading, studentText: string, lastReply
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
   if (!terms?.length && !reading.singleTermLoan) terms = fallAndSpring(studentText);
   const money = (n: number | undefined, none: RegExp) => stated(n) || (n === 0 && says(none)) ? n : undefined;
+  // "Why is it 83% and not half?" is about their own credits. The estimate shows that division; the general rounding text does not.
+  const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
   return {
     ...reading,
+    ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
     dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : undefined,
