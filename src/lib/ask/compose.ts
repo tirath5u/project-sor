@@ -225,6 +225,10 @@ export function composeAnswer(read: Reading): Composed {
     }
   }
   const lines = [...explain, ...estimateText(result as Estimated, full, reading)];
+  const short = result.estimate.fullTimeYearCredits - result.estimate.enrolledYearCredits;
+  if (picked.includes("fullAmount") && !result.examples && !reading.singleTermLoan && short > 0) {
+    lines.unshift(`You need ${short} more ${short === 1 ? "credit" : "credits"} this year to reach the full amount. You have ${result.estimate.enrolledYearCredits}, and full time for the year is ${result.estimate.fullTimeYearCredits}.`);
+  }
   if (transferTerm) lines.splice(-1, 0, "If you already had federal loans for this school year at another school, they can lower this amount. ED's guidance on that has changed, so ask the new school how it counts them.");
   if (!lines.some((line) => line.includes(FAQ_URL))) lines.push(`Rule: ED FAQ on reducing annual loan limits, July 2026.\n${FAQ_URL}`);
   return { answer: lines.join("\n\n"), tools };

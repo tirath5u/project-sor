@@ -319,3 +319,18 @@ it("live round 9: one dissertation credit the school calls full time", () => {
   for (const q of ["phd, 1 credit, school says im not full time", "phd, 6 credits, my school says 9 is full time", "phd, 6 credits, does my school say that's full time?"])
     expect([q, keepStatedFacts(form, q).fullTimePerTerm]).toEqual([q, undefined]);
 });
+
+it("does not add a second term for a student in their last one", () => {
+  const read = (text: string, form: object) => keepStatedFacts(Reading.parse({ topics: [], wantsEstimate: true, ...form }), text);
+  const senior = { level: "undergraduate", year: "thirdOrHigher", dependency: "independent" };
+  for (const text of ["im a senior graduating in december, taking 6 credits, how much can i borrow\nindependent", "senior, independent, one semester left, 6 credits", "independent senior and this is my last semester, 6 credits"])
+    for (const t of [terms(6), terms(6, 6)]) expect([text, composeAnswer(read(text, { ...senior, terms: t })).answer.includes("$3,125")]).toEqual([text, true]);
+  const grad = read("grad student graduating in december, 6 credits, 9 is full time", { ...graduate, terms: terms(6, 6), fullTimePerTerm: 9 });
+  expect(composeAnswer(grad).answer).toContain("one-term loan");
+  for (const text of ["independent senior graduating in may, 6 credits each term", "graduate student this fall, 6 credits each term, senior independent", "independent senior, my last semester i failed a class, 6 credits each term", "independent senior, 6 in fall and 6 in spring, graduating after spring semester"])
+    expect([text, read(text, { ...senior, terms: terms(6, 6) }).topics]).toEqual([text, []]);
+});
+it("says how many more credits reach the full amount", () => {
+  expect(answerTo({ ...graduate, terms: terms(6, 6), fullTimePerTerm: 9, topics: ["fullAmount"] })).toMatch(/^You need 6 more credits this year/);
+  expect(answerTo({ ...graduate, terms: terms(9, 9), fullTimePerTerm: 9, topics: ["fullAmount"] })).not.toContain("You need");
+});
