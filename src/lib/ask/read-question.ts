@@ -150,6 +150,8 @@ export function lastTermOnly(text: string) {
   if (/\bnot graduating\b/i.test(text) || (/\bfall\b/i.test(text) && /\bspring\b/i.test(text))) return false;
   return /\b(?:graduating|(?:i|i'll|will|should|can) graduate)\b(?! (?:school|program|student))[^.?!\n]{0,25}\b(?:december|dec|this (?:fall|semester|term|quarter)|(?:after|in|end of) (?:the |this )?(?:fall|semester|term|quarter))\b/i.test(text)
     || /\b(?:only |just )?(?:one|1) (?:more |last |final )?(?:semester|term|quarter) (?:left|to go|remaining|before i graduate|until i graduate)\b/i.test(text)
+    // "Graduating in May, 6 credits spring only" is one last term. "Graduating in May" alone can follow a full year.
+    || (/\b(?:graduating|graduate) (?:in |this |at the end of )?(?:the )?(?:spring|may|june)\b/i.test(text) && /\b(?:only|just)\b[^.?!,;\n]{0,20}\bspring\b|\bspring\b[^.?!,;\n]{0,12}\b(?:only|alone)\b/i.test(text))
     || /\b(?:is|it's|its|in|for) my (?:last|final) (?:semester|term|quarter)\b|\bfinal (?:semester|term|quarter) before\b/i.test(text);
 }
 
