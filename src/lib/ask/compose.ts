@@ -208,7 +208,9 @@ export function composeAnswer(read: Reading): Composed {
     // A dollar amount for Grad PLUS answers these better than the general text.
     && !((id === "gradPlus" || id === "interimException") && reading.terms && reading.interimException && reading.gradPlusRequest)).map(topicText);
   // Facts alone are a request for an estimate. So is asking why their own loan is smaller.
-  if (!reading.wantsEstimate && !(reading.terms && (!picked.length || (picked.includes("whyReduced") && reading.level)))) {
+  if (!reading.wantsEstimate && !(reading.terms && (!picked.length || (picked.includes("whyReduced") && reading.level)
+    // "Is a certificate student included? 6 credits both terms, first year independent" gave everything an estimate needs.
+    || (picked.includes("whoIsCovered") && reading.level && (reading.level === "undergraduate" ? reading.year && reading.dependency : reading.fullTimePerTerm))))) {
     return { answer: explain.join("\n\n") || topicText("start"), tools: [] };
   }
   if (explain.length && !reading.terms && !reading.level) {

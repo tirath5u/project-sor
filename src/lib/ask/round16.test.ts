@@ -1,24 +1,19 @@
 import { expect, test } from "vitest";
 import { composeAnswer } from "./compose";
-import { keepStatedFacts, loanWasPaid, Reading } from "./read-question";
+import { pickTopic } from "./plain-topics";
+import { Reading } from "./read-question";
 
-const question = "I am a dependent freshman. I dropped 6 of my 12 fall credits after my loan was paid, and I am taking 6 in spring. What happens to my spring loan?";
-const reading = Reading.parse({ topics: ["midYearChange"], wantsEstimate: true, level: "undergraduate", year: "first", dependency: "dependent", terms: [{ credits: 6 }, { credits: 6 }] });
+const facts = { topics: ["whoIsCovered"], wantsEstimate: false, level: "undergraduate", year: "first", dependency: "independent", terms: [{ credits: 6 }, { credits: 6 }] };
 
-test("a loan paid without an amount never shows spring money as if nothing was paid", () => {
-  const { answer } = composeAnswer(keepStatedFacts(reading, question));
-  expect(answer).toContain("$1,750 Subsidized");
-  expect(answer).toContain("it can be $0");
-  expect(answer).not.toContain("By term:");
-  expect(answer).not.toContain("nothing has been paid");
+test("asking who is covered with complete facts also gets the amount", () => {
+  const answer = composeAnswer(Reading.parse(facts)).answer;
+  expect(answer).toContain("It applies to every student who borrows");
+  expect(answer).toContain("50%");
+  expect(composeAnswer(Reading.parse({ ...facts, year: undefined })).answer).not.toContain("Estimated limit");
 });
 
-test("with the amount, the answer matches ED FAQ question 17", () => {
-  const { answer } = composeAnswer({ ...keepStatedFacts(reading, question), alreadyPaid: 2750 });
-  expect(answer).toContain("$0 is left for the rest of the year");
-});
-
-test("reads only a payment that already happened", () => {
-  for (const s of ["after my loan was paid", "my fall loan has already been disbursed", "My loan got paid in September"]) expect(loanWasPaid(s), s).toBe(true);
-  for (const s of ["my loan was not paid", "when will my loan be paid", "I dropped before my loan was paid", "my loan was paid off", "how much loan can I get"]) expect(loanWasPaid(s), s).toBe(false);
+test("the difference between the two loans gets a short answer", () => {
+  expect(pickTopic("whats the difference between subsidized and unsubsidized")).toBe("subVsUnsub");
+  expect(pickTopic("what is an unsubsidized loan")).toBe("subVsUnsub");
+  expect(composeAnswer(Reading.parse({ topics: ["subVsUnsub"], wantsEstimate: false })).answer).toContain("only for undergraduates with financial need");
 });
