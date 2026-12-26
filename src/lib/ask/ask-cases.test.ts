@@ -278,3 +278,12 @@ it("live round 5: earlier loans are flagged, and more rule questions have their 
   const { topicText } = await import("./topics");
   expect(topicText("unusedAmount")).toContain("vol8/ch6-monitoring-annual-loan-limit-progression");
 });
+
+it("live round 7: a loan total given without a verb is still checked", () => {
+  const junior = { topics: [], wantsEstimate: true, level: "undergraduate", year: "thirdOrHigher", dependency: "dependent", terms: terms(9, 9), fullTimePerTerm: 12 };
+  const say = (text: string) => composeAnswer(keepStatedFacts(Reading.parse(junior), text)).answer;
+  expect(say("i'm a dependent junior with 25000 in loans, 9 credits each term, 12 is full time. how much more can i get")).toContain("The total limit for dependent undergraduates is $31,000");
+  expect(say("dependent junior, 25,000 in student loans already, 9 credits each term, 12 is full time")).toContain("$31,000");
+  for (const text of ["dependent junior with a 7500 loan limit, 9 credits each term, 12 is full time", "dependent junior with family income of 60000, 9 credits each term, 12 is full time, can i get loans", "dependent junior, 9 credits each term, 12 is full time, with tuition of 30000 how much in loans"])
+    expect([text, say(text).includes("Check this")]).toEqual([text, false]);
+});
