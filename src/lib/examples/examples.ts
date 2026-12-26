@@ -239,6 +239,26 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     ask: [ASK_FULL_TIME, ASK_SPLIT, ASK_RECALC],
   },
   {
+    slug: "masters-6-credits-full-time-12",
+    seoTitle: "Master's Loan Cut in Half at 6 Credits a Term?",
+    audience: "Graduate",
+    reviewed: "2026-12-26",
+    question: "My master's loan looks cut in half. I'm taking 6 credits a term and full time is 12. Is that right?",
+    student:
+      "New graduate student. Full time is 12 credits a term. The school splits the limit by credits.",
+    input: graduate([6, 6], { fullTime: 12, split: "proportional" }),
+    video: scheduled("zgF5_59Ht5A", "2027-01-07T17:00:00Z"),
+    answer: (f) =>
+      `Yes. 6 credits each term is ${f.share} of full time for the year, so the limit is ${usd(f.limit)} instead of ${usd(f.fullLimit)}. Exactly half time still counts for a loan payment.`,
+    why: (f) => [
+      yearShare(f),
+      yearLimit(f),
+      `Split by credits, Fall is ${usd(f.terms[0].total)} and Spring is ${usd(f.terms[1].total)}.`,
+      "If either term drops below 6 credits, that term has no Direct Loan payment.",
+    ],
+    ask: [ASK_FULL_TIME, ASK_SPLIT, ASK_RECALC],
+  },
+  {
     slug: "professional-9-credits-each-term",
     seoTitle: "Professional Degree at 9 Credits: What's My Loan Limit?",
     audience: "Graduate",

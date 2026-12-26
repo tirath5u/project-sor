@@ -1,7 +1,7 @@
-import * as React from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink, Play } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
+import { VideoPlayer } from "@/components/site/VideoPlayer";
 import { Button } from "@/components/ui/button";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 import { searchDescription } from "@/lib/seo/description";
@@ -16,7 +16,6 @@ import {
   findExample,
   termName,
   usd,
-  type ExampleVideo,
   visibleVideo,
 } from "@/lib/examples/examples";
 
@@ -82,34 +81,6 @@ export const Route = createFileRoute("/examples/$slug")({
 const h2 = "font-display text-xl font-semibold";
 const linkClass = "text-primary underline-offset-2 hover:underline";
 
-function VideoPlayer({ video, title }: { video: ExampleVideo; title: string }) {
-  const [playing, setPlaying] = React.useState(false);
-  return (
-    <div className="aspect-video overflow-hidden rounded-lg border border-border bg-muted">
-      {playing ? (
-        <iframe
-          className="h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&cc_load_policy=1`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlaying(true)}
-          className="flex h-full w-full flex-col items-center justify-center gap-3 text-sm hover:text-primary"
-        >
-          <Play className="h-10 w-10" aria-hidden="true" />
-          <span className="font-medium">Watch the video</span>
-          <span className="text-xs text-muted-foreground">
-            Plays from YouTube when you select it
-          </span>
-        </button>
-      )}
-    </div>
-  );
-}
 
 function ExamplePage() {
   const { slug, showVideo } = Route.useLoaderData();
