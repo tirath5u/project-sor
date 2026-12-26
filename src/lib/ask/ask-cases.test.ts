@@ -292,8 +292,29 @@ it("service outage 12/26: the backup covers the questions it could not place", a
   const { pickTopic } = await import("./plain-topics");
   for (const [q, topic] of [
     ["is this reduction permanent?", "futureChange"], ["how do i get the full 20500", "midYearChange"], ["what's the least credits i can take and still get a loan", "belowHalfTime"],
-    ["i take 6 credits in the first 8 weeks and 6 in the second 8 weeks, am i full time?", "modules"],
+    ["i take 6 credits in the first 8 weeks and 6 in the second 8 weeks, am i full time?", "sessionsFullTime"],
     ["my advisor says i can take 9 credits and still be full time because im in my last semester, is that right for loans?", "fullTimeDefinition"],
     ["grad student, 6 credits fall and 9 spring, how much can i borrow and am i full time?", null], ["how many credits is full time for a loan", "fullTimeDefinition"],
   ] as const) expect([q, pickTopic(q)]).toEqual([q, topic]);
+});
+
+it("live round 9: a lower offer, family income, and a stated full-time number", async () => {
+  const { pickTopic } = await import("./plain-topics");
+  for (const [q, topic] of [
+    ["why did my school offer me less than your number", "lowerOffer"], ["my parents make too much money, does that lower my loan?", "familyIncome"],
+    ["i failed a class does that shrink my loan", "failedClass"], ["does my parent plus loan depend on income", "parentPlus"],
+  ] as const) expect([q, pickTopic(q)]).toEqual([q, topic]);
+  const nursing = Reading.parse({ topics: ["fullTimeDefinition"], wantsEstimate: true, level: "graduate", terms: terms(5, 5), summer: { credits: 5, fullTime: 6 }, fullTimePerTerm: 9 });
+  const first = "im a nursing masters student, 5 credits fall 5 spring 5 summer, full time is 9";
+  const answer = (last: string) => composeAnswer(keepStatedFacts(nursing, first + "\n" + last)).answer;
+  expect(answer("my school says full time in summer is 6")).toMatch(/^Based on/);
+  expect(answer("my school says full time in summer is 6")).toContain("$12,915");
+  expect(answer("my school says full time in summer is 6, who decides that?")).toContain("Your school sets the number of credits");
+});
+
+it("live round 9: one dissertation credit the school calls full time", () => {
+  const form = Reading.parse({ topics: [], wantsEstimate: true, level: "graduate", terms: [{ credits: 1 }], singleTermLoan: true });
+  expect(keepStatedFacts(form, "phd candidate doing dissertation, 1 credit, school says im full time, only enrolled this fall").fullTimePerTerm).toBe(1);
+  for (const q of ["phd, 1 credit, school says im not full time", "phd, 6 credits, my school says 9 is full time", "phd, 6 credits, does my school say that's full time?"])
+    expect([q, keepStatedFacts(form, q).fullTimePerTerm]).toEqual([q, undefined]);
 });

@@ -22,6 +22,8 @@ const matches: [TopicId, RegExp, RegExp?][] = [
   ["alreadyPaid", /\b(?:give|pay|send) (?:the |my |any |some )?(?:money|it|loan)?\s*back\b/],
   ["singleTerm", /\b(?:one|single)[- ](?:term|semester) loan\b/],
   ["belowHalfTime", /\b(?:below|less than|under) half[- ]?time\b|\benough (?:credits )?to get (?:a|any) loan\b/],
+  ["lowerOffer", /\b(?:school|college|aid office)\b.*\b(?:offer\w*|gave|giving|says?)\b.*\b(?:less|lower|smaller|different)\b.*\b(?:than|from)\b/, /\bplus\b/],
+  ["familyIncome", /\b(?:parents?'?|family|household|mom|dad)\b.*\b(?:income|money|earn\w*|salary|make|makes)\b|\bfinancial need\b/, /\bplus\b|\bback\b|\bgiv(?:e|es|ing)\b|\bgift\b/],
   ["noWaiver", /\b(?:way around|get around|avoid|appeal|waive[rd]?|fight|opt out)\b/, /\bclass(?:es)?\b|\bcredits?\b|\bsap\b/],
   ["unusedAmount", /\b(?:rest|part|unused|leftover|money)\b.*\b(?:next year|carr(?:y|ies) over|roll over|later)\b|\blose the (?:money|rest)\b/],
   ["schoolChecks", /\b(?:do|should) i (?:have|need) to (?:tell|report|do anything)\b|\bhow (?:does|will) (?:the|my) school know\b/],
@@ -55,7 +57,7 @@ export function pickTopic(latest: string): TopicId | null {
   const t = latest.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
   // These carry numbers but ask how a rule works, not for an amount.
   if (!/\bhow much\b|\bborrow\b|\$/.test(t) && t.length <= 300) {
-    if (/\b(?:first|second|last) (?:\d{1,2}|seven|eight|five)[- ]weeks?\b|\b(?:\d{1,2}|seven|eight|five)[- ]week (?:class(?:es)?|courses?|sessions?)\b|\bmini-?mesters?\b/.test(t)) return "modules";
+    if (/\b(?:first|second|last) (?:\d{1,2}|seven|eight|five)[- ]weeks?\b|\b(?:\d{1,2}|seven|eight|five)[- ]week (?:class(?:es)?|courses?|sessions?)\b|\bmini-?mesters?\b/.test(t)) return /\bfull[- ]?time\b/.test(t) && !/\breduc|\bapply\b/.test(t) ? "sessionsFullTime" : "modules";
     if (/\b(?:still|be|am i|considered|counted? as) (?:be |considered )?full[- ]?time\b/.test(t) && /\?|\bright\b|\bcan i\b|\bam i\b/.test(t) && !/\bloan (?:amount|limit)\b|\b(?:fall|spring)\b/.test(t)) return "fullTimeDefinition";
   }
   // Someone who gave credits or dollars asked about their own case, which a general answer could miss.

@@ -190,6 +190,12 @@ function owedBefore(text: string) {
   return found.length ? Math.max(...found) : undefined;
 }
 
+/** "1 credit, school says I'm full time" means one credit is full time for this graduate student. */
+function creditsCalledFullTime(text: string) {
+  const found = /(?<![\d.])(\d{1,2})\s*(?:credits?|hours?|units?)\b[^\d\n?]{0,25}\b(?:school|college|university|program)\b[^\d\n?]{0,12}\b(?:says?|said|considers?|counts?|calls?)\b([^\d\n?]{0,20})\bfull[- ]?time\b/i.exec(text);
+  return found && !/\b(?:not|less|isn'?t|never)\b|n't\b/i.test(found[0]) && !/\b(?:do|does|did|will|would|if|can)\b/i.test(found[0]) ? Number(found[1]) : undefined;
+}
+
 const askedException = "June 30, 2026, with a Direct Loan";
 /** The student's plain yes or no to the exception question, from any point in the chat, so Ed does not ask it again. */
 export function exceptionAnswer(turns: { role: string; content: string }[]) {
@@ -212,7 +218,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   const fullTimeWords = says(/full[ -]?time/i);
   const nothing = says(/\b(?:not enrolled|no (?:classes|credits)|nothing|skip\w*|taking \w+ off|off in|time off|sit(?:ting)? out|dropp\w+)\b/i);
   const stated = (n: number | undefined) => n !== undefined && seen.has(n);
-  const fullTimePerTerm = stated(reading.fullTimePerTerm) ? reading.fullTimePerTerm : undefined;
+  const fullTimePerTerm = stated(reading.fullTimePerTerm) ? reading.fullTimePerTerm : reading.level === "undergraduate" ? undefined : creditsCalledFullTime(studentText);
   const checkTerm = (t: { credits: number; fullTime?: number | undefined }) => {
     const fullTime = stated(t.fullTime) && t.fullTime! > 0 ? t.fullTime : undefined;
     const full = fullTime ?? fullTimePerTerm ?? (reading.level === "undergraduate" ? 12 : undefined);
@@ -232,8 +238,11 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   const money = (n: number | undefined, none: RegExp) => stated(n) || (n === 0 && says(none)) ? n : undefined;
   // "Why is it 83% and not half?" is about their own credits. The estimate shows that division; the general rounding text does not.
   const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
+  // "My school says full time in summer is 6" gives a number. It does not ask what full time means.
+  const statedFullTime = !!terms?.length && !!reading.level && !/\?|\b(?:what|who|how|why|is|does|do|can)\b.*\bfull[- ]?time\b.*\?|\b(?:what|who|how many|why)\b/i.test(latest);
   return {
     ...reading,
+    ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,

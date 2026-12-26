@@ -42,6 +42,7 @@ import { Route as ApiAskFeedbackRouteImport } from './routes/api/ask-feedback'
 import { Route as ExamplesIndexRouteImport } from './routes/examples.index'
 import { Route as ExamplesSlugRouteImport } from './routes/examples.$slug'
 import { Route as GuidesBeforeAPrivateStudentLoanRouteImport } from './routes/guides.before-a-private-student-loan'
+import { Route as GuidesFailedClassStudentLoanRouteImport } from './routes/guides.failed-class-student-loan'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
 import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
 import { Route as GuidesGraduateStudentLoans202627RouteImport } from './routes/guides.graduate-student-loans-2026-27'
@@ -240,6 +241,12 @@ const GuidesBeforeAPrivateStudentLoanRoute =
   GuidesBeforeAPrivateStudentLoanRouteImport.update({
     id: '/guides/before-a-private-student-loan',
     path: '/guides/before-a-private-student-loan',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesFailedClassStudentLoanRoute =
+  GuidesFailedClassStudentLoanRouteImport.update({
+    id: '/guides/failed-class-student-loan',
+    path: '/guides/failed-class-student-loan',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesFederalStudentLoanLimits202627Route =
@@ -443,6 +450,7 @@ export interface FileRoutesByFullPath {
   '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
+  '/guides/failed-class-student-loan': typeof GuidesFailedClassStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
@@ -507,6 +515,7 @@ export interface FileRoutesByTo {
   '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
+  '/guides/failed-class-student-loan': typeof GuidesFailedClassStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
@@ -573,6 +582,7 @@ export interface FileRoutesById {
   '/api/ask-feedback': typeof ApiAskFeedbackRoute
   '/examples/$slug': typeof ExamplesSlugRoute
   '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
+  '/guides/failed-class-student-loan': typeof GuidesFailedClassStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
@@ -640,6 +650,7 @@ export interface FileRouteTypes {
     | '/api/ask-feedback'
     | '/examples/$slug'
     | '/guides/before-a-private-student-loan'
+    | '/guides/failed-class-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
@@ -704,6 +715,7 @@ export interface FileRouteTypes {
     | '/api/ask-feedback'
     | '/examples/$slug'
     | '/guides/before-a-private-student-loan'
+    | '/guides/failed-class-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
@@ -769,6 +781,7 @@ export interface FileRouteTypes {
     | '/api/ask-feedback'
     | '/examples/$slug'
     | '/guides/before-a-private-student-loan'
+    | '/guides/failed-class-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
@@ -835,6 +848,7 @@ export interface RootRouteChildren {
   ApiAskFeedbackRoute: typeof ApiAskFeedbackRoute
   ExamplesSlugRoute: typeof ExamplesSlugRoute
   GuidesBeforeAPrivateStudentLoanRoute: typeof GuidesBeforeAPrivateStudentLoanRoute
+  GuidesFailedClassStudentLoanRoute: typeof GuidesFailedClassStudentLoanRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
   GuidesGraduateStudentLoans202627Route: typeof GuidesGraduateStudentLoans202627Route
@@ -1096,6 +1110,13 @@ declare module '@tanstack/react-router' {
       path: '/guides/before-a-private-student-loan'
       fullPath: '/guides/before-a-private-student-loan'
       preLoaderRoute: typeof GuidesBeforeAPrivateStudentLoanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/failed-class-student-loan': {
+      id: '/guides/failed-class-student-loan'
+      path: '/guides/failed-class-student-loan'
+      fullPath: '/guides/failed-class-student-loan'
+      preLoaderRoute: typeof GuidesFailedClassStudentLoanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/federal-student-loan-limits-2026-27': {
@@ -1361,6 +1382,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAskFeedbackRoute: ApiAskFeedbackRoute,
   ExamplesSlugRoute: ExamplesSlugRoute,
   GuidesBeforeAPrivateStudentLoanRoute: GuidesBeforeAPrivateStudentLoanRoute,
+  GuidesFailedClassStudentLoanRoute: GuidesFailedClassStudentLoanRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
   GuidesFsaConferenceDecember2026Route: GuidesFsaConferenceDecember2026Route,
