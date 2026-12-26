@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import { CALENDAR_NOTES, EXAMPLES_DISCLAIMER, usd } from "@/lib/examples/examples";
+import { CALENDAR_NOTES, EXAMPLES_DISCLAIMER, usd, visibleVideo } from "@/lib/examples/examples";
+import { VideoPlayer } from "@/components/site/VideoPlayer";
 import {
+  GRAD_VIDEOS,
   GRAD_DESCRIPTION,
   GRAD_EXAMPLES,
   GRAD_GUIDE_URL,
@@ -18,7 +20,8 @@ import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 
 export const Route = createFileRoute("/guides/graduate-student-loans-2026-27")({
   component: GradGuide,
-  head: () => ({
+  loader: () => ({ videoIds: GRAD_VIDEOS.filter((v) => visibleVideo({ video: v })).map((v) => v.youtubeId) }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: GRAD_TITLE },
       { name: "description", content: GRAD_DESCRIPTION },
@@ -39,7 +42,16 @@ export const Route = createFileRoute("/guides/graduate-student-loans-2026-27")({
           { "@type": "ListItem", position: 1, name: "Calculators", item: "https://sor.myproduct.life/" },
           { "@type": "ListItem", position: 2, name: "Graduate and professional loans", item: GRAD_GUIDE_URL },
         ],
-      }),
+      },
+      ...GRAD_VIDEOS.filter((v) => loaderData?.videoIds.includes(v.youtubeId)).map((v) => ({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: v.title,
+        description: v.description,
+        uploadDate: v.uploadDate,
+        thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+      }))),
     ],
   }),
 });
@@ -48,6 +60,8 @@ const h2 = "font-display text-xl font-semibold";
 const linkClass = "text-primary underline-offset-2 hover:underline";
 
 function GradGuide() {
+  const { videoIds } = Route.useLoaderData();
+  const videos = GRAD_VIDEOS.filter((v) => videoIds.includes(v.youtubeId));
   return (
     <main id="main">
       <PageHeader
@@ -137,6 +151,20 @@ function GradGuide() {
             .
           </p>
         </section>
+
+        {videos.length ? (
+          <section className="min-w-0">
+            <h2 className={h2}>Watch Ed explain it</h2>
+            <div className="mt-4 grid gap-6 sm:grid-cols-2">
+              {videos.map((v) => (
+                <figure key={v.youtubeId}>
+                  <VideoPlayer video={v} title={v.title} />
+                  <figcaption className="mt-2 text-sm font-medium">{v.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="min-w-0">
           <h2 className={h2}>Find a question like yours</h2>

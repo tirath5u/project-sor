@@ -1,5 +1,5 @@
 /** Data for the graduate and professional guide. Every reduced amount is computed by the calculator. */
-import { EXAMPLE_SOURCES, WORKED_EXAMPLES, exampleFigures, pct, type ExampleFigures } from "@/lib/examples/examples";
+import { EXAMPLE_SOURCES, WORKED_EXAMPLES, exampleFigures, pct, type ExampleFigures, type ExampleVideo } from "@/lib/examples/examples";
 import { lookupLimits, type GradeLevel } from "@/lib/loanLimits";
 import { defaultInputs, type SORInputs } from "@/lib/sor";
 
@@ -74,5 +74,23 @@ export const GRAD_SOURCES = [
   {
     label: "Department of Education interim list of professional degrees (updated October 30, 2026)",
     url: "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-29/update-list-professional-degree-programs-due-court-order-updated-oct-30-2026",
+  },
+];
+
+/** Ask Ed videos for this guide, shown from their YouTube release time (read from the channel Dec. 26, 2026). */
+export const GRAD_VIDEOS: (ExampleVideo & { title: string; description: string })[] = [
+  {
+    youtubeId: "FQix2yVYsDw",
+    uploadDate: "2026-12-30",
+    publicAt: "2026-12-30T17:00:00Z",
+    title: "Law school loans: why does my friend get Grad PLUS and I don't?",
+    description: "Why two law students can take the same classes and get different federal student loans in 2026-27.",
+  },
+  {
+    youtubeId: "hNrcROzBxpQ",
+    uploadDate: "2027-01-15",
+    publicAt: "2027-01-15T17:00:00Z",
+    title: "Loans for grad school without Grad PLUS: an MBA student",
+    description: "How much a new MBA student can borrow in 2026-27 now that Grad PLUS loans are gone for new students.",
   },
 ];

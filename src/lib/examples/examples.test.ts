@@ -8,6 +8,7 @@ import { WORKED_EXAMPLES, exampleContent, findExample, termName, visibleVideo } 
 const REVIEWED: Record<string, [string, number, number[]]> = {
   "spring-loan-zero-below-half-time": ["72%", 14760, [10218, 0]],
   "graduate-6-credits-each-term": ["67%", 13735, [6867, 6868]],
+  "masters-6-credits-full-time-12": ["50%", 10250, [5125, 5125]],
   "does-my-percentage-round-up": ["67%", 13735, [6868, 6867]],
   "full-time-is-6-taking-3-credits": ["50%", 10250, [5125, 5125]],
   "professional-9-credits-each-term": ["75%", 37500, [18750, 18750]],
@@ -101,7 +102,7 @@ describe("scheduled videos", () => {
   it("keeps already public videos visible and gives every video its own example", () => {
     expect(visibleVideo(findExample("spring-loan-zero-below-half-time")!, 0)?.youtubeId).toBe("vSZumvIzx1A");
     const ids = WORKED_EXAMPLES.flatMap((e) => (e.video ? [e.video.youtubeId] : []));
-    expect(ids).toHaveLength(9);
+    expect(ids).toHaveLength(10);
     expect(new Set(ids).size).toBe(ids.length);
   });
 });

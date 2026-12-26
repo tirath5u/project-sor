@@ -30,3 +30,14 @@ describe("graduate guide", () => {
     }
   });
 });
+
+describe("graduate guide videos", () => {
+  it("shows the law and MBA videos only from their YouTube release times", async () => {
+    const { GRAD_VIDEOS } = await import("./gradGuide");
+    const { visibleVideo } = await import("@/lib/examples/examples");
+    const shown = (iso: string) => GRAD_VIDEOS.filter((v) => visibleVideo({ video: v }, Date.parse(iso))).map((v) => v.youtubeId);
+    expect(shown("2026-12-30T16:59:00Z")).toEqual([]);
+    expect(shown("2026-12-30T17:00:00Z")).toEqual(["FQix2yVYsDw"]);
+    expect(shown("2027-01-15T17:00:00Z")).toEqual(["FQix2yVYsDw", "hNrcROzBxpQ"]);
+  });
+});
