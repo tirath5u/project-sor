@@ -97,7 +97,7 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
   const reduced = e.sorPercent < 1;
   if (one) {
     const t = r.terms![0], ft = t.fullTime ?? r.fullTimePerTerm ?? (r.level === "undergraduate" ? 12 : undefined);
-    lines.push(`A one-term loan is capped at half of the annual limit first. ${ft === undefined ? "" : `Then your ${t.credits} credits are compared with ${ft} full-time credits for that term, which is ${pct(e.sorPercent)}. `}${reduced ? "" : "There is no further reduction."}`.trim());
+    lines.push(`A one-term loan is capped at half of the annual limit first. ${ft === undefined ? "" : `Then your ${t.credits} ${t.credits === 1 ? "credit is" : "credits are"} compared with ${ft} full-time ${ft === 1 ? "credit" : "credits"} for that term, which is ${pct(e.sorPercent)}. `}${reduced ? "" : "There is no further reduction."}`.trim());
   } else if (reduced) {
     const exact = e.enrolledYearCredits / e.fullTimeYearCredits * 100;
     const rounds = Math.abs(exact - Math.round(exact)) > 1e-9 ? ", after rounding to a whole percent" : "";
@@ -141,7 +141,7 @@ function estimateText(result: Estimated, full: Estimate | undefined, r: Reading)
   const who = r.level === "undergraduate"
     ? `${r.dependency} undergraduate, ${r.year === "first" ? "first year" : r.year === "second" ? "second year" : "third year or higher"}` : `${r.level} student`;
   const fullTimes = r.terms!.map((t) => t.fullTime ?? r.fullTimePerTerm).filter((n) => n !== undefined);
-  const lines = [`Based on: ${who}; ${list(r.terms!.map((t) => String(t.credits)))} credits${r.summer ? ` plus ${r.summer.credits} in summer` : ""}${fullTimes.length === r.terms!.length ? `; full time is ${new Set(fullTimes).size === 1 ? fullTimes[0] : list(fullTimes.map(String))} per term` : ""}${r.notSubsidized && !graduate ? "; not eligible for Subsidized" : ""}. If that is wrong, tell me what to change.`];
+  const lines = [`Based on: ${who}; ${list(r.terms!.map((t) => String(t.credits)))} ${r.terms!.length === 1 && r.terms![0].credits === 1 ? "credit" : "credits"}${r.summer ? ` plus ${r.summer.credits} in summer` : ""}${fullTimes.length === r.terms!.length ? `; full time is ${new Set(fullTimes).size === 1 ? fullTimes[0] : list(fullTimes.map(String))} per term` : ""}${r.notSubsidized && !graduate ? "; not eligible for Subsidized" : ""}. If that is wrong, tell me what to change.`];
   if (result.examples) {
     lines.push("The answer depends on how many credits your graduate program counts as full time. Here is the yearly limit for three common numbers:\n" +
       result.examples.map((x) => `- ${x.fullTimeCreditsPerTerm} credits: ${kinds(x.estimate.reducedSub, x.estimate.reducedUnsub, 0)} (${pct(x.estimate.sorPercent)})${halfTimeNote(belowHalf(r, x.fullTimeCreditsPerTerm))}`).join("\n"));
@@ -178,7 +178,7 @@ const calendars: Partial<Record<NonNullable<Reading["calendar"]>, TopicId>> = {
 };
 const calendarTopics = new Set<TopicId>(Object.values(calendars));
 // These cases need a school calculation, so no estimate is shown with them.
-const noEstimate = new Set<TopicId>([...calendarTopics, "thanks", "remainingPeriod", "transferOrProgramChange", "withdrawal", "pell", "outOfScope", "sharedPrivacy"]);
+const noEstimate = new Set<TopicId>([...calendarTopics, "thanks", "remainingPeriod", "transferOrProgramChange", "withdrawal", "stoppedGoing", "pell", "outOfScope", "sharedPrivacy"]);
 
 export function composeAnswer(read: Reading): Composed {
   const reading = prepare(read);

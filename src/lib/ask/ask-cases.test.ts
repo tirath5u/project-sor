@@ -244,7 +244,8 @@ it("backup: more wordings reach a reviewed answer, and a dependent first year is
   const { readPlainly } = await import("./plain-reader");
   for (const [q, topic] of [
     ["when did this start", "startDate"], ["does this affect loans i already have", "startDate"],
-    ["does repeating a class count toward my credits", "creditsThatCount"], ["do audited classes count", "creditsThatCount"], ["does a co-op or internship count as full time", "creditsThatCount"],
+    ["does repeating a class count toward my credits", "repeatedClass"], ["do audited classes count", "auditedClass"], ["im repeating a class i failed, do the credits count", "repeatedClass"],
+    ["i got all Fs because i stopped going, do i have to give loan money back", "stoppedGoing"], ["i stopped going to one class and failed it", "failedClass"], ["does a co-op or internship count as full time", "creditsThatCount"],
     ["will my loan go back up if i take more classes later", "midYearChange"], ["who do i call about this", "checkMySchool"],
     ["can i take summer classes to get my full loan", "summer"], ["what counts as full time", "fullTimeDefinition"],
   ] as const) expect([q, pickTopic(q)]).toEqual([q, topic]);
@@ -291,7 +292,7 @@ it("live round 7: a loan total given without a verb is still checked", () => {
 it("service outage 12/26: the backup covers the questions it could not place", async () => {
   const { pickTopic } = await import("./plain-topics");
   for (const [q, topic] of [
-    ["is this reduction permanent?", "futureChange"], ["how do i get the full 20500", "midYearChange"], ["what's the least credits i can take and still get a loan", "belowHalfTime"],
+    ["is this reduction permanent?", "futureChange"], ["how do i get the full 20500", "fullAmount"], ["what's the least credits i can take and still get a loan", "belowHalfTime"],
     ["i take 6 credits in the first 8 weeks and 6 in the second 8 weeks, am i full time?", "sessionsFullTime"],
     ["my advisor says i can take 9 credits and still be full time because im in my last semester, is that right for loans?", "fullTimeDefinition"],
     ["grad student, 6 credits fall and 9 spring, how much can i borrow and am i full time?", null], ["how many credits is full time for a loan", "fullTimeDefinition"],
