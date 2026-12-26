@@ -183,7 +183,8 @@ function halfPaid(text: string) {
 
 /** Loans the student says they already have from before, such as "i already owe 90000 in grad loans". The largest one, if several. */
 function owedBefore(text: string) {
-  const found = text.split(/[;!?\n]|\.(?!\d)|,(?!\d)|\bbut\b/i).filter((part) => /\b(?:owe|owed|debt|borrowed|have|took(?: out)?|taken(?: out)?)\b/i.test(part) && /\b(?:owe|owed|debt|loans?|borrowed)\b/i.test(part)
+  // "with 25000 in loans" has no verb.
+  const found = text.split(/[;!?\n]|\.(?!\d)|,(?!\d)|\bbut\b/i).filter((part) => /\b(?:owe|owed|debt|borrowed|have|took(?: out)?|taken(?: out)?|with|already|total)\b/i.test(part) && /\b(?:owe|owed|debt|in (?:\w+ ){0,3}loans?|loans?|borrowed)\b/i.test(part)
     && !/\b(?:left|remain\w*|available|can i|could i|paid|disburse\w*|received|this (?:year|fall|spring)|cost|tuition|limit)\b/i.test(part))
     .flatMap((part) => [...numbersIn(part)]).filter((n) => n >= 5000);
   return found.length ? Math.max(...found) : undefined;
