@@ -18,6 +18,9 @@ export function readPlainly(written: string[]): Reading | null {
   // A follow-up such as "thanks" or "is that right" is not asking for the amount again.
   if (messages.length > 1 && !/\d|\bdepend[ae]nt\b|\bindepend[ae]nt\b|^\s*(?:yes|yeah|yep|no|nope)\b[\s.!]*$|\b(?:freshman|sophomore|junior|senior|grad\w*|undergrad\w*)\b/i.test(messages.at(-1)!)) return null;
   let t = ` ${messages.join(" . ").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ")} `;
+  // "Full time in fall 12 credits and half time in spring 6" labels the student's own credits, so the labels are dropped.
+  const labeled = new RegExp(`\\b(full|half|part)[- ]?time (?:in |for )?(?:the )?(${season}),? (?:with |at )?${small}${unit}?(?![\\d.])`, "g");
+  if ([...t.matchAll(labeled)].length > 1 && [...t.matchAll(labeled)].some((m) => m[1] !== "full")) t = t.replace(labeled, "$3 credits in $2");
   const all = t;
   const has = (pattern: RegExp) => pattern.test(all);
   // A second question in the same message needs more than an amount.

@@ -21,7 +21,7 @@ export const cases: Case[] = [
   { say: ["Undergraduate finishing in a remaining period shorter than an academic year. Do both kinds of reduction apply?"], has: ["not stacked"], not: ["$"] },
   { say: ["Undergraduate dependent senior, 6 then 12 credits, full time 12."], has: ["$4,125", "$1,500", "75%"] },
   { say: ["Undergraduate dependent senior, 9 and 9 credits, full time 12. What percentage applies?"], has: ["75%"] },
-  { say: ["Is a Parent PLUS loan reduced for less-than-full-time enrollment?"], has: ["No. Parent PLUS"], not: ["Estimated limit"] },
+  { say: ["Is a Parent PLUS loan reduced for less-than-full-time enrollment?"], has: ["Parent PLUS Loans are not reduced"], not: ["Estimated limit"] },
   // Written the way students write
   { say: ["hey so im in a masters program doing 2 classes a semester (6 credits) and my school says 9 is full time, whats my loan gonna be"], has: ["$13,735"] },
   { say: ["grad student. six credits fall, nine spring, nine is full time"], has: ["83%", "$17,015"] },
@@ -89,7 +89,7 @@ export const cases: Case[] = [
   {say:["independent freshman 12 fall 0 spring, taking spring off"],has:["50%","$1,750","$3,000"]},
   {say:["Why did my aid office cut my loan in half?"],has:["percentage"]},
   {say:["is this even legal"],has:["credits"]},
-  {say:["My aid office says the reduction applies to my mom's Parent PLUS too. Is that right?"],has:["No. Parent PLUS"]},
+  {say:["My aid office says the reduction applies to my mom's Parent PLUS too. Is that right?"],has:["Parent PLUS Loans are not reduced"]},
   {say:["If I add a late start class in October will my loan go up?"],has:["recalculate"]},
   {say:["what happens if i drop below half time in the spring"],has:["half time"]},
   {say:["Does an incomplete count against me"],has:["incomplete"]},
