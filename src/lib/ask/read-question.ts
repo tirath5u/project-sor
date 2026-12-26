@@ -31,8 +31,8 @@ export const Reading = z.object({
   distribution: z.enum(["equal", "proportional"]).optional().catch(undefined),
   calendar: z.enum(["standardTerms", "clockHour", "nonterm", "unequalTerms", "equalNineWeekTerms", "subscription", "unclear"]).optional().catch(undefined),
 });
-/** owedBefore is set from the student's own words. It is not in the reader's form. */
-export type Reading = z.infer<typeof Reading> & { owedBefore?: number | undefined };
+/** owedBefore and loanWasPaid are set from the student's own words. They are not in the reader's form. */
+export type Reading = z.infer<typeof Reading> & { owedBefore?: number | undefined; loanWasPaid?: boolean | undefined };
 
 export const readerPrompt = [
   "You read questions about reduced annual federal Direct Loan limits and fill in a form. You do not answer the question. Reply with one JSON object and nothing else.",
@@ -207,6 +207,21 @@ function halfPaid(text: string) {
   return Math.round(Number(found[1]!.replaceAll(",", "")) / 2);
 }
 
+/** Ways a student says this year's loan already arrived. "Paid off" is repayment, and "got my loan offer" is not a payment. */
+const arrived = [
+  /\b(?:loans?|aid|money|refund|disbursement)\s+(?:(?:had|has|have|was|were|is|got|already|been|just)\s+){0,4}(?:paid|disbursed|released|came in|come in|arrived|went through)\b(?! off)/g,
+  /\b(?:got|gotten|received)\s+(?:my|the)\s+(?:(?:fall|first|spring|student|federal|direct|whole|full|semester|term)(?:'s)?\s+){0,3}(?:loans?|refund|disbursement)\b(?!\s+(?:money\s+)?(?:offers?|awards?|letters?|limits?|amounts?|estimates?|approv\w+|denied|cut|reduced|lowered|cancel\w+|packages?|emails?|notices?))/g,
+];
+/** The last of these words before the payment decides: "drop after my loan was paid" was paid, "if my loan was paid" may not be. */
+const paymentCue = /\b(?:after|since|because|and|but|then|so|before|until|unless|if|when|once|whether|not|never|is|was|will|would|does|do|did|has|\w+n't)\b|,/g;
+
+/** The student says a loan for this year was already paid, with or without the amount. */
+export const loanWasPaid = (text: string) => text.toLowerCase().replaceAll("\u2019", "'").split(/[.?!;\n]+/).some((s) =>
+  !/\blast year\b/.test(s) && arrived.some((way) => [...s.matchAll(way)].some((found) => {
+    const cue = s.slice(0, found.index).match(paymentCue)?.at(-1);
+    return cue === undefined || /^(?:after|since|because|and|but|then|so|,)$/.test(cue);
+  })));
+
 /** Loans the student says they already have from before, such as "i already owe 90000 in grad loans". The largest one, if several. */
 function owedBefore(text: string) {
   // "with 25000 in loans" has no verb.
@@ -287,6 +302,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : reading.level === "undergraduate" && !reading.dependency ? writtenDependency(studentText) : undefined,
     year: says(/fresh|soph|junior|senior|upper|first|second|third|fourth|final|last|1st|2nd|3rd|4th|\byear\b/i) ? reading.year ?? (reading.level === "undergraduate" ? writtenYear(studentText) : undefined) : undefined,
     owedBefore: owedBefore(studentText),
+    loanWasPaid: loanWasPaid(studentText) || undefined,
     fullTimePerTerm,
     fullTimePerYear: stated(reading.fullTimePerYear) ? reading.fullTimePerYear : undefined,
     distribution: says(/\b(?:equal\w*|even(?:ly)?|same amount|proportion\w*|by credits)\b/i) ? reading.distribution : undefined,
