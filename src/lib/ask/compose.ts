@@ -127,6 +127,13 @@ function describe(e: Estimate, full: Estimate | undefined, r: Reading) {
 function paidLines(limit: number, r: Reading) {
   if (!r.alreadyPaid) return [];
   const left = Math.max(0, limit - r.alreadyPaid);
+  // With two terms, the money already paid was for the first one. If the last one is below half time, nothing more is paid.
+  const halves = r.terms?.length === 2 && !r.summer ? r.terms.map((t) => {
+    const full = t.fullTime ?? r.fullTimePerTerm ?? (r.level === "undergraduate" && !r.fullTimePerYear ? 12 : undefined);
+    return full === undefined ? undefined : t.credits * 2 < full;
+  }) : [];
+  if (left && halves[0] === false && halves[1] === true)
+    return [`You said ${usd(r.alreadyPaid)} was already paid. Your next payment would be $0, because ${r.terms![1]!.credits} credits is below half time for that term. The other ${usd(left)} of the year's limit is not paid unless you add credits.`];
   return [`You said ${usd(r.alreadyPaid)} was already paid. ${left
     ? `That leaves up to ${usd(left)} for the rest of the year. A term below half time still pays $0.`
     : "That uses the whole limit, so $0 is left for the rest of the year."}`,
