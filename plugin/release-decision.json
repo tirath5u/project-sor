@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "7e0d3c05253018163fc5997bf2f911eaa70b32ef6730d1fa13a45024272fbcd4",
+  "reviewedSourceFingerprint": "e41e31fe7a005631c20f97cf65780ea57eb3e521a912f1ba3490586dfc80940e",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-24",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "Links between guides, worked examples, and case studies so search engines find every page. The engine, tool schemas, plugin package, skill and video are unchanged."
+  "reason": "Cookieless page and click counts with a privacy page update. The engine, tool schemas, plugin package, skill and video are unchanged."
 }

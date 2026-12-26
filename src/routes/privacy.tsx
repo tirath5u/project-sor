@@ -27,7 +27,7 @@ function PrivacyPage() {
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Privacy" }]}
       />
       <div className="mx-auto max-w-3xl space-y-9 px-4 py-10 text-sm leading-7 sm:px-6">
-        <p className="text-muted-foreground">Effective December 24, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>
+        <p className="text-muted-foreground">Effective December 27, 2026. Publisher: Tirath Chhatriwala, <a className="text-primary underline-offset-2 hover:underline" href="mailto:tirath@outlook.com">tirath@outlook.com</a>.</p>
         <section>
           <h2 className="text-lg font-semibold text-foreground">What you provide</h2>
           <p className="mt-3 text-muted-foreground">
@@ -82,6 +82,21 @@ function PrivacyPage() {
             ChatGPT or another AI client, that client also processes the scenario under its own privacy terms.
             Some worked examples include a video. Nothing loads from YouTube until you select play. After that, YouTube
             receives your connection details under its own privacy terms.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-lg font-semibold text-foreground">Page and click counts</h2>
+          <p className="mt-3 text-muted-foreground">
+            This site uses PostHog, hosted in the United States, to see which pages help people. It records the pages
+            you open, how long they stay open, the links and buttons you click, where you click, move the mouse, and
+            scroll, the site that linked you here, and your general device, browser, language, and time zone. It does not set cookies,
+            save anything in your browser, record your screen, or record what you type or the choices you make in the
+            calculators. PostHog uses your IP address to make a scrambled visitor code, then removes the address before
+            the visit is saved.
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            These counts are off on Ask Ed and the bulk calculator. They are also off if your browser sends a Do Not
+            Track or Global Privacy Control signal.
           </p>
         </section>
         <section>
