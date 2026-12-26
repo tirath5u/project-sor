@@ -30,7 +30,7 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/work/sor-agent-contract", lastmod: "2026-12-27", changefreq: "monthly", priority: "0.7" },
   { path: "/about", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.7" },
   { path: "/support", lastmod: "2026-10-06", changefreq: "monthly", priority: "0.5" },
-  { path: "/privacy", lastmod: "2026-10-21", changefreq: "monthly", priority: "0.5" },
+  { path: "/privacy", lastmod: "2026-12-27", changefreq: "monthly", priority: "0.5" },
   { path: "/terms", lastmod: "2026-10-06", changefreq: "monthly", priority: "0.5" },
   { path: "/methodology", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/lifecycle", lastmod: "2026-08-04", changefreq: "weekly", priority: "0.8" },

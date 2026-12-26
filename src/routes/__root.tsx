@@ -1,3 +1,4 @@
+import * as React from "react";
 import {
   Outlet,
   Link,
@@ -12,6 +13,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { startAnalytics } from "@/lib/analytics/siteAnalytics";
 
 function NotFoundComponent() {
   return (
@@ -122,7 +124,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const askEd = useRouterState({ select: (state) => state.location.pathname === "/ask" });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const askEd = pathname === "/ask";
+  React.useEffect(() => { void startAnalytics(pathname); }, [pathname]);
   return (
     <TooltipProvider delayDuration={200} skipDelayDuration={100}>
       <div className={`theme-brand flex min-h-screen flex-col ${askEd ? "theme-ed" : ""}`}>
