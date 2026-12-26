@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { ldScript } from "@/lib/seo/jsonLd";
 import { GUIDE_FAQ, GUIDE_LAST_REVIEWED, GUIDE_URL, guideExamples } from "@/lib/guides/sorGuide";
 
-const TITLE = "Schedule of Reductions Calculator 2026-27 (SOR), Free";
+const TITLE = "Free Schedule of Reductions Calculator 2026-27 | Direct Loans";
 const DESC =
-  "Free 2026-27 Schedule of Reductions (SOR) calculator with worked examples, the calculation formula, and official sources. Estimates, not aid awards.";
+  "Taking fewer than full-time credits? Estimate your 2026-27 Direct Loan limit with the free SOR calculator, formula and worked examples. Not an aid award.";
 const ECFR = "https://www.ecfr.gov/current/title-34/part-685/section-685.203";
 const GEN_26_02 =
   "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits";
@@ -64,7 +64,7 @@ function GuidePage() {
       <PageHeader
         width="reading"
         title="Schedule of Reductions calculator for 2026-27 Direct Loans"
-        summary="Use the free Schedule of Reductions (SOR) calculator to estimate reduced annual federal Direct Loan limits for less-than-full-time enrollment in 2026-27. This guide shows financial aid administrators the calculation steps, worked examples and official sources. Use your school's enrolled and full-time credits to review the reduction. Results are planning estimates, not financial aid awards; your school determines eligibility and the final amount. The reduction applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation."
+        summary="Taking fewer than full-time credits can reduce your annual federal Direct Loan limit in 2026-27. The Schedule of Reductions (SOR) ties that limit to your enrollment compared with your school's full-time definition. Use the free calculator below, or follow the formula and worked examples with your school's enrolled and full-time credits. Financial aid administrators can check the calculation against the official sources on this page. Results are planning estimates, not financial aid awards; your school determines eligibility and the final amount. The reduction applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation."
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Schedule of Reductions" }]}
       >
         <div className="flex flex-wrap items-center gap-4">

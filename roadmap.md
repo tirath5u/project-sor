@@ -5,7 +5,7 @@
 # SEO fixes
 - [x] Verify the 2026-12-24 SEO review: all 46 preview headings and page-specific preview URLs pass; main-address Search Console sitemap is processed with zero errors and warnings. Resolve three stale findings.
 - [x] Resolve the two false hostname findings: sor.myproduct.life is now primary, and the 2026-12-26 refreshed scan reports crawler rules and sitemap passing.
-- [ ] Investigate the two new current SEO findings about the existing SOR guide and shared-link page addresses. Waits on approval of the refreshed review.
+- [x] Revise and verify the approved SOR guide search wording, remove the inherited homepage shared-link address, browser-check all 56 sitemap page addresses, and record both SEO corrections as fixed awaiting scanner verification.
 - [x] Verify the reported public-page headings in the running app.
 - [x] Correct the sitemap and crawler sitemap directive to the published project origin.
 - [x] Verify both ownership tags render in preview and request publication.
