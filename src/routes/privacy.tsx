@@ -95,8 +95,9 @@ function PrivacyPage() {
             the visit is saved.
           </p>
           <p className="mt-3 text-muted-foreground">
-            These counts are off on Ask Ed and the bulk calculator. They are also off if your browser sends a Do Not
-            Track or Global Privacy Control signal.
+            On Ask Ed, PostHog counts visits, scrolling, and how many questions are sent and answered. It never
+            receives your question or Ed's answer. These counts are off on the bulk calculator. They are also off if
+            your browser sends a Do Not Track or Global Privacy Control signal.
           </p>
         </section>
         <section>

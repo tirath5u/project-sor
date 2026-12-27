@@ -10,8 +10,8 @@ export const POSTHOG_HOST = "https://us.i.posthog.com";
 /** PostHog's own library, kept on this site so no outside script runs on pages with loan details. */
 export const POSTHOG_SCRIPT = "/vendor/posthog-1.467.13.js";
 
-/** Questions typed to Ed and uploaded student lists stay out of analytics completely. */
-const PRIVATE_PATHS = ["/ask", "/bulk"];
+/** Uploaded student lists stay out of analytics completely. */
+const PRIVATE_PATHS = ["/bulk"];
 export const isTrackedPath = (pathname: string) =>
   !PRIVATE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
@@ -65,6 +65,13 @@ export const analyticsConfig = {
   before_send: cleanEvent,
 };
 
+type AskEvent = "ask_question_sent" | "ask_answered" | "ask_unavailable";
+let client: { capture: (event: string, properties?: Record<string, unknown>) => void } | undefined;
+/** Counts what happened on Ask Ed. Only fixed names and yes/no facts, never the question or the answer. */
+export function countAsk(event: AskEvent, followUp: boolean): void {
+  client?.capture(event, { follow_up: followUp });
+}
+
 let started = false;
 export async function startAnalytics(pathname: string): Promise<void> {
   if (started || !POSTHOG_KEY || window.location.hostname !== "sor.myproduct.life" || !isTrackedPath(pathname)) return;
@@ -73,6 +80,7 @@ export async function startAnalytics(pathname: string): Promise<void> {
   try {
     const { default: posthog } = await import(/* @vite-ignore */ new URL(POSTHOG_SCRIPT, window.location.origin).href);
     posthog.init(POSTHOG_KEY, analyticsConfig);
+    client = posthog;
   } catch {
     // A blocked or failed analytics script must never affect the page.
   }
