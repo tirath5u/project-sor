@@ -145,8 +145,14 @@ function numbersIn(text: string) {
 }
 
 /** True when the student said these credits are for every term, such as "6 credits each semester". */
+/** "My program is only one semester long" is shorter than an academic year, so standard proration applies. */
+const shortProgram = (text: string) => /\b(?:program|certificate|course of study)\b[^.,;?!\n]{0,20}\b(?:is|lasts|takes|runs)\b[^.,;?!\n]{0,12}\b(?:one|1|a single) (?:semester|term|quarter)\b/i.test(text);
+
 /** One last term, such as "graduating in December". There is no second term to add, and undergraduates get proration instead of this reduction. */
 export function lastTermOnly(text: string) {
+  // "Last semester is spring, I was not enrolled in fall" names both terms but has only one.
+  if (/\b(?:last|final) (?:semester|term|quarter) (?:is|will be) (?:in )?(?:the |this )?(?:fall|winter|spring|summer)\b/i.test(text)
+    && /\b(?:not|wasn't|wasnt|didn't|didnt|never) (?:enroll\w*|attend\w*|in school|take \w+|taking \w+)\b[^.?!\n]{0,15}\b(?:fall|spring)\b|\b(?:skipped|took off) (?:the )?(?:fall|spring)\b/i.test(text)) return true;
   if (/\bnot graduating\b/i.test(text) || (/\bfall\b/i.test(text) && /\bspring\b/i.test(text))) return false;
   return /\b(?:graduating|(?:i|i'll|will|should|can) graduate)\b(?! (?:school|program|student))[^.?!\n]{0,25}\b(?:december|dec|this (?:fall|semester|term|quarter)|(?:after|in|end of) (?:the |this )?(?:fall|semester|term|quarter))\b/i.test(text)
     || /\b(?:only |just )?(?:one|1) (?:more |last |final )?(?:semester|term|quarter) (?:left|to go|remaining|before i graduate|until i graduate)\b/i.test(text)
@@ -277,7 +283,8 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     terms = Array.from({ length: reading.numberOfTerms ?? 2 }, () => ({ ...only }));
   }
   // One term on its own is a one-term loan or a missed term. Ask rather than treat it as the whole year.
-  const oneTermLoan = reading.singleTermLoan || ((lastTerm || summerOnly) && terms?.length === 1) || undefined;
+  // A single term with no other term cannot use the whole year's limit, even when the form does not call it a one-term loan.
+  const oneTermLoan = reading.singleTermLoan || (terms?.length === 1 && reading.numberOfTerms === 1 && !reading.summer) || ((lastTerm || summerOnly) && terms?.length === 1) || undefined;
   if (terms?.length === 1 && !oneTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
   // Credits for the whole year do not say how many are in each term.
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
@@ -294,7 +301,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     // Proration for a short final period is an undergraduate rule.
     ...((reading.level === "graduate" || reading.level === "professional") && reading.topics.includes("remainingPeriod")
       ? { topics: reading.topics.filter((id) => id !== "remainingPeriod"), wantsEstimate: true } : {}),
-    ...(lastTerm && reading.level === "undergraduate" && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
+    ...((lastTerm || shortProgram(studentText)) && reading.level === "undergraduate" && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
     ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
