@@ -7,6 +7,7 @@ import { Feedback } from "@/components/ask/Feedback";
 import { EdSlot } from "@/components/ask/EdSlot";
 import { ShareRow } from "@/components/ask/ShareRow";
 import { useEd } from "@/components/ask/useEd";
+import { countAsk } from "@/lib/analytics/siteAnalytics";
 import styles from "@/components/ask/ask-ed.css?url";
 
 const status = createServerFn({ method: "GET" }).handler(async () =>
@@ -114,6 +115,8 @@ function AskPage() {
     setJustAnswered(false);
     setLine(0);
     setPending(true);
+    const followUp = messages.length > 0;
+    countAsk("ask_question_sent", followUp);
     try {
       const response = await fetch("/api/ask", {
         method: "POST",
@@ -132,8 +135,10 @@ function AskPage() {
         ]);
         if (result.ref) setRefs((all) => ({ ...all, [next.length]: result.ref }));
         setJustAnswered(true);
+        countAsk("ask_answered", followUp);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
       } else {
+        countAsk("ask_unavailable", followUp);
         setFallback(
           result.reason === "visitor_limit"
             ? "Ask Ed has reached its request limit."
@@ -141,6 +146,7 @@ function AskPage() {
         );
       }
     } catch {
+      countAsk("ask_unavailable", followUp);
       setFallback("Ask Ed is unavailable right now.");
     } finally {
       setPending(false);
@@ -153,7 +159,8 @@ function AskPage() {
       : [],
   );
   return (
-    <main ref={page} className="ask-ed">
+    // "ph-no-capture" keeps question and answer text out of click counts.
+    <main ref={page} className="ask-ed ph-no-capture">
       <section className="ed-hero" data-talking={started || undefined}>
         <h1 aria-label="Ask Ed">
           <span aria-hidden="true">Ask</span>

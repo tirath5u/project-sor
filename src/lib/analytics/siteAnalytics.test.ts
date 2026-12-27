@@ -5,10 +5,10 @@ import { POSTHOG_KEY, POSTHOG_SCRIPT, analyticsConfig, cleanEvent, isTrackedPath
 const event = (properties: Record<string, unknown>) => ({ event: "$pageview", properties });
 
 describe("site analytics", () => {
-  it("skips Ask Ed and the bulk calculator", () => {
-    for (const p of ["/ask", "/bulk", "/ask/x"]) expect(isTrackedPath(p), p).toBe(false);
-    for (const p of ["/", "/student", "/calculator", "/api-docs", "/mcp-guide"]) expect(isTrackedPath(p), p).toBe(true);
-    expect(cleanEvent(event({ $current_url: "https://sor.myproduct.life/ask?q=hello" }))).toBeNull();
+  it("skips the bulk calculator", () => {
+    for (const p of ["/bulk", "/bulk/x"]) expect(isTrackedPath(p), p).toBe(false);
+    for (const p of ["/", "/ask", "/student", "/calculator", "/api-docs", "/mcp-guide"]) expect(isTrackedPath(p), p).toBe(true);
+    expect(cleanEvent(event({ $current_url: "https://sor.myproduct.life/bulk?q=hello" }))).toBeNull();
     expect(cleanEvent(event({}))).toBeNull();
   });
   it("removes scenario facts from addresses, including heatmap keys", () => {
@@ -28,6 +28,15 @@ describe("site analytics", () => {
       disable_session_recording: true,
       autocapture: { element_allowlist: ["a", "button"] },
     });
+  });
+  it("counts Ask Ed visits without the question or the answer", () => {
+    const out = cleanEvent(event({ $current_url: "https://sor.myproduct.life/ask?q=hello" }));
+    expect(out!.properties.$current_url).toBe("https://sor.myproduct.life/ask");
+    const page = readFileSync("src/routes/ask.tsx", "utf8");
+    expect(page).toContain('className="ask-ed ph-no-capture"');
+    const counts = page.match(/countAsk\([^)]*\)/g) ?? [];
+    expect(counts.length).toBe(4);
+    for (const call of counts) expect(call).toMatch(/^countAsk\("ask_[a-z_]+", followUp\)$/);
   });
   it("accepts only a public project key", () => {
     expect(POSTHOG_KEY).toMatch(/^phc_\w+$/);

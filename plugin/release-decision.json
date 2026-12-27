@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "2c08451103a0c2c806c912563aedb342911f9382b8bbdf6c5de467f9c2566ec2",
+  "reviewedSourceFingerprint": "ab27500bde85d3e7851c653e3f823e6e5bbd7d3becbd41b720c96c0765db3421",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-24",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "Ask Ed no longer shows amounts by term when a student says a loan was already paid without the amount. The engine, tool schemas, plugin package, skill and video are unchanged."
+  "reason": "Page counts now include Ask Ed visits and how many questions are sent and answered, never the question or the answer. The engine, tool schemas, plugin package, skill and video are unchanged."
 }
