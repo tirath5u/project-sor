@@ -85,6 +85,9 @@ function WelcomePage() {
           For 2026-27, taking fewer credits can lower your yearly federal Direct Loan limit. This is the Reduced Annual
           Loan Limit, previously called Schedule of Reductions (SOR).
         </p>
+        <p className="mt-3 max-w-[62ch]">
+          <Link to="/guides/schedule-of-reductions-calculator-2026-27" className={text}>Schedule of Reductions (SOR) calculator for 2026-27</Link>
+        </p>
         <div className="mt-9 grid gap-x-12 gap-y-8 md:grid-cols-[7fr_5fr]">
           <div className="border-t-4 border-primary pt-5">
             <h2 className={h2}>I'm a student or parent</h2>

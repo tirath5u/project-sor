@@ -161,6 +161,9 @@ function StudentEstimatePage() {
             <HowItWorks form={form} estimate={estimate} normalTotal={normal.sub + normal.unsub} />
           ) : null}
 
+          <p className="text-sm leading-6">
+            <Link to="/guides/schedule-of-reductions-calculator-2026-27" className="font-medium text-primary underline underline-offset-2">Schedule of Reductions (SOR) calculator for 2026-27</Link>
+          </p>
           <QuickAnswers />
           <StudentFaq />
           <ScopeNotes />

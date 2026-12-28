@@ -9,9 +9,9 @@ export const LL_GUIDE_PATH = "/guides/federal-student-loan-limits-2026-27";
 export const LL_GUIDE_URL = `https://sor.myproduct.life${LL_GUIDE_PATH}`;
 export const LL_LAST_REVIEWED = "December 26, 2026";
 
-export const LL_TITLE = "New Federal Student Loan Limits 2026-27, With a Full Table";
+export const LL_TITLE = "Student Loans 2026: Federal Loan Limits 2026-27 Table";
 export const LL_DESCRIPTION =
-  "2026-27 federal student loan limits in one table: undergraduate, graduate, and professional, plus lifetime limits, Parent PLUS, Grad PLUS, and fewer credits.";
+  "Student loans 2026: federal loan limits for 2026-27 in one table, undergraduate, graduate, and professional, plus lifetime limits, Parent PLUS, and Grad PLUS.";
 
 export const ECFR_685_200 =
   "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.200";

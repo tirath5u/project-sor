@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { EdSlot } from "./EdSlot";
 import { ShareRow } from "./ShareRow";
 
@@ -103,6 +104,12 @@ export function AskStory() {
           <strong>What Ed covers.</strong> Ask Ed is an independent financial aid tool focused on
           the Reduced Annual Loan Limit (Schedule of Reductions). It is not the U.S. Department of
           Education (ED). Your financial aid office makes the final decision.
+        </p>
+        <p className="ed-limits">
+          Read the guides:{" "}
+          <Link to="/guides/federal-student-loan-limits-2026-27" className="underline underline-offset-2">federal student loan limits for 2026-27</Link>{" "}
+          and{" "}
+          <Link to="/guides/schedule-of-reductions-calculator-2026-27" className="underline underline-offset-2">Schedule of Reductions (SOR) calculator for 2026-27</Link>.
         </p>
       </section>
 
