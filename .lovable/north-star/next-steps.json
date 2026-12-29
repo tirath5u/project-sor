@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "run_id": "01a2c315-59a7-7129-aa52-905e4ff154f7",
+  "refreshed_at": "2026-12-29T18:38:01.372144844Z",
+  "nudged_at": "2026-12-29T18:22:57.341Z",
+  "title": "Next steps to the loan amounts students are entitled to",
+  "period": "December 22 to December 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 104
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "single-term-estimate-period",
+      "lane": "required",
+      "title": "Let students pick the term for a single-term estimate",
+      "status": "open",
+      "problem": "Students with a one-term loan get no estimate on the advanced page",
+      "cause": "Picking “A single term only” gives no way to say which term, so the estimate stops at a review note instead of showing amounts.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Schedule of Reductions results calculated each week",
+        "window_days": 28
+      },
+      "cta": "Add a term picker",
+      "change": "Add a Fall or Spring choice under “A single term only”, and label the amounts for that term.",
+      "message": "Let students pick which term their loan covers when they choose “A single term only” on the advanced student estimate, and label the amounts for that term everywhere they appear. Right now that choice leads to a review note with no amounts. Step single-term-estimate-period in .lovable/north-star/next-steps.json.",
+      "context": "Fragile code finding RVTMMEF6BOAFG2HI. Files: src/lib/mcp/tools/advanced-student-estimate.ts, src/lib/sor-v2-contract.ts, src/lib/sor.ts, src/routes/api/public/v2/student-advanced.ts, src/routes/student/advanced.tsx. Fix: use a shared scope-aware estimate response and give the advanced form an explicit enabled payment-period selector without changing its academic-year setup. Confirmed in code on 2026-12-29: buildAdvanced sets loanPeriodScope singleTerm with Fall and Spring both enabled and no singleTermPaymentPeriod, so the engine finds no term and warns to select one; the advanced REST response labels amounts as annual. Visits 2026-12-22 to 2026-12-29: 0 of 82 human visits opened the advanced estimate, 4 opened the student pages, so this rests on the code, not on visits."
+    },
+    {
+      "id": "ask-ed-link-to-estimate",
+      "lane": "drop-off",
+      "title": "Point Ask Ed answers to the student estimate",
+      "status": "open",
+      "why": "2 of 24 visits that opened Ask Ed went on to a calculator or estimate in the last 7 days.",
+      "problem": "Few Ask Ed visitors go on to work out their own loan amounts",
+      "cause": "Ask Ed hides the header's tool links and shows no link to an estimate after an answer, so visitors have no next step to calculate.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Schedule of Reductions results calculated each week",
+        "window_days": 28
+      },
+      "cta": "Add an estimate link",
+      "change": "Add a link to the student estimate under each Ask Ed answer, so visitors can see their amounts.",
+      "message": "Add a link to the student estimate under each Ask Ed answer, so people who ask can go on to see their own loan amounts. Only 2 of 24 visits that opened Ask Ed last week went on to a calculator. Step ask-ed-link-to-estimate in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened a calculator or estimate",
+      "context": "Visits 2026-12-22 to 2026-12-29 (UTC), 104 in all; 22 Ask-only visits in two bursts (2026-12-23 06:00 and 2026-12-25 15:00, US desktop Chrome, no referrer, all clicking Ask) look automated and are left out, leaving 82. Of those 82, 24 opened /ask, 4 clicked its Ask button, 18 saw only /ask, and 2 went on to a calculator or estimate page; 19 of 82 opened any calculator or estimate. Code: __root.tsx renders SiteHeader with quickLinks={!askEd}, and ask.tsx links to /student only in the closed state. Measure: visits going from /ask to /student or /calculator, before and after over 28 days."
+    },
+    {
+      "id": "shared-school-review-rule",
+      "lane": "polish",
+      "title": "Make every estimate agree on when school review is needed",
+      "status": "open",
+      "problem": "Students can see a dollar amount that still needs school review",
+      "cause": "ChatGPT holds back amounts that need a school's check, while the website's tools and the API can still show a figure for the same case.",
+      "kind": "change",
+      "source": "dreaming",
+      "cta": "Align school review rules",
+      "change": "Use one rule for when amounts need school review, and mark any amount shown as for review only.",
+      "message": "Make all estimates (website, API and ChatGPT) agree on when an amount needs school review, and clearly mark any amount shown for review only. Today ChatGPT holds back figures that other estimates still show. Step shared-school-review-rule in .lovable/north-star/next-steps.json.",
+      "context": "Fragile code finding CZHCTIDI2NOV5NVG. Files: src/lib/api-calculate.ts, src/lib/mcp/public-review.ts, src/lib/mcp/tools/calculate-sor.ts, src/routes/api/public/v2/student-advanced.ts. Fix: share one review decision across the calculation handlers while keeping each version's response format and any required numeric compatibility separate from that decision. No visit count measures this fault."
+    },
+    {
+      "id": "share-in-financial-aid-forum",
+      "lane": "reach",
+      "title": "Share the calculator in a financial aid staff community",
+      "status": "open",
+      "why": "84 of 104 visits in the last 7 days came with no source, and 10 from search engines.",
+      "problem": "Few aid staff and students find the calculator",
+      "cause": "Most visits arrive with no source and search brings few, so the people who work out loan reductions rarely hear of it.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Schedule of Reductions results calculated each week",
+        "window_days": 28
+      },
+      "cta": "Plan a community post",
+      "change": "Post a worked example in a community where aid staff discuss loan limits, linking the calculator.",
+      "message": "Help me write a post with a worked Schedule of Reductions example for a community where financial aid staff discuss loan limits, linking the calculator. Ask me which communities I belong to. 84 of 104 visits last week came with no source. Step share-in-financial-aid-forum in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived on the site",
+      "context": "Visits 2026-12-22 to 2026-12-29: 104 in all (82 after leaving out 22 automated Ask-only visits); sources: direct 84, the owner's own site 10, google 8 plus 1 from Search Console, bing 1. The 7 days before: 77 visits. No marketing documents exist yet. Use the marketing skill to pick the best community and write the post. Measure arrivals from that community and visits opening a calculator, 28 days before and after."
+    },
+    {
+      "id": "count-weekly-calculations",
+      "lane": "measurement",
+      "title": "See how many loan results are calculated each week",
+      "status": "open",
+      "problem": "You can't yet see how many results are calculated each week",
+      "cause": "Results are worked out on the calculators, the API and in ChatGPT, but none are counted, so the weekly number stays unknown.",
+      "kind": "instrumentation",
+      "source": "code",
+      "target": {
+        "metric": "Schedule of Reductions results calculated each week",
+        "window_days": 14
+      },
+      "cta": "Count weekly results",
+      "change": "Count each finished result on the calculators, student estimates, API and ChatGPT, by week.",
+      "message": "Count each Schedule of Reductions result that is finished on the calculators, student estimates, the API and ChatGPT, so I can see the weekly number my goal is measured by. Today none of them are counted. Step count-weekly-calculations in .lovable/north-star/next-steps.json.",
+      "context": "No custom events recorded in the 7 days to 2026-12-29; the app only sends Ask Ed counts to its own outside counter, and saves no calculations. Calculator results run in the browser; API and ChatGPT results run on the server. Add one result-calculated event per finished result with a low-cardinality surface property (calculator, student, advanced, compare, api, chatgpt), no inputs or amounts; keep /bulk out as the app already does. Use the user-app-events-instrumentation skill."
+    }
+  ]
+}
