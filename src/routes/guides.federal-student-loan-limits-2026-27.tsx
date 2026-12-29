@@ -161,6 +161,9 @@ function LoanLimitsGuide() {
             <Button asChild variant="outline">
               <Link to="/student">Student estimate</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link to="/ask">Ask Ed</Link>
+            </Button>
           </div>
         </section>
 

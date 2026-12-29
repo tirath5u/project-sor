@@ -89,6 +89,10 @@ function ExamplesIndex() {
           Don't see your credits?{" "}
           <Link to="/student" className="text-primary underline-offset-2 hover:underline">
             Try the student estimate
+          </Link>{" "}
+          or{" "}
+          <Link to="/ask" className="text-primary underline-offset-2 hover:underline">
+            ask Ed
           </Link>
           .
         </p>

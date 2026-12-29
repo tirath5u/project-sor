@@ -10,6 +10,7 @@ import { QuickAnswers } from "@/components/student/QuickAnswers";
 import { StudentFaq } from "@/components/student/StudentFaq";
 import { ScopeNotes } from "@/components/student/ScopeNotes";
 import { num, type StudentForm, type StudentResult } from "@/components/student/shared";
+import { heldCredits, holdCredits } from "@/lib/ask/next-links";
 import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
 import { lookupLimits, type Dependency, type GradeLevel } from "@/lib/loanLimits";
 
@@ -65,7 +66,11 @@ const INITIAL: StudentForm = {
 };
 
 function StudentEstimatePage() {
-  const [form, setForm] = React.useState<StudentForm>(INITIAL);
+  // Someone who came from an answer on Ask Ed starts with their own credits, not the sample.
+  // They are set before the first draw, because the menus drop a value that changes right after it.
+  const [form, setForm] = React.useState<StudentForm>(() => ({ ...INITIAL, ...heldCredits() }));
+  const [fromEd] = React.useState(() => !!heldCredits());
+  React.useEffect(() => holdCredits(undefined), []);
   const [result, setResult] = React.useState<StudentResult | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -126,6 +131,11 @@ function StudentEstimatePage() {
       <main id="main">
         <StudentHero />
         <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6">
+          {fromEd ? (
+            <p className="text-sm font-medium leading-6" role="status">
+              Filled in with the credits you gave Ed. Change anything to see what happens.
+            </p>
+          ) : null}
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
             <EstimateForm
               form={form}
@@ -163,6 +173,8 @@ function StudentEstimatePage() {
 
           <p className="text-sm leading-6">
             <Link to="/guides/schedule-of-reductions-calculator-2026-27" className="font-medium text-primary underline underline-offset-2">Schedule of Reductions (SOR) calculator for 2026-27</Link>
+            {" "}and{" "}
+            <Link to="/examples" className="font-medium text-primary underline underline-offset-2">worked examples</Link>
           </p>
           <QuickAnswers />
           <StudentFaq />

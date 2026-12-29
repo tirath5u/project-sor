@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { composeAnswer } from "./compose";
 import { topicText } from "./topics";
+import { nextFor } from "./next-links";
 import { readPlainly } from "./plain-reader";
 import { couldNotRead, pickTopic } from "./plain-topics";
 import { exceptionAnswer, keepStatedFacts, parseReading, readerPrompt, readingFormat, readingFormatNote, type Reading } from "./read-question";
@@ -122,6 +123,7 @@ export async function handleAsk(request: Request, deps = {
         await save("answered", tools.length > 0, answer);
         return reply({
           status: "answered", answer, signature: signReply(deps.key!, [...history, { role: "assistant", content: answer }]), tools, cost: cost(), ref,
+          next: nextFor(facts.topics, facts, (tools[0]?.result as { estimate?: { fullTimeYearCredits: number } } | undefined)?.estimate),
           ...(isTest ? { reading: facts, readBy, tries } : {}),
         });
       } };
@@ -173,7 +175,7 @@ export async function handleAsk(request: Request, deps = {
       const answer = topic ? topicText(topic) : couldNotRead;
       if (topic) { answered = true; await save("answered", false, answer); }
       return reply({
-        status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: [], cost: cost(),
+        status: "answered", answer, signature: signReply(deps.key, [...history, { role: "assistant", content: answer }]), tools: [], cost: cost(), next: nextFor(topic ? [topic] : []),
         ...(topic ? { ref } : {}), ...(isTest ? { readBy: topic ? "words" : "none", detail, tries } : {}),
       });
     } finally {

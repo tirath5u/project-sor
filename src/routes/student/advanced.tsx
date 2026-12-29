@@ -498,6 +498,12 @@ function AdvancedStudentPage() {
             </ul>
           </section>
         ) : null}
+
+        <p className="text-sm leading-6">
+          Still have a question?{" "}
+          <Link to="/ask" className="font-medium text-primary underline underline-offset-2">Ask Ed</Link>, or see{" "}
+          <Link to="/examples" className="font-medium text-primary underline underline-offset-2">worked examples</Link>.
+        </p>
       </div>
     </main>
   );
