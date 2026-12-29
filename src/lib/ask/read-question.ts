@@ -263,7 +263,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   const seen = numbersIn(studentText);
   const says = (pattern: RegExp) => pattern.test(studentText);
   const fullTimeWords = says(/full[ -]?time/i);
-  const nothing = says(/\b(?:not enrolled|no (?:classes|credits)|nothing|skip\w*|taking \w+ off|off in|time off|sit(?:ting)? out|dropp\w+)\b/i);
+  const nothing = says(/\b(?:not enrolled|no (?:classes|credits)|nothing|skip\w*|taking \w+ off|off in|time off|sit(?:ting)? out|dropp\w+|not (?:going|attending|returning|coming back|taking (?:any|classes))|won'?t (?:be (?:there|enrolled|going|attending|back)|go|attend|return))\b/i);
   const stated = (n: number | undefined) => n !== undefined && seen.has(n);
   const fullTimePerTerm = stated(reading.fullTimePerTerm) ? reading.fullTimePerTerm : reading.level === "undergraduate" ? undefined : creditsCalledFullTime(studentText);
   const checkTerm = (t: { credits: number; fullTime?: number | undefined }) => {
@@ -278,13 +278,18 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   let terms = (summerOnly ? [reading.summer!] : reading.terms)?.map(checkTerm);
   const lastTerm = lastTermOnly(studentText);
   if (lastTerm && terms?.length === 2 && terms[0] && terms[0].credits === terms[1]?.credits) terms = [terms[0]];
+  // "Starting college in January, 6 credits" has no fall term. The form sometimes repeats the credits for one.
+  const startsInSpring = /\b(?:start\w*|begin\w*)\b[^.?!,;\n]{0,25}\b(?:january|jan|spring)\b/i.test(studentText) && !/\bfall\b/i.test(studentText);
+  const springStart = startsInSpring && !reading.summer && !!terms?.length && terms.length <= 2 && !!terms.at(-1)
+    && !everyTerm(studentText, terms.at(-1)!.credits) && (terms.length === 1 || terms[0]?.credits === terms[1]!.credits || !terms[0] || terms[0].credits === 0);
+  if (springStart) terms = [terms!.at(-1)];
   const only = !lastTerm && terms?.length === 1 ? terms[0] : undefined;
   if (only && !reading.singleTermLoan && reading.numberOfTerms !== 1 && everyTerm(studentText, only.credits)) {
     terms = Array.from({ length: reading.numberOfTerms ?? 2 }, () => ({ ...only }));
   }
   // One term on its own is a one-term loan or a missed term. Ask rather than treat it as the whole year.
   // A single term with no other term cannot use the whole year's limit, even when the form does not call it a one-term loan.
-  const oneTermLoan = reading.singleTermLoan || (terms?.length === 1 && reading.numberOfTerms === 1 && !reading.summer) || ((lastTerm || summerOnly) && terms?.length === 1) || undefined;
+  const oneTermLoan = reading.singleTermLoan || springStart || (terms?.length === 1 && reading.numberOfTerms === 1 && !reading.summer) || ((lastTerm || summerOnly) && terms?.length === 1) || undefined;
   if (terms?.length === 1 && !oneTermLoan && reading.numberOfTerms !== 1 && !reading.summer) terms = undefined;
   // Credits for the whole year do not say how many are in each term.
   if (terms?.length && terms.every((t) => t && t.credits === terms![0]!.credits) && forTheYear(studentText, terms[0]!.credits)) terms = undefined;
@@ -301,7 +306,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     // Proration for a short final period is an undergraduate rule.
     ...((reading.level === "graduate" || reading.level === "professional") && reading.topics.includes("remainingPeriod")
       ? { topics: reading.topics.filter((id) => id !== "remainingPeriod"), wantsEstimate: true } : {}),
-    ...((lastTerm || shortProgram(studentText)) && reading.level === "undergraduate" && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
+    ...((shortProgram(studentText) ? reading.level !== "graduate" && reading.level !== "professional" : lastTerm && reading.level === "undergraduate") && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
     ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
