@@ -183,6 +183,9 @@ function ExamplePage() {
             </Link>
           </Button>
           <Button asChild variant="outline">
+            <Link to="/ask">Ask Ed</Link>
+          </Button>
+          <Button asChild variant="outline">
             <Link to="/calculator">Staff calculator</Link>
           </Button>
         </div>

@@ -108,7 +108,8 @@ function GuidePage() {
             The full calculation, rounding policy and caveats are on the{" "}
             <Link to="/methodology" className={linkClass}>methodology page</Link>. Students can run a
             quick fall and spring check with the{" "}
-            <Link to="/student" className={linkClass}>student estimate</Link>.
+            <Link to="/student" className={linkClass}>student estimate</Link>, or{" "}
+            <Link to="/ask" className={linkClass}>ask Ed</Link> a question in plain words.
           </p>
         </section>
 
