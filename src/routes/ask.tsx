@@ -6,6 +6,8 @@ import { AskStory } from "@/components/ask/AskStory";
 import { Feedback } from "@/components/ask/Feedback";
 import { EdSlot } from "@/components/ask/EdSlot";
 import { ShareRow } from "@/components/ask/ShareRow";
+import { NextLinks } from "@/components/ask/NextLinks";
+import type { Next } from "@/lib/ask/next-links";
 import { useEd } from "@/components/ask/useEd";
 import { countAsk } from "@/lib/analytics/siteAnalytics";
 import styles from "@/components/ask/ask-ed.css?url";
@@ -72,6 +74,7 @@ function AskPage() {
   const [fallback, setFallback] = useState("");
   const [privacy, setPrivacy] = useState("");
   const [refs, setRefs] = useState<Record<number, string>>({});
+  const [nexts, setNexts] = useState<Record<number, Next>>({});
   const [started, setStarted] = useState(false);
   const [typing, setTyping] = useState(false);
   const [justAnswered, setJustAnswered] = useState(false);
@@ -134,6 +137,7 @@ function AskPage() {
           { role: "assistant", content: result.answer, signature: result.signature },
         ]);
         if (result.ref) setRefs((all) => ({ ...all, [next.length]: result.ref }));
+        if (result.next) setNexts((all) => ({ ...all, [next.length]: result.next }));
         setJustAnswered(true);
         countAsk("ask_answered", followUp);
         if (next.length === 23) setFallback("This conversation has reached its limit.");
@@ -155,7 +159,7 @@ function AskPage() {
 
   const turns = messages.flatMap((message, i) =>
     message.role === "user"
-      ? [{ question: message.content, answer: messages[i + 1]?.content, ref: refs[i + 1] }]
+      ? [{ question: message.content, answer: messages[i + 1]?.content, ref: refs[i + 1], next: nexts[i + 1] }]
       : [],
   );
   return (
@@ -179,6 +183,7 @@ function AskPage() {
                 <li key={i}>
                   <p className="ed-question">{turn.question}</p>
                   {turn.answer && <Answer text={turn.answer} />}
+                  {turn.next && <NextLinks next={turn.next} />}
                   {turn.answer && <ShareRow label="Share this answer:" turns={[turn]} />}
                   {turn.ref && <Feedback key={turn.ref} answerRef={turn.ref} />}
                 </li>

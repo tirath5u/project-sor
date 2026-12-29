@@ -768,6 +768,18 @@ li:nth-child(5) > .ed-spine::before {
 .ed-sharing button:hover {
   text-decoration-thickness: 3px;
 }
+.ed-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--royal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ed-next a:hover {
+  text-decoration-thickness: 3px;
+}
 .ed-sharing-page {
   justify-content: center;
   margin-top: clamp(0.2rem, 1svh, 0.75rem);

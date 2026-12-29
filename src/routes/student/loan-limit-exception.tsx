@@ -1,5 +1,5 @@
 import * as React from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ClipboardCopy, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -371,6 +371,12 @@ function LoanLimitExceptionPage() {
             </p>
           </section>
         ) : null}
+
+        <p className="text-sm leading-6">
+          Still have a question?{" "}
+          <Link to="/ask" className="font-medium text-primary underline underline-offset-2">Ask Ed</Link>, or see{" "}
+          <Link to="/guides/graduate-student-loans-2026-27" className="font-medium text-primary underline underline-offset-2">graduate loan limits</Link>.
+        </p>
       </div>
     </main>
   );
