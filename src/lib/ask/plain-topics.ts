@@ -67,6 +67,9 @@ export function pickTopic(latest: string): TopicId | null {
     if (/\b(?:first|second|last) (?:\d{1,2}|seven|eight|five)[- ]weeks?\b|\b(?:\d{1,2}|seven|eight|five)[- ]week (?:class(?:es)?|courses?|sessions?)\b|\bmini-?mesters?\b/.test(t)) return /\bfull[- ]?time\b/.test(t) && !/\breduc|\bapply\b/.test(t) ? "sessionsFullTime" : "modules";
     if (/\b(?:still|be|am i|considered|counted? as) (?:be |considered )?full[- ]?time\b/.test(t) && /\?|\bright\b|\bcan i\b|\bam i\b/.test(t) && !/\bloan (?:amount|limit)\b|\b(?:fall|spring)\b/.test(t)) return "fullTimeDefinition";
   }
+  // These give credits, but the answer is the same whatever the amount.
+  if (/\b(?:dissertation|thesis)\b.*\bfull[- ]?time\b|\bfull[- ]?time\b.*\b(?:dissertation|thesis)\b/.test(t) && !/\bfull[- ]?time (?:is|=) \d|\b\d+ (?:credits? )?is full[- ]?time\b|\bhow much\b/.test(t)) return "countedFullTime";
+  if (/\b(?:1[3-9]|2\d) (?:credits?|units?|hours?)\b.*\b(?:get|borrow|receive) (?:any |even )?(?:more|extra|a (?:bigger|larger|higher))\b/.test(t) && !/\b(?:grad\w*|masters?|phd|law|summer|fall|spring|less|fewer|year)\b/.test(t)) return "moreThanFullTime";
   // Someone who gave credits or dollars asked about their own case, which a general answer could miss.
   if (/\d\s*(?:credits?|hours?|units?)\b|\$\s?\d|(?<![\d-])\d{1,2}(?![\d-])\D+(?<![\d-])\d{1,2}(?![\d-])/.test(t) || t.length > 300) return null;
   if (/^(?:hi|hello|hey)(?: there| ed)?[\s.!]*$/.test(t)) return "start";

@@ -299,6 +299,15 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   const whyMyPercent = !!terms?.length && !!reading.level && /\bwhy\b[^.!]*(?:\d\s?%|\bpercent)/i.test(latest);
   // "My school says full time in summer is 6" gives a number. It does not ask what full time means.
   const statedFullTime = !!terms?.length && !!reading.level && !/\?|\b(?:what|who|how|why|is|does|do|can)\b.*\bfull[- ]?time\b.*\?|\b(?:what|who|how many|why)\b/i.test(latest);
+  // "18 credits both semesters, do I get more?" and "1 dissertation credit, but my school says full time" have fixed answers.
+  // Neither needs an amount first, so do not ask for one unless the student gave enough to figure it.
+  const most = Math.max(0, ...(reading.terms ?? []).map((t) => t.credits).filter(stated));
+  const overload = most > (fullTimePerTerm ?? 12) && !(reading.terms ?? []).some((t) => t.credits < (fullTimePerTerm ?? 12)) && !reading.summer
+    && (reading.level === "undergraduate" || !reading.level || !!fullTimePerTerm)
+    && /\b(?:do|does|can|could|will|would)\b[^.?!\n]{0,25}\b(?:get|borrow|receive|give me|qualify for) (?:any |even )?(?:more|extra|a (?:bigger|larger|higher))\b/i.test(latest);
+  const calledFullTime = reading.level !== "undergraduate" && !fullTimePerTerm && says(/\b(?:dissertation|thesis)\b/i)
+    && says(/\b(?:school|university|college|program|department|registrar|they)\b[^.?!\n]{0,25}\b(?:says?|said|counts?|considers?|calls?|lists?|reports?)\b[^.?!\n]{0,25}\bfull[- ]?time\b/i);
+  const fixedAnswer = calledFullTime ? "countedFullTime" as const : overload ? "moreThanFullTime" as const : undefined;
   return {
     ...reading,
     singleTermLoan: oneTermLoan,
@@ -309,6 +318,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     ...((shortProgram(studentText) ? reading.level !== "graduate" && reading.level !== "professional" : lastTerm && reading.level === "undergraduate") && (reading.wantsEstimate || !reading.topics.length) ? { topics: ["remainingPeriod"] as Reading["topics"] } : {}),
     ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
+    ...(fixedAnswer ? { topics: [fixedAnswer], wantsEstimate: overload && !!reading.level && reading.wantsEstimate } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
     dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : reading.level === "undergraduate" && !reading.dependency ? writtenDependency(studentText) : undefined,
