@@ -287,6 +287,11 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
   if (only && !reading.singleTermLoan && reading.numberOfTerms !== 1 && everyTerm(studentText, only.credits)) {
     terms = Array.from({ length: reading.numberOfTerms ?? 2 }, () => ({ ...only }));
   }
+  // A school on quarters has three in its usual academic year. The form often gives only two.
+  const onQuarters = /\bquarters?\b/i.test(studentText) && !/\b(?:three|3)[- ]quarters?[- ]time\b|\bquarter[- ]time\b|\b(?:one|two|1|2|both|last|final|only)\b[^.?!,;\n]{0,12}\bquarters?\b|\b(?:fall|winter|spring|summer|semesters?)\b/i.test(studentText);
+  if (onQuarters && !reading.summer && !reading.singleTermLoan && terms?.length === 2 && terms[0] && terms[0].credits === terms[1]?.credits && everyTerm(studentText, terms[0].credits)) {
+    terms = Array.from({ length: 3 }, () => ({ ...terms![0]! }));
+  }
   // One term on its own is a one-term loan or a missed term. Ask rather than treat it as the whole year.
   // A single term with no other term cannot use the whole year's limit, even when the form does not call it a one-term loan.
   const oneTermLoan = reading.singleTermLoan || springStart || (terms?.length === 1 && reading.numberOfTerms === 1 && !reading.summer) || ((lastTerm || summerOnly) && terms?.length === 1) || undefined;
@@ -307,6 +312,7 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     && /\b(?:do|does|can|could|will|would)\b[^.?!\n]{0,25}\b(?:get|borrow|receive|give me|qualify for) (?:any |even )?(?:more|extra|a (?:bigger|larger|higher))\b/i.test(latest);
   const calledFullTime = reading.level !== "undergraduate" && !fullTimePerTerm && says(/\b(?:dissertation|thesis)\b/i)
     && says(/\b(?:school|university|college|program|department|registrar|they)\b[^.?!\n]{0,25}\b(?:says?|said|counts?|considers?|calls?|lists?|reports?)\b[^.?!\n]{0,25}\bfull[- ]?time\b/i);
+  const belowHalf = reading.level !== "graduate" && reading.level !== "professional" && !/\bquarters?\b/i.test(studentText) && /\b(?:drop\w*|went|down|fell|cut) (?:down )?to (?:only |just )?[1-5] (?:credits?|hours?|units?)\b/i.test(latest);
   const fixedAnswer = calledFullTime ? "countedFullTime" as const : overload ? "moreThanFullTime" as const : undefined;
   return {
     ...reading,
@@ -319,6 +325,8 @@ export function keepStatedFacts(reading: Reading, studentWords: string, lastRepl
     ...(statedFullTime && reading.topics.includes("fullTimeDefinition") ? { topics: reading.topics.filter((id) => id !== "fullTimeDefinition"), wantsEstimate: true } : {}),
     ...(whyMyPercent ? { topics: reading.topics.filter((id) => id !== "rounding" && id !== "whyReduced" && id !== "exactCredits" && id !== "yearNotSemester"), wantsEstimate: true } : {}),
     ...(fixedAnswer ? { topics: [fixedAnswer], wantsEstimate: overload && !!reading.level && reading.wantsEstimate } : {}),
+    // "They took my loan away because I dropped to 5 credits" is about half time first. Undergraduate half time is at least 6 credits in standard terms.
+    ...(!fixedAnswer && belowHalf && reading.topics.every((id) => id === "midYearChange") && !(reading.level && terms?.length) ? { topics: ["belowHalfTime", "midYearChange"] as Reading["topics"], wantsEstimate: false } : {}),
     level: reading.level === "graduate" && says(/\b(?:med(?:ical)?|law|dental|pharmacy|veterinary|vet|optometry) (?:student|school)\b|\bj\.?d\.? (?:student|program)\b/i) ? "professional"
       : reading.level === "professional" && !says(/\b(?:professional|law|medical|medicine|med|vet|dental|dentistry|pharmacy|veterinary|optometry|chiropractic|podiatry|theology|jd|md|dds|dmd|dvm|pharmd)\b/i) ? "graduate" : reading.level,
     dependency: reading.dependency && says(reading.dependency === "dependent" ? /\bdepend[ae]nt\b/i : /\bindepend[ae]nt\b/i) ? reading.dependency : reading.level === "undergraduate" && !reading.dependency ? writtenDependency(studentText) : undefined,
