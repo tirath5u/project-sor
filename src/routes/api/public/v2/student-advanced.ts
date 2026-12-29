@@ -3,6 +3,7 @@ import "@tanstack/react-start";
 import { z } from "zod";
 import { awardReviewDecision, CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { runCanonicalV2 } from "@/lib/phase-b";
+import { scopedEstimate } from "@/lib/advanced-estimate";
 import { calendarGate } from "@/lib/sor";
 import {
   corsPreflightResponse,
@@ -84,14 +85,8 @@ export const Route = createFileRoute("/api/public/v2/student-advanced")({
               audience: "student-advanced",
               canUseForSchoolReview: run.authoritative,
               estimate: {
-                sorPercent: result.sorPctRounded,
-                estimatedAnnualSub: result.reducedSub,
-                estimatedAnnualUnsub: result.reducedUnsub,
-                estimatedAnnualGradPlus: result.reducedGradPlus,
+                ...scopedEstimate(result),
                 gradPlusBasisConflict: result.gradPlusBasisConflict,
-                estimatedAnnualTotal:
-                  result.reducedSub + result.reducedUnsub + result.reducedGradPlus,
-                grossBasis: true,
               },
               data: parsed.data.resultDetail === "detailed" ? result : undefined,
               contract: {

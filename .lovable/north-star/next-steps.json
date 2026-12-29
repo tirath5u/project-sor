@@ -16,19 +16,14 @@
       "id": "single-term-estimate-period",
       "lane": "required",
       "title": "Let students pick the term for a single-term estimate",
-      "status": "open",
-      "problem": "Students with a one-term loan get no estimate on the advanced page",
-      "cause": "Picking “A single term only” gives no way to say which term, so the estimate stops at a review note instead of showing amounts.",
+      "status": "done",
+      "date": "2026-12-29",
       "kind": "change",
       "source": "dreaming",
       "target": {
         "metric": "Schedule of Reductions results calculated each week",
         "window_days": 28
-      },
-      "cta": "Add a term picker",
-      "change": "Add a Fall or Spring choice under “A single term only”, and label the amounts for that term.",
-      "message": "Let students pick which term their loan covers when they choose “A single term only” on the advanced student estimate, and label the amounts for that term everywhere they appear. Right now that choice leads to a review note with no amounts. Step single-term-estimate-period in .lovable/north-star/next-steps.json.",
-      "context": "Fragile code finding RVTMMEF6BOAFG2HI. Files: src/lib/mcp/tools/advanced-student-estimate.ts, src/lib/sor-v2-contract.ts, src/lib/sor.ts, src/routes/api/public/v2/student-advanced.ts, src/routes/student/advanced.tsx. Fix: use a shared scope-aware estimate response and give the advanced form an explicit enabled payment-period selector without changing its academic-year setup. Confirmed in code on 2026-12-29: buildAdvanced sets loanPeriodScope singleTerm with Fall and Spring both enabled and no singleTermPaymentPeriod, so the engine finds no term and warns to select one; the advanced REST response labels amounts as annual. Visits 2026-12-22 to 2026-12-29: 0 of 82 human visits opened the advanced estimate, 4 opened the student pages, so this rests on the code, not on visits."
+      }
     },
     {
       "id": "ask-ed-link-to-estimate",

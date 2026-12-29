@@ -12,7 +12,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { defaultInputs, type SORInputs } from "@/lib/sor";
+import {
+  ADVANCED_UNKNOWN as UNKNOWN,
+  advancedTermName,
+  buildAdvanced,
+  isGradLevel,
+  selectedSingleTerm,
+  singleTermChoices,
+} from "@/lib/advanced-estimate";
 
 const ADVANCED_TITLE = "Student Loan Estimate With Your School's Numbers";
 const ADVANCED_DESCRIPTION =
@@ -34,8 +41,6 @@ export const Route = createFileRoute("/student/advanced")({
   }),
   component: AdvancedStudentPage,
 });
-
-const UNKNOWN = "unknown";
 
 /**
  * Student-readable choices. The raw engine codes never reach the screen.
@@ -71,76 +76,13 @@ const METHODS = [
   { value: "proportional", label: "Split in proportion to my credits each term" },
 ];
 
-const GRAD_LEVELS = new Set(["g8", "g9", "g10", "g11", "g12", "g13"]);
-
-function buildAdvanced(form: Record<string, string | boolean>) {
-  const base = defaultInputs();
-  const summer = Boolean(form.summer);
-  const scope = form.scope as SORInputs["loanPeriodScope"];
-  const input = {
-    ...base,
-    awardYear: form.awardYear as SORInputs["awardYear"],
-    programLevel: GRAD_LEVELS.has(String(form.gradeLevel))
-      ? ("graduate" as const)
-      : ("undergraduate" as const),
-    gradeLevel: form.gradeLevel as SORInputs["gradeLevel"],
-    dependency: form.dependency as SORInputs["dependency"],
-    loanPeriodScope: scope,
-    ayType: form.ayType as SORInputs["ayType"],
-    numStandardTerms: 2 as const,
-    ayFtCredits: Number(form.ayFtCredits),
-    annualNeed: Number(form.annualNeed),
-    coa: Number(form.coa),
-    otherAid: Number(form.otherAid),
-    distributionModel: form.method as SORInputs["distributionModel"],
-    includeSummer1: summer,
-    summerPosition: (summer ? "trailer" : "none") as SORInputs["summerPosition"],
-    terms: { ...base.terms },
-    studentDisclosureAcknowledged: true,
-  } as SORInputs & Record<string, unknown>;
-
-  input.terms.term1 = {
-    ...base.terms.term1,
-    enabled: true,
-    ftCredits: Number(form.ftCredits),
-    enrolledCredits: Number(form.fallCredits),
-    paidSub: form.fallPaidSub === "" ? null : Number(form.fallPaidSub),
-    paidUnsub: form.fallPaidUnsub === "" ? null : Number(form.fallPaidUnsub),
-  };
-  input.terms.term2 = {
-    ...base.terms.term2,
-    enabled: true,
-    ftCredits: Number(form.ftCredits),
-    enrolledCredits: Number(form.springCredits),
-    paidSub: form.springPaidSub === "" ? null : Number(form.springPaidSub),
-    paidUnsub: form.springPaidUnsub === "" ? null : Number(form.springPaidUnsub),
-  };
-  input.terms.summer1 = {
-    ...base.terms.summer1,
-    enabled: summer,
-    ftCredits: Number(form.ftCredits),
-    enrolledCredits: summer ? Number(form.summerCredits) : 0,
-  };
-  for (const key of ["term3", "term4", "summer2", "winter1", "winter2"] as const)
-    input.terms[key] = { ...base.terms[key], enabled: false, enrolledCredits: 0 };
-
-  // "I do not know" leaves the derived denominator in place and lets the shared
-  // engine attach its institutional-verification external check. It is never
-  // silently replaced with a guess.
-  if (form.denominatorOverride !== "" && form.denominatorOverride !== UNKNOWN) {
-    input.ayFtCredits = Number(form.denominatorOverride);
-    input.ayDenominatorVerified = true;
-  }
-  if (scope === "singleTerm") input.coaScope = "singleTerm";
-  return input;
-}
-
 function AdvancedStudentPage() {
   const [form, setForm] = React.useState<Record<string, string | boolean>>({
     awardYear: "2026-27",
     gradeLevel: "g1",
     dependency: "dependent",
     scope: "annualMultiTerm",
+    singleTerm: "term1",
     ayType: "SAY",
     ftCredits: "12",
     ayFtCredits: "24",
@@ -173,7 +115,8 @@ function AdvancedStudentPage() {
         }).format(value)
       : "Not available";
 
-  const isGradOrProf = GRAD_LEVELS.has(String(form.gradeLevel));
+  const isGradOrProf = isGradLevel(form.gradeLevel);
+  const singleTermForm = form.scope === "singleTerm";
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -187,7 +130,11 @@ function AdvancedStudentPage() {
       });
       const body = await response.json();
       if (!response.ok)
-        throw new Error(body.error?.message || "The advanced estimate could not be completed.");
+        throw new Error(
+          body.error?.message ||
+            (Array.isArray(body.nextQuestions) && body.nextQuestions.join(" ")) ||
+            "The advanced estimate could not be completed.",
+        );
       setResult(body);
     } catch (err) {
       setError(
@@ -199,6 +146,13 @@ function AdvancedStudentPage() {
   }
 
   const estimate = result?.estimate as Record<string, unknown> | undefined;
+  const reviewReasons = !estimate && Array.isArray(result?.reviewReasons)
+    ? (result.reviewReasons as string[])
+    : [];
+  const oneTerm = estimate?.amountScope === "singleTermLoanPeriod";
+  const termName = oneTerm ? advancedTermName(estimate?.singleTermPaymentPeriod) : "";
+  const amount = (kind: "Sub" | "Unsub" | "Total") =>
+    money(estimate?.[`${oneTerm ? "estimatedLoanPeriod" : "estimatedAnnual"}${kind}`]);
   const externalChecks =
     ((result?.contract as Record<string, unknown> | undefined)?.externalChecks as
       | string[]
@@ -274,6 +228,17 @@ function AdvancedStudentPage() {
               set={set}
               options={SCOPES}
             />
+            {singleTermForm ? (
+              <ChoiceField
+                name="singleTerm"
+                label="Which term this loan covers"
+                required
+                help="Pick the one term this loan pays for. Your other terms stay as you entered them."
+                value={selectedSingleTerm(form)}
+                set={set}
+                options={singleTermChoices(form)}
+              />
+            ) : null}
             <ChoiceField
               name="ayType"
               label="How your academic year is set up"
@@ -482,10 +447,26 @@ function AdvancedStudentPage() {
                     : "Not available"
                 }
               />
-              <Metric label="Estimated subsidized" value={money(estimate.estimatedAnnualSub)} />
-              <Metric label="Estimated unsubsidized" value={money(estimate.estimatedAnnualUnsub)} />
-              <Metric label="Estimated total" value={money(estimate.estimatedAnnualTotal)} />
+              <Metric
+                label={oneTerm ? `Estimated subsidized for ${termName}` : "Estimated subsidized"}
+                value={amount("Sub")}
+              />
+              <Metric
+                label={
+                  oneTerm ? `Estimated unsubsidized for ${termName}` : "Estimated unsubsidized"
+                }
+                value={amount("Unsub")}
+              />
+              <Metric
+                label={oneTerm ? `Estimated total for ${termName}` : "Estimated total"}
+                value={amount("Total")}
+              />
             </div>
+            {oneTerm ? (
+              <p className="mt-4 text-sm font-medium leading-6">
+                These amounts are for the {termName} term only, not for the full academic year.
+              </p>
+            ) : null}
             <p className="mt-5 text-sm leading-6 text-muted-foreground">
               {String(
                 result.disclaimer || "This is an estimate, not an award, approval, or guarantee.",
@@ -501,6 +482,20 @@ function AdvancedStudentPage() {
                 </ul>
               </div>
             ) : null}
+          </section>
+        ) : null}
+
+        {reviewReasons.length ? (
+          <section
+            aria-live="polite"
+            className="rounded-2xl border border-border bg-muted/30 p-5 sm:p-6"
+          >
+            <p className="text-sm font-semibold">Your school needs to review this before amounts can be shown</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+              {reviewReasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
           </section>
         ) : null}
       </div>

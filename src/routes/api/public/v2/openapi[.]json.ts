@@ -627,7 +627,12 @@ export const spec = {
             enum: ["calculated", "calculated_with_external_checks", "review_required", "blocked"],
           },
           audience: { type: "string", enum: ["student-advanced"] },
-          estimate: { type: "object", additionalProperties: true },
+          estimate: {
+            type: "object",
+            additionalProperties: true,
+            description:
+              "Gross amounts labeled by amountScope. annualMultiTerm returns estimatedAnnualSub, estimatedAnnualUnsub, estimatedAnnualGradPlus and estimatedAnnualTotal. singleTermLoanPeriod returns singleTermPaymentPeriod with estimatedLoanPeriodSub, estimatedLoanPeriodUnsub, estimatedLoanPeriodGradPlus and estimatedLoanPeriodTotal for that one term, and no annual keys.",
+          },
           contract: { type: "object", additionalProperties: true },
           disclaimer: { type: "string" },
           meta: { type: "object", additionalProperties: true },

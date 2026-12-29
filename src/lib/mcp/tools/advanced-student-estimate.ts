@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { CalculateV2InputSchema } from "@/lib/sor-v2-contract";
 import { runCanonicalV2 } from "@/lib/phase-b";
+import { scopedEstimate } from "@/lib/advanced-estimate";
 import { ENGINE_VERSION, MCP_VERSION, POLICY_SNAPSHOT_DATE, RELEASE_ID } from "@/lib/sor.version";
 import {
   heldLoanPeriodEstimate,
@@ -94,34 +95,13 @@ export default defineTool({
         structuredContent: result as Record<string, unknown>,
       };
     }
-    const singleTerm = parsed.data.input.loanPeriodScope === "singleTerm";
     const review = publicCalculationReview(run.normalized.engineInput as SORInputs, run.data);
-    const estimates = singleTerm
-      ? {
-          estimatedLoanPeriodSub: run.data.reducedSub,
-          estimatedLoanPeriodUnsub: run.data.reducedUnsub,
-          estimatedLoanPeriodGradPlus: run.data.reducedGradPlus,
-          estimatedLoanPeriodTotal:
-            run.data.reducedSub + run.data.reducedUnsub + run.data.reducedGradPlus,
-        }
-      : {
-          estimatedAnnualSub: run.data.reducedSub,
-          estimatedAnnualUnsub: run.data.reducedUnsub,
-          estimatedAnnualGradPlus: run.data.reducedGradPlus,
-          estimatedAnnualTotal:
-            run.data.reducedSub + run.data.reducedUnsub + run.data.reducedGradPlus,
-        };
     const result = {
       status: "calculated",
       canCalculate: true,
       audience: "student-advanced",
       canUseForSchoolReview: run.authoritative,
-      estimate: {
-        sorPercent: run.data.sorPctRounded,
-        amountScope: singleTerm ? "singleTermLoanPeriod" : "annualMultiTerm",
-        ...estimates,
-        grossBasis: true,
-      },
+      estimate: scopedEstimate(run.data),
       schoolVerification: "Ask your school to confirm how many credits count as full time for this academic year or loan period.",
       data:
         parsed.data.resultDetail === "detailed" || review.termAllocationRequiresSchoolReview
