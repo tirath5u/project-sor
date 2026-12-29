@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "22cde0a2cb48626ecaad6c648cda3fbb09413bef2290ec34da0ff87a5617d1c4",
+  "reviewedSourceFingerprint": "5146f0bec8397d55d79a3b6958fa2dec6684f3495a89badfedfba1bd8d0162da",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -12,7 +12,7 @@
   "pluginPackageVersion": "0.1.5",
   "publishedPluginPackageVersion": "0.1.5",
   "outcome": "compatible_backend_only",
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-29",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "Page counts now include Ask Ed visits and how many questions are sent and answered, never the question or the answer. The engine, tool schemas, plugin package, skill and video are unchanged."
+  "reason": "The advanced student estimate now names the term for a one-term loan (singleTermPaymentPeriod in its answer). Site pages show only public Ask Ed videos. The engine, tool names, inputs and descriptions, plugin package, skill and video are unchanged."
 }
