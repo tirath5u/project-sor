@@ -1,7 +1,45 @@
 {
   "$schemaNote": "See docs/UPDATES-DATA.md. Add a new entry at the top of entries[] and update lastChecked. Nothing else needs editing.",
-  "lastChecked": "2026-12-23",
+  "lastChecked": "2026-12-30",
   "entries": [
+    {
+      "id": "general-26-83-cod-slides-update-2026-12-29",
+      "date": "2026-12-29",
+      "sourceType": "Electronic Announcement",
+      "title": "GENERAL-26-83 update: FSA says all December 2026 conference materials are posted, including the COD update slides",
+      "url": "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-12-21/december-2026-federal-student-aid-training-conference-session-recordings-now-available-updated-dec-29-2026",
+      "sourceLabel": "FSA Partner Connect: Electronic Announcement GENERAL-26-83 (updated December 29, 2026)",
+      "whatChanged": "On December 29, 2026, FSA updated GENERAL-26-83 to say that all presentations and session recordings from the December 2026 FSA Training Conference are now available. The COD Update and Program Reminders session page now links a recording and a slide deck. The slides say that, for Direct Loans in the 2027-28 award year and later, schools will report a Reduced Annual Limit only when the loan is subject to the schedule of reductions, and that Credit Hours and Full-Time Credit Hours are required when that field is submitted. The slides also say Enrollment Intensity will be rejected on Direct Loan disbursements for 2027-28 and later, and will still be required for 2026-27.",
+      "whatItMeans": "Aid offices and COD processors can now review the COD session slides. Those slides add reporting rules for the reduced annual loan limit fields that the Dec. 2, 2026 schema 5.0e posting said would come in later guidance. Schools sending 2027-28 Direct Loan records should plan for the new reduced-limit fields and should not send Enrollment Intensity on those disbursements.",
+      "whoItAffects": [
+        "Aid office",
+        "COD processors"
+      ],
+      "affectsCalculator": "no",
+      "calculatorNote": "The slides describe COD reporting fields and edits for the schedule of reductions. They do not change the loan limit amounts or the less than full-time reduction formula.",
+      "tags": [
+        "COD",
+        "Loans"
+      ],
+      "unclear": [
+        "The slides list some new COD edits as R TBD, so the final edit numbers for those checks are not stated.",
+        "The slides say the 2027-28 COD Technical Reference is planned for January 2027. They do not give a day."
+      ],
+      "relatedLinks": [
+        {
+          "label": "COD Update and Program Reminders session page",
+          "url": "https://fsapartners.ed.gov/training/federal-student-aid-fsa-training-conference/program/sessions/2026/common-origination-and-disbursement-cod-update-and-program-reminders"
+        },
+        {
+          "label": "COD Update and Program Reminders slides (PDF)",
+          "url": "https://fsapartners.ed.gov/sites/default/files/attachments/2026-12/Common%20Origintion%20and%20Disbursement%20%28COD%29%20Update%20and%20Program%20Reminders.pdf"
+        },
+        {
+          "label": "COD Common Record XML Schema Version 5.0e",
+          "url": "https://fsapartners.ed.gov/knowledge-center/library/technical-specifications-schemas/2026-12-02/cod-common-record-xml-schema-version-50e"
+        }
+      ]
+    },
     {
       "id": "fafsa-fraud-reprocessing-app-26-16",
       "date": "2026-12-22",
