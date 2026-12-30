@@ -29,21 +29,14 @@
       "id": "ask-ed-link-to-estimate",
       "lane": "drop-off",
       "title": "Point Ask Ed answers to the student estimate",
-      "status": "open",
-      "why": "2 of 24 visits that opened Ask Ed went on to a calculator or estimate in the last 7 days.",
-      "problem": "Few Ask Ed visitors go on to work out their own loan amounts",
-      "cause": "Ask Ed hides the header's tool links and shows no link to an estimate after an answer, so visitors have no next step to calculate.",
       "kind": "change",
       "source": "user-behavior",
       "target": {
         "metric": "Schedule of Reductions results calculated each week",
         "window_days": 28
       },
-      "cta": "Add an estimate link",
-      "change": "Add a link to the student estimate under each Ask Ed answer, so visitors can see their amounts.",
-      "message": "Add a link to the student estimate under each Ask Ed answer, so people who ask can go on to see their own loan amounts. Only 2 of 24 visits that opened Ask Ed last week went on to a calculator. Step ask-ed-link-to-estimate in .lovable/north-star/next-steps.json.",
-      "journey_step": "Opened a calculator or estimate",
-      "context": "Visits 2026-12-22 to 2026-12-29 (UTC), 104 in all; 22 Ask-only visits in two bursts (2026-12-23 06:00 and 2026-12-25 15:00, US desktop Chrome, no referrer, all clicking Ask) look automated and are left out, leaving 82. Of those 82, 24 opened /ask, 4 clicked its Ask button, 18 saw only /ask, and 2 went on to a calculator or estimate page; 19 of 82 opened any calculator or estimate. Code: __root.tsx renders SiteHeader with quickLinks={!askEd}, and ask.tsx links to /student only in the closed state. Measure: visits going from /ask to /student or /calculator, before and after over 28 days."
+      "status": "done",
+      "date": "2026-12-30"
     },
     {
       "id": "shared-school-review-rule",

@@ -183,7 +183,7 @@ function AskPage() {
                 <li key={i}>
                   <p className="ed-question">{turn.question}</p>
                   {turn.answer && <Answer text={turn.answer} />}
-                  {turn.next && <NextLinks next={turn.next} />}
+                  {turn.answer && <NextLinks next={turn.next} />}
                   {turn.answer && <ShareRow label="Share this answer:" turns={[turn]} />}
                   {turn.ref && <Feedback key={turn.ref} answerRef={turn.ref} />}
                 </li>
