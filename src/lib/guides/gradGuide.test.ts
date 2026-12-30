@@ -32,8 +32,12 @@ describe("graduate guide", () => {
 });
 
 describe("graduate guide videos", () => {
-  it("lists no video until its YouTube ID is final", async () => {
+  it("shows the law and MBA videos only from their YouTube release times", async () => {
     const { GRAD_VIDEOS } = await import("./gradGuide");
-    expect(GRAD_VIDEOS).toEqual([]);
+    const { visibleVideo } = await import("@/lib/examples/examples");
+    const shown = (iso: string) => GRAD_VIDEOS.filter((v) => visibleVideo({ video: v }, Date.parse(iso))).map((v) => v.youtubeId);
+    expect(shown("2027-01-11T16:59:00Z")).toEqual([]);
+    expect(shown("2027-01-11T17:00:00Z")).toEqual(["JwL2FJBcACw"]);
+    expect(shown("2027-01-13T17:00:00Z")).toEqual(["JwL2FJBcACw", "fT_Vq0SjYBY"]);
   });
 });

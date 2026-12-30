@@ -77,7 +77,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "cod-annual-update",
     title: "COD annual update, productised",
     tagline:
-      "Turning the yearly Common Origination and Disbursement technical update into readable, gated, brand-owned segments.",
+      "How I turn the yearly Common Origination and Disbursement (COD) technical update into short, readable sections, with sensitive detail kept private.",
     role: "Product, content architecture",
     period: "2026-27 cycle",
     metrics: [
