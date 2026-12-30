@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "4e61883f3d932945d1707669407b9887528564c505fd7cae6830a3e6798f61e7",
+  "reviewedSourceFingerprint": "85f81cc245ef8000956b6ac6ee235c6265045740df5cba41618261a374567050",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2026-12-29",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "The advanced student estimate now names the term for a one-term loan (singleTermPaymentPeriod in its answer). Ask Ed answers link to the student pages, and site pages show only public Ask Ed videos. The privacy page now covers Query Reg questions. The engine, tool names, inputs and descriptions, plugin package, skill and video are unchanged."
+  "reason": "Page descriptions, two scenario names on the reconciliation lab, and Ask Ed videos with their final release dates. The engine, MCP tools, plugin package, skill and video are unchanged."
 }

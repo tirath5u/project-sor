@@ -77,5 +77,20 @@ export const GRAD_SOURCES = [
   },
 ];
 
-/** Ask Ed videos for this guide. Add the law and MBA videos (due Jan. 11 and 13, 2027) once their YouTube IDs are final. */
-export const GRAD_VIDEOS: (ExampleVideo & { title: string; description: string })[] = [];
+/** Ask Ed videos for this guide, shown from their YouTube release time (final IDs, read Dec. 29, 2026). */
+export const GRAD_VIDEOS: (ExampleVideo & { title: string; description: string })[] = [
+  {
+    youtubeId: "JwL2FJBcACw",
+    uploadDate: "2027-01-11",
+    publicAt: "2027-01-11T17:00:00Z",
+    title: "Law school loans: why does my friend get Grad PLUS and I don't?",
+    description: "Why two law students can take the same classes and get different federal student loans in 2026-27.",
+  },
+  {
+    youtubeId: "fT_Vq0SjYBY",
+    uploadDate: "2027-01-13",
+    publicAt: "2027-01-13T17:00:00Z",
+    title: "Loans for grad school without Grad PLUS: an MBA student",
+    description: "How much a new MBA student can borrow in 2026-27 now that Grad PLUS loans are gone for new students.",
+  },
+];

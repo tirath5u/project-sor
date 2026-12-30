@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "I build free federal student aid tools that show their math and link to the official source.",
+          "I'm Tirath Chhatriwala, a product manager in higher ed. I build free federal student aid tools that show their math and link to the official source.",
       },
       {
         property: "og:title",
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/about")({
       {
         property: "og:description",
         content:
-          "I build free federal student aid tools that show their math and link to the official source.",
+          "I'm Tirath Chhatriwala, a product manager in higher ed. I build free federal student aid tools that show their math and link to the official source.",
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "https://sor.myproduct.life/about" },
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "twitter:description",
         content:
-          "I build free federal student aid tools that show their math and link to the official source.",
+          "I'm Tirath Chhatriwala, a product manager in higher ed. I build free federal student aid tools that show their math and link to the official source.",
       },
     ],
     links: [{ rel: "canonical", href: "https://sor.myproduct.life/about" }],

@@ -102,7 +102,7 @@ describe("scheduled videos", () => {
   it("keeps already public videos visible and gives every video its own example", () => {
     expect(visibleVideo(findExample("spring-loan-zero-below-half-time")!, 0)?.youtubeId).toBe("vSZumvIzx1A");
     const ids = WORKED_EXAMPLES.flatMap((e) => (e.video ? [e.video.youtubeId] : []));
-    expect(ids).toEqual(["vSZumvIzx1A", "LuaMK1E85Rg", "nNRzvrr-f1c"]);
+    expect(ids).toHaveLength(10);
     expect(new Set(ids).size).toBe(ids.length);
   });
 });

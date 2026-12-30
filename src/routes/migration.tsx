@@ -12,7 +12,7 @@ import {
 
 const MIGRATION_TITLE = "SOR Engine Migration Review: V55 vs. V56 Results";
 const MIGRATION_DESCRIPTION =
-  "Compare stored, approved V55 and V56 (version 1.3.1) results for a known test case. The current engine is version 1.6.0. A migration aid, not an award calculator.";
+  "Compare stored, approved V55 and V56 (version 1.3.1) results for a known test case. The current engine is 1.6.0. A migration aid, not an award calculator.";
 const MIGRATION_URL = "https://sor.myproduct.life/migration";
 
 export const Route = createFileRoute("/migration")({
