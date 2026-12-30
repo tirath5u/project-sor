@@ -119,6 +119,18 @@ function PrivacyPage() {
           </p>
         </section>
         <section>
+          <h2 className="text-lg font-semibold text-foreground">Query Reg</h2>
+          <p className="mt-3 text-muted-foreground">
+            Query Reg, on myproduct.life, saves the questions you type, with the time, how long the search took, and what kind of
+            result it showed. If you say whether it helped or leave a comment, that is saved too. This shows
+            which rules people look for and where the search falls short. It does not save your name, IP address, or
+            any visitor ID. Contact details and long numbers are removed when they are recognized. If Query Reg
+            declines a question because it seems to be about one person, the text is not saved. The site owner also
+            keeps a private spreadsheet of these questions to improve the search. Do not enter names, identifiers,
+            dates of birth, or school names.
+          </p>
+        </section>
+        <section>
           <h2 className="text-lg font-semibold text-foreground">Your choices</h2>
           <p className="mt-3 text-muted-foreground">
             Use fictional or de-identified scenario facts. You can clear this site's local storage and cookies
