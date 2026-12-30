@@ -131,6 +131,11 @@ function ComparePage() {
       if (!response.ok)
         throw new Error(body.error?.message || "The comparison could not be completed.");
       setResult(body);
+      for (const side of [body.left, body.right]) {
+        if (side?.data) {
+          window.__lovableEvents?.track?.("project.sor_result_calculated", { surface: "compare" });
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "The comparison could not be completed.");
     } finally {

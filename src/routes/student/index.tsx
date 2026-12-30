@@ -109,6 +109,9 @@ function StudentEstimatePage() {
       if (!response.ok)
         throw new Error(body.error?.message || "The estimate could not be completed.");
       setResult(body);
+      if (body.estimate) {
+        window.__lovableEvents?.track?.("project.sor_result_calculated", { surface: "student" });
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "The estimate could not be completed.");
     } finally {

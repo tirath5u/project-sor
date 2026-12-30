@@ -1,3 +1,8 @@
+# Weekly result counting
+- [x] Verify built-in finished-result events for the calculator, student estimate, advanced estimate, comparison and visible quick-term check. Local browser checks confirm counts and exclusions; schema validation passes.
+- [x] Confirm API and ChatGPT counting scope with the owner: website only, standalone API and ChatGPT calls are intentionally excluded.
+- [ ] Verify event ingestion after publication and a real visitor calculation. Local checks cannot verify the collector.
+
 # Project monitoring fixes
 - [x] Correct and verify the Query Reg label in Ask Ed's reviewed Pell answer.
 - [x] Restore and verify /migration indexing, sitemap inclusion, and version description.

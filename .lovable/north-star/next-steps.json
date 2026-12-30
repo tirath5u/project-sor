@@ -76,19 +76,14 @@
       "id": "count-weekly-calculations",
       "lane": "measurement",
       "title": "See how many loan results are calculated each week",
-      "status": "open",
-      "problem": "You can't yet see how many results are calculated each week",
-      "cause": "Results are worked out on the calculators, the API and in ChatGPT, but none are counted, so the weekly number stays unknown.",
       "kind": "instrumentation",
       "source": "code",
       "target": {
         "metric": "Schedule of Reductions results calculated each week",
         "window_days": 14
       },
-      "cta": "Count weekly results",
-      "change": "Count each finished result on the calculators, student estimates, API and ChatGPT, by week.",
-      "message": "Count each Schedule of Reductions result that is finished on the calculators, student estimates, the API and ChatGPT, so I can see the weekly number my goal is measured by. Today none of them are counted. Step count-weekly-calculations in .lovable/north-star/next-steps.json.",
-      "context": "No custom events recorded in the 7 days to 2026-12-29; the app only sends Ask Ed counts to its own outside counter, and saves no calculations. Calculator results run in the browser; API and ChatGPT results run on the server. Add one result-calculated event per finished result with a low-cardinality surface property (calculator, student, advanced, compare, api, chatgpt), no inputs or amounts; keep /bulk out as the app already does. Use the user-app-events-instrumentation skill."
+      "status": "done",
+      "date": "2026-12-30"
     }
   ]
 }

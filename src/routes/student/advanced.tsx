@@ -136,6 +136,9 @@ function AdvancedStudentPage() {
             "The advanced estimate could not be completed.",
         );
       setResult(body);
+      if (body.estimate) {
+        window.__lovableEvents?.track?.("project.sor_result_calculated", { surface: "advanced" });
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "The advanced estimate could not be completed.",

@@ -182,6 +182,14 @@ function SORCalculatorPage() {
   ];
   const showAmounts = !calendar && !awardHolds.length;
   const results = React.useMemo(() => calculateSORWithChildTerms(inputs), [inputs]);
+  const countedResult = React.useRef<typeof results | null>(null);
+  React.useEffect(() => {
+    // The calculator is live, with no submit button. Count committed, visible results,
+    // not render attempts, display-only changes, or cases that withhold amounts.
+    if (!showAmounts || countedResult.current === results) return;
+    countedResult.current = results;
+    window.__lovableEvents?.track?.("project.sor_result_calculated", { surface: "calculator" });
+  }, [results, showAmounts]);
 
   const update = (patch: Partial<SORInputs>) => {
     setActiveScenario("");

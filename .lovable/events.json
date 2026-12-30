@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.sor_result_calculated": {
+      "event_schema_version": 1,
+      "description": "A completed SOR result is displayed by a website calculator or student estimate. Each comparison scenario counts separately. No inputs or loan amounts are recorded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "enum": [
+              "calculator",
+              "student",
+              "advanced",
+              "compare",
+              "quick_term"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "surface"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

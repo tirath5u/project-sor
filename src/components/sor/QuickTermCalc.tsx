@@ -49,6 +49,14 @@ export function QuickTermCalc() {
   }, [grade, need, ft, enrolled, other]);
 
   const term1 = result.termResults[0];
+  const countedResult = React.useRef<typeof result | null>(null);
+  React.useEffect(() => {
+    // A collapsed quick check has no displayed result. Reopening the same check
+    // is not another calculation.
+    if (!open || !term1 || countedResult.current === result) return;
+    countedResult.current = result;
+    window.__lovableEvents?.track?.("project.sor_result_calculated", { surface: "quick_term" });
+  }, [open, result, term1]);
 
   return (
     <div className="rounded-2xl border border-accent/40 bg-card shadow-[var(--shadow-card)]">
