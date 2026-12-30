@@ -135,7 +135,7 @@ export const LAB_SCENARIOS: LabScenario[] = [
   },
   {
     id: "missing-record",
-    title: "Missing record",
+    title: "Record in only one system",
     question: "Ledger A holds R-2002 and Ledger B does not. What is the next step?",
     systemAName: "Fictional Ledger A",
     systemBName: "Fictional Ledger B",
@@ -211,7 +211,7 @@ export const LAB_SCENARIOS: LabScenario[] = [
   },
   {
     id: "no-applicable-procedure",
-    title: "No applicable procedure",
+    title: "No procedure covers the case",
     question:
       "A currency code disagreement is out of scope for every fictional procedure in the corpus. What is the next step?",
     systemAName: "Fictional Ledger A",

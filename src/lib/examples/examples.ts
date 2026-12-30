@@ -257,6 +257,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       "If either term drops below 6 credits, that term has no Direct Loan payment.",
     ],
     ask: [ASK_FULL_TIME, ASK_SPLIT, ASK_RECALC],
+    video: scheduled("eOpm8fOTdz4", "2027-01-21T17:00:00Z"),
   },
   {
     slug: "professional-9-credits-each-term",
@@ -283,6 +284,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       `If you have the loan limit exception, the earlier ${usd(lookupLimits("g10", "independent", false, true).unsub)} limit applies instead. Some health programs allow more.`,
     ],
     ask: ["Does my program count as professional for federal loans?", ASK_FULL_TIME, ASK_SPLIT],
+    video: scheduled("99t6YV_BycI", "2027-01-23T17:00:00Z"),
   },
   {
     slug: "graduate-7-credits-not-half",
@@ -305,6 +307,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       ASK_FULL_TIME,
       ASK_SPLIT,
     ],
+    video: scheduled("eOXZekIjjbM", "2027-01-29T17:00:00Z"),
   },
   {
     slug: "does-my-percentage-round-up",
@@ -354,6 +357,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       "If you drop below 3 credits in a term, that term has no Direct Loan payment.",
     ],
     ask: ["How many credits count as half time for my program?", ASK_FULL_TIME, ASK_SPLIT],
+    video: scheduled("HL3HV8Qq--4", "2027-01-25T17:00:00Z"),
   },
   {
     slug: "first-year-9-credits-each-term",
@@ -375,6 +379,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       ASK_SPLIT,
       ASK_RECALC,
     ],
+    video: scheduled("N_tspwMQtng", "2027-01-31T17:00:00Z"),
   },
   {
     slug: "half-time-fall-full-time-spring",
@@ -456,6 +461,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       `Split equally, Fall is ${usd(f.terms[0].total)} and Spring is ${usd(f.terms[1].total)}.`,
     ],
     ask: ["Do you have me as independent for this award year?", ASK_SPLIT, ASK_RECALC],
+    video: scheduled("331HPKl9kgM", "2027-01-27T17:00:00Z"),
   },
   {
     slug: "light-fall-heavier-spring",
@@ -551,6 +557,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       "When does my loan limit exception end?",
       ASK_SPLIT,
     ],
+    video: scheduled("WazD4B2BX0U", "2027-01-09T17:00:00Z"),
   },
   {
     slug: "grad-plus-smaller-request",
