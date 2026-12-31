@@ -41,7 +41,7 @@ const GUIDES = [
   { slug: "graduate-student-loans-2026-27", title: "Graduate and professional limits", line: "What you can borrow at each credit load" },
   { slug: "what-is-half-time-enrollment", title: "What counts as half time", line: "And why a lighter term can pay $0" },
   { slug: "failed-class-student-loan", title: "Failed a class", line: "What an F does to your aid and your loan" },
-  { slug: "financial-aid-suspension-sap-appeal", title: "Lost aid for grades", line: "How an appeal works, and how to get aid back" },
+  { slug: "financial-aid-suspension-sap-appeal", title: "SAP appeal", line: "What the letter needs to say, with a sample" },
   { slug: "parent-plus-loan-limits-2026-27", title: "Parent PLUS limits", line: "The yearly and total limits for parents" },
   { slug: "nursing-professional-degree-loan-limits", title: "Nursing programs", line: "Which degrees get the professional limit" },
   { slug: "before-a-private-student-loan", title: "Before a private loan", line: "Three things to check with your school" },
