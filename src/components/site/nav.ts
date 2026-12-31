@@ -41,6 +41,7 @@ export const NAV: NavEntry[] = [
     sections: [
       {
         items: [
+          { href: `${HUB}/rules`, label: "Aid questions", blurb: "Payment dates, refunds, Pell, and more" },
           { href: `${SOR}/updates`, label: "Aid Rule Watch", blurb: "New federal aid notices in plain English" },
           { href: `${SOR}/guides/fsa-conference-december-2026`, label: "December 2026 conference", blurb: "What ED clarified about reduced loan limits" },
           { href: `${SOR}/guides/schedule-of-reductions-calculator-2026-27`, label: "How the reduction works", blurb: "The rule, the steps, and examples" },
