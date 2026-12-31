@@ -50,6 +50,7 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
         {guide.sections.map((s) => (
           <section key={s.heading} className="min-w-0">
             <h2 className={h2}>{s.heading}</h2>
+            {s.intro?.map((x) => <p key={x} className="mt-3 leading-7">{x}</p>)}
             {s.steps ? (
               <ol className="mt-3 list-decimal space-y-2 pl-5 leading-7">
                 {s.steps.map((x) => <li key={x}>{x}</li>)}
@@ -81,6 +82,11 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
               </div>
             ) : null}
             {s.paragraphs?.map((x) => <p key={x} className="mt-3 leading-7">{x}</p>)}
+            {s.related ? (
+              <p className="mt-3 leading-7">
+                <Link to={`/guides/${s.related.slug}` as "/guides/what-is-half-time-enrollment"} className={linkClass}>{s.related.label}</Link>
+              </p>
+            ) : null}
           </section>
         ))}
 
@@ -138,7 +144,7 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
 
         <footer className="border-t border-border pt-6 text-sm text-muted-foreground">
           <p>Not official guidance. Built from the federal sources above. Your school makes the final decision.</p>
-          <p className="mt-1">Last reviewed {QUESTION_GUIDES_REVIEWED}</p>
+          <p className="mt-1">Last reviewed {guide.reviewed ?? QUESTION_GUIDES_REVIEWED}</p>
         </footer>
       </div>
     </main>

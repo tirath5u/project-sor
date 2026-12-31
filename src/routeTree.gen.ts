@@ -44,6 +44,7 @@ import { Route as ExamplesSlugRouteImport } from './routes/examples.$slug'
 import { Route as GuidesBeforeAPrivateStudentLoanRouteImport } from './routes/guides.before-a-private-student-loan'
 import { Route as GuidesFailedClassStudentLoanRouteImport } from './routes/guides.failed-class-student-loan'
 import { Route as GuidesFederalStudentLoanLimits202627RouteImport } from './routes/guides.federal-student-loan-limits-2026-27'
+import { Route as GuidesFinancialAidSuspensionSapAppealRouteImport } from './routes/guides.financial-aid-suspension-sap-appeal'
 import { Route as GuidesFsaConferenceDecember2026RouteImport } from './routes/guides.fsa-conference-december-2026'
 import { Route as GuidesGraduateStudentLoans202627RouteImport } from './routes/guides.graduate-student-loans-2026-27'
 import { Route as GuidesLessThanFullTimeStudentLoanReductionRouteImport } from './routes/guides.less-than-full-time-student-loan-reduction'
@@ -255,6 +256,12 @@ const GuidesFederalStudentLoanLimits202627Route =
     path: '/guides/federal-student-loan-limits-2026-27',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesFinancialAidSuspensionSapAppealRoute =
+  GuidesFinancialAidSuspensionSapAppealRouteImport.update({
+    id: '/guides/financial-aid-suspension-sap-appeal',
+    path: '/guides/financial-aid-suspension-sap-appeal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesFsaConferenceDecember2026Route =
   GuidesFsaConferenceDecember2026RouteImport.update({
     id: '/guides/fsa-conference-december-2026',
@@ -452,6 +459,7 @@ export interface FileRoutesByFullPath {
   '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
   '/guides/failed-class-student-loan': typeof GuidesFailedClassStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/financial-aid-suspension-sap-appeal': typeof GuidesFinancialAidSuspensionSapAppealRoute
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -517,6 +525,7 @@ export interface FileRoutesByTo {
   '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
   '/guides/failed-class-student-loan': typeof GuidesFailedClassStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/financial-aid-suspension-sap-appeal': typeof GuidesFinancialAidSuspensionSapAppealRoute
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -584,6 +593,7 @@ export interface FileRoutesById {
   '/guides/before-a-private-student-loan': typeof GuidesBeforeAPrivateStudentLoanRoute
   '/guides/failed-class-student-loan': typeof GuidesFailedClassStudentLoanRoute
   '/guides/federal-student-loan-limits-2026-27': typeof GuidesFederalStudentLoanLimits202627Route
+  '/guides/financial-aid-suspension-sap-appeal': typeof GuidesFinancialAidSuspensionSapAppealRoute
   '/guides/fsa-conference-december-2026': typeof GuidesFsaConferenceDecember2026Route
   '/guides/graduate-student-loans-2026-27': typeof GuidesGraduateStudentLoans202627Route
   '/guides/less-than-full-time-student-loan-reduction': typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -652,6 +662,7 @@ export interface FileRouteTypes {
     | '/guides/before-a-private-student-loan'
     | '/guides/failed-class-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/financial-aid-suspension-sap-appeal'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
@@ -717,6 +728,7 @@ export interface FileRouteTypes {
     | '/guides/before-a-private-student-loan'
     | '/guides/failed-class-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/financial-aid-suspension-sap-appeal'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
@@ -783,6 +795,7 @@ export interface FileRouteTypes {
     | '/guides/before-a-private-student-loan'
     | '/guides/failed-class-student-loan'
     | '/guides/federal-student-loan-limits-2026-27'
+    | '/guides/financial-aid-suspension-sap-appeal'
     | '/guides/fsa-conference-december-2026'
     | '/guides/graduate-student-loans-2026-27'
     | '/guides/less-than-full-time-student-loan-reduction'
@@ -850,6 +863,7 @@ export interface RootRouteChildren {
   GuidesBeforeAPrivateStudentLoanRoute: typeof GuidesBeforeAPrivateStudentLoanRoute
   GuidesFailedClassStudentLoanRoute: typeof GuidesFailedClassStudentLoanRoute
   GuidesFederalStudentLoanLimits202627Route: typeof GuidesFederalStudentLoanLimits202627Route
+  GuidesFinancialAidSuspensionSapAppealRoute: typeof GuidesFinancialAidSuspensionSapAppealRoute
   GuidesFsaConferenceDecember2026Route: typeof GuidesFsaConferenceDecember2026Route
   GuidesGraduateStudentLoans202627Route: typeof GuidesGraduateStudentLoans202627Route
   GuidesLessThanFullTimeStudentLoanReductionRoute: typeof GuidesLessThanFullTimeStudentLoanReductionRoute
@@ -1126,6 +1140,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesFederalStudentLoanLimits202627RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/financial-aid-suspension-sap-appeal': {
+      id: '/guides/financial-aid-suspension-sap-appeal'
+      path: '/guides/financial-aid-suspension-sap-appeal'
+      fullPath: '/guides/financial-aid-suspension-sap-appeal'
+      preLoaderRoute: typeof GuidesFinancialAidSuspensionSapAppealRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/fsa-conference-december-2026': {
       id: '/guides/fsa-conference-december-2026'
       path: '/guides/fsa-conference-december-2026'
@@ -1385,6 +1406,8 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesFailedClassStudentLoanRoute: GuidesFailedClassStudentLoanRoute,
   GuidesFederalStudentLoanLimits202627Route:
     GuidesFederalStudentLoanLimits202627Route,
+  GuidesFinancialAidSuspensionSapAppealRoute:
+    GuidesFinancialAidSuspensionSapAppealRoute,
   GuidesFsaConferenceDecember2026Route: GuidesFsaConferenceDecember2026Route,
   GuidesGraduateStudentLoans202627Route: GuidesGraduateStudentLoans202627Route,
   GuidesLessThanFullTimeStudentLoanReductionRoute:

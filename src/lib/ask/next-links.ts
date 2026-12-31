@@ -10,7 +10,7 @@ export const NEXT_LINKS = {
   exception: { to: "/student/loan-limit-exception", label: "Check the interim exception" },
   examples: { to: "/examples", label: "See worked examples" },
   halfTime: { to: "/guides/what-is-half-time-enrollment", label: "What counts as half time" },
-  failedClass: { to: "/guides/failed-class-student-loan", label: "What a failed class does to your loan" },
+  failedClass: { to: "/guides/failed-class-student-loan", label: "What a failed class does to your aid" },
   parentPlus: { to: "/guides/parent-plus-loan-limits-2026-27", label: "Parent PLUS limits" },
   graduate: { to: "/guides/graduate-student-loans-2026-27", label: "Graduate loan limits" },
   privateLoan: { to: "/guides/before-a-private-student-loan", label: "Before you take a private loan" },
