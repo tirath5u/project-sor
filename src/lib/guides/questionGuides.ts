@@ -461,14 +461,14 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
 
 export const PROGRESS_APPEAL_GUIDE: QuestionGuide = {
   slug: "financial-aid-suspension-sap-appeal",
-  title: "Lost Financial Aid for Grades? How a SAP Appeal Works",
+  title: "SAP Appeal: Letter Example, Form, and What to Say",
   description:
-    "Financial aid warning, suspension, or probation: what each one means, what a SAP appeal letter needs to say, and how to get your aid back.",
-  question: "I lost financial aid because of my grades. Can I get it back?",
-  crumb: "Lost aid for grades",
-  reviewed: "2026-12-31",
+    "Lost financial aid for grades? See what a SAP appeal letter needs to say, a sample letter, what the form asks for, and what to do if you're denied.",
+  question: "How does a SAP appeal work, and what should my letter say?",
+  crumb: "SAP appeal",
+  reviewed: "2027-01-01",
   answer:
-    "Yes, there are two ways. If your school allows appeals, you can explain what went wrong and what has changed. Or you can bring your grades and finished credits back up to your school's standard. Sitting out a term doesn't fix it by itself.",
+    "A SAP appeal asks your school to give back your federal aid after you fell below its standard for grades or finished credits, called satisfactory academic progress (SAP). Your letter needs to say why it happened and what has changed. Not every school takes appeals. If yours doesn't, you can get aid back by meeting the standard again.",
   sections: [
     {
       heading: "Warning, suspension, or probation: what does my status mean?",
@@ -502,6 +502,23 @@ export const PROGRESS_APPEAL_GUIDE: QuestionGuide = {
         "What is different now, such as treatment, a new work schedule, or tutoring.",
         "Your plan for the next term: which classes, how many credits, and what help you'll use.",
         "The proof your school asks for.",
+      ],
+    },
+    {
+      heading: "SAP appeal letter example",
+      intro: ["This is a made-up sample. Use it to see the order, then write your own facts in your own words."],
+      paragraphs: [
+        "\"I am asking for a review of my financial aid suspension for spring 2027. In fall 2026 I tried 12 credits and finished 6. In October I had surgery and missed four weeks of class. I could not catch up in two courses.\"",
+        "\"My doctor cleared me to return on December 10. My letter from the clinic is attached. I have also met with my advisor.\"",
+        "\"This spring I plan to take 9 credits, including one of the courses I did not finish. I will use the tutoring center each week. With this plan I expect to meet the school's GPA and credit standard at the next check.\"",
+        "The first part says why it happened. The second says what has changed. The third shows how you'll meet the standard.",
+      ],
+    },
+    {
+      heading: "Where do I get the SAP appeal form?",
+      paragraphs: [
+        "From your own school. Each school that takes appeals decides what you have to send, so another school's form won't work. Look on the financial aid page for \"SAP appeal\" or \"satisfactory academic progress,\" or ask the aid office.",
+        "Before you start, ask for three things: the deadline, the proof they accept, and whether you owe tuition while you wait for a decision.",
       ],
     },
     {

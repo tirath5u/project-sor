@@ -49,6 +49,7 @@ describe("question guides", () => {
   });
   it("names both parts of an appeal and links the two grade guides to each other", () => {
     expect(words(PROGRESS_APPEAL_GUIDE)).toContain("why you didn't meet the standard, and what has changed");
+    expect(words(PROGRESS_APPEAL_GUIDE)).toContain("This is a made-up sample");
     const related = (g: (typeof QUESTION_GUIDES)[number]) => g.sections.flatMap((s) => (s.related ? [s.related.slug] : []));
     expect(related(PROGRESS_APPEAL_GUIDE)).toEqual([FAILED_CLASS_GUIDE.slug]);
     expect(related(FAILED_CLASS_GUIDE)).toEqual([PROGRESS_APPEAL_GUIDE.slug]);

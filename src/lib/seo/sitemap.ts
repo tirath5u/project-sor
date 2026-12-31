@@ -52,7 +52,7 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: "/guides/before-a-private-student-loan", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/nursing-professional-degree-loan-limits", lastmod: "2026-12-25", changefreq: "monthly", priority: "0.8" },
   { path: "/guides/failed-class-student-loan", lastmod: "2026-12-31", changefreq: "monthly", priority: "0.8" },
-  { path: "/guides/financial-aid-suspension-sap-appeal", lastmod: "2026-12-31", changefreq: "monthly", priority: "0.8" },
+  { path: "/guides/financial-aid-suspension-sap-appeal", lastmod: "2027-01-01", changefreq: "monthly", priority: "0.8" },
   { path: "/examples", lastmod: "2026-12-25", changefreq: "weekly", priority: "0.9" },
   ...WORKED_EXAMPLES.map((e): SitemapEntry => ({
     path: `/examples/${e.slug}`,
