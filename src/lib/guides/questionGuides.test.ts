@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildSitemapXml } from "@/lib/seo/sitemap";
-import { FAILED_CLASS_GUIDE, FORMULA_GUIDE, HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, NURSING_GUIDE, PRIVATE_LOAN_GUIDE, QUESTION_GUIDES, guideUrl } from "./questionGuides";
+import { PROGRESS_APPEAL_GUIDE, FAILED_CLASS_GUIDE, FORMULA_GUIDE, HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, NURSING_GUIDE, PRIVATE_LOAN_GUIDE, QUESTION_GUIDES, guideUrl } from "./questionGuides";
 
 const words = (g: (typeof QUESTION_GUIDES)[number]) => JSON.stringify([g.answer, g.sections]);
 
@@ -37,9 +37,21 @@ describe("question guides", () => {
     expect(words(PRIVATE_LOAN_GUIDE)).toContain("Taking 3 credits is 50% of full time when full time is 6");
   });
   it("separates an earned F from an F for not attending", () => {
-    expect(FAILED_CLASS_GUIDE.answer).toMatch(/^Not by itself\..*enrolled in, not the credits you passed/);
+    expect(FAILED_CLASS_GUIDE.answer).toMatch(/^Not automatically\./);
+    expect(words(FAILED_CLASS_GUIDE)).toMatch(/Not by itself\..*enrolled in, not the credits you passed/);
     expect(words(FAILED_CLASS_GUIDE)).toContain("An F for not attending isn't the same as an F you earned");
     expect(words(FAILED_CLASS_GUIDE)).toContain(`21 of 24, or ${Math.round((21 / 24) * 100)}%`);
+  });
+  it("shows how failed classes change pace, and says the school sets the number", () => {
+    const table = FAILED_CLASS_GUIDE.sections.find((s) => s.table)!.table!;
+    expect(table.rows.map((r) => r[2])).toEqual(["88%", "75%", "63%"]);
+    expect(words(FAILED_CLASS_GUIDE)).toContain("67% is only an example");
+  });
+  it("names both parts of an appeal and links the two grade guides to each other", () => {
+    expect(words(PROGRESS_APPEAL_GUIDE)).toContain("why you didn't meet the standard, and what has changed");
+    const related = (g: (typeof QUESTION_GUIDES)[number]) => g.sections.flatMap((s) => (s.related ? [s.related.slug] : []));
+    expect(related(PROGRESS_APPEAL_GUIDE)).toEqual([FAILED_CLASS_GUIDE.slug]);
+    expect(related(FAILED_CLASS_GUIDE)).toEqual([PROGRESS_APPEAL_GUIDE.slug]);
   });
   it("keeps the nursing answer tied to the interim list", () => {
     expect(NURSING_GUIDE.answer).toMatch(/^For now.*interim list.*\$50,000 a year instead of \$20,500.*could change/);

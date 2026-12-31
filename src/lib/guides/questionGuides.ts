@@ -18,10 +18,14 @@ export interface GuideTable {
 }
 export interface GuideSection {
   heading: string;
+  /** Text shown above a list. */
+  intro?: string[];
   paragraphs?: string[];
   steps?: string[];
   bullets?: string[];
   table?: GuideTable;
+  /** Another guide that carries this question further. */
+  related?: { slug: string; label: string };
 }
 export interface QuestionGuide {
   slug: string;
@@ -34,6 +38,8 @@ export interface QuestionGuide {
   examples: WorkedExample[];
   sources: { label: string; url: string }[];
   audience: "student" | "staff";
+  /** Set when this guide was reviewed after the shared date. */
+  reviewed?: string;
 }
 
 const example = (slug: string): WorkedExample => {
@@ -328,70 +334,205 @@ export const NURSING_GUIDE: QuestionGuide = {
   audience: "student",
 };
 
+const PROGRESS_RULE = {
+  label: "34 CFR 668.34 on eCFR (satisfactory academic progress)",
+  url: "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-C/section-668.34",
+};
+const PROGRESS_HANDBOOK = {
+  label: "2026-27 FSA Handbook, Volume 1, Chapter 1 (academic progress, appeals, and retaking classes)",
+  url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch1-school-determined-requirements",
+};
+/** Credits finished out of credits attempted, as schools count pace. */
+const pace = (finished: number, attempted: number) => `${Math.round((finished / attempted) * 100)}%`;
+const PACE_CALENDARS = [
+  "Credit-hour programs with standard or nonstandard terms: your school checks both your GPA and your pace.",
+  "Nonterm, clock-hour, and subscription-based programs: the pace check described here isn't required. Your school still has a grade standard and a maximum time to finish.",
+];
+
 export const FAILED_CLASS_GUIDE: QuestionGuide = {
   slug: "failed-class-student-loan",
-  title: "I Failed a Class. Does That Shrink My Student Loan?",
+  title: "Will I Lose Financial Aid If I Fail a Class?",
   description:
-    "An F or incomplete doesn't lower your federal loan limit by itself. See what counts, when an F is treated differently, and what to ask your aid office.",
-  question: "I failed a class. Does that shrink my loan?",
+    "Not automatically. See how an F affects your FAFSA aid, Pell Grant, and student loans, when you'd pay money back, and if aid covers a retake.",
+  question: "Will I lose financial aid if I fail a class?",
   crumb: "Failed a class",
+  reviewed: "2026-12-31",
   answer:
-    "Not by itself. Your federal loan limit follows the credits you were enrolled in, not the credits you passed. If you kept attending and earned an F, an incomplete, or no credit, that class can still count.",
+    "Not automatically. Your school checks your GPA and how many of your credits you finish. If one F drops you below its standard, you can lose federal aid until you fix it or win an appeal. If you're still above it, your aid continues.",
   sections: [
     {
-      heading: "What the Department of Education says",
-      paragraphs: [
-        "The Department's FAQ asks if a school must cut a student's spring payment because the student failed a fall class. It says the school \"may not need to reduce the Spring disbursement solely because the student received an earned 'F', incomplete, or no-credit grade in the prior semester.\"",
-        "It also says an F or incomplete \"generally does not mean that the student was not enrolled in the course.\"",
+      heading: "Can I still get FAFSA money after failing a class?",
+      intro: [
+        "Yes, if you still meet your school's satisfactory academic progress standard. It covers federal grants, loans, and work-study. Schools check it after each term or at least once a year. There are two parts.",
       ],
-    },
-    {
-      heading: "How the credits are counted",
-      paragraphs: [
-        "Say full time is 12 credits a term. You take 12 in fall, keep attending, and fail one 3-credit class. Fall generally still counts as 12, not 9.",
-        "If you also take 12 in spring, you have 24 of 24 credits and there's no reduction. If you take only 9 in spring, you have 21 of 24, or 88%. That drop comes from the lighter spring, not from the F.",
-      ],
-    },
-    {
-      heading: "When an F is different",
       bullets: [
-        "You stopped attending. An F for not attending isn't the same as an F you earned. If you stopped going to all your classes, your school may decide you withdrew, and some aid may have to be returned.",
-        "You never started the class. Ask your school if it still counts those credits.",
-        "You dropped the class. Dropping lowers your credits, so your school may have to calculate your limit again before your next loan payment.",
+        "Your grades. Your school sets the GPA you need. In a program longer than two years, you generally need at least a C average, or the standing your school requires to graduate, by the end of your second year.",
+        "Your pace. This is the credits you finished divided by the credits you tried. An F counts as tried, but not finished.",
       ],
     },
     {
-      heading: "Your grades can still affect your aid",
+      heading: "How many classes can you fail before losing financial aid?",
+      table: {
+        caption: "Example: 24 credits tried in your first year, 3 credits a class, at a school that requires a 67% pace",
+        head: ["Classes failed", "Credits finished", "Pace", "Meets 67%?"],
+        rows: [
+          ["1", "21 of 24", pace(21, 24), "Yes"],
+          ["2", "18 of 24", pace(18, 24), "Yes"],
+          ["3", "15 of 24", pace(15, 24), "No"],
+        ],
+      },
       paragraphs: [
-        "Schools also check satisfactory academic progress, which looks at your grades and, in most programs, how many of your credits you complete. An F can hurt both. If you don't meet your school's standard, you could lose aid, and that's separate from the loan reduction.",
-        "You can usually get federal aid to retake a class you failed. Ask if the repeated credits will count in your enrollment.",
+        "No federal rule gives a number of classes. Each school sets its own standard, so 67% is only an example. Your GPA is checked too, and even one F can pull it below the minimum, most of all in your first term.",
       ],
+    },
+    {
+      heading: "Do I have to pay back financial aid if I fail a class?",
+      intro: [
+        "An F you earned by staying in the class to the end doesn't, by itself, mean you owe back your Pell Grant. Federal loans are different: you borrowed that money, so you generally repay it whether you pass or fail.",
+        "You could owe money back sooner in these cases:",
+      ],
+      bullets: [
+        "You never started the class. Your school has to refigure your Pell Grant without it.",
+        "You withdrew from all your classes, or stopped going to all of them, before finishing more than 60% of the term. Your school works out how much aid you earned, and the rest goes back.",
+      ],
+    },
+    {
+      heading: "What if I failed all my classes?",
+      paragraphs: [
+        "Your school has to find out if you finished the term or stopped going. If you have no passing grades and it can't show you finished, federal guidance tells it to treat you as withdrawn. Some aid may have to go back.",
+        "If you did attend to the end, the record of your last day matters. Exams, papers, and other graded work can help show it, so ask your aid office what it accepts.",
+      ],
+    },
+    {
+      heading: "Will financial aid pay for me to retake a class?",
+      bullets: [
+        "You failed it: federal aid can pay for the retake while you still meet your school's standard. The retake can count as more credits tried, which can lower your pace.",
+        "You passed it, even with a D: in a program with terms, aid can pay for one more try. If you fail that try, aid can't pay for a third.",
+      ],
+    },
+    {
+      heading: "What about a W or an incomplete?",
+      paragraphs: [
+        "A W after the add/drop period counts as credits tried but not finished, so it can lower your pace without touching your GPA. Your school's policy says how it counts an incomplete. Ask before you choose one.",
+      ],
+    },
+    {
+      heading: "Does failing a class shrink my student loan?",
+      paragraphs: [
+        "Not by itself. The 2026-27 loan limit follows the credits you were enrolled in, not the credits you passed. The Department of Education says a school \"may not need to reduce the Spring disbursement solely because the student received an earned 'F', incomplete, or no-credit grade in the prior semester.\"",
+        "Say full time is 12 credits. You take 12 in fall and fail one 3-credit class. Fall generally still counts as 12, not 9. If you take only 9 in spring, you have 21 of 24, or 88%, for the year. That drop comes from the lighter spring, not from the F.",
+        "An F for not attending isn't the same as an F you earned. Your school may not count a class you never started.",
+      ],
+    },
+    {
+      heading: "Already lost your aid?",
+      paragraphs: ["You may be able to get it back, by appeal or by meeting the standard again."],
+      related: { slug: "financial-aid-suspension-sap-appeal", label: "What an appeal needs to say" },
     },
     {
       heading: "What to ask your aid office",
       bullets: [
-        "How many fall credits did you count for me?",
+        "What GPA and pace do I need, and where am I now?",
         "Is my F recorded as earned, or as not attending?",
-        "Am I still meeting satisfactory academic progress?",
+        "When is my next progress check?",
+        "If I retake this class, will aid cover it?",
         "Will my spring loan change? If so, what percentage did you use?",
       ],
     },
-    { heading: "Does this apply to my school's calendar?", bullets: CALENDAR_NOTES },
+    { heading: "Does the progress check apply to my school's calendar?", bullets: PACE_CALENDARS },
+    { heading: "Does the loan reduction apply to my school's calendar?", bullets: CALENDAR_NOTES },
   ],
   examples: ["credits-changed-after-fall-loan-paid", "one-class-in-spring", "first-year-9-credits-each-term"].map(example),
   sources: [
-    { ...EXAMPLE_SOURCES.faq, label: `${EXAMPLE_SOURCES.faq.label}, question 18` },
+    PROGRESS_RULE,
+    PROGRESS_HANDBOOK,
     {
       label: "2026-27 FSA Handbook, Volume 5, Chapter 2 (failing grades and withdrawal)",
       url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol5/ch2-steps-return-title-iv-aid-calculation-part-1",
     },
     {
-      label: "2026-27 FSA Handbook, Volume 1, Chapter 1 (academic progress and retaking classes)",
-      url: "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch1-school-determined-requirements",
+      label: "34 CFR 690.80 on eCFR (Pell Grant changes when you don't start a class)",
+      url: "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-690/subpart-G/section-690.80",
     },
+    { ...EXAMPLE_SOURCES.faq, label: `${EXAMPLE_SOURCES.faq.label}, question 18` },
   ],
   audience: "student",
 };
 
-export const QUESTION_GUIDES = [HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, FORMULA_GUIDE, PRIVATE_LOAN_GUIDE, NURSING_GUIDE, FAILED_CLASS_GUIDE];
+export const PROGRESS_APPEAL_GUIDE: QuestionGuide = {
+  slug: "financial-aid-suspension-sap-appeal",
+  title: "Lost Financial Aid for Grades? How a SAP Appeal Works",
+  description:
+    "Financial aid warning, suspension, or probation: what each one means, what a SAP appeal letter needs to say, and how to get your aid back.",
+  question: "I lost financial aid because of my grades. Can I get it back?",
+  crumb: "Lost aid for grades",
+  reviewed: "2026-12-31",
+  answer:
+    "Yes, there are two ways. If your school allows appeals, you can explain what went wrong and what has changed. Or you can bring your grades and finished credits back up to your school's standard. Sitting out a term doesn't fix it by itself.",
+  sections: [
+    {
+      heading: "Warning, suspension, or probation: what does my status mean?",
+      table: {
+        caption: "Satisfactory academic progress (SAP) statuses. Your school may use slightly different names.",
+        head: ["Status", "Can I get federal aid?", "What happens next"],
+        rows: [
+          ["Warning", "Yes, for one more term", "Meet the standard by the end of the term. You don't have to appeal to get this status."],
+          ["Suspension", "No", "Appeal, if your school allows it, or meet the standard again."],
+          ["Probation", "Yes, for one term", "Your appeal was approved. Meet the standard, or follow the academic plan your school set."],
+        ],
+      },
+      paragraphs: [
+        "Not every school gives a warning. Only schools that check progress every term can use it, and they don't have to. At other schools, you can go straight to losing aid.",
+      ],
+    },
+    {
+      heading: "What are good reasons for a SAP appeal?",
+      intro: ["Federal rules name three:"],
+      bullets: ["The death of a relative", "Your own injury or illness", "Other special circumstances, which your school decides"],
+    },
+    {
+      heading: "What does a SAP appeal letter need to say?",
+      intro: [
+        "Two things, under federal rules: why you didn't meet the standard, and what has changed so you can meet it at the next check. The second part is easy to leave out. In a federal handbook example, a school turns down a student who had trouble concentrating after high school but showed nothing that had changed.",
+        "Your school picks the form, the deadline, and the proof it wants. A clear letter usually covers:",
+      ],
+      steps: [
+        "What happened, and when. Match the dates to the terms where your grades dropped.",
+        "How it affected your classes.",
+        "What is different now, such as treatment, a new work schedule, or tutoring.",
+        "Your plan for the next term: which classes, how many credits, and what help you'll use.",
+        "The proof your school asks for.",
+      ],
+    },
+    {
+      heading: "What if my appeal is approved?",
+      paragraphs: [
+        "You're usually on probation and can get aid for one term. Then your school checks again. If it will take longer than a term to catch up, the school can set an academic plan, and you keep aid while you follow it.",
+      ],
+    },
+    {
+      heading: "What if my appeal is denied, or my school doesn't take appeals?",
+      paragraphs: [
+        "You can still get aid back by meeting your school's GPA and pace again. Your school's policy has to explain how.",
+        "Federal guidance says that paying for classes yourself or sitting out a term isn't enough on its own. What counts is where your GPA and pace end up.",
+      ],
+    },
+    {
+      heading: "Can I run out of time to finish?",
+      paragraphs: [
+        "Yes. For an undergraduate credit-hour program, federal aid stops once you can't finish within 150% of its published length. For a 120-credit degree, that's 180 credits tried. Graduate programs set their own limit. If your school takes appeals, you can appeal this too.",
+      ],
+    },
+    {
+      heading: "Not sure how one F affects you?",
+      related: { slug: "failed-class-student-loan", label: "Will I lose financial aid if I fail a class?" },
+    },
+    { heading: "Does this apply to my school's calendar?", bullets: PACE_CALENDARS },
+  ],
+  examples: [],
+  sources: [PROGRESS_RULE, PROGRESS_HANDBOOK],
+  audience: "student",
+};
+
+export const QUESTION_GUIDES = [HALF_TIME_GUIDE, PARENT_PLUS_GUIDE, FORMULA_GUIDE, PRIVATE_LOAN_GUIDE, NURSING_GUIDE, FAILED_CLASS_GUIDE, PROGRESS_APPEAL_GUIDE];
 export const guideUrl = (g: QuestionGuide) => `https://sor.myproduct.life/guides/${g.slug}`;
