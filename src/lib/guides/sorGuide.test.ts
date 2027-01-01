@@ -23,8 +23,9 @@ describe("guide worked examples", () => {
   it("builds the example label from inputs only", () => {
     expect(exampleLabel("dependent", "g1", 2)).toBe("Dependent first-year undergraduate, two terms");
   });
-  it("lists exactly the three verified questions", () => {
+  it("lists exactly the verified questions", () => {
     expect(GUIDE_FAQ.map((f) => f.q)).toEqual([
+      "What is an SOR in financial aid?",
       "Can a light fall be balanced by taking more credits in spring?",
       "Does the percentage get rounded?",
       "Why might an aid offer show a different number?",

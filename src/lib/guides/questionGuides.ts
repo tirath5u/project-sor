@@ -176,6 +176,7 @@ export const FORMULA_GUIDE: QuestionGuide = {
         "Multiply the limit from step 2 by that percent. Round to the nearest dollar.",
         "Split the result across the terms, in proportion to credits or equally among the terms at half time or more. A term below half time is paid $0.",
       ],
+      related: { slug: "schedule-of-reductions-calculator-2026-27", label: "Schedule of Reductions (SOR) calculator" },
     },
     {
       heading: "Worked examples",

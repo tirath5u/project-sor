@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const sources = [
   ["src/routes/calculator.tsx", "calculator"],
-  ["src/routes/student/index.tsx", "student"],
+  ["src/components/student/StudentCalculator.tsx", "student"],
   ["src/routes/student/advanced.tsx", "advanced"],
   ["src/routes/compare.tsx", "compare"],
   ["src/components/sor/QuickTermCalc.tsx", "quick_term"],
