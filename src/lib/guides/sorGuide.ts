@@ -23,7 +23,7 @@ export function exampleLabel(dependency: string, grade: GradeLevel, termCount: n
 
 export const GUIDE_PATH = "/guides/schedule-of-reductions-calculator-2026-27";
 export const GUIDE_URL = `https://sor.myproduct.life${GUIDE_PATH}`;
-export const GUIDE_LAST_REVIEWED = "2026-12-08";
+export const GUIDE_LAST_REVIEWED = "2027-01-01";
 export const GUIDE_EXAMPLE_IDS = ["fixture-v19-001", "fixture-v19-003"] as const;
 
 export function guideExamples() {
@@ -61,8 +61,12 @@ export function guideExamples() {
   });
 }
 
-/** Plain-text Q and A drawn from the student FAQ copy. Renders on the page and feeds FAQPage JSON-LD. */
+/** Plain-text Q and A drawn from the student FAQ copy and questions people ask on Google. Renders on the page and feeds FAQPage JSON-LD. */
 export const GUIDE_FAQ: { q: string; a: string }[] = [
+  {
+    q: "What is an SOR in financial aid?",
+    a: "SOR stands for Schedule of Reductions. It lowers your yearly federal Direct Loan limit when you take fewer than full-time credits. It is now called the Reduced Annual Loan Limit, and it started with the 2026-27 award year.",
+  },
   {
     q: "Can a light fall be balanced by taking more credits in spring?",
     a: "Often yes, because the percentage is based on credits for the whole year. A heavier spring can pull the percentage back up. The school still has to recalculate and may only be able to adjust the loan that has not been paid out yet.",

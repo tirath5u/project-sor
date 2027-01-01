@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
-import { Button } from "@/components/ui/button";
-import { ldScript } from "@/lib/seo/jsonLd";
+import { StudentCalculator } from "@/components/student/StudentCalculator";
+import { ldScript, webApplicationLd } from "@/lib/seo/jsonLd";
+import { exampleFigures, findExample } from "@/lib/examples/examples";
 import { GUIDE_FAQ, GUIDE_LAST_REVIEWED, GUIDE_URL, guideExamples } from "@/lib/guides/sorGuide";
 
 const TITLE = "Free Schedule of Reductions Calculator 2026-27 | Direct Loans";
@@ -29,6 +30,11 @@ export const Route = createFileRoute("/guides/schedule-of-reductions-calculator-
     links: [{ rel: "canonical", href: GUIDE_URL }],
     scripts: [
       ldScript(
+        webApplicationLd(GUIDE_URL, DESC, [
+          "Estimate a reduced federal Direct Loan limit from fall and spring credits",
+          "Subsidized and unsubsidized amounts for the year",
+          "Step-by-step breakdown of how the estimate is worked out",
+        ]),
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -59,29 +65,46 @@ const linkClass = "text-primary underline-offset-2 hover:underline";
 
 function GuidePage() {
   const examples = guideExamples();
+  const quick = exampleFigures(findExample("first-year-9-credits-each-term")!.input);
   return (
     <main id="main">
       <PageHeader
-        width="reading"
-        title="Schedule of Reductions calculator for 2026-27 Direct Loans"
-        summary="Taking fewer than full-time credits can reduce your annual federal Direct Loan limit in 2026-27. The Schedule of Reductions (SOR) ties that limit to your enrollment compared with your school's full-time definition. Use the free calculator below, or follow the formula and worked examples with your school's enrolled and full-time credits. Financial aid administrators can check the calculation against the official sources on this page. Results are planning estimates, not financial aid awards; your school determines eligibility and the final amount. The reduction applies to students in eligible programs except non-term programs, and subscription-based programs have their own wording in the regulation."
-        crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: "Schedule of Reductions" }]}
-      >
-        <div className="flex flex-wrap items-center gap-4">
-          <Button asChild>
-            <Link to="/calculator">
-              Open the staff calculator <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-          <p className="text-sm text-muted-foreground">
-            Last reviewed: <span className="num font-semibold text-foreground">{GUIDE_LAST_REVIEWED}</span>
-          </p>
-        </div>
-      </PageHeader>
+        width="page"
+        title="Schedule of Reductions (SOR) calculator for 2026-27"
+        summary="Enter your fall and spring credits to see your reduced yearly federal Direct Loan limit. It's an estimate, not an award: your school decides the final amount."
+        crumbs={[{ label: "Calculators", to: "/" }, { label: "Schedule of Reductions calculator" }]}
+      />
 
-      <div className="mx-auto max-w-[900px] space-y-12 px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-[1100px] px-4 pt-8 sm:px-6">
+        <StudentCalculator />
+        <p className="mt-6 text-sm leading-7">
+          Work in financial aid? Open the <Link to="/calculator" className={linkClass}>staff calculator</Link> or{" "}
+          <Link to="/bulk" reloadDocument className={linkClass}>upload a list</Link>.
+        </p>
+      </div>
+
+      <div className="mx-auto max-w-[1100px] space-y-12 px-4 py-10 sm:px-6 [&>section]:max-w-[820px]">
         <section className="min-w-0">
-          <h2 className="font-display text-xl font-semibold">How the reduction works</h2>
+          <h2 className="font-display text-xl font-semibold">How to calculate the SOR percentage</h2>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm leading-7">
+            <li>Add up your credits for the academic year.</li>
+            <li>Divide by your school's full-time credits for the same year.</li>
+            <li>Round to the nearest whole percent.</li>
+            <li>Multiply your yearly Direct Loan limit by that percent.</li>
+          </ol>
+          <p className="mt-3 text-sm leading-7">
+            Example: a first-year dependent student takes 9 credits in fall and 9 in spring, and 12 is full time.
+            That is {quick.credits} of {quick.fullTimeCredits} credits, or {quick.share}. A {usd(quick.fullLimit)} yearly limit
+            becomes {usd(quick.limit)}.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            You also need to be at least half time in a term to get a Direct Loan for it. See{" "}
+            <Link to="/guides/what-is-half-time-enrollment" className={linkClass}>what counts as half time</Link>.
+          </p>
+        </section>
+
+        <section className="min-w-0">
+          <h2 className="font-display text-xl font-semibold">What the rule says</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
             The annual Direct Loan amount is reduced in direct proportion to how far the student is from
             full time. Enrollment is measured as of the date the school determined the student's
@@ -106,10 +129,8 @@ function GuidePage() {
           </p>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
             The full calculation, rounding policy and caveats are on the{" "}
-            <Link to="/methodology" className={linkClass}>methodology page</Link>. Students can run a
-            quick fall and spring check with the{" "}
-            <Link to="/student" className={linkClass}>student estimate</Link>, or{" "}
-            <Link to="/ask" className={linkClass}>ask Ed</Link> a question in plain words.
+            <Link to="/methodology" className={linkClass}>methodology page</Link>. Have a question? You can{" "}
+            <Link to="/ask" className={linkClass}>ask Ed</Link> in plain words.
           </p>
         </section>
 
