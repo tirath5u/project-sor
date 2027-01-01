@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
+import { HUB } from "@/components/site/nav";
 import { Button } from "@/components/ui/button";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 import {
@@ -151,6 +152,10 @@ function LoanLimitsGuide() {
               What changed
             </Link>
             .
+          </p>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            Asking about a grant instead? See <a href={`${HUB}/rules/pell-grant`} className={linkClass}>how the Pell Grant works</a> or{" "}
+            <a href={`${HUB}/rules`} className={linkClass}>all aid questions</a>.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild>

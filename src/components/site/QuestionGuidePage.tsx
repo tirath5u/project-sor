@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
+import { HUB } from "@/components/site/nav";
 import { Button } from "@/components/ui/button";
 import { QUESTION_GUIDES, QUESTION_GUIDES_REVIEWED, guideUrl, type QuestionGuide } from "@/lib/guides/questionGuides";
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
@@ -116,6 +117,18 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
             <Link to={staff ? "/methodology" : "/ask"}>{staff ? "Method and sources" : "Ask Ed"}</Link>
           </Button>
         </div>
+
+        {guide.answers ? (
+          <section className="min-w-0">
+            <h2 className={h2}>Related aid questions</h2>
+            <ul className="mt-3 space-y-2 leading-7">
+              {guide.answers.map((a) => (
+                <li key={a.path}><a href={`${HUB}/rules${a.path}`} className={linkClass}>{a.label}</a></li>
+              ))}
+              <li><a href={`${HUB}/rules`} className={linkClass}>All aid questions</a></li>
+            </ul>
+          </section>
+        ) : null}
 
         <section className="min-w-0">
           <h2 className={h2}>More guides</h2>

@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "2a8c3f20f5b1e718ff3a62380aa7ae687f8ec45f4b7e7f226de51b50539dd019",
+  "reviewedSourceFingerprint": "d7245d098dd898e92ff8a564b241cb967efbb3cf7ee7618c7060284b807e36ca",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2027-01-01",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "The shared menu now links to Aid questions on myproduct.life. The engine, MCP tools, plugin package, skill and video are unchanged."
+  "reason": "The shared menu groups guides by reader, and guides link to matching answers on myproduct.life. The engine, MCP tools, plugin package, skill and video are unchanged."
 }

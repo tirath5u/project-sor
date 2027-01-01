@@ -49,7 +49,7 @@ export function SiteHeader({ quickLinks = true }: { quickLinks?: boolean }) {
                 className="absolute left-0 top-full mt-2 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-lg">
                 <div className="flex gap-3">
                   {entry.sections.map((section, i) => (
-                    <div key={i} className="w-72">
+                    <div key={i} className={entry.sections.length > 1 ? "w-60 xl:w-72" : "w-72"}>
                       {section.heading ? <p className="px-3 pb-1 pt-1 text-sm font-bold">{section.heading}</p> : null}
                       <ul>
                         {section.items.map((item) => (

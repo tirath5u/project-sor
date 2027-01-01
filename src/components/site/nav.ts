@@ -40,12 +40,22 @@ export const NAV: NavEntry[] = [
     label: "Rules and guides",
     sections: [
       {
+        heading: "For students and families",
         items: [
-          { href: `${HUB}/rules`, label: "Aid questions", blurb: "Payment dates, refunds, Pell, and more" },
+          { href: `${HUB}/rules`, label: "Aid questions", blurb: "Payment dates, refunds, and more" },
+          { href: `${HUB}/rules/pell-grant`, label: "Pell Grant", blurb: "Who gets it and when you pay it back" },
+          { href: `${SOR}/guides/failed-class-student-loan`, label: "Failed a class", blurb: "What an F does to your aid" },
+          { href: `${SOR}/guides/financial-aid-suspension-sap-appeal`, label: "SAP appeal", blurb: "What to say, with a sample letter" },
+          { href: `${SOR}/guides/what-is-half-time-enrollment`, label: "Half-time enrollment", blurb: "How many credits it takes" },
+          { href: `${SOR}/guides/federal-student-loan-limits-2026-27`, label: "2026-27 loan limits", blurb: "What changed on July 1, 2026" },
+        ],
+      },
+      {
+        heading: "For financial aid offices",
+        items: [
           { href: `${SOR}/updates`, label: "Aid Rule Watch", blurb: "New federal aid notices in plain English" },
           { href: `${SOR}/guides/fsa-conference-december-2026`, label: "December 2026 conference", blurb: "What ED clarified about reduced loan limits" },
           { href: `${SOR}/guides/schedule-of-reductions-calculator-2026-27`, label: "How the reduction works", blurb: "The rule, the steps, and examples" },
-          { href: `${SOR}/guides/federal-student-loan-limits-2026-27`, label: "2026-27 loan limits", blurb: "What changed on July 1, 2026" },
           { href: `${SOR}/methodology`, label: "Our method and sources", blurb: "How the calculators reach a number" },
           { href: `${SOR}/changes`, label: "What changed", blurb: "Rule changes and what we updated" },
         ],
@@ -58,7 +68,7 @@ export const NAV: NavEntry[] = [
       {
         items: [
           { href: `${SOR}/mcp-guide`, label: "Loan limits in ChatGPT", blurb: "Ask about a scenario in a chat" },
-          { href: `${HUB}/mcp`, label: "1098-T and COD answers for AI apps", blurb: "Add cited answers to your own AI app" },
+          { href: `${HUB}/mcp`, label: "Connect your own AI app", blurb: "Get cited answers inside the AI you use" },
           { href: `${SOR}/api-docs`, label: "Public API", blurb: "Use the calculator in your own software" },
           { href: "https://github.com/tirath5u/project-sor", label: "Source code", blurb: "Read it, test it, or report a problem" },
         ],
@@ -90,6 +100,7 @@ export const FOOTER: { heading: string; links: { href: string; label: string }[]
   {
     heading: "Rules and guides",
     links: [
+      { href: `${HUB}/rules`, label: "Aid questions" },
       { href: `${SOR}/updates`, label: "Aid Rule Watch" },
       { href: `${SOR}/guides/fsa-conference-december-2026`, label: "December 2026 conference" },
       { href: `${SOR}/guides/schedule-of-reductions-calculator-2026-27`, label: "How the reduction works" },

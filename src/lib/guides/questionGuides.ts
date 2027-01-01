@@ -40,6 +40,8 @@ export interface QuestionGuide {
   audience: "student" | "staff";
   /** Set when this guide was reviewed after the shared date. */
   reviewed?: string;
+  /** Matching answers on myproduct.life, by address after /rules. */
+  answers?: { path: string; label: string }[];
 }
 
 const example = (slug: string): WorkedExample => {
@@ -71,6 +73,10 @@ export const HALF_TIME_GUIDE: QuestionGuide = {
     "Less than half time? How many credits half time is, who decides, and why a term below half time gets no federal Direct Loan payment, with 2026-27 examples.",
   question: "What is half-time enrollment?",
   crumb: "Half-time enrollment",
+  answers: [
+    { path: "/pell-grant#how-much", label: "How much Pell Grant do I get if I take fewer credits?" },
+    { path: "/when-does-financial-aid-disburse", label: "When does financial aid disburse for spring 2027?" },
+  ],
   answer:
     "Half time means at least half of the credits your school counts as full time. If full time is 12 credits a term, half time is 6. You need to be at least half time in a term to get a Direct Loan payment for it.",
   sections: [
@@ -356,6 +362,10 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
     "Not automatically. See how an F affects your FAFSA aid, Pell Grant, and student loans, when you'd pay money back, and if aid covers a retake.",
   question: "Will I lose financial aid if I fail a class?",
   crumb: "Failed a class",
+  answers: [
+    { path: "/withdraw-from-college-financial-aid", label: "What happens to my financial aid if I withdraw from college?" },
+    { path: "/pell-grant#pay-back", label: "Do I have to pay back a Pell Grant?" },
+  ],
   reviewed: "2026-12-31",
   answer:
     "Not automatically. Your school checks your GPA and how many of your credits you finish. If one F drops you below its standard, you can lose federal aid until you fix it or win an appeal. If you're still above it, your aid continues.",
@@ -466,6 +476,10 @@ export const PROGRESS_APPEAL_GUIDE: QuestionGuide = {
     "Lost financial aid for grades? See what a SAP appeal letter needs to say, a sample letter, what the form asks for, and what to do if you're denied.",
   question: "How does a SAP appeal work, and what should my letter say?",
   crumb: "SAP appeal",
+  answers: [
+    { path: "/withdraw-from-college-financial-aid", label: "What happens to my financial aid if I withdraw from college?" },
+    { path: "/pell-grant#not-eligible", label: "Why am I not eligible for a Pell Grant?" },
+  ],
   reviewed: "2027-01-01",
   answer:
     "A SAP appeal asks your school to give back your federal aid after you fell below its standard for grades or finished credits, called satisfactory academic progress (SAP). Your letter needs to say why it happened and what has changed. Not every school takes appeals. If yours doesn't, you can get aid back by meeting the standard again.",
