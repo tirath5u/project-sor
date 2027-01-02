@@ -1,5 +1,5 @@
 {
-  "reviewedSourceFingerprint": "c057f8a59a8e4a47971e3680e65cff5f2662791d2fc40a10b4e00a353a12e87d",
+  "reviewedSourceFingerprint": "03e3c98c5018550e48772bea86164034999a33a73f5ed27d9ef9454cda8f5ee5",
   "liveSourceFingerprint": "3c1250f633ee6a7240a86e87d78c12ab22ea54728eb16bd072c47291283bb0af",
   "packageSha256": "CDB671752131742C679813C6C5BF7A41621BFB51B4208C9B425A60395501875A",
   "packagePath": "dist/project-sor-plugin-0.1.5.zip",
@@ -14,5 +14,5 @@
   "outcome": "compatible_backend_only",
   "reviewedAt": "2027-01-02",
   "pendingBackendChanges": "Engine 1.6.0 and MCP 0.10.0 are live and passed the REST, MCP and browser checks on 2026-12-22. Rescan the MCP tools in the OpenAI portal and rerun the five positive plugin cases. The next publish reports which files the hosting build changes.",
-  "reason": "The failed-class guide adds a progress checker and answers to more questions about failing. The engine, MCP tools, plugin package, skill and video are unchanged."
+  "reason": "The failed-class guide adds first steps, dismissal and parent answers, the progress checker counts its use, and the privacy page covers myproduct.life. The engine, MCP tools, plugin package, skill and video are unchanged."
 }

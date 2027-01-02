@@ -87,7 +87,7 @@ function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-foreground">Page and click counts</h2>
           <p className="mt-3 text-muted-foreground">
-            This site uses PostHog, hosted in the United States, to see which pages help people. It records the pages
+            This site and myproduct.life use PostHog, hosted in the United States, to see which pages help people. It records the pages
             you open, how long they stay open, the links and buttons you click, where you click, move the mouse, and
             scroll, the site that linked you here, and your general device, browser, language, and time zone. It does not set cookies,
             save anything in your browser, record your screen, or record what you type or the choices you make in the
@@ -96,7 +96,9 @@ function PrivacyPage() {
           </p>
           <p className="mt-3 text-muted-foreground">
             On Ask Ed, PostHog counts visits, scrolling, and how many questions are sent and answered. It never
-            receives your question or Ed's answer. These counts are off on the bulk calculator. They are also off if
+            receives your question or Ed's answer. On Query Reg, it counts visits, scrolling, and how many questions are sent,
+            never the question or the results. When you use the date box or the progress checker, it counts that you used
+            it, never what you typed. These counts are off on the bulk calculator. They are also off if
             your browser sends a Do Not Track or Global Privacy Control signal.
           </p>
         </section>

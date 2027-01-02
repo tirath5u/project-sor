@@ -72,6 +72,11 @@ export function countAsk(event: AskEvent, followUp: boolean): void {
   client?.capture(event, { follow_up: followUp });
 }
 
+/** Counts that a checker gave an answer. Only its fixed name, never the numbers typed. */
+export function countTool(tool: "progress_check"): void {
+  client?.capture("tool_used", { tool });
+}
+
 let started = false;
 export async function startAnalytics(pathname: string): Promise<void> {
   if (started || !POSTHOG_KEY || window.location.hostname !== "sor.myproduct.life" || !isTrackedPath(pathname)) return;

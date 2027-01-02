@@ -38,6 +38,10 @@ describe("site analytics", () => {
     expect(counts.length).toBe(4);
     for (const call of counts) expect(call).toMatch(/^countAsk\("ask_[a-z_]+", followUp\)$/);
   });
+  it("counts the progress checker without the numbers", () => {
+    const box = readFileSync("src/components/student/ProgressCheck.tsx", "utf8");
+    expect(box.match(/countTool\([^)]*\)/g)).toEqual(['countTool("progress_check")']);
+  });
   it("accepts only a public project key", () => {
     expect(POSTHOG_KEY).toMatch(/^phc_\w+$/);
     expect(existsSync(`public${POSTHOG_SCRIPT}`)).toBe(true);
