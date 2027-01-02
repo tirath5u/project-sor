@@ -38,6 +38,8 @@ export interface QuestionGuide {
   examples: WorkedExample[];
   sources: { label: string; url: string }[];
   audience: "student" | "staff";
+  /** Shows a list of the questions near the top. For long guides. */
+  jumpList?: boolean;
   /** Set when this guide was reviewed after the shared date. */
   reviewed?: string;
   /** Matching answers on myproduct.life, by address after /rules. */
@@ -363,11 +365,12 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
     "Not automatically. See how an F affects your FAFSA aid, Pell Grant, and student loans, when you'd pay money back, and if aid covers a retake.",
   question: "Will I lose financial aid if I fail a class?",
   crumb: "Failed a class",
+  jumpList: true,
   answers: [
     { path: "/withdraw-from-college-financial-aid", label: "What happens to my financial aid if I withdraw from college?" },
     { path: "/pell-grant#pay-back", label: "Do I have to pay back a Pell Grant?" },
   ],
-  reviewed: "2026-12-31",
+  reviewed: "2027-01-02",
   answer:
     "Not automatically. Your school checks your GPA and how many of your credits you finish. If one F drops you below its standard, you can lose federal aid until you fix it or win an appeal. If you're still above it, your aid continues.",
   sections: [
@@ -379,6 +382,20 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
       bullets: [
         "Your grades. Your school sets the GPA you need. In a program longer than two years, you generally need at least a C average, or the standing your school requires to graduate, by the end of your second year.",
         "Your pace. This is the credits you finished divided by the credits you tried. An F counts as tried, but not finished.",
+      ],
+    },
+    {
+      heading: "My GPA dropped. Is it too low for financial aid?",
+      paragraphs: [
+        "Your federal aid doesn't shrink a little each time your GPA drops. What matters is whether you still meet your school's standard at its next check, and each school sets its own.",
+        "In the federal handbook's own examples, one four-year school asks for only a 1.50 GPA after the first year. Another always asks for 2.0. So a first-year student who drops from 2.95 to 1.95 is fine on GPA at the first school and below the standard at the second.",
+        "State aid and scholarships can have their own GPA rules, so check those too.",
+      ],
+    },
+    {
+      heading: "I failed my first semester. When does it count?",
+      paragraphs: [
+        "At your school's next progress check. Some schools check after every term. In programs longer than a year, others check once a year, so a bad fall may not be judged until spring ends. That gives you a term to bring your numbers up.",
       ],
     },
     {
@@ -417,14 +434,28 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
     {
       heading: "Will financial aid pay for me to retake a class?",
       bullets: [
-        "You failed it: federal aid can pay for the retake while you still meet your school's standard. The retake can count as more credits tried, which can lower your pace.",
+        "You failed it: federal aid can pay for the retake while you still meet your school's standard.",
+        "You withdrew from it: same answer. That retake doesn't use up your one repeat of a passed class.",
         "You passed it, even with a D: in a program with terms, aid can pay for one more try. If you fail that try, aid can't pay for a third.",
       ],
     },
     {
-      heading: "What about a W or an incomplete?",
+      heading: "Does retaking a class erase the F?",
       paragraphs: [
-        "A W after the add/drop period counts as credits tried but not finished, so it can lower your pace without touching your GPA. Your school's policy says how it counts an incomplete. Ask before you choose one.",
+        "Not always for financial aid. Your school's policy says how a retake counts in your GPA and pace, and the retake can count as more credits tried. If your school wipes old grades through academic renewal or amnesty, federal aid rules don't recognize that. Classes that count toward your program still have to be included.",
+      ],
+    },
+    {
+      heading: "Does a W or an incomplete affect financial aid?",
+      bullets: [
+        "A W after the add/drop period counts as credits tried but not finished. It can lower your pace without touching your GPA.",
+        "An incomplete counts the way your school's policy says. If you finish the work next term, those credits don't count toward that term's enrollment, and aid can't pay for them again.",
+      ],
+    },
+    {
+      heading: "Will the F follow me if I transfer or change majors?",
+      paragraphs: [
+        "It depends on the school. A new school must count the credits it accepts toward your program as both tried and finished, but it doesn't have to count your old grades in your GPA. If you change majors, your school may leave out classes that don't count toward the new one. Ask before you decide.",
       ],
     },
     {
@@ -436,9 +467,17 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
       ],
     },
     {
-      heading: "Already lost your aid?",
-      paragraphs: ["You may be able to get it back, by appeal or by meeting the standard again."],
-      related: { slug: "financial-aid-suspension-sap-appeal", label: "What an appeal needs to say" },
+      heading: "If I lose financial aid, can I get it back?",
+      paragraphs: [
+        "Yes. You can appeal, if your school takes appeals, or bring your GPA and pace back up to the standard. Federal guidance says that paying for a term yourself or sitting one out isn't enough on its own.",
+      ],
+      related: { slug: "financial-aid-suspension-sap-appeal", label: "What an appeal needs to say, with a sample letter" },
+    },
+    {
+      heading: "Is academic probation the same as financial aid probation?",
+      paragraphs: [
+        "No. Academic probation is about staying enrolled. Financial aid probation means you lost aid, appealed, and got it back for a term. You can have one without the other, so check both.",
+      ],
     },
     {
       heading: "What to ask your aid office",
