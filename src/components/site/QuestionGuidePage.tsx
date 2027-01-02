@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
@@ -7,6 +8,7 @@ import { QUESTION_GUIDES, QUESTION_GUIDES_REVIEWED, guideUrl, type QuestionGuide
 import { ldScript, webPageLd } from "@/lib/seo/jsonLd";
 
 const h2 = "font-display text-xl font-semibold";
+const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const linkClass = "text-primary underline-offset-2 hover:underline";
 
 export function questionGuideHead(guide: QuestionGuide) {
@@ -37,7 +39,8 @@ export function questionGuideHead(guide: QuestionGuide) {
   };
 }
 
-export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
+/** `tool` is an optional checker shown right after the short answer. */
+export function QuestionGuidePage({ guide, tool }: { guide: QuestionGuide; tool?: ReactNode }) {
   const staff = guide.audience === "staff";
   return (
     <main id="main">
@@ -48,8 +51,19 @@ export function QuestionGuidePage({ guide }: { guide: QuestionGuide }) {
         crumbs={[{ label: "Calculators", to: "/" }, { label: "Guides" }, { label: guide.crumb }]}
       />
       <div className="mx-auto max-w-[900px] space-y-10 px-4 py-10 sm:px-6">
+        {tool}
+        {guide.jumpList ? (
+          <nav aria-labelledby="find-question">
+            <h2 id="find-question" className={h2}>Find your question</h2>
+            <ul className="mt-3 grid gap-x-8 gap-y-2 leading-7 sm:grid-cols-2">
+              {guide.sections.map((s) => (
+                <li key={s.heading}><a href={`#${anchor(s.heading)}`} className={linkClass}>{s.heading}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         {guide.sections.map((s) => (
-          <section key={s.heading} className="min-w-0">
+          <section key={s.heading} id={anchor(s.heading)} className="min-w-0 scroll-mt-28">
             <h2 className={h2}>{s.heading}</h2>
             {s.intro?.map((x) => <p key={x} className="mt-3 leading-7">{x}</p>)}
             {s.steps ? (
