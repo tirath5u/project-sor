@@ -375,6 +375,16 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
     "Not automatically. Your school checks your GPA and how many of your credits you finish. If one F drops you below its standard, you can lose federal aid until you fix it or win an appeal. If you're still above it, your aid continues.",
   sections: [
     {
+      heading: "I just failed a class. What should I do first?",
+      intro: ["One bad term doesn't have to end your aid. Start here:"],
+      steps: [
+        "Find your school's satisfactory academic progress policy. It lists the GPA and pace you need, and when your school checks.",
+        "Put your numbers in the checker above.",
+        "Look for an email or portal message about your aid status. If you lost aid, it may give an appeal deadline.",
+        "Talk to your aid office before you drop, add, or retake a class. Any of those can change your aid.",
+      ],
+    },
+    {
       heading: "Can I still get FAFSA money after failing a class?",
       intro: [
         "Yes, if you still meet your school's satisfactory academic progress standard. It covers federal grants, loans, and work-study. Schools check it after each term or at least once a year. There are two parts.",
@@ -477,6 +487,18 @@ export const FAILED_CLASS_GUIDE: QuestionGuide = {
       heading: "Is academic probation the same as financial aid probation?",
       paragraphs: [
         "No. Academic probation is about staying enrolled. Financial aid probation means you lost aid, appealed, and got it back for a term. You can have one without the other, so check both.",
+      ],
+    },
+    {
+      heading: "Can I get financial aid after academic dismissal?",
+      paragraphs: [
+        "Not while you're out of school. If your school lets you back in, that alone doesn't bring your aid back. Your earlier credits generally still count, so you need to meet the aid standard or win an aid appeal too. Ask if that is a separate form from the one that got you back in.",
+      ],
+    },
+    {
+      heading: "My child failed a semester. Does it affect my Parent PLUS loan?",
+      paragraphs: [
+        "It can. A student either meets the school's standard for all federal aid or for none of it, and that includes a Parent PLUS loan. Ask your child to check their aid status and the next check date, or to give the school permission to talk with you.",
       ],
     },
     {

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Input } from "@/components/ui/input";
+import { countTool } from "@/lib/analytics/siteAnalytics";
 import { checkProgress } from "@/lib/progressCheck";
 
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
@@ -57,6 +58,10 @@ export function ProgressCheck() {
         neededGpa: num(neededGpa),
       })
     : null;
+  const answered = r !== null;
+  React.useEffect(() => {
+    if (answered) countTool("progress_check");
+  }, [answered]);
   const below = r && (r.paceStatus === "below" || r.gpaStatus === "below");
   return (
     <section
